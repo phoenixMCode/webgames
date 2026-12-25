@@ -1,11 +1,13 @@
-# Footnote v1 source ledger
+﻿# Footnote v1 source ledger
 
-Footnote's three sample puzzles rotate by UTC day. Each clue has a source-backed fact. A curated connection record can have multiple equivalent phrasings; some clue sets support more than one distinct connection.
+The 2026-12-25 solar-system puzzle remains. The following fifteen UTC days use familiar geography, food, sport, animals, landmarks, transit, entertainment, and everyday objects. Clues link to a primary or established reference source; each connection has exact accepted phrasings so broad guesses do not score by fuzzy matching.
 
-| Puzzle | Source set | Verified connection |
+| Puzzle groups | Sources used | Claims supported |
 | --- | --- | --- |
-| Direction in common | [NASA Venus facts](https://science.nasa.gov/venus/venus-facts/), [Uranus facts](https://science.nasa.gov/uranus/facts/), and [Pluto facts](https://science.nasa.gov/dwarf-planets/pluto/facts/) | Venus, Uranus, and Pluto rotate retrograde; Pluto is a dwarf planet. |
-| Faint and bright rings | [NASA Jupiter facts](https://science.nasa.gov/jupiter/jupiter-facts/), [Saturn facts](https://science.nasa.gov/saturn/facts/), and [Uranus facts](https://science.nasa.gov/uranus/facts/) | All three have ring systems; all three are giant planets. |
-| A visitor from Earth | [NASA Voyager 2 mission page](https://science.nasa.gov/mission/voyager/voyager-2/) | Voyager 2 flew past Jupiter, Saturn, and Neptune; all three are giant planets. |
+| Paris, UNESCO landmarks | UNESCO World Heritage Centre | Location of Paris landmarks and inscription of globally recognized sites |
+| Echolocation, animals, pollination | NOAA, Smithsonian, U.S. Fish and Wildlife Service, U.S. Forest Service, Britannica | Echolocation, animal groups, egg laying, and pollination |
+| Produce, drinks, tableware | Britannica and USDA Forest Service | Botanical fruits, plant-derived drinks, and common eating utensils |
+| Sports and transit | IOC, IFAB, FIVB, ITF, BWF, MTA, TfL, and RATP | Team ball sports, net games, and named city transit systems |
+| Films, rivers, navigation, transport | Official Disney pages, Britannica, National Geographic, and NOAA | Studio credits, river geography, navigation tools, and wheeled transport |
 
-Unrecognized guesses and optional notes are stored only in browser localStorage. There is no remote review service or gameplay API.
+The local review-note feature remains local-only. No answer or review text is sent to a service.

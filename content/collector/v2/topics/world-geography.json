@@ -1,0 +1,307 @@
+{
+  "id": "world-geography",
+  "category": "Geography",
+  "answerType": "country",
+  "traits": [
+    {
+      "id": "north-america",
+      "label": "North America"
+    },
+    {
+      "id": "south-america",
+      "label": "South America"
+    },
+    {
+      "id": "europe",
+      "label": "Europe"
+    },
+    {
+      "id": "asia",
+      "label": "Asia"
+    },
+    {
+      "id": "africa",
+      "label": "Africa"
+    },
+    {
+      "id": "oceania",
+      "label": "Oceania"
+    },
+    {
+      "id": "island-country",
+      "label": "Island country"
+    },
+    {
+      "id": "landlocked",
+      "label": "Landlocked"
+    },
+    {
+      "id": "coastline",
+      "label": "Has a coastline"
+    },
+    {
+      "id": "tropical",
+      "label": "Has territory in the tropics"
+    }
+  ],
+  "answers": [
+    {
+      "id": "canada",
+      "canonical": "Canada",
+      "aliases": [
+        "CA"
+      ],
+      "facts": {
+        "north-america": {
+          "text": "Canada is in north america.",
+          "source": "https://www.britannica.com/place/Canada"
+        },
+        "coastline": {
+          "text": "Canada has a coastline.",
+          "source": "https://www.britannica.com/place/Canada"
+        }
+      }
+    },
+    {
+      "id": "usa",
+      "canonical": "United States",
+      "aliases": [
+        "USA"
+      ],
+      "facts": {
+        "north-america": {
+          "text": "United States is in north america.",
+          "source": "https://www.britannica.com/place/Usa"
+        },
+        "coastline": {
+          "text": "United States has a coastline.",
+          "source": "https://www.britannica.com/place/Usa"
+        }
+      }
+    },
+    {
+      "id": "mexico",
+      "canonical": "Mexico",
+      "aliases": [
+        "United Mexican States"
+      ],
+      "facts": {
+        "north-america": {
+          "text": "Mexico is in north america.",
+          "source": "https://www.britannica.com/place/Mexico"
+        },
+        "coastline": {
+          "text": "Mexico has a coastline.",
+          "source": "https://www.britannica.com/place/Mexico"
+        },
+        "tropical": {
+          "text": "Some of Mexico?s territory lies in the tropics.",
+          "source": "https://www.britannica.com/place/Mexico"
+        }
+      }
+    },
+    {
+      "id": "brazil",
+      "canonical": "Brazil",
+      "aliases": [
+        "Brasil"
+      ],
+      "facts": {
+        "south-america": {
+          "text": "Brazil is in south america.",
+          "source": "https://www.britannica.com/place/Brazil"
+        },
+        "coastline": {
+          "text": "Brazil has a coastline.",
+          "source": "https://www.britannica.com/place/Brazil"
+        },
+        "tropical": {
+          "text": "Some of Brazil?s territory lies in the tropics.",
+          "source": "https://www.britannica.com/place/Brazil"
+        }
+      }
+    },
+    {
+      "id": "argentina",
+      "canonical": "Argentina",
+      "aliases": [
+        "Argentine Republic"
+      ],
+      "facts": {
+        "south-america": {
+          "text": "Argentina is in south america.",
+          "source": "https://www.britannica.com/place/Argentina"
+        },
+        "coastline": {
+          "text": "Argentina has a coastline.",
+          "source": "https://www.britannica.com/place/Argentina"
+        }
+      }
+    },
+    {
+      "id": "bolivia",
+      "canonical": "Bolivia",
+      "aliases": [
+        "Plurinational State of Bolivia"
+      ],
+      "facts": {
+        "south-america": {
+          "text": "Bolivia is in south america.",
+          "source": "https://www.britannica.com/place/Bolivia"
+        },
+        "landlocked": {
+          "text": "Bolivia is landlocked.",
+          "source": "https://www.britannica.com/place/Bolivia"
+        }
+      }
+    },
+    {
+      "id": "france",
+      "canonical": "France",
+      "aliases": [
+        "French Republic"
+      ],
+      "facts": {
+        "europe": {
+          "text": "France is in europe.",
+          "source": "https://www.britannica.com/place/France"
+        },
+        "coastline": {
+          "text": "France has a coastline.",
+          "source": "https://www.britannica.com/place/France"
+        }
+      }
+    },
+    {
+      "id": "italy",
+      "canonical": "Italy",
+      "aliases": [
+        "Italia"
+      ],
+      "facts": {
+        "europe": {
+          "text": "Italy is in europe.",
+          "source": "https://www.britannica.com/place/Italy"
+        },
+        "coastline": {
+          "text": "Italy has a coastline.",
+          "source": "https://www.britannica.com/place/Italy"
+        }
+      }
+    },
+    {
+      "id": "japan",
+      "canonical": "Japan",
+      "aliases": [
+        "Nippon"
+      ],
+      "facts": {
+        "asia": {
+          "text": "Japan is in asia.",
+          "source": "https://www.britannica.com/place/Japan"
+        },
+        "island-country": {
+          "text": "Japan is an island country.",
+          "source": "https://www.britannica.com/place/Japan"
+        },
+        "coastline": {
+          "text": "Japan has a coastline.",
+          "source": "https://www.britannica.com/place/Japan"
+        }
+      }
+    },
+    {
+      "id": "indonesia",
+      "canonical": "Indonesia",
+      "aliases": [
+        "Republic of Indonesia"
+      ],
+      "facts": {
+        "asia": {
+          "text": "Indonesia is in asia.",
+          "source": "https://www.britannica.com/place/Indonesia"
+        },
+        "island-country": {
+          "text": "Indonesia is an island country.",
+          "source": "https://www.britannica.com/place/Indonesia"
+        },
+        "coastline": {
+          "text": "Indonesia has a coastline.",
+          "source": "https://www.britannica.com/place/Indonesia"
+        },
+        "tropical": {
+          "text": "Some of Indonesia?s territory lies in the tropics.",
+          "source": "https://www.britannica.com/place/Indonesia"
+        }
+      }
+    },
+    {
+      "id": "nepal",
+      "canonical": "Nepal",
+      "aliases": [
+        "Federal Democratic Republic of Nepal"
+      ],
+      "facts": {
+        "asia": {
+          "text": "Nepal is in asia.",
+          "source": "https://www.britannica.com/place/Nepal"
+        },
+        "landlocked": {
+          "text": "Nepal is landlocked.",
+          "source": "https://www.britannica.com/place/Nepal"
+        }
+      }
+    },
+    {
+      "id": "mongolia",
+      "canonical": "Mongolia",
+      "aliases": [
+        "Mongolian State"
+      ],
+      "facts": {
+        "asia": {
+          "text": "Mongolia is in asia.",
+          "source": "https://www.britannica.com/place/Mongolia"
+        },
+        "landlocked": {
+          "text": "Mongolia is landlocked.",
+          "source": "https://www.britannica.com/place/Mongolia"
+        }
+      }
+    },
+    {
+      "id": "egypt",
+      "canonical": "Egypt",
+      "aliases": [
+        "Arab Republic of Egypt"
+      ],
+      "facts": {
+        "africa": {
+          "text": "Egypt is in africa.",
+          "source": "https://www.britannica.com/place/Egypt"
+        },
+        "coastline": {
+          "text": "Egypt has a coastline.",
+          "source": "https://www.britannica.com/place/Egypt"
+        }
+      }
+    },
+    {
+      "id": "australia",
+      "canonical": "Australia",
+      "aliases": [
+        "Commonwealth of Australia"
+      ],
+      "facts": {
+        "oceania": {
+          "text": "Australia is in oceania.",
+          "source": "https://www.britannica.com/place/Australia"
+        },
+        "coastline": {
+          "text": "Australia has a coastline.",
+          "source": "https://www.britannica.com/place/Australia"
+        }
+      }
+    }
+  ]
+}

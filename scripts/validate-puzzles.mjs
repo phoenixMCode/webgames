@@ -1,10 +1,14 @@
 import { readFile } from 'node:fs/promises';
 
 const load = (path) => readFile(new URL(path, import.meta.url), 'utf8').then(JSON.parse);
-const topicFiles = ['countries', 'planets', 'heritage', 'nature', 'sports', 'films'];
+const topicFiles = ['countries', 'planets', 'heritage', 'nature', 'sports', 'films', 'world-geography', 'foods', 'animals-general', 'everyday-objects', 'sports-general'];
 const [days, ...topics] = await Promise.all([
   load('../content/collector/v2/days.json'),
   ...topicFiles.map((topic) => load(`../content/collector/v2/topics/${topic}.json`)),
+]);
+const [domino, footnote] = await Promise.all([
+  load('../content/domino/v1/puzzles.json'),
+  load('../content/footnote/v1/puzzles.json'),
 ]);
 const topicById = new Map(topics.map((topic) => [topic.id, topic]));
 const errors = [];
@@ -15,7 +19,7 @@ function normalize(value) {
   return value.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase().replace(/[^\p{Letter}\p{Number}]+/gu, ' ').trim().replace(/\s+/g, ' ');
 }
 
-if (days.length !== 7) errors.push(`expected 7 playtest days, found ${days.length}`);
+if (days.length !== 15) errors.push(`expected 15 playtest days (Dec 25 through Jan 8 UTC), found ${days.length}`);
 const dates = new Set();
 
 for (const topic of topics) {
@@ -49,6 +53,12 @@ for (const day of days) {
   if (new Set(topicIds).size !== 3) errors.push(`${day.date} must rotate across three different topics`);
 
   for (const round of day.rounds) {
+    if (day.date > '2026-12-25' && ['countries', 'planets', 'olympic-sports'].includes(round.topicId)) {
+      errors.push(`${round.id} uses a legacy specialist topic instead of the general-knowledge bank`);
+    }
+    if (day.date > '2026-12-25' && round.requiredTraitIds.some((traitId) => ['eu-member', 'uses-euro', 'eu-founder', 'summer-host', 'winter-host'].includes(traitId) || traitId.startsWith('debut-'))) {
+      errors.push(`${round.id} includes an EU or Olympic-history trait after the content refresh`);
+    }
     const topic = topicById.get(round.topicId);
     if (!topic) {
       errors.push(`${round.id} references unknown topic ${round.topicId}`);
@@ -78,6 +88,50 @@ for (const day of days) {
   }
 }
 
+const dominoNodeIds = new Set(domino.nodes.map((node) => node.id));
+const dominoEdgeExists = (a, b) => domino.links.some((link) => (link.a === a && link.b === b) || (link.a === b && link.b === a));
+const dominoDates = new Set();
+for (const link of domino.links) {
+  if (!dominoNodeIds.has(link.a) || !dominoNodeIds.has(link.b)) errors.push(`Domino link references an unknown node: ${link.a} / ${link.b}`);
+  if (!link.relation?.trim() || !/^https:\/\//i.test(link.source ?? '')) errors.push(`Domino link ${link.a}/${link.b} needs a sourced explanation`);
+}
+for (const puzzle of domino.puzzles) {
+  if (dominoDates.has(puzzle.date)) errors.push(`Domino has duplicate date ${puzzle.date}`);
+  dominoDates.add(puzzle.date);
+  if (!dominoNodeIds.has(puzzle.startId) || !dominoNodeIds.has(puzzle.endId)) errors.push(`Domino ${puzzle.id} has an unknown endpoint`);
+  if (!puzzle.solutions?.length) errors.push(`Domino ${puzzle.id} needs a verified route`);
+  for (const route of puzzle.solutions ?? []) {
+    const fullRoute = [puzzle.startId, ...route, puzzle.endId];
+    if (route.length !== 4 || new Set(fullRoute).size !== fullRoute.length) errors.push(`Domino ${puzzle.id} needs four distinct stops`);
+    for (let index = 0; index < fullRoute.length - 1; index += 1) {
+      if (!dominoEdgeExists(fullRoute[index], fullRoute[index + 1])) errors.push(`Domino ${puzzle.id} has an unsourced step ${fullRoute[index]} -> ${fullRoute[index + 1]}`);
+    }
+    const routeCategories = new Set(route.map((id) => domino.nodes.find((node) => node.id === id)?.category));
+    if (!(puzzle.requiredCategories ?? []).every((category) => routeCategories.has(category))) errors.push(`Domino ${puzzle.id} route misses a required category`);
+  }
+}
+
+const footnoteDates = new Set();
+for (const puzzle of footnote.puzzles) {
+  if (footnoteDates.has(puzzle.date)) errors.push(`Footnote has duplicate date ${puzzle.date}`);
+  footnoteDates.add(puzzle.date);
+  if (puzzle.clues?.length !== 3) errors.push(`Footnote ${puzzle.id} must contain exactly three clues`);
+  for (const clue of puzzle.clues ?? []) {
+    if (!clue.name?.trim() || !clue.fact?.trim() || !/^https:\/\//i.test(clue.source ?? '')) errors.push(`Footnote ${puzzle.id}/${clue.name ?? '(unnamed clue)'} needs a sourced fact`);
+  }
+  if (!puzzle.connections?.length) errors.push(`Footnote ${puzzle.id} needs at least one curated connection`);
+  const aliasOwners = new Map();
+  for (const connection of puzzle.connections ?? []) {
+    if (!Array.isArray(connection.aliases) || connection.aliases.length < 3 || connection.aliases.some((alias) => !alias.trim())) errors.push(`Footnote ${puzzle.id} needs three nonempty accepted phrasings per connection`);
+    for (const alias of connection.aliases ?? []) {
+      const normalized = normalize(alias);
+      const owner = aliasOwners.get(normalized);
+      if (owner && owner !== connection.explanation) errors.push(`Footnote ${puzzle.id} has an ambiguous alias: ${alias}`);
+      aliasOwners.set(normalized, connection.explanation);
+    }
+  }
+}
+
 if (roundSolutionCounts.length > 0) {
   const values = roundSolutionCounts.map(({ solutions }) => solutions);
   const min = Math.min(...values);
@@ -90,5 +144,5 @@ if (errors.length) {
   console.error(errors.map((error) => `- ${error}`).join('\n'));
   process.exitCode = 1;
 } else {
-  console.log(`Validated ${roundSolutionCounts.length} rounds, ${totalAnswers.size} answer records, source links, aliases, and distinct-topic daily schedules.`);
+  console.log(`Validated ${roundSolutionCounts.length} Collector rounds, ${totalAnswers.size} answer records, ${domino.puzzles.length} Domino routes, ${footnote.puzzles.length} Footnote puzzles, source links, aliases, and distinct-topic daily schedules.`);
 }

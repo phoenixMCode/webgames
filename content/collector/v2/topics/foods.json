@@ -1,0 +1,244 @@
+{
+  "id": "foods",
+  "category": "Food & drink",
+  "answerType": "food",
+  "traits": [
+    {
+      "id": "fruit",
+      "label": "Fruit"
+    },
+    {
+      "id": "vegetable",
+      "label": "Vegetable"
+    },
+    {
+      "id": "grain",
+      "label": "Grain food"
+    },
+    {
+      "id": "dairy",
+      "label": "Dairy food"
+    },
+    {
+      "id": "beverage",
+      "label": "Beverage"
+    },
+    {
+      "id": "baked",
+      "label": "Baked food"
+    },
+    {
+      "id": "sweet",
+      "label": "Usually sweet"
+    },
+    {
+      "id": "savory",
+      "label": "Usually savory"
+    },
+    {
+      "id": "plant-based",
+      "label": "Plant-based food"
+    }
+  ],
+  "answers": [
+    {
+      "id": "apple",
+      "canonical": "Apple",
+      "aliases": [
+        "apples"
+      ],
+      "facts": {
+        "fruit": {
+          "text": "Apples are edible fruits that grow on trees.",
+          "source": "https://www.britannica.com/plant/apple-fruit"
+        },
+        "plant-based": {
+          "text": "Apples are edible fruits that grow on trees.",
+          "source": "https://www.britannica.com/plant/apple-fruit"
+        },
+        "sweet": {
+          "text": "Apples are edible fruits that grow on trees.",
+          "source": "https://www.britannica.com/plant/apple-fruit"
+        }
+      }
+    },
+    {
+      "id": "banana",
+      "canonical": "Banana",
+      "aliases": [
+        "bananas"
+      ],
+      "facts": {
+        "fruit": {
+          "text": "Bananas are edible fruits produced by large herbaceous plants.",
+          "source": "https://www.britannica.com/plant/banana-plant"
+        },
+        "plant-based": {
+          "text": "Bananas are edible fruits produced by large herbaceous plants.",
+          "source": "https://www.britannica.com/plant/banana-plant"
+        },
+        "sweet": {
+          "text": "Bananas are edible fruits produced by large herbaceous plants.",
+          "source": "https://www.britannica.com/plant/banana-plant"
+        }
+      }
+    },
+    {
+      "id": "carrot",
+      "canonical": "Carrot",
+      "aliases": [
+        "carrots"
+      ],
+      "facts": {
+        "vegetable": {
+          "text": "Carrots are edible root vegetables.",
+          "source": "https://www.britannica.com/plant/carrot"
+        },
+        "plant-based": {
+          "text": "Carrots are edible root vegetables.",
+          "source": "https://www.britannica.com/plant/carrot"
+        },
+        "savory": {
+          "text": "Carrots are edible root vegetables.",
+          "source": "https://www.britannica.com/plant/carrot"
+        }
+      }
+    },
+    {
+      "id": "rice",
+      "canonical": "Rice",
+      "aliases": [
+        "cooked rice"
+      ],
+      "facts": {
+        "grain": {
+          "text": "Rice is a cereal grain and staple food.",
+          "source": "https://www.britannica.com/plant/rice"
+        },
+        "plant-based": {
+          "text": "Rice is a cereal grain and staple food.",
+          "source": "https://www.britannica.com/plant/rice"
+        },
+        "savory": {
+          "text": "Rice is a cereal grain and staple food.",
+          "source": "https://www.britannica.com/plant/rice"
+        }
+      }
+    },
+    {
+      "id": "bread",
+      "canonical": "Bread",
+      "aliases": [
+        "loaf"
+      ],
+      "facts": {
+        "grain": {
+          "text": "Bread is a baked food commonly made from flour and water.",
+          "source": "https://www.britannica.com/topic/bread"
+        },
+        "plant-based": {
+          "text": "Bread is a baked food commonly made from flour and water.",
+          "source": "https://www.britannica.com/topic/bread"
+        },
+        "baked": {
+          "text": "Bread is a baked food commonly made from flour and water.",
+          "source": "https://www.britannica.com/topic/bread"
+        }
+      }
+    },
+    {
+      "id": "cheese",
+      "canonical": "Cheese",
+      "aliases": [
+        "cheeses"
+      ],
+      "facts": {
+        "dairy": {
+          "text": "Cheese is made from milk and is commonly served as a savory food.",
+          "source": "https://www.britannica.com/topic/cheese"
+        },
+        "savory": {
+          "text": "Cheese is made from milk and is commonly served as a savory food.",
+          "source": "https://www.britannica.com/topic/cheese"
+        }
+      }
+    },
+    {
+      "id": "milk",
+      "canonical": "Milk",
+      "aliases": [
+        "cow milk"
+      ],
+      "facts": {
+        "dairy": {
+          "text": "Milk is a nutrient-rich liquid food produced by mammals and commonly drunk as a beverage.",
+          "source": "https://www.britannica.com/science/milk"
+        },
+        "beverage": {
+          "text": "Milk is a nutrient-rich liquid food produced by mammals and commonly drunk as a beverage.",
+          "source": "https://www.britannica.com/science/milk"
+        }
+      }
+    },
+    {
+      "id": "coffee",
+      "canonical": "Coffee",
+      "aliases": [
+        "coffee drink"
+      ],
+      "facts": {
+        "beverage": {
+          "text": "Coffee is a drink prepared from roasted seeds of coffee plants.",
+          "source": "https://www.britannica.com/topic/coffee"
+        },
+        "plant-based": {
+          "text": "Coffee is a drink prepared from roasted seeds of coffee plants.",
+          "source": "https://www.britannica.com/topic/coffee"
+        }
+      }
+    },
+    {
+      "id": "chocolate",
+      "canonical": "Chocolate",
+      "aliases": [
+        "cocoa chocolate"
+      ],
+      "facts": {
+        "sweet": {
+          "text": "Chocolate is made from cacao seeds and is commonly eaten as a sweet food.",
+          "source": "https://www.britannica.com/topic/chocolate"
+        }
+      }
+    },
+    {
+      "id": "tea",
+      "canonical": "Tea",
+      "aliases": [
+        "tea drink"
+      ],
+      "facts": {
+        "beverage": {
+          "text": "Tea is a drink made by steeping leaves of the tea plant in hot water.",
+          "source": "https://www.britannica.com/topic/tea-beverage"
+        },
+        "plant-based": {
+          "text": "Tea is a drink made by steeping leaves of the tea plant in hot water.",
+          "source": "https://www.britannica.com/topic/tea-beverage"
+        }
+      }
+    },
+    {
+      "id": "yogurt",
+      "canonical": "Yogurt",
+      "aliases": [
+        "yoghurt"
+      ],
+      "facts": {
+        "dairy": {
+          "text": "Yogurt is a dairy food made by bacterial fermentation of milk; sweetened versions are common.",
+          "source": "https://www.britannica.com/topic/yogurt"
+        }
+      }
+    }
+  ]
+}

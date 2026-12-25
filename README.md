@@ -1,6 +1,6 @@
 # Daily Puzzle Hub
 
-Collector is a static React + TypeScript daily game. Each UTC day has three rounds on different topics. Players search a topic bank and choose three distinct answers; one submission scores one point for each unique trait matched, up to five points per round and 15 per day. Suggestions contain no scoring metadata. Submitted answers lock, matched and missed traits appear, and matched facts link to their sources. No gameplay API, account, or paid service is used.
+Daily Puzzle Hub is a static React + TypeScript game with Collector, Domino, and Footnote. Collector has three rounds per UTC day; players choose three distinct answers and score up to five unique traits per round. Domino builds a sourced four-stop route between fixed endpoints. Footnote finds a curated fact shared by three clues. All games store progress locally and work without gameplay APIs, accounts, or paid services.
 
 ## Run locally
 
@@ -11,8 +11,8 @@ npm run dev
 
 ## Content and checks
 
-- Daily schedules are in `content/collector/v2/days.json`; topic answer banks, aliases, traits, fact explanations, and sources are in `content/collector/v2/topics/`.
-- `npm run validate:puzzles` checks the 21-round schedule, distinct daily topics, source-backed facts, alias collisions, five traits, nonmatching bank entries, and the exhaustive count of valid trios for each round.
+- Collector schedules are in `content/collector/v2/days.json`; topic answer banks, aliases, traits, explanations, and sources are in `content/collector/v2/topics/`. Domino and Footnote puzzles and source ledgers are in `content/domino/` and `content/footnote/`.
+- `npm run validate:puzzles` checks the 45-round Collector schedule, distinct daily topics, source-backed facts, alias collisions, five traits, neutral answers, and 12–40 valid trios per round. It also validates every Domino route step and every Footnote clue and accepted phrasing.
 - `npm test` runs answer resolution, scoring, validation, persistence, rollover, keyboard, touch-selection, and interface tests.
 - `npm run test:e2e` checks the complete three-round flow in desktop Chromium and iPhone 14 emulation.
 - `npm run lint` runs ESLint over the application, scripts, and browser tests.

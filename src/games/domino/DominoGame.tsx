@@ -55,7 +55,7 @@ export default function DominoGame({ date }: { date: string }) {
       <section className="question-card domino-card" aria-labelledby="domino-title">
         <div className="question-topline"><span className="category-label">CURATED CONNECTIONS</span><span className="progress-label">TRY {Math.min(progress.attempts + (done ? 0 : 1), 3)} / 3</span></div>
         <h2 id="domino-title">{puzzle.title}</h2>
-        <p className="question-prompt">Build a path with exactly four distinct stops. Every neighboring pair needs a sourced link. Include a star, a system, and a planet group; one wildcard can cover one missing category for one point.</p>
+        <p className="question-prompt">Build a path with exactly four distinct stops. Every neighboring pair needs a sourced link. Include {puzzle.requiredCategories.map((category) => category.replace('-', ' ')).join(', ')}; one wildcard can cover one missing category for one point.</p>
 
         <div className="domino-route" aria-label="Current route">
           <RouteNode node={start} fixed="START" />
@@ -90,7 +90,7 @@ export default function DominoGame({ date }: { date: string }) {
     </section>
     <aside className="cabinet-column game-side-note"><div className="cabinet-heading"><div><p className="eyebrow">THE RULE</p><h2>Follow the links</h2></div><img src="/assets/collector/symbols/link.png" alt="" /></div>
       <p>Each connection is a small, sourced fact. Your four-stop chain is checked after you submit, so the cards do not hint at which neighbor is right.</p>
-      <p>Five points for all three required categories. If one category is missing, spend the wildcard for four points. Three tries; no score can be added twice.</p>
+      <p>Five points for all {puzzle.requiredCategories.length} required categories. If one category is missing, spend the wildcard for four points. Three tries; no score can be added twice.</p>
       <p className="side-hint">Streaks are counted only after the day's route is finished.</p>
     </aside>
   </main>;

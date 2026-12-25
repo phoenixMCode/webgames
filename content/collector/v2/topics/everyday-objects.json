@@ -1,0 +1,205 @@
+{
+  "id": "everyday-objects",
+  "category": "Everyday things",
+  "answerType": "object",
+  "traits": [
+    {
+      "id": "read",
+      "label": "Used for reading"
+    },
+    {
+      "id": "write",
+      "label": "Used for writing"
+    },
+    {
+      "id": "tell-time",
+      "label": "Tells time"
+    },
+    {
+      "id": "transport",
+      "label": "Used for transportation"
+    },
+    {
+      "id": "wheels",
+      "label": "Has wheels"
+    },
+    {
+      "id": "electric",
+      "label": "Uses electricity"
+    },
+    {
+      "id": "communicate",
+      "label": "Used to communicate"
+    },
+    {
+      "id": "music",
+      "label": "Makes music"
+    },
+    {
+      "id": "eat-drink",
+      "label": "Used for eating or drinking"
+    }
+  ],
+  "answers": [
+    {
+      "id": "book",
+      "canonical": "Book",
+      "aliases": [
+        "books"
+      ],
+      "facts": {
+        "read": {
+          "text": "A book is a set of written or printed pages for reading.",
+          "source": "https://www.britannica.com/topic/book-publication"
+        }
+      }
+    },
+    {
+      "id": "pencil",
+      "canonical": "Pencil",
+      "aliases": [
+        "pencils"
+      ],
+      "facts": {
+        "write": {
+          "text": "A pencil is a writing instrument.",
+          "source": "https://www.britannica.com/technology/pencil"
+        }
+      }
+    },
+    {
+      "id": "clock",
+      "canonical": "Clock",
+      "aliases": [
+        "clocks"
+      ],
+      "facts": {
+        "tell-time": {
+          "text": "A clock measures and displays time.",
+          "source": "https://www.britannica.com/technology/clock"
+        }
+      }
+    },
+    {
+      "id": "watch",
+      "canonical": "Watch",
+      "aliases": [
+        "wristwatch",
+        "watches"
+      ],
+      "facts": {
+        "tell-time": {
+          "text": "A watch is a portable timepiece worn or carried.",
+          "source": "https://www.britannica.com/technology/watch"
+        }
+      }
+    },
+    {
+      "id": "bicycle",
+      "canonical": "Bicycle",
+      "aliases": [
+        "bike",
+        "bikes"
+      ],
+      "facts": {
+        "transport": {
+          "text": "A bicycle is a human-powered vehicle with two wheels.",
+          "source": "https://www.britannica.com/technology/bicycle"
+        },
+        "wheels": {
+          "text": "A bicycle is a human-powered vehicle with two wheels.",
+          "source": "https://www.britannica.com/technology/bicycle"
+        }
+      }
+    },
+    {
+      "id": "car",
+      "canonical": "Car",
+      "aliases": [
+        "automobile",
+        "cars"
+      ],
+      "facts": {
+        "transport": {
+          "text": "A car is a road vehicle with wheels used for transportation.",
+          "source": "https://www.britannica.com/technology/automotive-industry"
+        },
+        "wheels": {
+          "text": "A car is a road vehicle with wheels used for transportation.",
+          "source": "https://www.britannica.com/technology/automotive-industry"
+        }
+      }
+    },
+    {
+      "id": "phone",
+      "canonical": "Phone",
+      "aliases": [
+        "telephone",
+        "smartphone",
+        "mobile phone"
+      ],
+      "facts": {
+        "electric": {
+          "text": "A telephone transmits sound so people can communicate at a distance.",
+          "source": "https://www.britannica.com/technology/telephone"
+        },
+        "communicate": {
+          "text": "A telephone transmits sound so people can communicate at a distance.",
+          "source": "https://www.britannica.com/technology/telephone"
+        }
+      }
+    },
+    {
+      "id": "computer",
+      "canonical": "Computer",
+      "aliases": [
+        "computers",
+        "laptop"
+      ],
+      "facts": {
+        "electric": {
+          "text": "A computer processes information and can be used to read, write, and communicate.",
+          "source": "https://www.britannica.com/technology/computer"
+        },
+        "communicate": {
+          "text": "A computer processes information and can be used to read, write, and communicate.",
+          "source": "https://www.britannica.com/technology/computer"
+        },
+        "read": {
+          "text": "A computer processes information and can be used to read, write, and communicate.",
+          "source": "https://www.britannica.com/technology/computer"
+        },
+        "write": {
+          "text": "A computer processes information and can be used to read, write, and communicate.",
+          "source": "https://www.britannica.com/technology/computer"
+        }
+      }
+    },
+    {
+      "id": "guitar",
+      "canonical": "Guitar",
+      "aliases": [
+        "guitars"
+      ],
+      "facts": {
+        "music": {
+          "text": "A guitar is a stringed musical instrument.",
+          "source": "https://www.britannica.com/art/guitar"
+        }
+      }
+    },
+    {
+      "id": "spoon",
+      "canonical": "Spoon",
+      "aliases": [
+        "spoons"
+      ],
+      "facts": {
+        "eat-drink": {
+          "text": "A spoon is a utensil used for eating or serving food.",
+          "source": "https://www.britannica.com/dictionary/spoon"
+        }
+      }
+    }
+  ]
+}

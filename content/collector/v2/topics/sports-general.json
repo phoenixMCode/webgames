@@ -1,0 +1,331 @@
+{
+  "id": "sports-general",
+  "category": "Sports",
+  "answerType": "sport",
+  "traits": [
+    {
+      "id": "team-sport",
+      "label": "Team Sport"
+    },
+    {
+      "id": "uses-ball",
+      "label": "Uses Ball"
+    },
+    {
+      "id": "court-sport",
+      "label": "Court Sport"
+    },
+    {
+      "id": "field-sport",
+      "label": "Field Sport"
+    },
+    {
+      "id": "net",
+      "label": "Net"
+    },
+    {
+      "id": "individual-sport",
+      "label": "Individual Sport"
+    },
+    {
+      "id": "racket",
+      "label": "Racket"
+    },
+    {
+      "id": "stick",
+      "label": "Stick"
+    },
+    {
+      "id": "water-sport",
+      "label": "Water Sport"
+    },
+    {
+      "id": "board-sport",
+      "label": "Board Sport"
+    }
+  ],
+  "answers": [
+    {
+      "id": "basketball",
+      "canonical": "Basketball",
+      "aliases": [
+        "basket ball"
+      ],
+      "facts": {
+        "team-sport": {
+          "text": "Basketball is a team sport.",
+          "source": "https://www.olympics.com/en/sports/basketball/"
+        },
+        "uses-ball": {
+          "text": "Basketball uses a ball.",
+          "source": "https://www.olympics.com/en/sports/basketball/"
+        },
+        "court-sport": {
+          "text": "Basketball is played on a court.",
+          "source": "https://www.olympics.com/en/sports/basketball/"
+        }
+      }
+    },
+    {
+      "id": "football",
+      "canonical": "Soccer",
+      "aliases": [
+        "Association football",
+        "Football"
+      ],
+      "facts": {
+        "team-sport": {
+          "text": "Soccer is a team sport.",
+          "source": "https://www.theifab.com/laws/latest/the-players/"
+        },
+        "uses-ball": {
+          "text": "Soccer uses a ball.",
+          "source": "https://www.theifab.com/laws/latest/the-players/"
+        },
+        "field-sport": {
+          "text": "Soccer is played on a field.",
+          "source": "https://www.theifab.com/laws/latest/the-players/"
+        }
+      }
+    },
+    {
+      "id": "volleyball",
+      "canonical": "Volleyball",
+      "aliases": [
+        "indoor volleyball"
+      ],
+      "facts": {
+        "team-sport": {
+          "text": "Volleyball is a team sport.",
+          "source": "https://www.fivb.com/volleyball/the-game/"
+        },
+        "uses-ball": {
+          "text": "Volleyball uses a ball.",
+          "source": "https://www.fivb.com/volleyball/the-game/"
+        },
+        "court-sport": {
+          "text": "Volleyball is played on a court.",
+          "source": "https://www.fivb.com/volleyball/the-game/"
+        },
+        "net": {
+          "text": "Volleyball is played over a net.",
+          "source": "https://www.fivb.com/volleyball/the-game/"
+        }
+      }
+    },
+    {
+      "id": "tennis",
+      "canonical": "Tennis",
+      "aliases": [
+        "lawn tennis"
+      ],
+      "facts": {
+        "individual-sport": {
+          "text": "Tennis can be played as an individual sport.",
+          "source": "https://www.itftennis.com/en/about-us/organisation/rules-and-regulations/"
+        },
+        "uses-ball": {
+          "text": "Tennis uses a ball.",
+          "source": "https://www.itftennis.com/en/about-us/organisation/rules-and-regulations/"
+        },
+        "court-sport": {
+          "text": "Tennis is played on a court.",
+          "source": "https://www.itftennis.com/en/about-us/organisation/rules-and-regulations/"
+        },
+        "racket": {
+          "text": "Tennis uses a racket.",
+          "source": "https://www.itftennis.com/en/about-us/organisation/rules-and-regulations/"
+        },
+        "net": {
+          "text": "Tennis is played over a net.",
+          "source": "https://www.itftennis.com/en/about-us/organisation/rules-and-regulations/"
+        }
+      }
+    },
+    {
+      "id": "badminton",
+      "canonical": "Badminton",
+      "aliases": [
+        "badminton singles"
+      ],
+      "facts": {
+        "individual-sport": {
+          "text": "Badminton can be played as an individual sport.",
+          "source": "https://corporate.bwfbadminton.com/statutes/"
+        },
+        "court-sport": {
+          "text": "Badminton is played on a court.",
+          "source": "https://corporate.bwfbadminton.com/statutes/"
+        },
+        "racket": {
+          "text": "Badminton uses a racket.",
+          "source": "https://corporate.bwfbadminton.com/statutes/"
+        },
+        "net": {
+          "text": "Badminton is played over a net.",
+          "source": "https://corporate.bwfbadminton.com/statutes/"
+        }
+      }
+    },
+    {
+      "id": "baseball",
+      "canonical": "Baseball",
+      "aliases": [
+        "major league baseball"
+      ],
+      "facts": {
+        "team-sport": {
+          "text": "Baseball is a team sport.",
+          "source": "https://www.mlb.com/glossary/rules/baseball-field-dimensions"
+        },
+        "uses-ball": {
+          "text": "Baseball uses a ball.",
+          "source": "https://www.mlb.com/glossary/rules/baseball-field-dimensions"
+        },
+        "field-sport": {
+          "text": "Baseball is played on a field.",
+          "source": "https://www.mlb.com/glossary/rules/baseball-field-dimensions"
+        }
+      }
+    },
+    {
+      "id": "field-hockey",
+      "canonical": "Field hockey",
+      "aliases": [
+        "hockey"
+      ],
+      "facts": {
+        "team-sport": {
+          "text": "Field hockey is a team sport.",
+          "source": "https://www.fih.hockey/inside-fih/our-official-documents/rules-of-hockey"
+        },
+        "uses-ball": {
+          "text": "Field hockey uses a ball.",
+          "source": "https://www.fih.hockey/inside-fih/our-official-documents/rules-of-hockey"
+        },
+        "field-sport": {
+          "text": "Field hockey is played on a field.",
+          "source": "https://www.fih.hockey/inside-fih/our-official-documents/rules-of-hockey"
+        },
+        "stick": {
+          "text": "Field hockey uses a stick.",
+          "source": "https://www.fih.hockey/inside-fih/our-official-documents/rules-of-hockey"
+        }
+      }
+    },
+    {
+      "id": "swimming",
+      "canonical": "Swimming",
+      "aliases": [
+        "competitive swimming"
+      ],
+      "facts": {
+        "individual-sport": {
+          "text": "Swimming can be played as an individual sport.",
+          "source": "https://www.worldaquatics.com/swimming"
+        },
+        "water-sport": {
+          "text": "Swimming is a water sport.",
+          "source": "https://www.worldaquatics.com/swimming"
+        }
+      }
+    },
+    {
+      "id": "surfing",
+      "canonical": "Surfing",
+      "aliases": [
+        "wave surfing"
+      ],
+      "facts": {
+        "individual-sport": {
+          "text": "Surfing can be played as an individual sport.",
+          "source": "https://isasurf.org/about-isa/"
+        },
+        "water-sport": {
+          "text": "Surfing is a water sport.",
+          "source": "https://isasurf.org/about-isa/"
+        },
+        "board-sport": {
+          "text": "Surfing uses a board.",
+          "source": "https://isasurf.org/about-isa/"
+        }
+      }
+    },
+    {
+      "id": "golf",
+      "canonical": "Golf",
+      "aliases": [
+        "golfing"
+      ],
+      "facts": {
+        "individual-sport": {
+          "text": "Golf can be played as an individual sport.",
+          "source": "https://www.randa.org/en/rog/the-rules-of-golf"
+        },
+        "uses-ball": {
+          "text": "Golf uses a ball.",
+          "source": "https://www.randa.org/en/rog/the-rules-of-golf"
+        }
+      }
+    },
+    {
+      "id": "table-tennis",
+      "canonical": "Table tennis",
+      "aliases": [
+        "ping pong"
+      ],
+      "facts": {
+        "individual-sport": {
+          "text": "Table tennis can be played as an individual sport.",
+          "source": "https://www.ittf.com/handbook/"
+        },
+        "uses-ball": {
+          "text": "Table tennis uses a ball.",
+          "source": "https://www.ittf.com/handbook/"
+        },
+        "court-sport": {
+          "text": "Table tennis is played on a court.",
+          "source": "https://www.ittf.com/handbook/"
+        },
+        "racket": {
+          "text": "Table tennis uses a racket.",
+          "source": "https://www.ittf.com/handbook/"
+        },
+        "net": {
+          "text": "Table tennis is played over a net.",
+          "source": "https://www.ittf.com/handbook/"
+        }
+      }
+    },
+    {
+      "id": "running",
+      "canonical": "Running",
+      "aliases": [
+        "track running"
+      ],
+      "facts": {
+        "individual-sport": {
+          "text": "Running can be played as an individual sport.",
+          "source": "https://worldathletics.org/disciplines/road-running"
+        }
+      }
+    },
+    {
+      "id": "bowling",
+      "canonical": "Bowling",
+      "aliases": [
+        "ten-pin bowling"
+      ],
+      "facts": {
+        "individual-sport": {
+          "text": "Bowling can be played as an individual sport.",
+          "source": "https://bowl.com/rules"
+        },
+        "uses-ball": {
+          "text": "Bowling uses a ball.",
+          "source": "https://bowl.com/rules"
+        }
+      }
+    }
+  ]
+}

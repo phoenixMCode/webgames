@@ -86,7 +86,7 @@ describe('Collector one-shot rounds', () => {
     expect(document.querySelector('.daily-stats')?.textContent).toContain('3 / 15 points');
     act(() => { vi.advanceTimersByTime(1100); });
     expect(document.querySelector('.progress-label')?.textContent).toContain('ROUND 1 / 3');
-    expect(document.querySelector('.category-label')?.textContent).toContain('Nature');
+    expect(document.querySelector('.category-label')?.textContent).toContain('Geography');
     expect(document.querySelector('.daily-stats')?.textContent).toContain('0 / 15 points');
     expect(screen.getAllByRole('combobox').every((input) => !(input as HTMLInputElement).disabled)).toBe(true);
   });

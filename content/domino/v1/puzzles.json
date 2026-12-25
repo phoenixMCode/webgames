@@ -1,36 +1,625 @@
 {
   "nodes": [
-    { "id": "mercury", "name": "Mercury", "category": "planet", "categoryLabel": "planet" },
-    { "id": "venus", "name": "Venus", "category": "planet", "categoryLabel": "planet" },
-    { "id": "earth", "name": "Earth", "category": "planet", "categoryLabel": "planet" },
-    { "id": "mars", "name": "Mars", "category": "planet", "categoryLabel": "planet" },
-    { "id": "jupiter", "name": "Jupiter", "category": "planet", "categoryLabel": "planet" },
-    { "id": "sun", "name": "The Sun", "category": "star", "categoryLabel": "star" },
-    { "id": "solar-system", "name": "Solar System", "category": "system", "categoryLabel": "system" },
-    { "id": "inner-planets", "name": "Inner planets", "category": "planet-group", "categoryLabel": "planet group" },
-    { "id": "moon", "name": "The Moon", "category": "satellite", "categoryLabel": "moon" },
-    { "id": "voyager-2", "name": "Voyager 2", "category": "spacecraft", "categoryLabel": "spacecraft" }
+    {
+      "id": "mercury",
+      "name": "Mercury",
+      "category": "planet",
+      "categoryLabel": "planet"
+    },
+    {
+      "id": "venus",
+      "name": "Venus",
+      "category": "planet",
+      "categoryLabel": "planet"
+    },
+    {
+      "id": "earth",
+      "name": "Earth",
+      "category": "planet",
+      "categoryLabel": "planet"
+    },
+    {
+      "id": "mars",
+      "name": "Mars",
+      "category": "planet",
+      "categoryLabel": "planet"
+    },
+    {
+      "id": "jupiter",
+      "name": "Jupiter",
+      "category": "planet",
+      "categoryLabel": "planet"
+    },
+    {
+      "id": "sun",
+      "name": "The Sun",
+      "category": "star",
+      "categoryLabel": "star"
+    },
+    {
+      "id": "solar-system",
+      "name": "Solar System",
+      "category": "system",
+      "categoryLabel": "system"
+    },
+    {
+      "id": "inner-planets",
+      "name": "Inner planets",
+      "category": "planet-group",
+      "categoryLabel": "planet group"
+    },
+    {
+      "id": "moon",
+      "name": "The Moon",
+      "category": "satellite",
+      "categoryLabel": "moon"
+    },
+    {
+      "id": "voyager-2",
+      "name": "Voyager 2",
+      "category": "spacecraft",
+      "categoryLabel": "spacecraft"
+    },
+    {
+      "id": "eiffel-tower",
+      "name": "Eiffel Tower",
+      "category": "landmark",
+      "categoryLabel": "landmark"
+    },
+    {
+      "id": "statue-liberty",
+      "name": "Statue of Liberty",
+      "category": "landmark",
+      "categoryLabel": "landmark"
+    },
+    {
+      "id": "taj-mahal",
+      "name": "Taj Mahal",
+      "category": "landmark",
+      "categoryLabel": "landmark"
+    },
+    {
+      "id": "colosseum",
+      "name": "Colosseum",
+      "category": "landmark",
+      "categoryLabel": "landmark"
+    },
+    {
+      "id": "sydney-opera",
+      "name": "Sydney Opera House",
+      "category": "landmark",
+      "categoryLabel": "landmark"
+    },
+    {
+      "id": "great-wall",
+      "name": "Great Wall of China",
+      "category": "landmark",
+      "categoryLabel": "landmark"
+    },
+    {
+      "id": "pyramids-giza",
+      "name": "Pyramids of Giza",
+      "category": "landmark",
+      "categoryLabel": "landmark"
+    },
+    {
+      "id": "sagrada-familia",
+      "name": "Sagrada Familia",
+      "category": "landmark",
+      "categoryLabel": "landmark"
+    },
+    {
+      "id": "acropolis",
+      "name": "Acropolis of Athens",
+      "category": "landmark",
+      "categoryLabel": "landmark"
+    },
+    {
+      "id": "machu-picchu",
+      "name": "Machu Picchu",
+      "category": "landmark",
+      "categoryLabel": "landmark"
+    },
+    {
+      "id": "louvre",
+      "name": "Louvre Museum",
+      "category": "landmark",
+      "categoryLabel": "landmark"
+    },
+    {
+      "id": "paris",
+      "name": "Paris",
+      "category": "city",
+      "categoryLabel": "city"
+    },
+    {
+      "id": "new-york",
+      "name": "New York City",
+      "category": "city",
+      "categoryLabel": "city"
+    },
+    {
+      "id": "agra",
+      "name": "Agra",
+      "category": "city",
+      "categoryLabel": "city"
+    },
+    {
+      "id": "rome",
+      "name": "Rome",
+      "category": "city",
+      "categoryLabel": "city"
+    },
+    {
+      "id": "sydney",
+      "name": "Sydney",
+      "category": "city",
+      "categoryLabel": "city"
+    },
+    {
+      "id": "beijing",
+      "name": "Beijing",
+      "category": "city",
+      "categoryLabel": "city"
+    },
+    {
+      "id": "giza",
+      "name": "Giza",
+      "category": "city",
+      "categoryLabel": "city"
+    },
+    {
+      "id": "barcelona",
+      "name": "Barcelona",
+      "category": "city",
+      "categoryLabel": "city"
+    },
+    {
+      "id": "athens",
+      "name": "Athens",
+      "category": "city",
+      "categoryLabel": "city"
+    },
+    {
+      "id": "cusco",
+      "name": "Cusco",
+      "category": "city",
+      "categoryLabel": "city"
+    },
+    {
+      "id": "france",
+      "name": "France",
+      "category": "country",
+      "categoryLabel": "country"
+    },
+    {
+      "id": "united-states",
+      "name": "United States",
+      "category": "country",
+      "categoryLabel": "country"
+    },
+    {
+      "id": "india",
+      "name": "India",
+      "category": "country",
+      "categoryLabel": "country"
+    },
+    {
+      "id": "italy",
+      "name": "Italy",
+      "category": "country",
+      "categoryLabel": "country"
+    },
+    {
+      "id": "australia",
+      "name": "Australia",
+      "category": "country",
+      "categoryLabel": "country"
+    },
+    {
+      "id": "china",
+      "name": "China",
+      "category": "country",
+      "categoryLabel": "country"
+    },
+    {
+      "id": "egypt",
+      "name": "Egypt",
+      "category": "country",
+      "categoryLabel": "country"
+    },
+    {
+      "id": "spain",
+      "name": "Spain",
+      "category": "country",
+      "categoryLabel": "country"
+    },
+    {
+      "id": "greece",
+      "name": "Greece",
+      "category": "country",
+      "categoryLabel": "country"
+    },
+    {
+      "id": "peru",
+      "name": "Peru",
+      "category": "country",
+      "categoryLabel": "country"
+    },
+    {
+      "id": "europe",
+      "name": "Europe",
+      "category": "continent",
+      "categoryLabel": "continent"
+    },
+    {
+      "id": "north-america",
+      "name": "North America",
+      "category": "continent",
+      "categoryLabel": "continent"
+    },
+    {
+      "id": "asia",
+      "name": "Asia",
+      "category": "continent",
+      "categoryLabel": "continent"
+    },
+    {
+      "id": "oceania",
+      "name": "Oceania",
+      "category": "continent",
+      "categoryLabel": "continent"
+    },
+    {
+      "id": "africa",
+      "name": "Africa",
+      "category": "continent",
+      "categoryLabel": "continent"
+    },
+    {
+      "id": "south-america",
+      "name": "South America",
+      "category": "continent",
+      "categoryLabel": "continent"
+    }
   ],
   "links": [
-    { "a": "mercury", "b": "inner-planets", "relation": "Mercury is one of the four inner planets.", "source": "https://science.nasa.gov/photojournal/inner-planets-diagram/" },
-    { "a": "venus", "b": "inner-planets", "relation": "Venus is one of the four inner planets.", "source": "https://science.nasa.gov/photojournal/inner-planets-diagram/" },
-    { "a": "venus", "b": "mars", "relation": "Venus and Mars are both rocky terrestrial planets.", "source": "https://science.nasa.gov/photojournal/inner-planets-diagram/" },
-    { "a": "earth", "b": "inner-planets", "relation": "Earth is one of the four inner planets.", "source": "https://science.nasa.gov/photojournal/inner-planets-diagram/" },
-    { "a": "mars", "b": "inner-planets", "relation": "Mars is one of the four inner planets.", "source": "https://science.nasa.gov/photojournal/inner-planets-diagram/" },
-    { "a": "inner-planets", "b": "solar-system", "relation": "NASA identifies the inner planets as the four innermost planets in our solar system.", "source": "https://science.nasa.gov/photojournal/inner-planets-diagram/" },
-    { "a": "mercury", "b": "sun", "relation": "Mercury orbits the Sun.", "source": "https://science.nasa.gov/mercury/facts/" },
-    { "a": "venus", "b": "sun", "relation": "Venus orbits the Sun.", "source": "https://science.nasa.gov/venus/venus-facts/" },
-    { "a": "earth", "b": "sun", "relation": "Earth orbits the Sun.", "source": "https://science.nasa.gov/learn/basics-of-space-flight/chapter1-1/" },
-    { "a": "mars", "b": "sun", "relation": "Mars orbits the Sun.", "source": "https://science.nasa.gov/mars/facts/" },
-    { "a": "jupiter", "b": "sun", "relation": "Jupiter orbits the Sun.", "source": "https://science.nasa.gov/jupiter/jupiter-facts/" },
-    { "a": "mercury", "b": "solar-system", "relation": "Mercury is a planet in the Solar System.", "source": "https://science.nasa.gov/learn/basics-of-space-flight/chapter1-1/" },
-    { "a": "venus", "b": "solar-system", "relation": "Venus is a planet in the Solar System.", "source": "https://science.nasa.gov/learn/basics-of-space-flight/chapter1-1/" },
-    { "a": "earth", "b": "solar-system", "relation": "Earth is a planet in the Solar System.", "source": "https://science.nasa.gov/learn/basics-of-space-flight/chapter1-1/" },
-    { "a": "mars", "b": "solar-system", "relation": "Mars is a planet in the Solar System.", "source": "https://science.nasa.gov/learn/basics-of-space-flight/chapter1-1/" },
-    { "a": "jupiter", "b": "solar-system", "relation": "Jupiter is a planet in the Solar System.", "source": "https://science.nasa.gov/learn/basics-of-space-flight/chapter1-1/" },
-    { "a": "sun", "b": "solar-system", "relation": "The Sun is the star at the center of our Solar System.", "source": "https://science.nasa.gov/learn/basics-of-space-flight/chapter1-1/" },
-    { "a": "earth", "b": "moon", "relation": "The Moon is Earth's natural satellite.", "source": "https://science.nasa.gov/moon/facts/" },
-    { "a": "jupiter", "b": "voyager-2", "relation": "Voyager 2 flew past Jupiter in 1979.", "source": "https://science.nasa.gov/mission/voyager/voyager-2/" }
+    {
+      "a": "mercury",
+      "b": "inner-planets",
+      "relation": "Mercury is one of the four inner planets.",
+      "source": "https://science.nasa.gov/photojournal/inner-planets-diagram/"
+    },
+    {
+      "a": "venus",
+      "b": "inner-planets",
+      "relation": "Venus is one of the four inner planets.",
+      "source": "https://science.nasa.gov/photojournal/inner-planets-diagram/"
+    },
+    {
+      "a": "venus",
+      "b": "mars",
+      "relation": "Venus and Mars are both rocky terrestrial planets.",
+      "source": "https://science.nasa.gov/photojournal/inner-planets-diagram/"
+    },
+    {
+      "a": "earth",
+      "b": "inner-planets",
+      "relation": "Earth is one of the four inner planets.",
+      "source": "https://science.nasa.gov/photojournal/inner-planets-diagram/"
+    },
+    {
+      "a": "mars",
+      "b": "inner-planets",
+      "relation": "Mars is one of the four inner planets.",
+      "source": "https://science.nasa.gov/photojournal/inner-planets-diagram/"
+    },
+    {
+      "a": "inner-planets",
+      "b": "solar-system",
+      "relation": "NASA identifies the inner planets as the four innermost planets in our solar system.",
+      "source": "https://science.nasa.gov/photojournal/inner-planets-diagram/"
+    },
+    {
+      "a": "mercury",
+      "b": "sun",
+      "relation": "Mercury orbits the Sun.",
+      "source": "https://science.nasa.gov/mercury/facts/"
+    },
+    {
+      "a": "venus",
+      "b": "sun",
+      "relation": "Venus orbits the Sun.",
+      "source": "https://science.nasa.gov/venus/venus-facts/"
+    },
+    {
+      "a": "earth",
+      "b": "sun",
+      "relation": "Earth orbits the Sun.",
+      "source": "https://science.nasa.gov/learn/basics-of-space-flight/chapter1-1/"
+    },
+    {
+      "a": "mars",
+      "b": "sun",
+      "relation": "Mars orbits the Sun.",
+      "source": "https://science.nasa.gov/mars/facts/"
+    },
+    {
+      "a": "jupiter",
+      "b": "sun",
+      "relation": "Jupiter orbits the Sun.",
+      "source": "https://science.nasa.gov/jupiter/jupiter-facts/"
+    },
+    {
+      "a": "mercury",
+      "b": "solar-system",
+      "relation": "Mercury is a planet in the Solar System.",
+      "source": "https://science.nasa.gov/learn/basics-of-space-flight/chapter1-1/"
+    },
+    {
+      "a": "venus",
+      "b": "solar-system",
+      "relation": "Venus is a planet in the Solar System.",
+      "source": "https://science.nasa.gov/learn/basics-of-space-flight/chapter1-1/"
+    },
+    {
+      "a": "earth",
+      "b": "solar-system",
+      "relation": "Earth is a planet in the Solar System.",
+      "source": "https://science.nasa.gov/learn/basics-of-space-flight/chapter1-1/"
+    },
+    {
+      "a": "mars",
+      "b": "solar-system",
+      "relation": "Mars is a planet in the Solar System.",
+      "source": "https://science.nasa.gov/learn/basics-of-space-flight/chapter1-1/"
+    },
+    {
+      "a": "jupiter",
+      "b": "solar-system",
+      "relation": "Jupiter is a planet in the Solar System.",
+      "source": "https://science.nasa.gov/learn/basics-of-space-flight/chapter1-1/"
+    },
+    {
+      "a": "sun",
+      "b": "solar-system",
+      "relation": "The Sun is the star at the center of our Solar System.",
+      "source": "https://science.nasa.gov/learn/basics-of-space-flight/chapter1-1/"
+    },
+    {
+      "a": "earth",
+      "b": "moon",
+      "relation": "The Moon is Earth's natural satellite.",
+      "source": "https://science.nasa.gov/moon/facts/"
+    },
+    {
+      "a": "jupiter",
+      "b": "voyager-2",
+      "relation": "Voyager 2 flew past Jupiter in 1979.",
+      "source": "https://science.nasa.gov/mission/voyager/voyager-2/"
+    },
+    {
+      "a": "eiffel-tower",
+      "b": "paris",
+      "relation": "The Eiffel Tower stands in Paris.",
+      "source": "https://whc.unesco.org/en/urban-heritage-atlas/Paris"
+    },
+    {
+      "a": "paris",
+      "b": "france",
+      "relation": "Paris is the capital of France.",
+      "source": "https://www.britannica.com/place/Paris"
+    },
+    {
+      "a": "france",
+      "b": "europe",
+      "relation": "France is in Europe.",
+      "source": "https://european-union.europa.eu/principles-countries-history/eu-countries_en"
+    },
+    {
+      "a": "statue-liberty",
+      "b": "new-york",
+      "relation": "The Statue of Liberty stands in New York Harbor.",
+      "source": "https://www.nps.gov/stli/learn/historyculture/index.htm"
+    },
+    {
+      "a": "new-york",
+      "b": "united-states",
+      "relation": "New York City is in the United States.",
+      "source": "https://www.britannica.com/place/New-York-City"
+    },
+    {
+      "a": "united-states",
+      "b": "north-america",
+      "relation": "The United States is in North America.",
+      "source": "https://education.nationalgeographic.org/resource/north-america-physical-geography/"
+    },
+    {
+      "a": "taj-mahal",
+      "b": "agra",
+      "relation": "The Taj Mahal is in Agra.",
+      "source": "https://whc.unesco.org/en/list/252/"
+    },
+    {
+      "a": "agra",
+      "b": "india",
+      "relation": "Agra is a city in India.",
+      "source": "https://www.britannica.com/place/Agra-India"
+    },
+    {
+      "a": "india",
+      "b": "asia",
+      "relation": "India is in Asia.",
+      "source": "https://www.britannica.com/place/India"
+    },
+    {
+      "a": "colosseum",
+      "b": "rome",
+      "relation": "The Colosseum is in Rome.",
+      "source": "https://whc.unesco.org/en/list/91/"
+    },
+    {
+      "a": "rome",
+      "b": "italy",
+      "relation": "Rome is the capital of Italy.",
+      "source": "https://www.britannica.com/place/Rome"
+    },
+    {
+      "a": "italy",
+      "b": "europe",
+      "relation": "Italy is in Europe.",
+      "source": "https://www.britannica.com/place/Italy"
+    },
+    {
+      "a": "sydney-opera",
+      "b": "sydney",
+      "relation": "The Sydney Opera House is in Sydney.",
+      "source": "https://www.sydneyoperahouse.com/our-story"
+    },
+    {
+      "a": "sydney",
+      "b": "australia",
+      "relation": "Sydney is in Australia.",
+      "source": "https://www.britannica.com/place/Sydney-New-South-Wales-Australia"
+    },
+    {
+      "a": "australia",
+      "b": "oceania",
+      "relation": "Australia is part of the Oceania region.",
+      "source": "https://www.britannica.com/place/Oceania-region-Pacific-Ocean"
+    },
+    {
+      "a": "great-wall",
+      "b": "beijing",
+      "relation": "The Great Wall is near Beijing and crosses northern China.",
+      "source": "https://whc.unesco.org/en/list/438/"
+    },
+    {
+      "a": "beijing",
+      "b": "china",
+      "relation": "Beijing is the capital of China.",
+      "source": "https://www.britannica.com/place/Beijing"
+    },
+    {
+      "a": "china",
+      "b": "asia",
+      "relation": "China is in Asia.",
+      "source": "https://www.britannica.com/place/China"
+    },
+    {
+      "a": "pyramids-giza",
+      "b": "giza",
+      "relation": "The Pyramids of Giza stand at Giza.",
+      "source": "https://www.britannica.com/place/pyramids-of-Giza"
+    },
+    {
+      "a": "giza",
+      "b": "egypt",
+      "relation": "Giza is a city in Egypt.",
+      "source": "https://www.britannica.com/place/Giza-Egypt"
+    },
+    {
+      "a": "egypt",
+      "b": "africa",
+      "relation": "Egypt is in Africa.",
+      "source": "https://www.britannica.com/place/Egypt"
+    },
+    {
+      "a": "sagrada-familia",
+      "b": "barcelona",
+      "relation": "The Sagrada Familia is in Barcelona.",
+      "source": "https://sagradafamilia.org/en/history-of-the-temple"
+    },
+    {
+      "a": "barcelona",
+      "b": "spain",
+      "relation": "Barcelona is a city in Spain.",
+      "source": "https://www.britannica.com/place/Barcelona"
+    },
+    {
+      "a": "spain",
+      "b": "europe",
+      "relation": "Spain is in Europe.",
+      "source": "https://www.britannica.com/place/Spain"
+    },
+    {
+      "a": "acropolis",
+      "b": "athens",
+      "relation": "The Acropolis is in Athens.",
+      "source": "https://whc.unesco.org/en/list/404/"
+    },
+    {
+      "a": "athens",
+      "b": "greece",
+      "relation": "Athens is the capital of Greece.",
+      "source": "https://www.britannica.com/place/Athens"
+    },
+    {
+      "a": "greece",
+      "b": "europe",
+      "relation": "Greece is in Europe.",
+      "source": "https://www.britannica.com/place/Greece"
+    },
+    {
+      "a": "machu-picchu",
+      "b": "cusco",
+      "relation": "Machu Picchu is in Peru?s Cusco region.",
+      "source": "https://whc.unesco.org/en/list/274/"
+    },
+    {
+      "a": "cusco",
+      "b": "peru",
+      "relation": "Cusco is a city in Peru.",
+      "source": "https://www.britannica.com/place/Cuzco-Peru"
+    },
+    {
+      "a": "peru",
+      "b": "south-america",
+      "relation": "Peru is in South America.",
+      "source": "https://www.britannica.com/place/Peru"
+    },
+    {
+      "a": "louvre",
+      "b": "paris",
+      "relation": "The Louvre Museum is in Paris.",
+      "source": "https://whc.unesco.org/en/urban-heritage-atlas/Paris"
+    },
+    {
+      "a": "europe",
+      "b": "earth",
+      "relation": "Europe is a continent on Earth.",
+      "source": "https://science.nasa.gov/earth/facts/"
+    },
+    {
+      "a": "north-america",
+      "b": "earth",
+      "relation": "North America is a continent on Earth.",
+      "source": "https://science.nasa.gov/earth/facts/"
+    },
+    {
+      "a": "asia",
+      "b": "earth",
+      "relation": "Asia is a continent on Earth.",
+      "source": "https://science.nasa.gov/earth/facts/"
+    },
+    {
+      "a": "oceania",
+      "b": "earth",
+      "relation": "Oceania is a region on Earth.",
+      "source": "https://science.nasa.gov/earth/facts/"
+    },
+    {
+      "a": "africa",
+      "b": "earth",
+      "relation": "Africa is a continent on Earth.",
+      "source": "https://science.nasa.gov/earth/facts/"
+    },
+    {
+      "a": "south-america",
+      "b": "earth",
+      "relation": "South America is a continent on Earth.",
+      "source": "https://science.nasa.gov/earth/facts/"
+    }
   ],
   "puzzles": [
     {
@@ -39,29 +628,483 @@
       "title": "A route through the inner system",
       "startId": "mercury",
       "endId": "earth",
-      "poolIds": ["sun", "solar-system", "inner-planets", "venus", "mars", "jupiter", "moon", "voyager-2"],
-      "requiredCategories": ["star", "system", "planet-group"],
-      "solutions": [["inner-planets", "venus", "solar-system", "sun"], ["sun", "solar-system", "venus", "inner-planets"]]
+      "poolIds": [
+        "sun",
+        "solar-system",
+        "inner-planets",
+        "venus",
+        "mars",
+        "jupiter",
+        "moon",
+        "voyager-2"
+      ],
+      "requiredCategories": [
+        "star",
+        "system",
+        "planet-group"
+      ],
+      "solutions": [
+        [
+          "inner-planets",
+          "venus",
+          "solar-system",
+          "sun"
+        ],
+        [
+          "sun",
+          "solar-system",
+          "venus",
+          "inner-planets"
+        ]
+      ]
     },
     {
-      "id": "inner-route-2",
+      "id": "world-route-01",
       "date": "2026-12-26",
-      "title": "Orbit to orbit",
-      "startId": "mars",
-      "endId": "earth",
-      "poolIds": ["sun", "solar-system", "inner-planets", "venus", "mercury", "jupiter", "moon", "voyager-2"],
-      "requiredCategories": ["star", "system", "planet-group"],
-      "solutions": [["inner-planets", "venus", "solar-system", "sun"], ["sun", "solar-system", "venus", "inner-planets"]]
+      "title": "A landmark to the Moon",
+      "startId": "eiffel-tower",
+      "endId": "moon",
+      "poolIds": [
+        "paris",
+        "france",
+        "europe",
+        "earth",
+        "sydney",
+        "italy",
+        "asia",
+        "rome",
+        "africa"
+      ],
+      "requiredCategories": [
+        "city",
+        "country",
+        "continent",
+        "planet"
+      ],
+      "solutions": [
+        [
+          "paris",
+          "france",
+          "europe",
+          "earth"
+        ]
+      ]
     },
     {
-      "id": "inner-route-3",
+      "id": "world-route-02",
       "date": "2026-12-27",
-      "title": "A short solar-system chain",
-      "startId": "venus",
-      "endId": "mars",
-      "poolIds": ["sun", "solar-system", "inner-planets", "earth", "mercury", "jupiter", "moon", "voyager-2"],
-      "requiredCategories": ["star", "system", "planet-group"],
-      "solutions": [["inner-planets", "earth", "solar-system", "sun"], ["sun", "solar-system", "earth", "inner-planets"]]
+      "title": "A landmark to the Moon",
+      "startId": "statue-liberty",
+      "endId": "moon",
+      "poolIds": [
+        "new-york",
+        "united-states",
+        "north-america",
+        "earth",
+        "sydney",
+        "italy",
+        "asia",
+        "rome",
+        "france"
+      ],
+      "requiredCategories": [
+        "city",
+        "country",
+        "continent",
+        "planet"
+      ],
+      "solutions": [
+        [
+          "new-york",
+          "united-states",
+          "north-america",
+          "earth"
+        ]
+      ]
+    },
+    {
+      "id": "world-route-03",
+      "date": "2026-12-28",
+      "title": "A landmark to the Moon",
+      "startId": "taj-mahal",
+      "endId": "moon",
+      "poolIds": [
+        "agra",
+        "india",
+        "asia",
+        "earth",
+        "sydney",
+        "italy",
+        "rome",
+        "france",
+        "africa"
+      ],
+      "requiredCategories": [
+        "city",
+        "country",
+        "continent",
+        "planet"
+      ],
+      "solutions": [
+        [
+          "agra",
+          "india",
+          "asia",
+          "earth"
+        ]
+      ]
+    },
+    {
+      "id": "world-route-04",
+      "date": "2026-12-29",
+      "title": "A landmark to the Moon",
+      "startId": "colosseum",
+      "endId": "moon",
+      "poolIds": [
+        "rome",
+        "italy",
+        "europe",
+        "earth",
+        "sydney",
+        "asia",
+        "france",
+        "africa",
+        "cusco"
+      ],
+      "requiredCategories": [
+        "city",
+        "country",
+        "continent",
+        "planet"
+      ],
+      "solutions": [
+        [
+          "rome",
+          "italy",
+          "europe",
+          "earth"
+        ]
+      ]
+    },
+    {
+      "id": "world-route-05",
+      "date": "2026-12-30",
+      "title": "A landmark to the Moon",
+      "startId": "sydney-opera",
+      "endId": "moon",
+      "poolIds": [
+        "sydney",
+        "australia",
+        "oceania",
+        "earth",
+        "italy",
+        "asia",
+        "rome",
+        "france",
+        "africa"
+      ],
+      "requiredCategories": [
+        "city",
+        "country",
+        "continent",
+        "planet"
+      ],
+      "solutions": [
+        [
+          "sydney",
+          "australia",
+          "oceania",
+          "earth"
+        ]
+      ]
+    },
+    {
+      "id": "world-route-06",
+      "date": "2026-12-31",
+      "title": "A landmark to the Moon",
+      "startId": "great-wall",
+      "endId": "moon",
+      "poolIds": [
+        "beijing",
+        "china",
+        "asia",
+        "earth",
+        "sydney",
+        "italy",
+        "rome",
+        "france",
+        "africa"
+      ],
+      "requiredCategories": [
+        "city",
+        "country",
+        "continent",
+        "planet"
+      ],
+      "solutions": [
+        [
+          "beijing",
+          "china",
+          "asia",
+          "earth"
+        ]
+      ]
+    },
+    {
+      "id": "world-route-07",
+      "date": "2027-01-01",
+      "title": "A landmark to the Moon",
+      "startId": "pyramids-giza",
+      "endId": "moon",
+      "poolIds": [
+        "giza",
+        "egypt",
+        "africa",
+        "earth",
+        "sydney",
+        "italy",
+        "asia",
+        "rome",
+        "france"
+      ],
+      "requiredCategories": [
+        "city",
+        "country",
+        "continent",
+        "planet"
+      ],
+      "solutions": [
+        [
+          "giza",
+          "egypt",
+          "africa",
+          "earth"
+        ]
+      ]
+    },
+    {
+      "id": "world-route-08",
+      "date": "2027-01-02",
+      "title": "A landmark to the Moon",
+      "startId": "sagrada-familia",
+      "endId": "moon",
+      "poolIds": [
+        "barcelona",
+        "spain",
+        "europe",
+        "earth",
+        "sydney",
+        "italy",
+        "asia",
+        "rome",
+        "france"
+      ],
+      "requiredCategories": [
+        "city",
+        "country",
+        "continent",
+        "planet"
+      ],
+      "solutions": [
+        [
+          "barcelona",
+          "spain",
+          "europe",
+          "earth"
+        ]
+      ]
+    },
+    {
+      "id": "world-route-09",
+      "date": "2027-01-03",
+      "title": "A landmark to the Moon",
+      "startId": "acropolis",
+      "endId": "moon",
+      "poolIds": [
+        "athens",
+        "greece",
+        "europe",
+        "earth",
+        "sydney",
+        "italy",
+        "asia",
+        "rome",
+        "france"
+      ],
+      "requiredCategories": [
+        "city",
+        "country",
+        "continent",
+        "planet"
+      ],
+      "solutions": [
+        [
+          "athens",
+          "greece",
+          "europe",
+          "earth"
+        ]
+      ]
+    },
+    {
+      "id": "world-route-10",
+      "date": "2027-01-04",
+      "title": "A landmark to the Moon",
+      "startId": "louvre",
+      "endId": "moon",
+      "poolIds": [
+        "paris",
+        "france",
+        "europe",
+        "earth",
+        "sydney",
+        "italy",
+        "asia",
+        "rome",
+        "africa"
+      ],
+      "requiredCategories": [
+        "city",
+        "country",
+        "continent",
+        "planet"
+      ],
+      "solutions": [
+        [
+          "paris",
+          "france",
+          "europe",
+          "earth"
+        ]
+      ]
+    },
+    {
+      "id": "world-route-11",
+      "date": "2027-01-05",
+      "title": "A landmark to the Moon",
+      "startId": "machu-picchu",
+      "endId": "moon",
+      "poolIds": [
+        "cusco",
+        "peru",
+        "south-america",
+        "earth",
+        "sydney",
+        "italy",
+        "asia",
+        "rome",
+        "france"
+      ],
+      "requiredCategories": [
+        "city",
+        "country",
+        "continent",
+        "planet"
+      ],
+      "solutions": [
+        [
+          "cusco",
+          "peru",
+          "south-america",
+          "earth"
+        ]
+      ]
+    },
+    {
+      "id": "world-route-12",
+      "date": "2027-01-06",
+      "title": "A landmark to the Moon",
+      "startId": "eiffel-tower",
+      "endId": "moon",
+      "poolIds": [
+        "paris",
+        "france",
+        "europe",
+        "earth",
+        "sydney",
+        "italy",
+        "asia",
+        "rome",
+        "africa"
+      ],
+      "requiredCategories": [
+        "city",
+        "country",
+        "continent",
+        "planet"
+      ],
+      "solutions": [
+        [
+          "paris",
+          "france",
+          "europe",
+          "earth"
+        ]
+      ]
+    },
+    {
+      "id": "world-route-13",
+      "date": "2027-01-07",
+      "title": "A landmark to the Moon",
+      "startId": "statue-liberty",
+      "endId": "moon",
+      "poolIds": [
+        "new-york",
+        "united-states",
+        "north-america",
+        "earth",
+        "sydney",
+        "italy",
+        "asia",
+        "rome",
+        "france"
+      ],
+      "requiredCategories": [
+        "city",
+        "country",
+        "continent",
+        "planet"
+      ],
+      "solutions": [
+        [
+          "new-york",
+          "united-states",
+          "north-america",
+          "earth"
+        ]
+      ]
+    },
+    {
+      "id": "world-route-14",
+      "date": "2027-01-08",
+      "title": "A landmark to the Moon",
+      "startId": "great-wall",
+      "endId": "moon",
+      "poolIds": [
+        "beijing",
+        "china",
+        "asia",
+        "earth",
+        "sydney",
+        "italy",
+        "rome",
+        "france",
+        "africa"
+      ],
+      "requiredCategories": [
+        "city",
+        "country",
+        "continent",
+        "planet"
+      ],
+      "solutions": [
+        [
+          "beijing",
+          "china",
+          "asia",
+          "earth"
+        ]
+      ]
     }
   ]
 }

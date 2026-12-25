@@ -1,0 +1,242 @@
+{
+  "id": "animals-general",
+  "category": "Animals",
+  "answerType": "animal",
+  "traits": [
+    {
+      "id": "mammal",
+      "label": "Mammal"
+    },
+    {
+      "id": "bird",
+      "label": "Bird"
+    },
+    {
+      "id": "amphibian",
+      "label": "Amphibian"
+    },
+    {
+      "id": "insect",
+      "label": "Insect"
+    },
+    {
+      "id": "aquatic",
+      "label": "Lives in water"
+    },
+    {
+      "id": "domesticated",
+      "label": "Commonly domesticated"
+    },
+    {
+      "id": "lays-eggs",
+      "label": "Lays eggs"
+    },
+    {
+      "id": "can-fly",
+      "label": "Can fly"
+    },
+    {
+      "id": "wild",
+      "label": "Wild animal"
+    }
+  ],
+  "answers": [
+    {
+      "id": "dog",
+      "canonical": "Dog",
+      "aliases": [
+        "dogs"
+      ],
+      "facts": {
+        "mammal": {
+          "text": "Dogs are domesticated mammals.",
+          "source": "https://www.britannica.com/animal/dog"
+        },
+        "domesticated": {
+          "text": "Dogs are domesticated mammals.",
+          "source": "https://www.britannica.com/animal/dog"
+        }
+      }
+    },
+    {
+      "id": "cat",
+      "canonical": "Cat",
+      "aliases": [
+        "cats",
+        "domestic cat"
+      ],
+      "facts": {
+        "mammal": {
+          "text": "Domestic cats are mammals commonly kept as pets.",
+          "source": "https://www.britannica.com/animal/cat"
+        },
+        "domesticated": {
+          "text": "Domestic cats are mammals commonly kept as pets.",
+          "source": "https://www.britannica.com/animal/cat"
+        }
+      }
+    },
+    {
+      "id": "horse",
+      "canonical": "Horse",
+      "aliases": [
+        "horses"
+      ],
+      "facts": {
+        "mammal": {
+          "text": "Horses are hoofed mammals that humans have domesticated.",
+          "source": "https://www.britannica.com/animal/horse"
+        },
+        "domesticated": {
+          "text": "Horses are hoofed mammals that humans have domesticated.",
+          "source": "https://www.britannica.com/animal/horse"
+        }
+      }
+    },
+    {
+      "id": "dolphin",
+      "canonical": "Dolphin",
+      "aliases": [
+        "dolphins",
+        "bottlenose dolphin"
+      ],
+      "facts": {
+        "mammal": {
+          "text": "Dolphins are marine mammals that live in water.",
+          "source": "https://sanctuaries.noaa.gov/education/teachers/dolphins/background.html"
+        },
+        "aquatic": {
+          "text": "Dolphins are marine mammals that live in water.",
+          "source": "https://sanctuaries.noaa.gov/education/teachers/dolphins/background.html"
+        },
+        "wild": {
+          "text": "Dolphins are marine mammals that live in water.",
+          "source": "https://sanctuaries.noaa.gov/education/teachers/dolphins/background.html"
+        }
+      }
+    },
+    {
+      "id": "whale",
+      "canonical": "Whale",
+      "aliases": [
+        "whales"
+      ],
+      "facts": {
+        "mammal": {
+          "text": "Whales are marine mammals.",
+          "source": "https://www.fisheries.noaa.gov/whales"
+        },
+        "aquatic": {
+          "text": "Whales are marine mammals.",
+          "source": "https://www.fisheries.noaa.gov/whales"
+        },
+        "wild": {
+          "text": "Whales are marine mammals.",
+          "source": "https://www.fisheries.noaa.gov/whales"
+        }
+      }
+    },
+    {
+      "id": "penguin",
+      "canonical": "Penguin",
+      "aliases": [
+        "penguins"
+      ],
+      "facts": {
+        "bird": {
+          "text": "Penguins are flightless birds that lay eggs and swim.",
+          "source": "https://www.bas.ac.uk/about/antarctica/wildlife/penguins/"
+        },
+        "aquatic": {
+          "text": "Penguins are flightless birds that lay eggs and swim.",
+          "source": "https://www.bas.ac.uk/about/antarctica/wildlife/penguins/"
+        },
+        "lays-eggs": {
+          "text": "Penguins are flightless birds that lay eggs and swim.",
+          "source": "https://www.bas.ac.uk/about/antarctica/wildlife/penguins/"
+        },
+        "wild": {
+          "text": "Penguins are flightless birds that lay eggs and swim.",
+          "source": "https://www.bas.ac.uk/about/antarctica/wildlife/penguins/"
+        }
+      }
+    },
+    {
+      "id": "eagle",
+      "canonical": "Eagle",
+      "aliases": [
+        "eagles",
+        "bald eagle"
+      ],
+      "facts": {
+        "bird": {
+          "text": "Eagles are birds that fly and lay eggs.",
+          "source": "https://www.fws.gov/species/bald-eagle-haliaeetus-leucocephalus"
+        },
+        "lays-eggs": {
+          "text": "Eagles are birds that fly and lay eggs.",
+          "source": "https://www.fws.gov/species/bald-eagle-haliaeetus-leucocephalus"
+        },
+        "can-fly": {
+          "text": "Eagles are birds that fly and lay eggs.",
+          "source": "https://www.fws.gov/species/bald-eagle-haliaeetus-leucocephalus"
+        },
+        "wild": {
+          "text": "Eagles are birds that fly and lay eggs.",
+          "source": "https://www.fws.gov/species/bald-eagle-haliaeetus-leucocephalus"
+        }
+      }
+    },
+    {
+      "id": "frog",
+      "canonical": "Frog",
+      "aliases": [
+        "frogs"
+      ],
+      "facts": {
+        "amphibian": {
+          "text": "Frogs are amphibians; many live near water and lay eggs.",
+          "source": "https://www.britannica.com/animal/frog"
+        },
+        "aquatic": {
+          "text": "Frogs are amphibians; many live near water and lay eggs.",
+          "source": "https://www.britannica.com/animal/frog"
+        },
+        "lays-eggs": {
+          "text": "Frogs are amphibians; many live near water and lay eggs.",
+          "source": "https://www.britannica.com/animal/frog"
+        },
+        "wild": {
+          "text": "Frogs are amphibians; many live near water and lay eggs.",
+          "source": "https://www.britannica.com/animal/frog"
+        }
+      }
+    },
+    {
+      "id": "butterfly",
+      "canonical": "Butterfly",
+      "aliases": [
+        "butterflies",
+        "monarch butterfly"
+      ],
+      "facts": {
+        "insect": {
+          "text": "Butterflies are insects that fly and lay eggs.",
+          "source": "https://www.si.edu/spotlight/buginfo/butterflies"
+        },
+        "can-fly": {
+          "text": "Butterflies are insects that fly and lay eggs.",
+          "source": "https://www.si.edu/spotlight/buginfo/butterflies"
+        },
+        "lays-eggs": {
+          "text": "Butterflies are insects that fly and lay eggs.",
+          "source": "https://www.si.edu/spotlight/buginfo/butterflies"
+        },
+        "wild": {
+          "text": "Butterflies are insects that fly and lay eggs.",
+          "source": "https://www.si.edu/spotlight/buginfo/butterflies"
+        }
+      }
+    }
+  ]
+}

@@ -5,10 +5,15 @@ import heritageData from '../../../content/collector/v2/topics/heritage.json';
 import natureData from '../../../content/collector/v2/topics/nature.json';
 import planetsData from '../../../content/collector/v2/topics/planets.json';
 import sportsData from '../../../content/collector/v2/topics/sports.json';
+import worldGeographyData from '../../../content/collector/v2/topics/world-geography.json';
+import foodsData from '../../../content/collector/v2/topics/foods.json';
+import animalsGeneralData from '../../../content/collector/v2/topics/animals-general.json';
+import everydayObjectsData from '../../../content/collector/v2/topics/everyday-objects.json';
+import sportsGeneralData from '../../../content/collector/v2/topics/sports-general.json';
 import type { Answer, Day, Round, Topic } from '../../types';
 
 export const days = daysData as Day[];
-export const topics = [countriesData, filmsData, heritageData, natureData, planetsData, sportsData] as unknown as Topic[];
+export const topics = [countriesData, filmsData, heritageData, natureData, planetsData, sportsData, worldGeographyData, foodsData, animalsGeneralData, everydayObjectsData, sportsGeneralData] as unknown as Topic[];
 export const topicById = new Map(topics.map((topic) => [topic.id, topic]));
 
 export function normalizeAnswer(value: string): string {

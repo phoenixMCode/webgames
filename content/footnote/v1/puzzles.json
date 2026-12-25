@@ -5,43 +5,593 @@
       "date": "2026-12-25",
       "title": "A direction in common",
       "clues": [
-        { "name": "Venus", "detail": "Second planet from the Sun", "fact": "Venus spins slowly in the opposite direction from most planets.", "source": "https://science.nasa.gov/venus/venus-facts/" },
-        { "name": "Uranus", "detail": "An ice giant tipped on its side", "fact": "Uranus rotates in the opposite direction than most planets.", "source": "https://science.nasa.gov/uranus/facts/" },
-        { "name": "Pluto", "detail": "A dwarf planet beyond Neptune", "fact": "Pluto exhibits retrograde rotation, spinning from east to west like Venus and Uranus.", "source": "https://science.nasa.gov/dwarf-planets/pluto/facts/" }
+        {
+          "name": "Venus",
+          "detail": "Second planet from the Sun",
+          "fact": "Venus spins slowly in the opposite direction from most planets.",
+          "source": "https://science.nasa.gov/venus/venus-facts/"
+        },
+        {
+          "name": "Uranus",
+          "detail": "An ice giant tipped on its side",
+          "fact": "Uranus rotates in the opposite direction than most planets.",
+          "source": "https://science.nasa.gov/uranus/facts/"
+        },
+        {
+          "name": "Pluto",
+          "detail": "A dwarf planet beyond Neptune",
+          "fact": "Pluto exhibits retrograde rotation, spinning from east to west like Venus and Uranus.",
+          "source": "https://science.nasa.gov/dwarf-planets/pluto/facts/"
+        }
       ],
-      "connections": [{ "aliases": ["retrograde rotation", "spins backward", "rotates in the opposite direction", "east to west rotation"], "explanation": "Venus, Uranus, and Pluto rotate in a direction opposite most planets. Pluto is a dwarf planet, while Venus and Uranus are planets." }],
+      "connections": [
+        {
+          "aliases": [
+            "retrograde rotation",
+            "spins backward",
+            "rotates in the opposite direction",
+            "east to west rotation"
+          ],
+          "explanation": "Venus, Uranus, and Pluto rotate in a direction opposite most planets. Pluto is a dwarf planet, while Venus and Uranus are planets."
+        }
+      ],
       "explanation": "Venus, Uranus, and Pluto rotate in a direction opposite most planets. Pluto is a dwarf planet, while Venus and Uranus are planets.",
       "hint": "Think about how each world turns, rather than where it sits in the solar system."
     },
     {
-      "id": "ringed-worlds",
+      "id": "paris-landmarks",
       "date": "2026-12-26",
-      "title": "Faint and bright rings",
+      "title": "In one city",
       "clues": [
-        { "name": "Jupiter", "detail": "The largest planet", "fact": "Jupiter is a giant planet with a faint ring system made of small, dark particles.", "source": "https://science.nasa.gov/jupiter/jupiter-facts/" },
-        { "name": "Saturn", "detail": "A gas giant known for its rings", "fact": "Saturn is a giant planet whose ring system contains billions of chunks of ice and rock.", "source": "https://science.nasa.gov/saturn/facts/" },
-        { "name": "Uranus", "detail": "A blue-green ice giant", "fact": "Uranus is a giant planet with two sets of rings, including nine inner rings.", "source": "https://science.nasa.gov/uranus/facts/" }
+        {
+          "name": "Eiffel Tower",
+          "detail": "A wrought-iron landmark",
+          "fact": "The Eiffel Tower stands in Paris.",
+          "source": "https://whc.unesco.org/en/urban-heritage-atlas/Paris"
+        },
+        {
+          "name": "Louvre Museum",
+          "detail": "A famous art museum",
+          "fact": "The Louvre is in Paris.",
+          "source": "https://whc.unesco.org/en/urban-heritage-atlas/Paris"
+        },
+        {
+          "name": "Notre-Dame Cathedral",
+          "detail": "A Gothic cathedral",
+          "fact": "Notre-Dame is one of the landmarks along the Seine in Paris.",
+          "source": "https://whc.unesco.org/en/list/600"
+        }
       ],
       "connections": [
-        { "aliases": ["ring systems", "they all have rings", "planetary rings", "rings around the planets"], "explanation": "All three giant planets have ring systems, though Saturn's are far brighter and easier to see than Jupiter's or Uranus's." },
-        { "aliases": ["giant planets", "they are all giant planets", "giant worlds"], "explanation": "Jupiter, Saturn, and Uranus are all giant planets. Jupiter and Saturn are gas giants; Uranus is an ice giant." }
+        {
+          "aliases": [
+            "Paris landmarks",
+            "landmarks in Paris",
+            "located in Paris",
+            "Paris cultural landmarks"
+          ],
+          "explanation": "Each clue names a well-known landmark in Paris."
+        }
       ],
-      "hint": "The shared feature is easy to miss when one example is much more famous than the others."
+      "hint": "Look for one simple fact that applies to all three clues."
     },
     {
-      "id": "voyager-visits",
+      "id": "echo-location",
       "date": "2026-12-27",
-      "title": "A visitor from Earth",
+      "title": "A hidden sense",
       "clues": [
-        { "name": "Jupiter", "detail": "A gas giant with many moons", "fact": "Jupiter is a giant planet, and Voyager 2 flew past it in July 1979.", "source": "https://science.nasa.gov/mission/voyager/voyager-2/" },
-        { "name": "Saturn", "detail": "A ringed giant planet", "fact": "Saturn is a giant planet, and Voyager 2 flew past it in August 1981.", "source": "https://science.nasa.gov/mission/voyager/voyager-2/" },
-        { "name": "Neptune", "detail": "The most distant planet from the Sun", "fact": "Neptune is a giant planet, and Voyager 2 flew by it in August 1989.", "source": "https://science.nasa.gov/mission/voyager/voyager-2/" }
+        {
+          "name": "Bats",
+          "detail": "Night-flying mammals",
+          "fact": "Many bat species use echolocation to navigate and find food.",
+          "source": "https://www.si.edu/spotlight/bats"
+        },
+        {
+          "name": "Dolphins",
+          "detail": "Marine mammals",
+          "fact": "Dolphins use echolocation to sense their surroundings underwater.",
+          "source": "https://sanctuaries.noaa.gov/education/teachers/dolphins/background.html"
+        },
+        {
+          "name": "Toothed whales",
+          "detail": "Ocean hunters",
+          "fact": "Toothed whales use echolocation to navigate and locate food.",
+          "source": "https://sanctuaries.noaa.gov/media/docs/20200826-olympic-coast-whale-acoustics.pdf"
+        }
       ],
       "connections": [
-        { "aliases": ["visited by voyager 2", "voyager 2 flybys", "voyager 2 flew past them", "visited by the same spacecraft"], "explanation": "NASA's Voyager 2 flew past all three worlds during its long trip through the outer solar system." },
-        { "aliases": ["giant planets", "they are all giant planets", "giant worlds"], "explanation": "Jupiter, Saturn, and Neptune are giant planets. Jupiter and Saturn are gas giants; Neptune is an ice giant." }
+        {
+          "aliases": [
+            "use echolocation",
+            "echolocation",
+            "navigate by sound",
+            "living sonar"
+          ],
+          "explanation": "These animals use reflected sound to locate objects or prey."
+        }
       ],
-      "hint": "Look for a shared visitor rather than a shared kind of planet."
+      "hint": "Look for one simple fact that applies to all three clues."
+    },
+    {
+      "id": "botanical-fruit",
+      "date": "2026-12-28",
+      "title": "A plant science surprise",
+      "clues": [
+        {
+          "name": "Tomato",
+          "detail": "Often used as a vegetable in cooking",
+          "fact": "Botanically, a tomato is the fruit of a flowering plant.",
+          "source": "https://www.britannica.com/plant/tomato"
+        },
+        {
+          "name": "Cucumber",
+          "detail": "A familiar salad ingredient",
+          "fact": "A cucumber is botanically a fruit that develops from a flower.",
+          "source": "https://www.britannica.com/plant/cucumber"
+        },
+        {
+          "name": "Pumpkin",
+          "detail": "A familiar autumn squash",
+          "fact": "Pumpkins are fruits in botanical classification.",
+          "source": "https://www.britannica.com/plant/pumpkin"
+        }
+      ],
+      "connections": [
+        {
+          "aliases": [
+            "botanical fruits",
+            "fruits botanically",
+            "they are fruits",
+            "fruit in botany"
+          ],
+          "explanation": "In botanical terms, each develops from a flower and contains seeds; in cooking, people often call them vegetables."
+        }
+      ],
+      "hint": "Look for one simple fact that applies to all three clues."
+    },
+    {
+      "id": "team-ball-sports",
+      "date": "2026-12-29",
+      "title": "Three ways to move a ball",
+      "clues": [
+        {
+          "name": "Basketball",
+          "detail": "Hoops and a bouncing ball",
+          "fact": "Basketball is played by two teams with a ball.",
+          "source": "https://www.olympics.com/en/sports/basketball/"
+        },
+        {
+          "name": "Soccer",
+          "detail": "A global field game",
+          "fact": "Association football is played by two teams with a ball.",
+          "source": "https://www.theifab.com/laws/latest/the-players/"
+        },
+        {
+          "name": "Volleyball",
+          "detail": "A net between two sides",
+          "fact": "Volleyball is played by teams that send a ball over a net.",
+          "source": "https://www.fivb.com/volleyball/the-game/"
+        }
+      ],
+      "connections": [
+        {
+          "aliases": [
+            "team ball sports",
+            "team sports that use a ball",
+            "ball games played by teams",
+            "team sports played with a ball"
+          ],
+          "explanation": "All three are team sports played with a ball."
+        }
+      ],
+      "hint": "Look for one simple fact that applies to all three clues."
+    },
+    {
+      "id": "world-heritage",
+      "date": "2026-12-30",
+      "title": "Places protected for everyone",
+      "clues": [
+        {
+          "name": "Taj Mahal",
+          "detail": "A marble mausoleum in Agra",
+          "fact": "The Taj Mahal is inscribed on UNESCO?s World Heritage List.",
+          "source": "https://whc.unesco.org/en/list/252/"
+        },
+        {
+          "name": "Great Wall of China",
+          "detail": "A vast defensive structure",
+          "fact": "The Great Wall is a UNESCO World Heritage property.",
+          "source": "https://whc.unesco.org/en/list/438/"
+        },
+        {
+          "name": "Machu Picchu",
+          "detail": "An Inca site in the Andes",
+          "fact": "Machu Picchu is a UNESCO World Heritage property.",
+          "source": "https://whc.unesco.org/en/list/274/"
+        }
+      ],
+      "connections": [
+        {
+          "aliases": [
+            "UNESCO World Heritage sites",
+            "World Heritage sites",
+            "UNESCO-listed places",
+            "UNESCO heritage sites"
+          ],
+          "explanation": "Each place is formally inscribed on UNESCO?s World Heritage List."
+        }
+      ],
+      "hint": "Look for one simple fact that applies to all three clues."
+    },
+    {
+      "id": "plant-drinks",
+      "date": "2026-12-31",
+      "title": "From leaves, seeds, and beans",
+      "clues": [
+        {
+          "name": "Tea",
+          "detail": "A steeped leaf drink",
+          "fact": "Tea is prepared from leaves of the tea plant.",
+          "source": "https://www.britannica.com/topic/tea-beverage"
+        },
+        {
+          "name": "Coffee",
+          "detail": "A brewed drink",
+          "fact": "Coffee is prepared from roasted coffee seeds.",
+          "source": "https://www.britannica.com/topic/coffee"
+        },
+        {
+          "name": "Chocolate",
+          "detail": "A treat made from cacao",
+          "fact": "Chocolate is made using cacao seeds from a tropical tree.",
+          "source": "https://www.britannica.com/topic/chocolate"
+        }
+      ],
+      "connections": [
+        {
+          "aliases": [
+            "come from plants",
+            "plant-derived foods",
+            "made from plants",
+            "plant products"
+          ],
+          "explanation": "Tea leaves, coffee seeds, and cacao seeds all come from plants."
+        }
+      ],
+      "hint": "Look for one simple fact that applies to all three clues."
+    },
+    {
+      "id": "city-metros",
+      "date": "2027-01-01",
+      "title": "Getting around underground",
+      "clues": [
+        {
+          "name": "New York City",
+          "detail": "An American metropolis",
+          "fact": "The New York City Subway serves the city?s boroughs.",
+          "source": "https://new.mta.info/agency/new-york-city-transit/subway-bus"
+        },
+        {
+          "name": "London",
+          "detail": "A capital city",
+          "fact": "The London Underground is a rapid-transit railway serving London.",
+          "source": "https://tfl.gov.uk/corporate/about-tfl/what-we-do/london-underground"
+        },
+        {
+          "name": "Paris",
+          "detail": "A French capital",
+          "fact": "The Paris Metro is a rapid-transit system serving Paris.",
+          "source": "https://www.ratp.fr/en/decouvrir/coulisses/au-quotidien/histoire-metro"
+        }
+      ],
+      "connections": [
+        {
+          "aliases": [
+            "have metro systems",
+            "have subways",
+            "urban rapid transit",
+            "underground rail systems"
+          ],
+          "explanation": "Each city has a rail transit network commonly known as a metro, subway, or underground."
+        }
+      ],
+      "hint": "Look for one simple fact that applies to all three clues."
+    },
+    {
+      "id": "pollinators",
+      "date": "2027-01-02",
+      "title": "Visitors that help flowers",
+      "clues": [
+        {
+          "name": "Honey bee",
+          "detail": "A social bee",
+          "fact": "Honey bees transfer pollen as they visit flowers.",
+          "source": "https://www.fs.usda.gov/wildflowers/pollinators/animals/bees.shtml"
+        },
+        {
+          "name": "Monarch butterfly",
+          "detail": "An orange-and-black migrant",
+          "fact": "Monarch butterflies can pollinate flowers while feeding on nectar.",
+          "source": "https://www.fws.gov/species/monarch-danaus-plexippus"
+        },
+        {
+          "name": "Ruby-throated hummingbird",
+          "detail": "A tiny nectar-feeding bird",
+          "fact": "Hummingbirds transfer pollen between flowers as they feed.",
+          "source": "https://www.fs.usda.gov/wildflowers/pollinators/animals/birds.shtml"
+        }
+      ],
+      "connections": [
+        {
+          "aliases": [
+            "pollinators",
+            "help pollinate flowers",
+            "move pollen between flowers",
+            "flower pollinators"
+          ],
+          "explanation": "Each can move pollen while feeding, helping plants reproduce."
+        }
+      ],
+      "hint": "Look for one simple fact that applies to all three clues."
+    },
+    {
+      "id": "egg-layers",
+      "date": "2027-01-03",
+      "title": "Life begins in an egg",
+      "clues": [
+        {
+          "name": "Chicken",
+          "detail": "A familiar farm bird",
+          "fact": "Chickens are birds that lay eggs.",
+          "source": "https://www.britannica.com/animal/chicken"
+        },
+        {
+          "name": "Green sea turtle",
+          "detail": "An ocean reptile",
+          "fact": "Female green sea turtles lay eggs in nests on beaches.",
+          "source": "https://www.fisheries.noaa.gov/species/green-turtle"
+        },
+        {
+          "name": "Frog",
+          "detail": "An amphibian",
+          "fact": "Many frogs lay eggs in water.",
+          "source": "https://www.britannica.com/animal/frog"
+        }
+      ],
+      "connections": [
+        {
+          "aliases": [
+            "lay eggs",
+            "egg laying animals",
+            "they are egg-layers",
+            "reproduce by laying eggs"
+          ],
+          "explanation": "Birds, reptiles, and amphibians in these clues all lay eggs."
+        }
+      ],
+      "hint": "Look for one simple fact that applies to all three clues."
+    },
+    {
+      "id": "net-games",
+      "date": "2027-01-04",
+      "title": "Over the net",
+      "clues": [
+        {
+          "name": "Tennis",
+          "detail": "A racket sport",
+          "fact": "Tennis singles is played across a net with a ball.",
+          "source": "https://www.itftennis.com/en/about-us/organisation/rules-and-regulations/"
+        },
+        {
+          "name": "Badminton",
+          "detail": "A racket and a shuttlecock",
+          "fact": "Badminton is played across a net using a shuttlecock.",
+          "source": "https://corporate.bwfbadminton.com/statutes/"
+        },
+        {
+          "name": "Volleyball",
+          "detail": "A team game at the net",
+          "fact": "Volleyball teams send the ball over a net.",
+          "source": "https://www.fivb.com/volleyball/the-game/"
+        }
+      ],
+      "connections": [
+        {
+          "aliases": [
+            "played over a net",
+            "net sports",
+            "racket or ball games over a net",
+            "games with a net"
+          ],
+          "explanation": "Players send a ball or shuttlecock over a net in each sport."
+        }
+      ],
+      "hint": "Look for one simple fact that applies to all three clues."
+    },
+    {
+      "id": "three-rivers",
+      "date": "2027-01-05",
+      "title": "Across a continent",
+      "clues": [
+        {
+          "name": "Nile River",
+          "detail": "A river in northeastern Africa",
+          "fact": "The Nile flows north through northeastern Africa toward the Mediterranean Sea.",
+          "source": "https://www.britannica.com/place/Nile-River"
+        },
+        {
+          "name": "Amazon River",
+          "detail": "A river across northern South America",
+          "fact": "The Amazon River drains a large basin in South America.",
+          "source": "https://www.britannica.com/place/Amazon-River"
+        },
+        {
+          "name": "Yangtze River",
+          "detail": "A river in China",
+          "fact": "The Yangtze is the longest river in China.",
+          "source": "https://www.britannica.com/place/Yangtze-River"
+        }
+      ],
+      "connections": [
+        {
+          "aliases": [
+            "major world rivers",
+            "famous rivers",
+            "large rivers",
+            "rivers"
+          ],
+          "explanation": "Each clue names a major river known by its geographic region."
+        }
+      ],
+      "hint": "Look for one simple fact that applies to all three clues."
+    },
+    {
+      "id": "disney-animation",
+      "date": "2027-01-06",
+      "title": "Songs and stories",
+      "clues": [
+        {
+          "name": "The Lion King",
+          "detail": "An animated story of the savanna",
+          "fact": "The Lion King is a Walt Disney Animation Studios feature.",
+          "source": "https://movies.disney.com/the-lion-king"
+        },
+        {
+          "name": "Frozen",
+          "detail": "A story of two sisters",
+          "fact": "Frozen is a Walt Disney Animation Studios animated film.",
+          "source": "https://movies.disney.com/frozen"
+        },
+        {
+          "name": "Moana",
+          "detail": "An ocean adventure",
+          "fact": "Moana is a Walt Disney Animation Studios animated film.",
+          "source": "https://movies.disney.com/moana"
+        }
+      ],
+      "connections": [
+        {
+          "aliases": [
+            "Disney animated films",
+            "Walt Disney Animation Studios films",
+            "Disney animation",
+            "films by Disney Animation"
+          ],
+          "explanation": "All three are animated features from Walt Disney Animation Studios."
+        }
+      ],
+      "hint": "Look for one simple fact that applies to all three clues."
+    },
+    {
+      "id": "wheeled-transport",
+      "date": "2027-01-07",
+      "title": "Rolling along",
+      "clues": [
+        {
+          "name": "Bicycle",
+          "detail": "Two wheels and pedals",
+          "fact": "A bicycle is a human-powered vehicle with two wheels.",
+          "source": "https://www.britannica.com/technology/bicycle"
+        },
+        {
+          "name": "Car",
+          "detail": "A road vehicle",
+          "fact": "Cars are road vehicles that travel on wheels.",
+          "source": "https://www.britannica.com/technology/automotive-industry"
+        },
+        {
+          "name": "Bus",
+          "detail": "A vehicle for passengers",
+          "fact": "A bus is a road vehicle that carries multiple passengers.",
+          "source": "https://www.britannica.com/technology/bus-vehicle"
+        }
+      ],
+      "connections": [
+        {
+          "aliases": [
+            "wheeled vehicles",
+            "vehicles with wheels",
+            "road transportation",
+            "ways to travel on wheels"
+          ],
+          "explanation": "Each is a vehicle used to transport people on wheels."
+        }
+      ],
+      "hint": "Look for one simple fact that applies to all three clues."
+    },
+    {
+      "id": "maps-and-navigation",
+      "date": "2027-01-08",
+      "title": "Finding the way",
+      "clues": [
+        {
+          "name": "Compass",
+          "detail": "A direction-finding instrument",
+          "fact": "A magnetic compass aligns with Earth?s magnetic field to indicate direction.",
+          "source": "https://oceanservice.noaa.gov/facts/compass.html"
+        },
+        {
+          "name": "Map",
+          "detail": "A picture of a place",
+          "fact": "A map represents geographic features or locations.",
+          "source": "https://education.nationalgeographic.org/resource/map/"
+        },
+        {
+          "name": "Globe",
+          "detail": "A round model of Earth",
+          "fact": "A globe is a spherical representation of Earth.",
+          "source": "https://www.britannica.com/technology/globe"
+        }
+      ],
+      "connections": [
+        {
+          "aliases": [
+            "navigation tools",
+            "help with navigation",
+            "ways to understand location",
+            "geography tools"
+          ],
+          "explanation": "These are familiar tools or representations people use to understand direction and location."
+        }
+      ],
+      "hint": "Look for one simple fact that applies to all three clues."
+    },
+    {
+      "id": "eating-utensils",
+      "date": "2027-01-09",
+      "title": "At the table",
+      "clues": [
+        {
+          "name": "Spoon",
+          "detail": "A rounded eating utensil",
+          "fact": "A spoon is a utensil used for eating or serving food.",
+          "source": "https://www.britannica.com/dictionary/spoon"
+        },
+        {
+          "name": "Fork",
+          "detail": "A pronged utensil",
+          "fact": "A fork is an eating utensil with prongs.",
+          "source": "https://www.britannica.com/dictionary/fork"
+        },
+        {
+          "name": "Chopsticks",
+          "detail": "A pair of eating sticks",
+          "fact": "Chopsticks are paired utensils used for eating in many cuisines.",
+          "source": "https://www.britannica.com/topic/chopsticks"
+        }
+      ],
+      "connections": [
+        {
+          "aliases": [
+            "eating utensils",
+            "utensils for eating",
+            "tableware",
+            "tools used to eat"
+          ],
+          "explanation": "Each clue names a common utensil used to handle food at a meal."
+        }
+      ],
+      "hint": "Look for one simple fact that applies to all three clues."
     }
   ]
 }

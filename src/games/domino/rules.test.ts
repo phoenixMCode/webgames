@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { dominoPuzzleForDate, evaluateDominoRoute } from './rules';
+import { dominoPuzzleForDate, dominoPuzzles, evaluateDominoRoute } from './rules';
 
 describe('Domino sourced route rules', () => {
   it('accepts either curated four-stop route for the daily puzzle', () => {
@@ -25,6 +25,15 @@ describe('Domino sourced route rules', () => {
 
   it('rotates the curated puzzle bank by UTC day', () => {
     expect(dominoPuzzleForDate('2026-12-25').id).not.toBe(dominoPuzzleForDate('2026-12-26').id);
-    expect(dominoPuzzleForDate('2026-12-28').id).toBe(dominoPuzzleForDate('2026-12-25').id);
+    expect(dominoPuzzleForDate('2027-01-09').id).toBe(dominoPuzzleForDate('2026-12-25').id);
+  });
+
+  it('keeps every upcoming general-knowledge route sourced and solvable', () => {
+    for (const puzzle of dominoPuzzles.slice(1)) {
+      expect(puzzle.title).toMatch(/landmark/i);
+      for (const solution of puzzle.solutions) {
+        expect(evaluateDominoRoute(solution, puzzle, false)).toMatchObject({ kind: 'scored', score: 5 });
+      }
+    }
   });
 });
