@@ -1,0 +1,47 @@
+{
+  "puzzles": [
+    {
+      "id": "reverse-spin",
+      "date": "2026-12-25",
+      "title": "A direction in common",
+      "clues": [
+        { "name": "Venus", "detail": "Second planet from the Sun", "fact": "Venus spins slowly in the opposite direction from most planets.", "source": "https://science.nasa.gov/venus/venus-facts/" },
+        { "name": "Uranus", "detail": "An ice giant tipped on its side", "fact": "Uranus rotates in the opposite direction than most planets.", "source": "https://science.nasa.gov/uranus/facts/" },
+        { "name": "Pluto", "detail": "A dwarf planet beyond Neptune", "fact": "Pluto exhibits retrograde rotation, spinning from east to west like Venus and Uranus.", "source": "https://science.nasa.gov/dwarf-planets/pluto/facts/" }
+      ],
+      "connections": [{ "aliases": ["retrograde rotation", "spins backward", "rotates in the opposite direction", "east to west rotation"], "explanation": "Venus, Uranus, and Pluto rotate in a direction opposite most planets. Pluto is a dwarf planet, while Venus and Uranus are planets." }],
+      "explanation": "Venus, Uranus, and Pluto rotate in a direction opposite most planets. Pluto is a dwarf planet, while Venus and Uranus are planets.",
+      "hint": "Think about how each world turns, rather than where it sits in the solar system."
+    },
+    {
+      "id": "ringed-worlds",
+      "date": "2026-12-26",
+      "title": "Faint and bright rings",
+      "clues": [
+        { "name": "Jupiter", "detail": "The largest planet", "fact": "Jupiter is a giant planet with a faint ring system made of small, dark particles.", "source": "https://science.nasa.gov/jupiter/jupiter-facts/" },
+        { "name": "Saturn", "detail": "A gas giant known for its rings", "fact": "Saturn is a giant planet whose ring system contains billions of chunks of ice and rock.", "source": "https://science.nasa.gov/saturn/facts/" },
+        { "name": "Uranus", "detail": "A blue-green ice giant", "fact": "Uranus is a giant planet with two sets of rings, including nine inner rings.", "source": "https://science.nasa.gov/uranus/facts/" }
+      ],
+      "connections": [
+        { "aliases": ["ring systems", "they all have rings", "planetary rings", "rings around the planets"], "explanation": "All three giant planets have ring systems, though Saturn's are far brighter and easier to see than Jupiter's or Uranus's." },
+        { "aliases": ["giant planets", "they are all giant planets", "giant worlds"], "explanation": "Jupiter, Saturn, and Uranus are all giant planets. Jupiter and Saturn are gas giants; Uranus is an ice giant." }
+      ],
+      "hint": "The shared feature is easy to miss when one example is much more famous than the others."
+    },
+    {
+      "id": "voyager-visits",
+      "date": "2026-12-27",
+      "title": "A visitor from Earth",
+      "clues": [
+        { "name": "Jupiter", "detail": "A gas giant with many moons", "fact": "Jupiter is a giant planet, and Voyager 2 flew past it in July 1979.", "source": "https://science.nasa.gov/mission/voyager/voyager-2/" },
+        { "name": "Saturn", "detail": "A ringed giant planet", "fact": "Saturn is a giant planet, and Voyager 2 flew past it in August 1981.", "source": "https://science.nasa.gov/mission/voyager/voyager-2/" },
+        { "name": "Neptune", "detail": "The most distant planet from the Sun", "fact": "Neptune is a giant planet, and Voyager 2 flew by it in August 1989.", "source": "https://science.nasa.gov/mission/voyager/voyager-2/" }
+      ],
+      "connections": [
+        { "aliases": ["visited by voyager 2", "voyager 2 flybys", "voyager 2 flew past them", "visited by the same spacecraft"], "explanation": "NASA's Voyager 2 flew past all three worlds during its long trip through the outer solar system." },
+        { "aliases": ["giant planets", "they are all giant planets", "giant worlds"], "explanation": "Jupiter, Saturn, and Neptune are giant planets. Jupiter and Saturn are gas giants; Neptune is an ice giant." }
+      ],
+      "hint": "Look for a shared visitor rather than a shared kind of planet."
+    }
+  ]
+}

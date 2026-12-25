@@ -1,10 +1,14 @@
 import { useEffect, useMemo, useState } from 'react';
 import EntityCombobox from './games/collector/EntityCombobox';
+import DominoGame from './games/domino/DominoGame';
+import FootnoteGame from './games/footnote/FootnoteGame';
 import { assessAnswers, days, displayUtcDate, topicById } from './games/collector/rules';
 import { consecutiveSolvedDays, getRoundProgress, loadProgress, saveProgress, updateRoundProgress, utcDateToday } from './lib/progress';
 import type { RoundProgress } from './types';
+import './hub.css';
 
 function App() {
+  const [activeGame, setActiveGame] = useState<'collector' | 'domino' | 'footnote'>('collector');
   const [today, setToday] = useState(utcDateToday);
   const liveDay = days.find((candidate) => candidate.date === today);
   const day = useMemo(() => liveDay ?? { ...days[0], date: today }, [liveDay, today]);
@@ -18,6 +22,11 @@ function App() {
   const [notice, setNotice] = useState('');
   const [copied, setCopied] = useState(false);
   const [helpOpen, setHelpOpen] = useState(false);
+  const helpCopy = activeGame === 'domino'
+    ? 'Build a four-stop route from start to finish. Check each sourced link after you submit; one wildcard can cover one missing route category.'
+    : activeGame === 'footnote'
+      ? 'Find one verified fact shared by all three clues. A hint lowers a correct score; an unrecognized idea can be saved as a note on this device.'
+      : 'Choose three different answers. Together, they can match up to five traits. Submit once to score this round.';
   const activeRound = day.rounds[activeIndex];
   const topic = topicById.get(activeRound.topicId)!;
   const progress = getRoundProgress(saved, day.date, activeRound.id);
@@ -88,7 +97,7 @@ function App() {
 
   return <div className="app-shell">
     <header className="topbar">
-      <a className="brand-lockup" href="#main" aria-label="Collector home">
+      <a className="brand-lockup" href="#main" aria-label="Daily Puzzle Hub home" onClick={() => setActiveGame('collector')}>
         <img className="brand-mark" src="/assets/collector/branding/wordmark.png" alt="Collector" />
         <span className="brand-divider" />
         <span className="brand-caption">DAILY PUZZLE HUB</span>
@@ -97,9 +106,14 @@ function App() {
         <button className="icon-button help-button" onClick={() => setHelpOpen((open) => !open)} aria-expanded={helpOpen} aria-controls="help-panel" aria-label="How to play">?</button>
       </div>
     </header>
-    {helpOpen && <aside className="help-panel" id="help-panel"><strong>How to play</strong><p>Choose three different answers. Together, they can match up to five traits. Submit once to score this round.</p><p>Three rounds make today’s score. Progress saves here and turns over at midnight UTC.</p></aside>}
+    <nav className="hub-nav" aria-label="Daily games">
+      <button className={activeGame === 'collector' ? 'hub-tab active' : 'hub-tab'} aria-pressed={activeGame === 'collector'} onClick={() => { setActiveGame('collector'); setHelpOpen(false); }}><span>01</span><b>Collector</b></button>
+      <button className={activeGame === 'domino' ? 'hub-tab active' : 'hub-tab'} aria-pressed={activeGame === 'domino'} onClick={() => { setActiveGame('domino'); setHelpOpen(false); }}><span>02</span><b>Domino</b></button>
+      <button className={activeGame === 'footnote' ? 'hub-tab active' : 'hub-tab'} aria-pressed={activeGame === 'footnote'} onClick={() => { setActiveGame('footnote'); setHelpOpen(false); }}><span>03</span><b>Footnote</b></button>
+    </nav>
+    {helpOpen && <aside className="help-panel" id="help-panel"><strong>{activeGame[0].toUpperCase() + activeGame.slice(1)} · How to play</strong><p>{helpCopy}</p><p>Daily progress stays in this browser and rolls over at midnight UTC.</p></aside>}
 
-    <main id="main" className="main-layout">
+    {activeGame === 'collector' && <main id="main" className="main-layout">
       <section className="game-column" aria-label="Daily Collector game">
         <div className="game-heading">
           <div><p className="eyebrow">TODAY’S COLLECTION</p><h1>Three clues. Three finds.</h1></div>
@@ -159,8 +173,10 @@ function App() {
         </section>
         {complete && <pre className="score-preview" aria-label="Spoiler-free scorecard">{scoreText}</pre>}
       </aside>
-    </main>
-    <footer className="site-footer"><span>COLLECTOR · DAILY PUZZLE HUB</span><span>Progress saves on this device · New cabinet at 00:00 UTC</span></footer>
+    </main>}
+    {activeGame === 'domino' && <DominoGame key={`domino-${today}`} date={today} />}
+    {activeGame === 'footnote' && <FootnoteGame key={`footnote-${today}`} date={today} />}
+    <footer className="site-footer"><span>DAILY PUZZLE HUB · {activeGame.toUpperCase()}</span><span>Progress saves on this device · New puzzles at 00:00 UTC</span></footer>
   </div>;
 }
 

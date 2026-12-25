@@ -1,10 +1,10 @@
 ﻿# Daily Puzzle Hub — execution plan
 
-Status: Collector single-submission scoring and searchable combobox implementation is on branch `feat/collector-three-typed-rounds`. Desktop and iPhone 14 flow checks, lint, unit tests, puzzle validation, and production build pass. Scope follows `PROJECT_BRIEF.md`: no domain purchase, paid services, or ads.
+Status: Collector remains the deployed default. The Domino and Footnote playable MVPs are being built on `feat/domino-footnote-mvp` from the verified Collector release, with static source-backed sample data and local progress. This branch is for review only; no merge or deployment is included. Scope follows `PROJECT_BRIEF.md`: no domain purchase, paid services, or ads.
 
 ## Implementation status
 
-The React + TypeScript + Vite app has seven UTC-dated days with three rounds each (21 rounds total), rotating across six topic banks. Each topic bank has nine source-backed entities, including a round-neutral entity so suggestions do not disclose trait coverage. Players select three distinct names and receive one point per unique matched trait from a single scored submission, up to 15 points per day. Curated aliases, case and accent normalization, and unambiguous one-character spelling variants are supported. Progress and submitted answers persist by UTC date. Matched and missed traits, sourced facts, a pixel-art cabinet, and a spoiler-free final scorecard are implemented. The validator exhaustively checks candidate trios and source fields. Current automated checks include 15 unit tests and desktop plus iPhone 14 Playwright flows; lint, puzzle validation, and production build pass.
+The React + TypeScript + Vite app has seven UTC-dated days of Collector rounds, rotating source-backed topic banks, local progress and scorecards. Collector remains the default and its gameplay is preserved. Domino adds a four-stop route between fixed endpoints, sourced adjacent links, a one-category wildcard, and three attempts. Footnote asks for one shared fact across three clues, accepts curated phrasings, uses a hint/reveal score, and offers a local-only review note for unknown ideas. Both new games rotate three curated sample puzzles by UTC date, persist progress locally, and link their facts to source pages. Their sample content is not an exhaustive future schedule.
 
 ## 1. Product and game rules
 

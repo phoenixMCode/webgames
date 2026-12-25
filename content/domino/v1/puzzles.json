@@ -1,0 +1,67 @@
+{
+  "nodes": [
+    { "id": "mercury", "name": "Mercury", "category": "planet", "categoryLabel": "planet" },
+    { "id": "venus", "name": "Venus", "category": "planet", "categoryLabel": "planet" },
+    { "id": "earth", "name": "Earth", "category": "planet", "categoryLabel": "planet" },
+    { "id": "mars", "name": "Mars", "category": "planet", "categoryLabel": "planet" },
+    { "id": "jupiter", "name": "Jupiter", "category": "planet", "categoryLabel": "planet" },
+    { "id": "sun", "name": "The Sun", "category": "star", "categoryLabel": "star" },
+    { "id": "solar-system", "name": "Solar System", "category": "system", "categoryLabel": "system" },
+    { "id": "inner-planets", "name": "Inner planets", "category": "planet-group", "categoryLabel": "planet group" },
+    { "id": "moon", "name": "The Moon", "category": "satellite", "categoryLabel": "moon" },
+    { "id": "voyager-2", "name": "Voyager 2", "category": "spacecraft", "categoryLabel": "spacecraft" }
+  ],
+  "links": [
+    { "a": "mercury", "b": "inner-planets", "relation": "Mercury is one of the four inner planets.", "source": "https://science.nasa.gov/photojournal/inner-planets-diagram/" },
+    { "a": "venus", "b": "inner-planets", "relation": "Venus is one of the four inner planets.", "source": "https://science.nasa.gov/photojournal/inner-planets-diagram/" },
+    { "a": "venus", "b": "mars", "relation": "Venus and Mars are both rocky terrestrial planets.", "source": "https://science.nasa.gov/photojournal/inner-planets-diagram/" },
+    { "a": "earth", "b": "inner-planets", "relation": "Earth is one of the four inner planets.", "source": "https://science.nasa.gov/photojournal/inner-planets-diagram/" },
+    { "a": "mars", "b": "inner-planets", "relation": "Mars is one of the four inner planets.", "source": "https://science.nasa.gov/photojournal/inner-planets-diagram/" },
+    { "a": "inner-planets", "b": "solar-system", "relation": "NASA identifies the inner planets as the four innermost planets in our solar system.", "source": "https://science.nasa.gov/photojournal/inner-planets-diagram/" },
+    { "a": "mercury", "b": "sun", "relation": "Mercury orbits the Sun.", "source": "https://science.nasa.gov/mercury/facts/" },
+    { "a": "venus", "b": "sun", "relation": "Venus orbits the Sun.", "source": "https://science.nasa.gov/venus/venus-facts/" },
+    { "a": "earth", "b": "sun", "relation": "Earth orbits the Sun.", "source": "https://science.nasa.gov/learn/basics-of-space-flight/chapter1-1/" },
+    { "a": "mars", "b": "sun", "relation": "Mars orbits the Sun.", "source": "https://science.nasa.gov/mars/facts/" },
+    { "a": "jupiter", "b": "sun", "relation": "Jupiter orbits the Sun.", "source": "https://science.nasa.gov/jupiter/jupiter-facts/" },
+    { "a": "mercury", "b": "solar-system", "relation": "Mercury is a planet in the Solar System.", "source": "https://science.nasa.gov/learn/basics-of-space-flight/chapter1-1/" },
+    { "a": "venus", "b": "solar-system", "relation": "Venus is a planet in the Solar System.", "source": "https://science.nasa.gov/learn/basics-of-space-flight/chapter1-1/" },
+    { "a": "earth", "b": "solar-system", "relation": "Earth is a planet in the Solar System.", "source": "https://science.nasa.gov/learn/basics-of-space-flight/chapter1-1/" },
+    { "a": "mars", "b": "solar-system", "relation": "Mars is a planet in the Solar System.", "source": "https://science.nasa.gov/learn/basics-of-space-flight/chapter1-1/" },
+    { "a": "jupiter", "b": "solar-system", "relation": "Jupiter is a planet in the Solar System.", "source": "https://science.nasa.gov/learn/basics-of-space-flight/chapter1-1/" },
+    { "a": "sun", "b": "solar-system", "relation": "The Sun is the star at the center of our Solar System.", "source": "https://science.nasa.gov/learn/basics-of-space-flight/chapter1-1/" },
+    { "a": "earth", "b": "moon", "relation": "The Moon is Earth's natural satellite.", "source": "https://science.nasa.gov/moon/facts/" },
+    { "a": "jupiter", "b": "voyager-2", "relation": "Voyager 2 flew past Jupiter in 1979.", "source": "https://science.nasa.gov/mission/voyager/voyager-2/" }
+  ],
+  "puzzles": [
+    {
+      "id": "inner-route-1",
+      "date": "2026-12-25",
+      "title": "A route through the inner system",
+      "startId": "mercury",
+      "endId": "earth",
+      "poolIds": ["sun", "solar-system", "inner-planets", "venus", "mars", "jupiter", "moon", "voyager-2"],
+      "requiredCategories": ["star", "system", "planet-group"],
+      "solutions": [["inner-planets", "venus", "solar-system", "sun"], ["sun", "solar-system", "venus", "inner-planets"]]
+    },
+    {
+      "id": "inner-route-2",
+      "date": "2026-12-26",
+      "title": "Orbit to orbit",
+      "startId": "mars",
+      "endId": "earth",
+      "poolIds": ["sun", "solar-system", "inner-planets", "venus", "mercury", "jupiter", "moon", "voyager-2"],
+      "requiredCategories": ["star", "system", "planet-group"],
+      "solutions": [["inner-planets", "venus", "solar-system", "sun"], ["sun", "solar-system", "venus", "inner-planets"]]
+    },
+    {
+      "id": "inner-route-3",
+      "date": "2026-12-27",
+      "title": "A short solar-system chain",
+      "startId": "venus",
+      "endId": "mars",
+      "poolIds": ["sun", "solar-system", "inner-planets", "earth", "mercury", "jupiter", "moon", "voyager-2"],
+      "requiredCategories": ["star", "system", "planet-group"],
+      "solutions": [["inner-planets", "earth", "solar-system", "sun"], ["sun", "solar-system", "earth", "inner-planets"]]
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+import { describe, expect, it } from 'vitest';
+import { dominoPuzzleForDate, evaluateDominoRoute } from './rules';
+
+describe('Domino sourced route rules', () => {
+  it('accepts either curated four-stop route for the daily puzzle', () => {
+    const puzzle = dominoPuzzleForDate('2026-12-25');
+    for (const solution of puzzle.solutions) {
+      expect(evaluateDominoRoute(solution, puzzle, false)).toMatchObject({ kind: 'scored', score: 5 });
+    }
+  });
+
+  it('spends the wildcard for exactly one missing category without inventing links', () => {
+    const puzzle = dominoPuzzleForDate('2026-12-25');
+    const route = ['sun', 'venus', 'mars', 'inner-planets'];
+    expect(evaluateDominoRoute(route, puzzle, false)).toMatchObject({ kind: 'missing-categories', missingCategories: ['system'] });
+    expect(evaluateDominoRoute(route, puzzle, true)).toMatchObject({ kind: 'scored', score: 4, missingCategories: ['system'] });
+  });
+
+  it('requires four unique stops and a sourced link between every neighbor', () => {
+    const puzzle = dominoPuzzleForDate('2026-12-25');
+    expect(evaluateDominoRoute(['inner-planets'], puzzle, false).kind).toBe('incomplete');
+    expect(evaluateDominoRoute(['inner-planets', 'venus', 'venus', 'sun'], puzzle, false).kind).toBe('duplicate');
+    expect(evaluateDominoRoute(['moon', 'voyager-2', 'jupiter', 'inner-planets'], puzzle, false).kind).toBe('broken-link');
+  });
+
+  it('rotates the curated puzzle bank by UTC day', () => {
+    expect(dominoPuzzleForDate('2026-12-25').id).not.toBe(dominoPuzzleForDate('2026-12-26').id);
+    expect(dominoPuzzleForDate('2026-12-28').id).toBe(dominoPuzzleForDate('2026-12-25').id);
+  });
+});
