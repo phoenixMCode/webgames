@@ -34,9 +34,10 @@ export default function EntityCombobox({ index, value, topic, disabled, onChange
       event.preventDefault();
       setOpen(true);
       setActiveIndex((current) => current <= 0 ? suggestions.length - 1 : current - 1);
-    } else if (event.key === 'Enter' && open && activeIndex >= 0 && suggestions[activeIndex]) {
+    } else if (event.key === 'Enter' && !event.nativeEvent.isComposing) {
       event.preventDefault();
-      choose(suggestions[activeIndex].canonical);
+      const selected = open ? suggestions[activeIndex >= 0 ? activeIndex : 0] : undefined;
+      if (selected) choose(selected.canonical);
     } else if (event.key === 'Escape' && open) {
       event.preventDefault();
       setOpen(false);
@@ -63,7 +64,9 @@ export default function EntityCombobox({ index, value, topic, disabled, onChange
         onKeyDown={handleKeyDown}
         placeholder={`${topic.answerType} ${index + 1}`}
         autoComplete="off"
-        autoCapitalize="words"
+        autoCorrect="off"
+        autoCapitalize="off"
+        enterKeyHint="done"
         spellCheck="false"
         disabled={disabled}
       />

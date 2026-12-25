@@ -16,9 +16,12 @@ describe('accessible entity combobox', () => {
     expect(input.getAttribute('aria-activedescendant')).toBeTruthy();
     fireEvent.keyDown(input, { key: 'Escape' });
     expect(screen.queryByRole('listbox')).toBeNull();
+    fireEvent.keyDown(input, { key: 'Enter' });
+    expect(onChange).toHaveBeenLastCalledWith('Mercuury');
+    fireEvent.focus(input);
     fireEvent.change(input, { target: { value: 'Mercuury' } });
     view.rerender(<EntityCombobox index={0} value="Mercuury" topic={topicById.get('planets')!} disabled={false} onChange={onChange} />);
-    fireEvent.keyDown(input, { key: 'ArrowDown' });
+    expect(onChange).toHaveBeenLastCalledWith('Mercuury');
     fireEvent.keyDown(input, { key: 'Enter' });
     expect(onChange).toHaveBeenLastCalledWith('Mercury');
   });

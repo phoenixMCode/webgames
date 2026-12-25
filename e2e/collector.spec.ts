@@ -4,7 +4,7 @@ async function pickWithKeyboard(page: Page, label: string, query: string, canoni
   const field = page.getByRole('combobox', { name: label });
   await field.fill(query);
   await expect(page.getByRole('option', { name: canonical, exact: true })).toBeVisible();
-  await field.press('ArrowDown');
+  await expect(field).toHaveValue(query);
   await field.press('Enter');
   await expect(field).toHaveValue(canonical);
 }

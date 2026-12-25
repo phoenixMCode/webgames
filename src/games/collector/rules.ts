@@ -40,13 +40,7 @@ export function resolveAnswer(input: string, topic: Topic): Answer | undefined {
   const normalized = normalizeAnswer(input);
   if (!normalized) return undefined;
   const exact = topic.answers.filter((answer) => answerNames(answer).some((name) => normalizeAnswer(name) === normalized));
-  if (exact.length === 1) return exact[0];
-  if (exact.length > 1) return undefined;
-  const fuzzy = topic.answers.filter((answer) => answerNames(answer).some((name) => {
-    const key = normalizeAnswer(name);
-    return Math.max(key.length, normalized.length) >= 4 && editDistanceAtMostOne(key, normalized);
-  }));
-  return fuzzy.length === 1 ? fuzzy[0] : undefined;
+  return exact.length === 1 ? exact[0] : undefined;
 }
 
 function answerMatchRank(query: string, answer: Answer): number | undefined {

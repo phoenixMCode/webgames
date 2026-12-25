@@ -5,9 +5,9 @@ describe('Collector answer lookup and scoring', () => {
   const science = topicById.get('planets')!;
   const scienceRound = days[0].rounds.find((candidate) => candidate.topicId === 'planets')!;
 
-  it('normalizes capitalization and accents, resolves aliases, and accepts minor typos', () => {
+  it('normalizes capitalization and accents, resolves aliases, and rejects unconfirmed typos', () => {
     expect(resolveAnswer('mErCuRy', science)?.id).toBe('mercury');
-    expect(resolveAnswer('Mercuury', science)?.id).toBe('mercury');
+    expect(resolveAnswer('Mercuury', science)).toBeUndefined();
     expect(resolveAnswer('Ise Jingu', topicById.get('heritage')!)?.id).toBe('ise-grand-shrine');
     expect(resolveAnswer('Ise Jingū', topicById.get('heritage')!)?.id).toBe('ise-grand-shrine');
   });
