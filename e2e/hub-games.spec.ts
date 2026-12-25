@@ -9,11 +9,29 @@ test.beforeEach(async ({ page }) => {
 
 test('Domino builds and scores a four-stop sourced route', async ({ page }, testInfo) => {
   await page.getByRole('button', { name: /Domino/ }).click();
-  for (const name of ['Inner planets', 'Venus', 'Solar System', 'The Sun']) {
-    const card = page.getByRole('button', { name: new RegExp(name) });
-    if (testInfo.project.name === 'iphone-14') await card.click({ force: true });
-    else await card.click();
-    await expect(page.locator('.domino-route')).toContainText(name);
+  const first = page.getByRole('combobox', { name: 'Domino stop 1, planet group' });
+  await first.fill('inner');
+  await expect(first).toHaveValue('inner');
+  await expect(page.getByRole('listbox', { name: 'Stop 1 suggestions' })).toBeVisible();
+  await expect(page.locator('.domino-route')).not.toContainText('Inner planets');
+  await expect(page.locator('.domino-card-grid')).toHaveCount(0);
+  await expect(page.locator('.route-facts')).toHaveCount(0);
+  await first.press('Escape');
+  await expect(page.getByRole('listbox', { name: 'Stop 1 suggestions' })).toHaveCount(0);
+  await expect(first).toHaveValue('inner');
+  await first.press('End');
+  await first.press('x');
+  await first.press('Backspace');
+  await first.press('Enter');
+  await expect(first).toHaveValue('Inner planets');
+  await expect(page.locator('.domino-route')).toContainText('Inner planets');
+  const savedBeforeSubmit = await page.evaluate(() => JSON.parse(localStorage.getItem('daily-puzzle-hub.domino.v1') ?? '{}')['2026-12-25']);
+  expect(savedBeforeSubmit).toMatchObject({ attempts: 0, score: 0, routeIds: ['inner-planets', '', '', ''] });
+  for (const [index, name] of ['Venus', 'Solar System', 'The Sun'].entries()) {
+    const input = page.getByRole('combobox', { name: `Domino stop ${index + 2}, ${['planet', 'system', 'star'][index]}` });
+    await input.fill(name);
+    await input.press('Enter');
+    await expect(input).toHaveValue(name);
   }
   const submit = page.getByRole('button', { name: /check route/i });
   if (testInfo.project.name === 'iphone-14') await submit.click({ force: true });
@@ -21,6 +39,16 @@ test('Domino builds and scores a four-stop sourced route', async ({ page }, test
   await expect(page.getByRole('region', { name: 'Route result' })).toContainText('5/5');
   await expect(page.locator('.route-facts')).toContainText('Source');
   await expect(page.getByRole('region', { name: 'Route result' })).not.toContainText('Mercury → Earth');
+});
+
+test('Domino restores an existing saved route result', async ({ page }) => {
+  await page.evaluate(() => localStorage.setItem('daily-puzzle-hub.domino.v1', JSON.stringify({
+    '2026-12-25': { attempts: 1, score: 5, finished: true, routeIds: ['inner-planets', 'venus', 'solar-system', 'sun'], wildcardUsed: false },
+  })));
+  await page.reload();
+  await page.getByRole('button', { name: /Domino/ }).click();
+  await expect(page.getByRole('region', { name: 'Route result' })).toContainText('5/5');
+  await expect(page.getByRole('combobox', { name: 'Domino stop 1, planet group' })).toHaveValue('Inner planets');
 });
 
 test('Collector scores a general-knowledge round from the next UTC day', async ({ page }, testInfo) => {
@@ -45,10 +73,27 @@ test('Domino presents a familiar landmark route on the next UTC day', async ({ p
   await page.getByRole('button', { name: /Domino/ }).click();
   await expect(page.getByRole('heading', { name: 'A landmark to the Moon' })).toBeVisible();
   await expect(page.locator('.domino-route')).toContainText('Eiffel Tower');
-  for (const name of ['Paris', 'France', 'Europe', 'Earth']) {
-    const card = page.locator('.domino-node-card').filter({ hasText: name });
-    if (testInfo.project.name === 'iphone-14') await card.click({ force: true });
-    else await card.click();
+  const first = page.getByRole('combobox', { name: 'Domino stop 1, city' });
+  await first.fill('Pari');
+  await expect(first).toHaveValue('Pari');
+  if (testInfo.project.name === 'iphone-14') {
+    const dropdownBox = await page.getByRole('listbox', { name: 'Stop 1 suggestions' }).boundingBox();
+    expect(dropdownBox).not.toBeNull();
+    expect(dropdownBox!.x).toBeGreaterThanOrEqual(0);
+    expect(dropdownBox!.x + dropdownBox!.width).toBeLessThanOrEqual(390);
+  }
+  if (testInfo.project.name === 'iphone-14') {
+    await page.getByRole('option', { name: 'Paris', exact: true }).tap({ force: true });
+  } else {
+    await first.press('ArrowDown');
+    await first.press('Enter');
+  }
+  await expect(first).toHaveValue('Paris');
+  const categoryHints = ['country', 'continent', 'planet'];
+  for (const [index, name] of ['France', 'Europe', 'Earth'].entries()) {
+    const input = page.getByRole('combobox', { name: `Domino stop ${index + 2}, ${categoryHints[index]}` });
+    await input.fill(name);
+    await input.press('Enter');
   }
   const submit = page.getByRole('button', { name: /check route/i });
   if (testInfo.project.name === 'iphone-14') await submit.click({ force: true });

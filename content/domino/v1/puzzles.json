@@ -33,6 +33,7 @@
     {
       "id": "sun",
       "name": "The Sun",
+      "aliases": ["Sun"],
       "category": "star",
       "categoryLabel": "star"
     },
@@ -51,6 +52,7 @@
     {
       "id": "moon",
       "name": "The Moon",
+      "aliases": ["Moon"],
       "category": "satellite",
       "categoryLabel": "moon"
     },
@@ -63,12 +65,14 @@
     {
       "id": "eiffel-tower",
       "name": "Eiffel Tower",
+      "aliases": ["La Tour Eiffel"],
       "category": "landmark",
       "categoryLabel": "landmark"
     },
     {
       "id": "statue-liberty",
       "name": "Statue of Liberty",
+      "aliases": ["Liberty Enlightening the World"],
       "category": "landmark",
       "categoryLabel": "landmark"
     },
@@ -129,12 +133,14 @@
     {
       "id": "paris",
       "name": "Paris",
+      "aliases": ["Paris, France"],
       "category": "city",
       "categoryLabel": "city"
     },
     {
       "id": "new-york",
       "name": "New York City",
+      "aliases": ["New York", "NYC"],
       "category": "city",
       "categoryLabel": "city"
     },
@@ -195,6 +201,7 @@
     {
       "id": "united-states",
       "name": "United States",
+      "aliases": ["USA", "US", "United States of America"],
       "category": "country",
       "categoryLabel": "country"
     },

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { dominoPuzzleForDate, dominoPuzzles, evaluateDominoRoute } from './rules';
+import { dominoPuzzleForDate, dominoPuzzles, evaluateDominoRoute, searchDominoNodes } from './rules';
 
 describe('Domino sourced route rules', () => {
   it('accepts either curated four-stop route for the daily puzzle', () => {
@@ -35,5 +35,15 @@ describe('Domino sourced route rules', () => {
         expect(evaluateDominoRoute(solution, puzzle, false)).toMatchObject({ kind: 'scored', score: 5 });
       }
     }
+  });
+
+  it('suggests only typed matches, including aliases, accents, and one-letter spelling errors', () => {
+    const puzzle = dominoPuzzleForDate('2026-12-26');
+    expect(searchDominoNodes('pari', puzzle).map((node) => node.id)).toContain('paris');
+    expect(searchDominoNodes('Éarth', puzzle).map((node) => node.id)).toContain('earth');
+    expect(searchDominoNodes('Frnce', puzzle).map((node) => node.id)).toContain('france');
+    expect(searchDominoNodes('USA', dominoPuzzleForDate('2026-12-27')).map((node) => node.id)).toContain('united-states');
+    expect(searchDominoNodes('', puzzle)).toEqual([]);
+    expect(searchDominoNodes('pari', puzzle, ['paris']).some((node) => node.id === 'paris')).toBe(false);
   });
 });
