@@ -1,0 +1,33 @@
+:root {
+  --collector-night: #17192F;
+  --collector-ink: #21243F;
+  --collector-panel: #303555;
+  --collector-slate: #596487;
+  --collector-cream: #F5E7C7;
+  --collector-light: #FFF6DF;
+  --collector-sand: #CCB58C;
+  --collector-ochre: #EAB95D;
+  --collector-coral: #F17469;
+  --collector-mint: #63D7B0;
+  --collector-cyan: #77B7DD;
+  --collector-muted: #9DA7BF;
+  --collector-violet: #B2A2EA;
+  --collector-paper: #E4D5B8;
+  --collector-rust: #A75962;
+  --collector-accent: #63D7B0;
+  --collector-secondary: #EAB95D;
+}
+.collector-pixel {image-rendering:pixelated}
+.collector-card {width:96px;height:116px;image-rendering:pixelated}
+.collector-button {background:#63D7B0;color:#21243F;border:2px solid #21243F;min-height:44px;padding:10px 16px;font:700 16px ui-monospace,monospace;box-shadow:0 4px 0 #596487;cursor:pointer}
+.collector-button:active {transform:translateY(3px);box-shadow:0 1px 0 #596487}
+.collector-button:focus-visible {outline:3px solid #EAB95D;outline-offset:4px}
+.collector-collect-pop {display:inline-block;width:160px;height:140px;background:url("../animations/collect-pop-sheet.png") no-repeat;background-size:1920px 140px;image-rendering:pixelated;animation:collector-collect-pop 660ms steps(11,end) forwards}
+@keyframes collector-collect-pop {from{background-position:0 0}to{background-position:-1760px 0}}
+@media(prefers-reduced-motion:reduce){.collector-collect-pop{animation:none;background-position:-1760px 0}}
+.collector-five-tags {display:inline-block;width:160px;height:128px;background:url("../animations/five-tags-sheet.png") no-repeat;background-size:1920px 128px;image-rendering:pixelated;animation:collector-five-tags 880ms steps(11,end) forwards}
+@keyframes collector-five-tags {from{background-position:0 0}to{background-position:-1760px 0}}
+@media(prefers-reduced-motion:reduce){.collector-five-tags{animation:none;background-position:-1760px 0}}
+.collector-treasure-reveal {display:inline-block;width:160px;height:140px;background:url("../animations/treasure-reveal-sheet.png") no-repeat;background-size:2240px 140px;image-rendering:pixelated;animation:collector-treasure-reveal 845ms steps(13,end) forwards}
+@keyframes collector-treasure-reveal {from{background-position:0 0}to{background-position:-2080px 0}}
+@media(prefers-reduced-motion:reduce){.collector-treasure-reveal{animation:none;background-position:-2080px 0}}

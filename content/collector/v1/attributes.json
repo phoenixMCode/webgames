@@ -1,0 +1,12 @@
+[
+  { "id": "terrestrial", "label": "Terrestrial", "group": "planet type" },
+  { "id": "no-natural-moon", "label": "No natural moon", "group": "moons" },
+  { "id": "retrograde-spin", "label": "Retrograde spin", "group": "rotation" },
+  { "id": "gas-giant", "label": "Gas giant", "group": "planet type" },
+  { "id": "ice-giant", "label": "Ice giant", "group": "planet type" },
+  { "id": "natural-moon", "label": "Has natural moons", "group": "moons" },
+  { "id": "rings", "label": "Has rings", "group": "rings" },
+  { "id": "hottest", "label": "Hottest planet", "group": "temperature" },
+  { "id": "largest", "label": "Largest planet", "group": "size" },
+  { "id": "inner-planet", "label": "Inner planet", "group": "orbit" }
+]

@@ -1,0 +1,23 @@
+{
+  "collect-pop": {
+    "frames": 12,
+    "frameWidth": 80,
+    "frameHeight": 70,
+    "stepMs": 60,
+    "holdMs": 500
+  },
+  "five-tags": {
+    "frames": 12,
+    "frameWidth": 80,
+    "frameHeight": 64,
+    "stepMs": 80,
+    "holdMs": 500
+  },
+  "treasure-reveal": {
+    "frames": 14,
+    "frameWidth": 80,
+    "frameHeight": 70,
+    "stepMs": 65,
+    "holdMs": 500
+  }
+}

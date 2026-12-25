@@ -1,0 +1,44 @@
+[
+  {
+    "id": "collector-2026-12-25",
+    "date": "2026-12-25",
+    "title": "The first cabinet",
+    "requiredAttributeIds": ["terrestrial", "no-natural-moon", "retrograde-spin", "gas-giant", "ice-giant"]
+  },
+  {
+    "id": "collector-2026-12-26",
+    "date": "2026-12-26",
+    "title": "Worlds with company",
+    "requiredAttributeIds": ["terrestrial", "natural-moon", "rings", "ice-giant", "gas-giant"]
+  },
+  {
+    "id": "collector-2026-12-27",
+    "date": "2026-12-27",
+    "title": "Heat and haze",
+    "requiredAttributeIds": ["terrestrial", "no-natural-moon", "hottest", "gas-giant", "rings"]
+  },
+  {
+    "id": "collector-2026-12-28",
+    "date": "2026-12-28",
+    "title": "A tilt in the route",
+    "requiredAttributeIds": ["terrestrial", "natural-moon", "largest", "ice-giant", "retrograde-spin"]
+  },
+  {
+    "id": "collector-2026-12-29",
+    "date": "2026-12-29",
+    "title": "Moonless to moon-rich",
+    "requiredAttributeIds": ["terrestrial", "no-natural-moon", "natural-moon", "gas-giant", "ice-giant"]
+  },
+  {
+    "id": "collector-2026-12-30",
+    "date": "2026-12-30",
+    "title": "A ring around the inner worlds",
+    "requiredAttributeIds": ["inner-planet", "natural-moon", "rings", "ice-giant", "largest"]
+  },
+  {
+    "id": "collector-2026-12-31",
+    "date": "2026-12-31",
+    "title": "A world turned around",
+    "requiredAttributeIds": ["terrestrial", "hottest", "rings", "gas-giant", "retrograde-spin"]
+  }
+]

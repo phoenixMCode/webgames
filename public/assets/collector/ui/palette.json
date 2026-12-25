@@ -1,0 +1,19 @@
+{
+  "night": "#17192F",
+  "ink": "#21243F",
+  "panel": "#303555",
+  "slate": "#596487",
+  "cream": "#F5E7C7",
+  "light": "#FFF6DF",
+  "sand": "#CCB58C",
+  "ochre": "#EAB95D",
+  "coral": "#F17469",
+  "mint": "#63D7B0",
+  "cyan": "#77B7DD",
+  "muted": "#9DA7BF",
+  "violet": "#B2A2EA",
+  "paper": "#E4D5B8",
+  "rust": "#A75962",
+  "accent": "#63D7B0",
+  "secondary": "#EAB95D"
+}
