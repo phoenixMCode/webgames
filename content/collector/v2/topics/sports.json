@@ -1,0 +1,88 @@
+{
+  "id": "olympic-sports",
+  "category": "Sports",
+  "answerType": "Olympic sport",
+  "traits": [
+    { "id": "summer-olympic", "label": "Summer Olympic sport" },
+    { "id": "team-sport", "label": "Team sport" },
+    { "id": "uses-ball", "label": "Uses a ball" },
+    { "id": "court-sport", "label": "Played on a court" },
+    { "id": "individual-sport", "label": "Individual sport" },
+    { "id": "debut-2016", "label": "Olympic debut in 2016" },
+    { "id": "debut-2020", "label": "Olympic debut in 2020" },
+    { "id": "debut-2024", "label": "Olympic debut in 2024" },
+    { "id": "board-sport", "label": "Board sport" }
+  ],
+  "answers": [
+    {
+      "id": "basketball", "canonical": "Basketball", "aliases": ["Basket ball"],
+      "facts": {
+        "summer-olympic": { "text": "Basketball is on the Summer Olympic programme.", "source": "https://www.olympics.com/en/sports/basketball/" },
+        "team-sport": { "text": "Basketball is played by two teams.", "source": "https://www.olympics.com/en/sports/basketball/" },
+        "uses-ball": { "text": "Players score by putting a ball through the opposing team’s basket.", "source": "https://www.olympics.com/en/sports/basketball/" },
+        "court-sport": { "text": "Basketball is played on a rectangular court.", "source": "https://www.fiba.basketball/en" }
+      }
+    },
+    {
+      "id": "football", "canonical": "Association football", "aliases": ["Football", "Soccer", "Olympic football"],
+      "facts": {
+        "summer-olympic": { "text": "Association football is played at the Summer Olympic Games.", "source": "https://www.olympics.com/en/sports/football/" },
+        "team-sport": { "text": "Association football is played between two teams of eleven players.", "source": "https://www.theifab.com/laws/latest/the-players/" },
+        "uses-ball": { "text": "The game is played with a ball under the Laws of the Game.", "source": "https://www.theifab.com/laws/latest/the-ball/" }
+      }
+    },
+    {
+      "id": "volleyball", "canonical": "Volleyball", "aliases": ["Indoor volleyball"],
+      "facts": {
+        "summer-olympic": { "text": "Volleyball is on the Summer Olympic programme.", "source": "https://www.olympics.com/en/sports/volleyball/" },
+        "team-sport": { "text": "Indoor volleyball teams play with six players on court.", "source": "https://www.fivb.com/volleyball/the-game/" },
+        "uses-ball": { "text": "Players use a ball and try to ground it on the opponent’s side.", "source": "https://www.fivb.com/volleyball/the-game/" },
+        "court-sport": { "text": "Indoor volleyball is played on a rectangular court divided by a net.", "source": "https://www.fivb.com/volleyball/the-game/" }
+      }
+    },
+    {
+      "id": "rugby-sevens", "canonical": "Rugby sevens", "aliases": ["Rugby 7s", "Sevens rugby"],
+      "facts": {
+        "summer-olympic": { "text": "Rugby sevens is on the Summer Olympic programme.", "source": "https://www.world.rugby/news/570064/how-rugby-sevens-became-an-olympic-sport?lang=en" },
+        "team-sport": { "text": "Rugby sevens is played by teams of seven players.", "source": "https://www.world.rugby/the-game/laws/law/3" },
+        "uses-ball": { "text": "Rugby sevens is played with an oval rugby ball.", "source": "https://www.world.rugby/the-game/laws/law/2" },
+        "debut-2016": { "text": "Rugby sevens made its Olympic return at Rio 2016.", "source": "https://www.world.rugby/news/570064/how-rugby-sevens-became-an-olympic-sport?lang=en" }
+      }
+    },
+    {
+      "id": "tennis", "canonical": "Tennis", "aliases": ["Lawn tennis", "Olympic tennis"],
+      "facts": {
+        "summer-olympic": { "text": "Tennis is played at the Summer Olympic Games.", "source": "https://www.olympics.com/en/sports/tennis/" },
+        "individual-sport": { "text": "Tennis includes singles competition with one player on each side.", "source": "https://www.itftennis.com/en/about-us/organisation/rules-and-regulations/" },
+        "uses-ball": { "text": "Tennis players strike a ball over a net.", "source": "https://www.itftennis.com/en/about-us/organisation/rules-and-regulations/" },
+        "court-sport": { "text": "Tennis is played on a court divided by a net.", "source": "https://www.itftennis.com/en/about-us/organisation/rules-and-regulations/" }
+      }
+    },
+    {
+      "id": "surfing", "canonical": "Surfing", "aliases": ["Olympic surfing"],
+      "facts": {
+        "summer-olympic": { "text": "Surfing is part of the Summer Olympic programme.", "source": "https://www.olympics.com/en/sports/surfing/" },
+        "individual-sport": { "text": "Olympic surfing is contested by individual surfers.", "source": "https://www.olympics.com/en/sports/surfing/" },
+        "debut-2020": { "text": "Surfing made its Olympic debut at Tokyo 2020.", "source": "https://stillmed.olympics.com/media/Document%20Library/Museum/Visit/TOM-Schools/Teaching-Resources/The-Olympic-Games-Paris-2024/The-Olympic-Games-Paris-2024-EN.pdf" },
+        "board-sport": { "text": "Surfers ride waves on surfboards.", "source": "https://www.olympics.com/en/sports/surfing/" }
+      }
+    },
+    {
+      "id": "skateboarding", "canonical": "Skateboarding", "aliases": ["Olympic skateboarding", "Skate board"],
+      "facts": {
+        "summer-olympic": { "text": "Skateboarding is part of the Summer Olympic programme.", "source": "https://www.olympics.com/en/sports/skateboarding/" },
+        "individual-sport": { "text": "Olympic skateboarding events are individual competitions.", "source": "https://www.olympics.com/en/sports/skateboarding/" },
+        "debut-2020": { "text": "Skateboarding made its Olympic debut at Tokyo 2020.", "source": "https://stillmed.olympics.com/media/Document%20Library/Museum/Visit/TOM-Schools/Teaching-Resources/The-Olympic-Games-Paris-2024/The-Olympic-Games-Paris-2024-EN.pdf" },
+        "board-sport": { "text": "Skateboarders ride and perform tricks on a skateboard.", "source": "https://www.olympics.com/en/sports/skateboarding/" }
+      }
+    },
+    {
+      "id": "breaking", "canonical": "Breaking", "aliases": ["Breakdancing", "B-boying", "B-girling"],
+      "facts": {
+        "summer-olympic": { "text": "Breaking appeared on the Paris 2024 Summer Olympic programme.", "source": "https://www.olympics.com/ioc/news/gender-equality-and-youth-at-the-heart-of-the-paris-2024-olympic-sports-programme" },
+        "individual-sport": { "text": "Breaking battles at Paris 2024 were one-on-one contests.", "source": "https://www.olympics.com/en/sports/breaking/" },
+        "debut-2024": { "text": "Breaking made its Olympic debut at Paris 2024.", "source": "https://www.olympics.com/ioc/news/gender-equality-and-youth-at-the-heart-of-the-paris-2024-olympic-sports-programme" }
+      }
+    }
+  ]
+}

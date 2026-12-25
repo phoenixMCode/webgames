@@ -1,0 +1,96 @@
+{
+  "id": "heritage",
+  "category": "History",
+  "answerType": "heritage site",
+  "traits": [
+    { "id": "unesco", "label": "UNESCO World Heritage site" },
+    { "id": "europe", "label": "Located in Europe" },
+    { "id": "asia", "label": "Located in Asia" },
+    { "id": "africa", "label": "Located in Africa" },
+    { "id": "americas", "label": "Located in the Americas" },
+    { "id": "precolumbian", "label": "Pre-Columbian site" },
+    { "id": "stonework", "label": "Known for monumental stonework" },
+    { "id": "classical", "label": "Ancient Greek or Roman" },
+    { "id": "ceremonial", "label": "Had a ceremonial or religious role" },
+    { "id": "fortification", "label": "Included defensive fortifications" }
+  ],
+  "answers": [
+    {
+      "id": "giza", "canonical": "Pyramids of Giza", "aliases": ["Giza Pyramids", "Great Pyramid of Giza", "Giza"],
+      "facts": {
+        "unesco": { "text": "The Giza pyramid fields are part of the UNESCO-listed Memphis and its Necropolis property.", "source": "https://whc.unesco.org/en/list/86/" },
+        "africa": { "text": "The pyramid fields are in Egypt, in northeastern Africa.", "source": "https://whc.unesco.org/en/list/86/" },
+        "stonework": { "text": "The property contains monumental stone pyramids and tombs.", "source": "https://whc.unesco.org/en/list/86/" },
+        "ceremonial": { "text": "The pyramids were royal tombs and the wider site included religious temples.", "source": "https://whc.unesco.org/en/list/86/" }
+      }
+    },
+    {
+      "id": "colosseum", "canonical": "Colosseum", "aliases": ["Flavian Amphitheatre", "Coliseum"],
+      "facts": {
+        "unesco": { "text": "The Colosseum is part of UNESCO’s Historic Centre of Rome World Heritage property.", "source": "https://whc.unesco.org/en/list/91/" },
+        "europe": { "text": "The Colosseum is in Rome, Italy, in Europe.", "source": "https://whc.unesco.org/en/list/91/" },
+        "stonework": { "text": "The amphitheatre is a major work of Roman architecture and engineering.", "source": "https://whc.unesco.org/en/list/91/" },
+        "classical": { "text": "The Colosseum was built in ancient Rome in the first century CE.", "source": "https://whc.unesco.org/en/list/91/" }
+      }
+    },
+    {
+      "id": "great-wall", "canonical": "Great Wall of China", "aliases": ["Great Wall", "The Great Wall"],
+      "facts": {
+        "unesco": { "text": "The Great Wall is a UNESCO World Heritage property.", "source": "https://whc.unesco.org/en/list/438/" },
+        "asia": { "text": "The Great Wall stretches across northern China in Asia.", "source": "https://whc.unesco.org/en/list/438/" },
+        "stonework": { "text": "The wall is a vast military architectural work built in different materials, including masonry.", "source": "https://whc.unesco.org/en/list/438/" },
+        "fortification": { "text": "The Great Wall was built as a military defence system.", "source": "https://whc.unesco.org/en/list/438/" }
+      }
+    },
+    {
+      "id": "machu-picchu", "canonical": "Machu Picchu", "aliases": ["Historic Sanctuary of Machu Picchu", "Machu Picchu Citadel"],
+      "facts": {
+        "unesco": { "text": "Machu Picchu is a UNESCO World Heritage property.", "source": "https://whc.unesco.org/en/list/274/" },
+        "americas": { "text": "Machu Picchu is in Peru, in South America.", "source": "https://whc.unesco.org/en/list/274/" },
+        "precolumbian": { "text": "Machu Picchu is an important legacy of the Inca civilization, before European arrival in the Americas.", "source": "https://whc.unesco.org/en/list/274/" },
+        "stonework": { "text": "Its walls, terraces, and ramps are built into the rock landscape.", "source": "https://whc.unesco.org/en/list/274/" },
+        "ceremonial": { "text": "The sanctuary includes sacred places associated with Inca religious practice.", "source": "https://whc.unesco.org/en/list/274/" }
+      }
+    },
+    {
+      "id": "stonehenge", "canonical": "Stonehenge", "aliases": ["Stonehenge circle", "Stonehenge and Avebury"],
+      "facts": {
+        "unesco": { "text": "Stonehenge belongs to the UNESCO-listed Stonehenge, Avebury and Associated Sites property.", "source": "https://whc.unesco.org/en/list/373/" },
+        "europe": { "text": "Stonehenge is in Wiltshire, England, in Europe.", "source": "https://whc.unesco.org/en/list/373/" },
+        "stonework": { "text": "Stonehenge is a prehistoric stone circle made from large megaliths.", "source": "https://whc.unesco.org/en/list/373/" },
+        "ceremonial": { "text": "The wider property contains ceremonial and funerary monuments.", "source": "https://whc.unesco.org/en/list/373/" }
+      }
+    },
+    {
+      "id": "acropolis", "canonical": "Acropolis of Athens", "aliases": ["Athenian Acropolis", "Acropolis"],
+      "facts": {
+        "unesco": { "text": "The Acropolis of Athens is a UNESCO World Heritage property.", "source": "https://whc.unesco.org/en/list/404/" },
+        "europe": { "text": "The Acropolis is in Athens, Greece, in Europe.", "source": "https://whc.unesco.org/en/list/404/" },
+        "stonework": { "text": "Its hilltop complex includes major ancient stone monuments such as the Parthenon.", "source": "https://whc.unesco.org/en/list/404/" },
+        "classical": { "text": "The Acropolis preserves monuments of Classical Greek architecture from the fifth century BCE.", "source": "https://whc.unesco.org/en/list/404/" },
+        "ceremonial": { "text": "The Acropolis developed a religious character with sanctuaries and temples dedicated to Greek gods.", "source": "https://whc.unesco.org/en/list/404/" },
+        "fortification": { "text": "Fortification walls have surrounded the summit for more than 3,300 years.", "source": "https://whc.unesco.org/en/list/404/" }
+      }
+    },
+    {
+      "id": "petra", "canonical": "Petra", "aliases": ["Petra Archaeological Park", "The Rose City"],
+      "facts": {
+        "unesco": { "text": "Petra is a UNESCO World Heritage property.", "source": "https://whc.unesco.org/en/list/326/" },
+        "asia": { "text": "Petra is in Jordan, in western Asia.", "source": "https://whc.unesco.org/en/list/326/" },
+        "stonework": { "text": "Petra is known for extensive rock-cut monuments in red sandstone.", "source": "https://whc.unesco.org/en/list/326/" },
+        "ceremonial": { "text": "The site includes religious high places and freestanding temples.", "source": "https://whc.unesco.org/en/list/326/" },
+        "fortification": { "text": "The archaeological remains include city walls and other defensive structures.", "source": "https://whc.unesco.org/en/list/326/" }
+      }
+    },
+    {
+      "id": "chichen-itza", "canonical": "Chichen Itza", "aliases": ["Chichén Itzá", "Chichen-Itza", "Pre-Hispanic City of Chichen Itza"],
+      "facts": {
+        "unesco": { "text": "Chichen Itza is a UNESCO World Heritage property.", "source": "https://whc.unesco.org/en/list/483/" },
+        "americas": { "text": "Chichen Itza is in Mexico, in North America.", "source": "https://whc.unesco.org/en/list/483/" },
+        "precolumbian": { "text": "The site is a major archaeological vestige of the Maya-Toltec civilization.", "source": "https://whc.unesco.org/en/list/483/" },
+        "stonework": { "text": "The site contains monumental stone structures, including the pyramid El Castillo.", "source": "https://whc.unesco.org/en/list/483/" },
+        "ceremonial": { "text": "Its monuments include temples and ceremonial complexes.", "source": "https://whc.unesco.org/en/list/483/" }
+      }
+    }
+  ]
+}

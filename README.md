@@ -1,6 +1,6 @@
 # Daily Puzzle Hub
 
-The first milestone is a static Collector playtest: seven UTC-dated, versioned puzzles; no accounts, API, database, ads, or leaderboard. Puzzle answers ship in the client bundle, so this build is for a casual playtest rather than competitive use. Progress stays in local storage. The optional scorecard and feedback exports are copied only when the player asks.
+Collector is a static React + TypeScript daily game. Each UTC day has three rounds on different topics. For each round, players type three distinct answers that together cover five traits. Feedback appears only after submission, and solved answers reveal sourced facts. No gameplay API, account, or paid service is used.
 
 ## Run locally
 
@@ -9,17 +9,19 @@ npm install
 npm run dev
 ```
 
-The current seven-day schedule begins 2026-12-25 UTC. Outside those dates, the app opens the first puzzle as a practice round and does not count it toward the streak.
+## Content and checks
 
-## Content and validation
+- Daily schedules are in `content/collector/v2/days.json`; topic answer banks, aliases, traits, fact explanations, and sources are in `content/collector/v2/topics/`.
+- `npm run validate:puzzles` checks the 21-round schedule, distinct daily topics, source-backed facts, alias collisions, five traits, and the exhaustive count of valid trios for each round. The current answer banks yield 13–30 winning trios per round.
+- `npm test` runs rule, submission, retry, persistence, rollover, and interface tests.
+- `npm run build` type-checks and builds the static site.
+- Progress is stored in this browser under a versioned local-storage key and is partitioned by UTC date.
 
-- Puzzle content lives in `content/collector/v1/` and is versioned independently from app code.
-- Planet card art and the Collector theme assets are from `Daily_Puzzle_Hub_Asset_Pack.zip` and live in `public/assets/collector/`.
-- Each fact has a player-facing explanation and a NASA source link.
-- `npm run validate:puzzles` enumerates all distinct three-planet combinations, checks source-backed attributes, and verifies the tutorial fixture has six winning trios.
+The supplied pixel-art branding and assets remain under `public/assets/collector/`.
 
 ## Cloudflare Pages
 
 Build command: `npm run build`  
-Output directory: `dist`  
-No Worker or Pages Function is required for this pilot. Do not publish until the playtest scope and content are reviewed.
+Output directory: `dist`
+
+The app is a static site and does not need a Worker or Pages Function.

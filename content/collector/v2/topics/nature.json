@@ -1,0 +1,81 @@
+{
+  "id": "wildlife",
+  "category": "Nature",
+  "answerType": "animal",
+  "traits": [
+    { "id": "mammal", "label": "Mammal" },
+    { "id": "egg-layer", "label": "Lays eggs" },
+    { "id": "marsupial", "label": "Marsupial" },
+    { "id": "australia-native", "label": "Native to Australia" },
+    { "id": "aquatic", "label": "Aquatic animal" },
+    { "id": "migratory", "label": "Makes a seasonal migration" },
+    { "id": "flightless-bird", "label": "Flightless bird" },
+    { "id": "pollinator", "label": "Pollinator" }
+  ],
+  "answers": [
+    {
+      "id": "platypus", "canonical": "Platypus", "aliases": ["Duck-billed platypus", "Ornithorhynchus anatinus"],
+      "facts": {
+        "mammal": { "text": "The platypus is a mammal in the egg-laying monotreme group.", "source": "https://australian.museum/learn/animals/mammals/platypus/" },
+        "egg-layer": { "text": "Female platypuses lay eggs in a nesting burrow.", "source": "https://australian.museum/learn/animals/mammals/platypus/" },
+        "australia-native": { "text": "The platypus is native to eastern Australia and Tasmania.", "source": "https://australian.museum/learn/animals/mammals/platypus/" },
+        "aquatic": { "text": "The platypus is a semi-aquatic mammal that feeds in freshwater.", "source": "https://australian.museum/learn/animals/mammals/platypus/" }
+      }
+    },
+    {
+      "id": "echidna", "canonical": "Short-beaked echidna", "aliases": ["Echidna", "Spiny anteater", "Tachyglossus aculeatus"],
+      "facts": {
+        "mammal": { "text": "The short-beaked echidna is an egg-laying mammal called a monotreme.", "source": "https://australian.museum/learn/animals/mammals/short-beaked-echidna/" },
+        "egg-layer": { "text": "A female echidna lays a single egg into her pouch.", "source": "https://australian.museum/learn/animals/mammals/short-beaked-echidna/" },
+        "australia-native": { "text": "The short-beaked echidna is native to Australia and New Guinea.", "source": "https://australian.museum/learn/animals/mammals/short-beaked-echidna/" }
+      }
+    },
+    {
+      "id": "koala", "canonical": "Koala", "aliases": ["Phascolarctos cinereus"],
+      "facts": {
+        "mammal": { "text": "The koala is a tree-dwelling marsupial mammal.", "source": "https://www.nationalgeographic.com/animals/mammals/facts/koala" },
+        "marsupial": { "text": "Koalas are marsupials; young continue developing in the mother’s pouch.", "source": "https://www.nationalgeographic.com/animals/mammals/facts/koala" },
+        "australia-native": { "text": "Koalas live in eucalyptus forests of eastern Australia.", "source": "https://www.nationalgeographic.com/animals/mammals/facts/koala" }
+      }
+    },
+    {
+      "id": "kangaroo", "canonical": "Red kangaroo", "aliases": ["Kangaroo", "Osphranter rufus", "Macropus rufus"],
+      "facts": {
+        "mammal": { "text": "The red kangaroo is a mammal in the marsupial family Macropodidae.", "source": "https://australian.museum/learn/animals/mammals/red-kangaroo/" },
+        "marsupial": { "text": "Red kangaroos are marsupials whose young develop in a pouch.", "source": "https://australian.museum/learn/animals/mammals/red-kangaroo/" },
+        "australia-native": { "text": "The red kangaroo is native to mainland Australia.", "source": "https://australian.museum/learn/animals/mammals/red-kangaroo/" }
+      }
+    },
+    {
+      "id": "emperor-penguin", "canonical": "Emperor penguin", "aliases": ["Aptenodytes forsteri"],
+      "facts": {
+        "egg-layer": { "text": "Emperor penguins reproduce by laying eggs.", "source": "https://www.bas.ac.uk/about/antarctica/wildlife/penguins/emperor-penguins/" },
+        "aquatic": { "text": "Emperor penguins are strong swimmers that forage at sea.", "source": "https://www.bas.ac.uk/about/antarctica/wildlife/penguins/emperor-penguins/" },
+        "flightless-bird": { "text": "Penguin wings are adapted as flippers, so penguins cannot fly.", "source": "https://www.worldwildlife.org/species/penguin/" }
+      }
+    },
+    {
+      "id": "monarch", "canonical": "Monarch butterfly", "aliases": ["Monarch", "Danaus plexippus"],
+      "facts": {
+        "egg-layer": { "text": "Monarch butterflies lay eggs on milkweed plants.", "source": "https://www.fws.gov/species/monarch-danaus-plexippus" },
+        "migratory": { "text": "Monarchs make a remarkable multi-generation seasonal migration.", "source": "https://www.worldwildlife.org/species/monarch-butterfly/" },
+        "pollinator": { "text": "Monarch butterflies pollinate flowering plants while feeding on nectar.", "source": "https://www.fws.gov/species/monarch-danaus-plexippus" }
+      }
+    },
+    {
+      "id": "green-turtle", "canonical": "Green sea turtle", "aliases": ["Green turtle", "Chelonia mydas"],
+      "facts": {
+        "egg-layer": { "text": "Female green sea turtles lay eggs in nests on beaches.", "source": "https://www.fisheries.noaa.gov/species/green-turtle" },
+        "aquatic": { "text": "Green sea turtles spend most of their lives in the ocean.", "source": "https://www.fisheries.noaa.gov/species/green-turtle" },
+        "migratory": { "text": "Green sea turtles migrate between feeding grounds and nesting beaches.", "source": "https://www.fisheries.noaa.gov/species/green-turtle" }
+      }
+    },
+    {
+      "id": "honey-bee", "canonical": "Western honey bee", "aliases": ["Honey bee", "European honey bee", "Apis mellifera"],
+      "facts": {
+        "egg-layer": { "text": "A queen honey bee lays eggs in the colony’s brood cells.", "source": "https://www.fs.usda.gov/wildflowers/pollinators/animals/bees.shtml" },
+        "pollinator": { "text": "Honey bees transfer pollen as they visit flowers for nectar and pollen.", "source": "https://www.fs.usda.gov/wildflowers/pollinators/animals/bees.shtml" }
+      }
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "id": "planets",
+  "category": "Science",
+  "answerType": "planet",
+  "traits": [
+    { "id": "terrestrial", "label": "Terrestrial planet" },
+    { "id": "no-natural-moon", "label": "Has no natural moon" },
+    { "id": "retrograde-spin", "label": "Spins opposite most planets" },
+    { "id": "gas-giant", "label": "Gas giant" },
+    { "id": "ice-giant", "label": "Ice giant" },
+    { "id": "natural-moon", "label": "Has natural moons" },
+    { "id": "rings", "label": "Has a ring system" },
+    { "id": "hottest", "label": "Hottest planet" },
+    { "id": "largest", "label": "Largest planet" },
+    { "id": "inner-planet", "label": "Inner planet" }
+  ],
+  "answers": [
+    {
+      "id": "mercury", "canonical": "Mercury", "aliases": ["Planet Mercury"],
+      "facts": {
+        "terrestrial": { "text": "Mercury is one of the four rocky terrestrial planets closest to the Sun.", "source": "https://science.nasa.gov/solar-system/solar-system-facts/" },
+        "no-natural-moon": { "text": "Mercury has no natural moon.", "source": "https://science.nasa.gov/solar-system/solar-system-facts/" },
+        "inner-planet": { "text": "Mercury is one of the four inner planets.", "source": "https://science.nasa.gov/solar-system/planets/" }
+      }
+    },
+    {
+      "id": "venus", "canonical": "Venus", "aliases": ["Planet Venus"],
+      "facts": {
+        "terrestrial": { "text": "Venus is one of the four rocky terrestrial planets closest to the Sun.", "source": "https://science.nasa.gov/solar-system/solar-system-facts/" },
+        "no-natural-moon": { "text": "Venus has no natural moon; its quasi-satellite Zoozve orbits the Sun.", "source": "https://science.nasa.gov/venus/venus-facts/" },
+        "retrograde-spin": { "text": "Venus spins in the opposite direction from most planets.", "source": "https://science.nasa.gov/venus/venus-facts/" },
+        "hottest": { "text": "Venus is the hottest planet because its dense atmosphere traps heat.", "source": "https://science.nasa.gov/resource/solar-system-temperatures/" },
+        "inner-planet": { "text": "Venus is one of the four inner planets.", "source": "https://science.nasa.gov/solar-system/planets/" }
+      }
+    },
+    {
+      "id": "earth", "canonical": "Earth", "aliases": ["The Earth", "Planet Earth"],
+      "facts": {
+        "terrestrial": { "text": "Earth is a rocky terrestrial planet.", "source": "https://science.nasa.gov/earth/facts/" },
+        "natural-moon": { "text": "Earth has one natural moon.", "source": "https://science.nasa.gov/earth/facts/" },
+        "inner-planet": { "text": "Earth is one of the four inner planets.", "source": "https://science.nasa.gov/solar-system/planets/" }
+      }
+    },
+    {
+      "id": "mars", "canonical": "Mars", "aliases": ["Planet Mars"],
+      "facts": {
+        "terrestrial": { "text": "Mars is a rocky terrestrial planet.", "source": "https://science.nasa.gov/mars/facts/" },
+        "natural-moon": { "text": "Mars has two natural moons, Phobos and Deimos.", "source": "https://science.nasa.gov/mars/facts/" },
+        "inner-planet": { "text": "Mars is one of the four inner planets.", "source": "https://science.nasa.gov/solar-system/planets/" }
+      }
+    },
+    {
+      "id": "jupiter", "canonical": "Jupiter", "aliases": ["Planet Jupiter"],
+      "facts": {
+        "gas-giant": { "text": "Jupiter is a gas giant.", "source": "https://science.nasa.gov/solar-system/planets/" },
+        "natural-moon": { "text": "Jupiter has many moons, including the four Galilean satellites.", "source": "https://science.nasa.gov/jupiter/jupiter-facts/" },
+        "rings": { "text": "Jupiter has a faint ring system.", "source": "https://science.nasa.gov/jupiter/jupiter-facts/" },
+        "largest": { "text": "Jupiter is the largest planet in the solar system.", "source": "https://science.nasa.gov/solar-system/planets/" }
+      }
+    },
+    {
+      "id": "saturn", "canonical": "Saturn", "aliases": ["Planet Saturn"],
+      "facts": {
+        "gas-giant": { "text": "Saturn is a gas giant made mostly of hydrogen and helium.", "source": "https://science.nasa.gov/saturn/facts/" },
+        "natural-moon": { "text": "Saturn has dozens of moons.", "source": "https://science.nasa.gov/saturn/facts/" },
+        "rings": { "text": "Saturn has a prominent system of icy and rocky rings.", "source": "https://science.nasa.gov/saturn/facts/" }
+      }
+    },
+    {
+      "id": "uranus", "canonical": "Uranus", "aliases": ["Planet Uranus"],
+      "facts": {
+        "ice-giant": { "text": "Uranus is an ice giant.", "source": "https://science.nasa.gov/solar-system/planets/" },
+        "natural-moon": { "text": "Uranus has more than two dozen officially recognized moons.", "source": "https://science.nasa.gov/uranus/moons/" },
+        "rings": { "text": "Uranus has two sets of rings.", "source": "https://science.nasa.gov/uranus/facts/" },
+        "retrograde-spin": { "text": "Uranus rotates in the opposite direction from most planets.", "source": "https://science.nasa.gov/uranus/facts/" }
+      }
+    },
+    {
+      "id": "neptune", "canonical": "Neptune", "aliases": ["Planet Neptune"],
+      "facts": {
+        "ice-giant": { "text": "Neptune is an ice giant.", "source": "https://science.nasa.gov/solar-system/planets/" },
+        "natural-moon": { "text": "Neptune has 16 officially recognized moons, including Triton.", "source": "https://science.nasa.gov/neptune/moons/" },
+        "rings": { "text": "Neptune has at least five main rings.", "source": "https://science.nasa.gov/neptune/neptune-facts/" }
+      }
+    }
+  ]
+}

@@ -1,0 +1,103 @@
+{
+  "id": "countries",
+  "category": "Geography",
+  "answerType": "country",
+  "traits": [
+    { "id": "eu-member", "label": "EU member" },
+    { "id": "uses-euro", "label": "Uses the euro" },
+    { "id": "coastal", "label": "Has a coastline" },
+    { "id": "landlocked", "label": "Landlocked" },
+    { "id": "borders-germany", "label": "Borders Germany" },
+    { "id": "summer-host", "label": "Hosted a Summer Olympics" },
+    { "id": "winter-host", "label": "Hosted a Winter Olympics" },
+    { "id": "eu-founder", "label": "EU founding member" },
+    { "id": "borders-france", "label": "Borders France" }
+  ],
+  "answers": [
+    {
+      "id": "france", "canonical": "France", "aliases": ["French Republic"],
+      "facts": {
+        "eu-member": { "text": "France is a member state of the European Union.", "source": "https://european-union.europa.eu/principles-countries-history/eu-countries_en" },
+        "uses-euro": { "text": "France uses the euro as its official currency.", "source": "https://european-union.europa.eu/institutions-law-budget/euro/countries-using-euro_en" },
+        "coastal": { "text": "France has Atlantic, Mediterranean, and Channel coastlines.", "source": "https://www.britannica.com/place/France" },
+        "borders-germany": { "text": "France shares a land border with Germany.", "source": "https://www.britannica.com/place/France" },
+        "summer-host": { "text": "Paris hosted the Summer Olympic Games in 1900, 1924, and 2024.", "source": "https://www.britannica.com/place/France" },
+        "winter-host": { "text": "France hosted Winter Olympic Games at Chamonix, Grenoble, and Albertville.", "source": "https://www.britannica.com/place/France" },
+        "eu-founder": { "text": "France was one of the six founding members of the European Communities.", "source": "https://european-union.europa.eu/principles-countries-history/history-eu/1945-59_en" }
+      }
+    },
+    {
+      "id": "germany", "canonical": "Germany", "aliases": ["Deutschland", "Federal Republic of Germany"],
+      "facts": {
+        "eu-member": { "text": "Germany is a member state of the European Union.", "source": "https://european-union.europa.eu/principles-countries-history/eu-countries_en" },
+        "uses-euro": { "text": "Germany uses the euro as its official currency.", "source": "https://european-union.europa.eu/institutions-law-budget/euro/countries-using-euro_en" },
+        "coastal": { "text": "Germany has coastlines on the North Sea and Baltic Sea.", "source": "https://www.britannica.com/place/Germany" },
+        "summer-host": { "text": "Berlin hosted the 1936 Summer Olympics, and Munich hosted the 1972 Games.", "source": "https://www.britannica.com/place/Germany" },
+        "eu-founder": { "text": "Germany was one of the six founding members of the European Communities.", "source": "https://european-union.europa.eu/principles-countries-history/history-eu/1945-59_en" },
+        "borders-france": { "text": "Germany shares a land border with France.", "source": "https://www.britannica.com/place/Germany" }
+      }
+    },
+    {
+      "id": "austria", "canonical": "Austria", "aliases": ["Österreich", "Osterreich", "Republic of Austria"],
+      "facts": {
+        "eu-member": { "text": "Austria is a member state of the European Union.", "source": "https://european-union.europa.eu/principles-countries-history/eu-countries_en" },
+        "uses-euro": { "text": "Austria uses the euro as its official currency.", "source": "https://european-union.europa.eu/institutions-law-budget/euro/countries-using-euro_en" },
+        "landlocked": { "text": "Austria has no coastline and is landlocked.", "source": "https://www.britannica.com/place/Austria" },
+        "borders-germany": { "text": "Austria shares a land border with Germany.", "source": "https://www.britannica.com/place/Austria" },
+        "winter-host": { "text": "Innsbruck hosted the Winter Olympic Games in 1964 and 1976.", "source": "https://www.britannica.com/place/Austria" }
+      }
+    },
+    {
+      "id": "belgium", "canonical": "Belgium", "aliases": ["Kingdom of Belgium"],
+      "facts": {
+        "eu-member": { "text": "Belgium is a member state of the European Union.", "source": "https://european-union.europa.eu/principles-countries-history/eu-countries_en" },
+        "uses-euro": { "text": "Belgium uses the euro as its official currency.", "source": "https://european-union.europa.eu/institutions-law-budget/euro/countries-using-euro_en" },
+        "coastal": { "text": "Belgium has a North Sea coastline.", "source": "https://www.britannica.com/place/Belgium" },
+        "borders-germany": { "text": "Belgium shares a land border with Germany.", "source": "https://www.britannica.com/place/Belgium" },
+        "eu-founder": { "text": "Belgium was one of the six founding members of the European Communities.", "source": "https://european-union.europa.eu/principles-countries-history/history-eu/1945-59_en" },
+        "borders-france": { "text": "Belgium shares a land border with France.", "source": "https://www.britannica.com/place/Belgium" }
+      }
+    },
+    {
+      "id": "italy", "canonical": "Italy", "aliases": ["Italia", "Italian Republic"],
+      "facts": {
+        "eu-member": { "text": "Italy is a member state of the European Union.", "source": "https://european-union.europa.eu/principles-countries-history/eu-countries_en" },
+        "uses-euro": { "text": "Italy uses the euro as its official currency.", "source": "https://european-union.europa.eu/institutions-law-budget/euro/countries-using-euro_en" },
+        "coastal": { "text": "Italy has an extensive coastline on the Mediterranean Sea.", "source": "https://www.britannica.com/place/Italy" },
+        "summer-host": { "text": "Rome hosted the Summer Olympic Games in 1960.", "source": "https://www.britannica.com/place/Italy" },
+        "winter-host": { "text": "Italy hosted Winter Olympic Games in Cortina d’Ampezzo, Turin, and Milan–Cortina.", "source": "https://www.britannica.com/place/Italy" },
+        "eu-founder": { "text": "Italy was one of the six founding members of the European Communities.", "source": "https://european-union.europa.eu/principles-countries-history/history-eu/1945-59_en" },
+        "borders-france": { "text": "Italy shares a land border with France.", "source": "https://www.britannica.com/place/Italy" }
+      }
+    },
+    {
+      "id": "spain", "canonical": "Spain", "aliases": ["España", "Espana", "Kingdom of Spain"],
+      "facts": {
+        "eu-member": { "text": "Spain is a member state of the European Union.", "source": "https://european-union.europa.eu/principles-countries-history/eu-countries_en" },
+        "uses-euro": { "text": "Spain uses the euro as its official currency.", "source": "https://european-union.europa.eu/institutions-law-budget/euro/countries-using-euro_en" },
+        "coastal": { "text": "Spain has coastlines on the Atlantic Ocean and Mediterranean Sea.", "source": "https://www.britannica.com/place/Spain" },
+        "summer-host": { "text": "Barcelona hosted the Summer Olympic Games in 1992.", "source": "https://www.britannica.com/place/Spain" },
+        "borders-france": { "text": "Spain shares a land border with France.", "source": "https://www.britannica.com/place/Spain" }
+      }
+    },
+    {
+      "id": "netherlands", "canonical": "Netherlands", "aliases": ["The Netherlands", "Holland", "Kingdom of the Netherlands"],
+      "facts": {
+        "eu-member": { "text": "The Netherlands is a member state of the European Union.", "source": "https://european-union.europa.eu/principles-countries-history/eu-countries_en" },
+        "uses-euro": { "text": "The Netherlands uses the euro as its official currency.", "source": "https://european-union.europa.eu/institutions-law-budget/euro/countries-using-euro_en" },
+        "coastal": { "text": "The Netherlands has a North Sea coastline.", "source": "https://www.britannica.com/place/Netherlands" },
+        "borders-germany": { "text": "The Netherlands shares a land border with Germany.", "source": "https://www.britannica.com/place/Netherlands" },
+        "eu-founder": { "text": "The Netherlands was one of the six founding members of the European Communities.", "source": "https://european-union.europa.eu/principles-countries-history/history-eu/1945-59_en" }
+      }
+    },
+    {
+      "id": "switzerland", "canonical": "Switzerland", "aliases": ["Swiss Confederation", "Schweiz", "Suisse"],
+      "facts": {
+        "landlocked": { "text": "Switzerland is landlocked and has no coastline.", "source": "https://www.britannica.com/place/Switzerland" },
+        "borders-germany": { "text": "Switzerland shares a land border with Germany.", "source": "https://www.britannica.com/place/Switzerland" },
+        "winter-host": { "text": "St. Moritz hosted the Winter Olympic Games in 1928 and 1948.", "source": "https://www.britannica.com/place/Switzerland" },
+        "borders-france": { "text": "Switzerland shares a land border with France.", "source": "https://www.britannica.com/place/Switzerland" }
+      }
+    }
+  ]
+}

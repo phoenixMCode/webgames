@@ -1,56 +1,54 @@
-import type { Puzzle, PuzzleProgress, SavedProgress } from '../types';
+import type { DailyProgress, RoundProgress } from '../types';
 
-const STORAGE_KEY = 'daily-puzzle-hub.collector.v1';
+const STORAGE_KEY = 'daily-puzzle-hub.collector.v2';
 
-export const emptyPuzzleProgress = (): PuzzleProgress => ({
+export const emptyRoundProgress = (): RoundProgress => ({
   attempts: 0,
   solved: false,
-  submittedSets: [],
-  solutionIds: [],
-  lastMissingAttributeIds: [],
+  triedSets: [],
+  answerIds: [],
+  matchedTraitIds: [],
+  missingTraitIds: [],
 });
 
-export function loadProgress(): SavedProgress {
+export function loadProgress(): DailyProgress {
   try {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    if (!raw) return { version: 1, puzzles: {} };
-    const parsed = JSON.parse(raw) as SavedProgress;
-    if (parsed.version !== 1 || !parsed.puzzles || typeof parsed.puzzles !== 'object') {
-      return { version: 1, puzzles: {} };
-    }
-    return parsed;
-  } catch {
-    return { version: 1, puzzles: {} };
-  }
+    const parsed = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? 'null') as DailyProgress | null;
+    if (parsed?.version === 2 && parsed.days && typeof parsed.days === 'object') return parsed;
+  } catch { /* start a fresh local cabinet */ }
+  return { version: 2, days: {} };
 }
 
-export function saveProgress(progress: SavedProgress): void {
-  try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
-  } catch {
-    // The round remains playable when storage is unavailable or full.
-  }
+export function saveProgress(progress: DailyProgress): void {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(progress)); } catch { /* storage can be unavailable */ }
 }
 
-export function getPuzzleProgress(progress: SavedProgress, puzzleId: string): PuzzleProgress {
-  return progress.puzzles[puzzleId] ?? emptyPuzzleProgress();
+export function getRoundProgress(progress: DailyProgress, date: string, roundId: string): RoundProgress {
+  return progress.days[date]?.[roundId] ?? emptyRoundProgress();
 }
 
-export function utcDateToday(): string {
-  return new Date().toISOString().slice(0, 10);
+export function updateRoundProgress(progress: DailyProgress, date: string, roundId: string, round: RoundProgress): DailyProgress {
+  return { ...progress, days: { ...progress.days, [date]: { ...progress.days[date], [roundId]: round } } };
 }
 
-export function consecutiveSolvedDays(progress: SavedProgress, puzzles: Puzzle[], date: string): number {
-  const completedByDate = new Map(puzzles.map((puzzle) => [puzzle.date, progress.puzzles[puzzle.id]?.solved ?? false]));
+export function utcDateToday(now = new Date()): string { return now.toISOString().slice(0, 10); }
+
+export function consecutiveSolvedDays(progress: DailyProgress, date: string): number {
+  const complete = (day: string) => {
+    const rounds = progress.days[day];
+    return Boolean(rounds && datesForDay(rounds));
+  };
   const cursor = new Date(`${date}T00:00:00.000Z`);
-  if (!completedByDate.get(date)) cursor.setUTCDate(cursor.getUTCDate() - 1);
-
+  if (!complete(date)) cursor.setUTCDate(cursor.getUTCDate() - 1);
   let streak = 0;
-  while (true) {
-    const day = cursor.toISOString().slice(0, 10);
-    if (!completedByDate.get(day)) break;
+  while (complete(cursor.toISOString().slice(0, 10))) {
     streak += 1;
     cursor.setUTCDate(cursor.getUTCDate() - 1);
   }
   return streak;
+}
+
+function datesForDay(rounds: Record<string, RoundProgress>): boolean {
+  const values = Object.values(rounds);
+  return values.length === 3 && values.filter((round) => round.solved).length === 3;
 }

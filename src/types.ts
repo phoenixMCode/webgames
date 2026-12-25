@@ -1,37 +1,15 @@
-export type Attribute = {
-  id: string;
-  label: string;
-  group: string;
-};
-
-export type Fact = {
-  text: string;
-  source: string;
-};
-
-export type Entity = {
-  id: string;
-  name: string;
-  image: string;
-  facts: Record<string, Fact>;
-};
-
-export type Puzzle = {
-  id: string;
-  date: string;
-  title: string;
-  requiredAttributeIds: string[];
-};
-
-export type PuzzleProgress = {
+export type Trait = { id: string; label: string };
+export type Fact = { text: string; source: string };
+export type Answer = { id: string; canonical: string; aliases: string[]; facts: Record<string, Fact> };
+export type Topic = { id: string; category: string; answerType: string; traits: Trait[]; answers: Answer[] };
+export type Round = { id: string; topicId: string; title: string; prompt: string; requiredTraitIds: string[] };
+export type Day = { date: string; rounds: Round[] };
+export type RoundProgress = {
   attempts: number;
   solved: boolean;
-  submittedSets: string[];
-  solutionIds: string[];
-  lastMissingAttributeIds: string[];
+  triedSets: string[];
+  answerIds: string[];
+  matchedTraitIds: string[];
+  missingTraitIds: string[];
 };
-
-export type SavedProgress = {
-  version: 1;
-  puzzles: Record<string, PuzzleProgress>;
-};
+export type DailyProgress = { version: 2; days: Record<string, Record<string, RoundProgress>> };

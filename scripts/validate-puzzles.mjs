@@ -1,74 +1,92 @@
 import { readFile } from 'node:fs/promises';
 
 const load = (path) => readFile(new URL(path, import.meta.url), 'utf8').then(JSON.parse);
-const [attributes, entities, puzzles] = await Promise.all([
-  load('../content/collector/v1/attributes.json'),
-  load('../content/collector/v1/entities.json'),
-  load('../content/collector/v1/puzzles.json'),
+const topicFiles = ['countries', 'planets', 'heritage', 'nature', 'sports', 'films'];
+const [days, ...topics] = await Promise.all([
+  load('../content/collector/v2/days.json'),
+  ...topicFiles.map((topic) => load(`../content/collector/v2/topics/${topic}.json`)),
 ]);
-const attributeIds = new Set(attributes.map((attribute) => attribute.id));
-const entityIds = new Set();
+const topicById = new Map(topics.map((topic) => [topic.id, topic]));
 const errors = [];
+const roundSolutionCounts = [];
+const totalAnswers = new Set();
 
-if (puzzles.length !== 7) errors.push(`expected 7 playtest puzzles, found ${puzzles.length}`);
-if (entities.length !== 8) errors.push(`expected 8 planet entities, found ${entities.length}`);
-
-for (const entity of entities) {
-  if (entityIds.has(entity.id)) errors.push(`duplicate entity id: ${entity.id}`);
-  entityIds.add(entity.id);
-  for (const [attributeId, fact] of Object.entries(entity.facts)) {
-    if (!attributeIds.has(attributeId)) errors.push(`${entity.id} references unknown attribute ${attributeId}`);
-    if (!fact.text?.trim() || !/^https:\/\//.test(fact.source ?? '')) errors.push(`${entity.id}.${attributeId} needs an explanation and HTTPS source`);
-  }
+function normalize(value) {
+  return value.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase().replace(/[^\p{Letter}\p{Number}]+/gu, ' ').trim().replace(/\s+/g, ' ');
 }
 
+if (days.length !== 7) errors.push(`expected 7 playtest days, found ${days.length}`);
 const dates = new Set();
-for (const puzzle of puzzles) {
-  if (dates.has(puzzle.date)) errors.push(`duplicate puzzle date: ${puzzle.date}`);
-  dates.add(puzzle.date);
-  if (puzzle.requiredAttributeIds.length !== 5) errors.push(`${puzzle.id} must require exactly five attributes`);
-  for (const attributeId of puzzle.requiredAttributeIds) {
-    if (!attributeIds.has(attributeId)) errors.push(`${puzzle.id} references unknown attribute ${attributeId}`);
-  }
 
-  let solutions = 0;
-  const solutionIds = new Set();
-  for (let first = 0; first < entities.length; first += 1) {
-    for (let second = first + 1; second < entities.length; second += 1) {
-      for (let third = second + 1; third < entities.length; third += 1) {
-        const trio = [entities[first], entities[second], entities[third]];
-        const covered = new Set(trio.flatMap((entity) => Object.keys(entity.facts)));
-        if (puzzle.requiredAttributeIds.every((attributeId) => covered.has(attributeId))) {
-          solutions += 1;
-          solutionIds.add(trio.map((entity) => entity.name).join(' + '));
-        }
-      }
+for (const topic of topics) {
+  if (!topic.id || !topic.category || !topic.answerType) errors.push(`topic metadata is incomplete: ${topic.id ?? '(unknown)'}`);
+  if (topic.answers.length !== 8) errors.push(`${topic.id} needs exactly 8 typed-answer candidates, found ${topic.answers.length}`);
+  const traitIds = new Set(topic.traits.map((trait) => trait.id));
+  if (traitIds.size !== topic.traits.length) errors.push(`${topic.id} has duplicate trait ids`);
+  const aliasOwners = new Map();
+  for (const answer of topic.answers) {
+    if (totalAnswers.has(`${topic.id}:${answer.id}`)) errors.push(`${topic.id} has duplicate answer id ${answer.id}`);
+    totalAnswers.add(`${topic.id}:${answer.id}`);
+    const aliases = [answer.canonical, ...(answer.aliases ?? [])];
+    for (const alias of aliases) {
+      const normalized = normalize(alias);
+      const existing = aliasOwners.get(normalized);
+      if (existing && existing !== answer.id) errors.push(`${topic.id} alias collision “${alias}” between ${existing} and ${answer.id}`);
+      aliasOwners.set(normalized, answer.id);
+    }
+    for (const [traitId, fact] of Object.entries(answer.facts ?? {})) {
+      if (!traitIds.has(traitId)) errors.push(`${topic.id}/${answer.id} references unknown trait ${traitId}`);
+      if (!fact.text?.trim() || !/^https:\/\//i.test(fact.source ?? '')) errors.push(`${topic.id}/${answer.id}/${traitId} needs an explanation and HTTPS source`);
     }
   }
-  if (solutions === 0) errors.push(`${puzzle.id} has no winning trio`);
-  console.log(`${puzzle.date}: ${solutions} winning trios`);
 }
 
-const firstPuzzle = puzzles.find((puzzle) => puzzle.date === '2026-12-25');
-if (firstPuzzle) {
-  const firstCount = (() => {
-    let count = 0;
-    for (let first = 0; first < entities.length; first += 1) {
-      for (let second = first + 1; second < entities.length; second += 1) {
-        for (let third = second + 1; third < entities.length; third += 1) {
-          const covered = new Set([entities[first], entities[second], entities[third]].flatMap((entity) => Object.keys(entity.facts)));
-          if (firstPuzzle.requiredAttributeIds.every((id) => covered.has(id))) count += 1;
+for (const day of days) {
+  if (dates.has(day.date)) errors.push(`duplicate day ${day.date}`);
+  dates.add(day.date);
+  if (day.rounds.length !== 3) errors.push(`${day.date} must contain exactly three rounds`);
+  const topicIds = day.rounds.map((round) => round.topicId);
+  if (new Set(topicIds).size !== 3) errors.push(`${day.date} must rotate across three different topics`);
+
+  for (const round of day.rounds) {
+    const topic = topicById.get(round.topicId);
+    if (!topic) {
+      errors.push(`${round.id} references unknown topic ${round.topicId}`);
+      continue;
+    }
+    if (round.requiredTraitIds.length !== 5) errors.push(`${round.id} must require exactly five traits`);
+    if (new Set(round.requiredTraitIds).size !== 5) errors.push(`${round.id} repeats a required trait`);
+    for (const traitId of round.requiredTraitIds) {
+      if (!topic.traits.some((trait) => trait.id === traitId)) errors.push(`${round.id} references unknown trait ${traitId}`);
+    }
+
+    let solutions = 0;
+    for (let first = 0; first < topic.answers.length; first += 1) {
+      for (let second = first + 1; second < topic.answers.length; second += 1) {
+        for (let third = second + 1; third < topic.answers.length; third += 1) {
+          const trio = [topic.answers[first], topic.answers[second], topic.answers[third]];
+          const covered = new Set(trio.flatMap((answer) => Object.keys(answer.facts)));
+          if (round.requiredTraitIds.every((traitId) => covered.has(traitId))) solutions += 1;
         }
       }
     }
-    return count;
-  })();
-  if (firstCount !== 6) errors.push(`acceptance fixture expected 6 winning trios, found ${firstCount}`);
+    roundSolutionCounts.push({ date: day.date, round: round.id, solutions });
+    if (solutions < 12) errors.push(`${round.id} has only ${solutions} winning trios; target is 12–30 for comparable difficulty`);
+    if (solutions > 30) errors.push(`${round.id} has ${solutions} winning trios; target is 12–30 for comparable difficulty`);
+  }
+}
+
+if (roundSolutionCounts.length > 0) {
+  const values = roundSolutionCounts.map(({ solutions }) => solutions);
+  const min = Math.min(...values);
+  const max = Math.max(...values);
+  if (max / min > 2.5) errors.push(`difficulty spread is too wide: ${min} to ${max} valid trios`);
+  for (const result of roundSolutionCounts) console.log(`${result.date} ${result.round}: ${result.solutions} winning trios`);
 }
 
 if (errors.length) {
   console.error(errors.map((error) => `- ${error}`).join('\n'));
   process.exitCode = 1;
 } else {
-  console.log('Puzzle content is structurally complete and each puzzle is solvable.');
+  console.log(`Validated ${roundSolutionCounts.length} rounds, ${totalAnswers.size} answer records, source links, aliases, and distinct-topic daily schedules.`);
 }
