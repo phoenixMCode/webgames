@@ -1,10 +1,10 @@
 ﻿# Daily Puzzle Hub — execution plan
 
-Status: Collector’s three-round typed-answer implementation is on branch `feat/collector-three-typed-rounds`. It is being validated before a Cloudflare preview. Scope follows `PROJECT_BRIEF.md`: no domain purchase, paid services, or ads.
+Status: Collector’s three-round typed-answer implementation is on branch `feat/collector-three-typed-rounds`, pushed for preview testing. Local build and tests pass. Scope follows `PROJECT_BRIEF.md`: no domain purchase, paid services, or ads.
 
 ## Implementation status
 
-The React + TypeScript + Vite app now has seven UTC-dated days with three rounds each (21 rounds total), rotating across six topic banks. Players enter three distinct names per round and receive trait feedback only after submitting. Aliases, capitalization, diacritics, and unambiguous one-character spelling variants are accepted. Progress and unique submitted sets persist by UTC date. Solved facts link to their sources, collected answers appear in a pixel-art cabinet, and a spoiler-free scorecard includes attempts and streak. The v2 question validator exhaustively checks all answer trios and source fields. Build, interaction, persistence, and rollover tests are being run before the feature branch is pushed for preview.
+The React + TypeScript + Vite app now has seven UTC-dated days with three rounds each (21 rounds total), rotating across six topic banks. Players enter three distinct names per round and receive trait feedback only after submitting. Aliases, capitalization, diacritics, and unambiguous one-character spelling variants are accepted. Progress and unique submitted sets persist by UTC date. Solved facts link to their sources, collected answers appear in a pixel-art cabinet, and a spoiler-free scorecard includes attempts and streak. The v2 question validator exhaustively checks all answer trios and source fields. All 9 automated tests, puzzle validation, and the production build passed before the branch push. The Pages branch URL did not return a preview when checked, so Cloudflare preview availability remains unconfirmed.
 
 ## 1. Product and game rules
 
