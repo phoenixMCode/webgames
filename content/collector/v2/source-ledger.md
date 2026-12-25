@@ -1,6 +1,6 @@
 # Collector v2 source ledger
 
-The v2 topic banks contain eight candidate answers each. Every answer fact links to a source beside its explanation. The validator checks that every fact names a secure source URL and that all scheduled rounds have multiple winning answer trios.
+The v2 topic banks contain nine candidate answers each, including a sourced candidate that matches none of the traits in its scheduled question. Every answer fact links to a source beside its explanation. The validator checks that every fact names a secure source URL, each round has multiple winning answer trios, and each bank includes a nonmatching answer.
 
 | Topic | Source set | Claims supported |
 | --- | --- | --- |
@@ -10,5 +10,6 @@ The v2 topic banks contain eight candidate answers each. Every answer fact links
 | Nature | Australian Museum, National Geographic, British Antarctic Survey, U.S. Fish and Wildlife Service, NOAA Fisheries, USDA Forest Service, and WWF species pages | Taxonomy, egg laying, habitat, migration, flightlessness, and pollination |
 | Sports | International Olympic Committee sport pages, FIBA, IFAB, FIVB, World Rugby, ITF, and IOC Olympic programme material | Olympic programme status and debut dates, team or individual formats, balls, courts, and board sports |
 | Pop culture | [Pixar feature films](https://www.pixar.com/feature-films/), official Disney movie pages, and Academy Awards ceremony records | Studio, release period, musical or ocean-story classification, and award results |
+| Additional neutral entries | Britannica's [Kenya profile](https://www.britannica.com/place/Kenya), NASA's [Halley's Comet facts](https://science.nasa.gov/solar-system/comets/1p-halley/), [Ise Grand Shrine](https://www.isejingu.or.jp/en/), [WWF giant panda facts](https://www.worldwildlife.org/species/giant-panda), [FIDE chess](https://www.fide.com/), and Warner Bros.' [Dune](https://www.warnerbros.com/movies/dune) | Category membership plus one sourced fact for each added entity; neutral candidates provide no trait match in their scheduled round |
 
 Review note: these records are curated for a casual local playtest. Some official sites block automated link checks; a human editorial pass should confirm source wording and each fact before a public launch. If a source or fact is corrected, update the topic file and rerun `npm run validate:puzzles`.

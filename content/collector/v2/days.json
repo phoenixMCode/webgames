@@ -3,24 +3,24 @@
     "date": "2026-12-25",
     "rounds": [
       { "id": "geo-01", "topicId": "countries", "title": "A European route", "prompt": "Name three countries that collectively match these five traits.", "requiredTraitIds": ["eu-member", "landlocked", "summer-host", "eu-founder", "borders-france"] },
-      { "id": "sci-01", "topicId": "planets", "title": "Worlds in one system", "prompt": "Name three planets that collectively match these five traits.", "requiredTraitIds": ["terrestrial", "no-natural-moon", "gas-giant", "natural-moon", "rings"] },
+      { "id": "sci-01", "topicId": "planets", "title": "Worlds in one system", "prompt": "Name three solar system objects that collectively match these five traits.", "requiredTraitIds": ["terrestrial", "no-natural-moon", "gas-giant", "natural-moon", "rings"] },
       { "id": "hist-01", "topicId": "heritage", "title": "Across old stone roads", "prompt": "Name three historic sites that collectively match these five traits.", "requiredTraitIds": ["unesco", "europe", "asia", "stonework", "classical"] }
     ]
   },
   {
     "date": "2026-12-26",
     "rounds": [
-      { "id": "nature-01", "topicId": "wildlife", "title": "Odd ways of growing up", "prompt": "Name three animals that collectively match these five traits.", "requiredTraitIds": ["mammal", "egg-layer", "australia-native", "aquatic", "flightless-bird"] },
-      { "id": "sport-01", "topicId": "olympic-sports", "title": "On the Olympic programme", "prompt": "Name three sports that collectively match these five traits.", "requiredTraitIds": ["summer-olympic", "team-sport", "uses-ball", "court-sport", "debut-2020"] },
-      { "id": "culture-01", "topicId": "animated-films", "title": "Animated favourites", "prompt": "Name three animated films that collectively match these five traits.", "requiredTraitIds": ["animated", "disney-animation", "pixar", "before-2000", "ocean-story"] }
+      { "id": "nature-01", "topicId": "wildlife", "title": "Journeys and unusual life cycles", "prompt": "Name three animals that collectively match these five traits.", "requiredTraitIds": ["egg-layer", "marsupial", "australia-native", "aquatic", "migratory"] },
+      { "id": "sport-01", "topicId": "olympic-sports", "title": "Courts, balls, and new events", "prompt": "Name three sports that collectively match these five traits.", "requiredTraitIds": ["summer-olympic", "team-sport", "uses-ball", "court-sport", "debut-2020"] },
+      { "id": "culture-01", "topicId": "animated-films", "title": "Films from studios to sea", "prompt": "Name three films that collectively match these five traits.", "requiredTraitIds": ["animated", "disney-animation", "pixar", "before-2000", "ocean-story"] }
     ]
   },
   {
     "date": "2026-12-27",
     "rounds": [
       { "id": "geo-02", "topicId": "countries", "title": "Games and founding stories", "prompt": "Name three countries that collectively match these five traits.", "requiredTraitIds": ["landlocked", "borders-germany", "summer-host", "eu-founder", "borders-france"] },
-      { "id": "nature-02", "topicId": "wildlife", "title": "Journeys and life cycles", "prompt": "Name three animals that collectively match these five traits.", "requiredTraitIds": ["mammal", "egg-layer", "marsupial", "australia-native", "migratory"] },
-      { "id": "sci-02", "topicId": "planets", "title": "A curious planetary trio", "prompt": "Name three planets that collectively match these five traits.", "requiredTraitIds": ["terrestrial", "no-natural-moon", "gas-giant", "natural-moon", "rings"] }
+      { "id": "nature-02", "topicId": "wildlife", "title": "Eggs, pouches, and pollen", "prompt": "Name three animals that collectively match these five traits.", "requiredTraitIds": ["egg-layer", "marsupial", "australia-native", "aquatic", "pollinator"] },
+      { "id": "sci-02", "topicId": "planets", "title": "A curious planetary trio", "prompt": "Name three solar system objects that collectively match these five traits.", "requiredTraitIds": ["terrestrial", "no-natural-moon", "gas-giant", "natural-moon", "rings"] }
     ]
   },
   {
@@ -34,9 +34,9 @@
   {
     "date": "2026-12-29",
     "rounds": [
-      { "id": "culture-02", "topicId": "animated-films", "title": "Before the new millennium", "prompt": "Name three animated films that collectively match these five traits.", "requiredTraitIds": ["animated", "disney-animation", "musical", "before-2000", "ocean-story"] },
-      { "id": "sci-03", "topicId": "planets", "title": "A little heat and a few rings", "prompt": "Name three planets that collectively match these five traits.", "requiredTraitIds": ["terrestrial", "no-natural-moon", "retrograde-spin", "natural-moon", "hottest"] },
-      { "id": "nature-03", "topicId": "wildlife", "title": "Small wings, long journeys", "prompt": "Name three animals that collectively match these five traits.", "requiredTraitIds": ["mammal", "egg-layer", "australia-native", "aquatic", "migratory"] }
+      { "id": "culture-02", "topicId": "animated-films", "title": "Before the new millennium", "prompt": "Name three films that collectively match these five traits.", "requiredTraitIds": ["animated", "disney-animation", "musical", "before-2000", "ocean-story"] },
+      { "id": "sci-03", "topicId": "planets", "title": "A little heat and a few rings", "prompt": "Name three solar system objects that collectively match these five traits.", "requiredTraitIds": ["terrestrial", "no-natural-moon", "retrograde-spin", "natural-moon", "hottest"] },
+      { "id": "nature-03", "topicId": "wildlife", "title": "Pollen and migration", "prompt": "Name three animals that collectively match these five traits.", "requiredTraitIds": ["egg-layer", "marsupial", "australia-native", "migratory", "pollinator"] }
     ]
   },
   {
@@ -44,15 +44,15 @@
     "rounds": [
       { "id": "sport-03", "topicId": "olympic-sports", "title": "Ball games and new debuts", "prompt": "Name three sports that collectively match these five traits.", "requiredTraitIds": ["summer-olympic", "uses-ball", "court-sport", "individual-sport", "debut-2020"] },
       { "id": "hist-03", "topicId": "heritage", "title": "Two sides of an ocean", "prompt": "Name three historic sites that collectively match these five traits.", "requiredTraitIds": ["unesco", "asia", "americas", "precolumbian", "stonework"] },
-      { "id": "culture-03", "topicId": "animated-films", "title": "From studios to sea", "prompt": "Name three animated films that collectively match these five traits.", "requiredTraitIds": ["animated", "disney-animation", "academy-award", "before-2000", "ocean-story"] }
+      { "id": "culture-03", "topicId": "animated-films", "title": "Animation, awards, and ocean stories", "prompt": "Name three films that collectively match these five traits.", "requiredTraitIds": ["animated", "disney-animation", "academy-award", "before-2000", "ocean-story"] }
     ]
   },
   {
     "date": "2026-12-31",
     "rounds": [
-      { "id": "nature-04", "topicId": "wildlife", "title": "Pouches, eggs, and pollen", "prompt": "Name three animals that collectively match these five traits.", "requiredTraitIds": ["mammal", "egg-layer", "australia-native", "aquatic", "migratory"] },
-      { "id": "geo-04", "topicId": "countries", "title": "Coasts and shared borders", "prompt": "Name three countries that collectively match these five traits.", "requiredTraitIds": ["coastal", "landlocked", "summer-host", "eu-founder", "borders-france"] },
-      { "id": "sci-04", "topicId": "planets", "title": "Giants with companions", "prompt": "Name three planets that collectively match these five traits.", "requiredTraitIds": ["terrestrial", "no-natural-moon", "gas-giant", "natural-moon", "rings"] }
+      { "id": "nature-04", "topicId": "wildlife", "title": "The long trip from land to sea", "prompt": "Name three animals that collectively match these five traits.", "requiredTraitIds": ["egg-layer", "australia-native", "aquatic", "migratory", "pollinator"] },
+      { "id": "geo-04", "topicId": "countries", "title": "Euro countries and Olympic hosts", "prompt": "Name three countries that collectively match these five traits.", "requiredTraitIds": ["eu-member", "uses-euro", "landlocked", "borders-germany", "summer-host"] },
+      { "id": "sci-04", "topicId": "planets", "title": "Giants with companions", "prompt": "Name three solar system objects that collectively match these five traits.", "requiredTraitIds": ["terrestrial", "no-natural-moon", "gas-giant", "natural-moon", "rings"] }
     ]
   }
 ]

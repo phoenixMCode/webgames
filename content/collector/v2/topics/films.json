@@ -1,7 +1,7 @@
 {
   "id": "animated-films",
   "category": "Pop culture",
-  "answerType": "animated feature film",
+  "answerType": "film",
   "traits": [
     { "id": "animated", "label": "Animated feature" },
     { "id": "disney-animation", "label": "Walt Disney Animation Studios film" },
@@ -89,6 +89,12 @@
         "pixar": { "text": "The Incredibles was produced by Pixar Animation Studios.", "source": "https://www.pixar.com/the-incredibles/" },
         "academy-award": { "text": "The Incredibles won the Academy Award for animated feature.", "source": "https://www.oscars.org/oscars/ceremonies/2005" },
         "after-2000": { "text": "The Incredibles was released in 2004.", "source": "https://www.pixar.com/the-incredibles/" }
+      }
+    },
+    {
+      "id": "dune-2021", "canonical": "Dune", "aliases": ["Dune (2021)", "Dune: Part One"],
+      "facts": {
+        "after-2000": { "text": "Denis Villeneuve's Dune was released in 2021.", "source": "https://www.warnerbros.com/movies/dune" }
       }
     }
   ]

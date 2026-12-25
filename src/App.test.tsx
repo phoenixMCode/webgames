@@ -9,68 +9,85 @@ beforeEach(() => {
 });
 afterEach(() => { cleanup(); vi.useRealTimers(); });
 
-function enterAnswers(answers: string[]) {
-  answers.forEach((answer, index) => fireEvent.change(screen.getByRole('textbox', { name: `planet answer ${index + 1}` }), { target: { value: answer } }));
+function selectRound(index: number) {
+  fireEvent.click(within(screen.getByRole('navigation', { name: 'Daily rounds' })).getAllByRole('button')[index]);
 }
 
-describe('Collector daily play', () => {
-  it('shows one round at a time with three topic rounds and a 1/3 progress indicator', () => {
+function enterAnswers(type: string, answers: string[]) {
+  answers.forEach((answer, index) => fireEvent.change(screen.getByRole('combobox', { name: `${type} answer ${index + 1}` }), { target: { value: answer } }));
+}
+
+function submit() { fireEvent.click(screen.getByRole('button', { name: /submit and score/i })); }
+
+describe('Collector one-shot rounds', () => {
+  it('shows three topic rounds and switches one question at a time', () => {
     render(<App />);
-    expect(screen.getByText('ROUND 1 / 3')).toBeTruthy();
-    expect(screen.getAllByRole('textbox')).toHaveLength(3);
-    const nav = screen.getByRole('navigation', { name: 'Daily rounds' });
-    const tabs = within(nav).getAllByRole('button');
-    fireEvent.click(tabs[1]);
-    expect(screen.getByText('Science · planets')).toBeTruthy();
-    fireEvent.click(tabs[2]);
-    expect(screen.getByText('History · heritage sites')).toBeTruthy();
-    fireEvent.click(tabs[0]);
-    expect(screen.getByText('Geography · countries')).toBeTruthy();
+    expect(document.querySelector('.progress-label')?.textContent).toContain('ROUND 1 / 3');
+    expect(screen.getAllByRole('combobox')).toHaveLength(3);
+    selectRound(1);
+    expect(document.querySelector('.category-label')?.textContent).toContain('Science');
+    selectRound(2);
+    expect(document.querySelector('.category-label')?.textContent).toContain('History');
   });
 
-  it('keeps invalid and duplicate entries from counting, allows retries, then persists a solve', () => {
-    const view = render(<App />);
-    fireEvent.click(within(screen.getByRole('navigation', { name: 'Daily rounds' })).getAllByRole('button')[1]);
-    enterAnswers(['Mercury', 'Mercury', 'Saturn']);
-    fireEvent.click(screen.getByRole('button', { name: /submit guess/i }));
-    expect(screen.getByRole('status').textContent).toContain('three different answers');
-    expect(document.querySelector('.daily-stats')?.textContent).toContain('0 attempts');
-    enterAnswers(['Venus', 'Earth', 'unknown']);
-    fireEvent.click(screen.getByRole('button', { name: /submit guess/i }));
-    expect(screen.getByText(/did not match this category/)).toBeTruthy();
-    expect(document.querySelector('.daily-stats')?.textContent).toContain('0 attempts');
+  it('validates empty, unknown and duplicate names without scoring', () => {
+    render(<App />);
+    selectRound(1);
+    enterAnswers('solar system object', ['Mercury', '', 'Jupiter']);
+    submit();
+    expect(screen.getByRole('status').textContent).toContain('Fill all three');
+    enterAnswers('solar system object', ['Mercury', 'Venus', 'unknown']);
+    submit();
+    expect(screen.getByRole('status').textContent).toContain('recognized name');
+    enterAnswers('solar system object', ['Mercury', 'Mercury', 'Jupiter']);
+    submit();
+    expect(screen.getByRole('status').textContent).toContain('must be different');
+    expect(document.querySelector('.daily-stats')?.textContent).toContain('0 / 15 points');
+    expect(screen.getByRole('button', { name: /submit and score/i }).hasAttribute('disabled')).toBe(false);
+  });
 
-    enterAnswers(['Venus', 'Earth', 'Mars']);
-    fireEvent.click(screen.getByRole('button', { name: /submit guess/i }));
-    expect(screen.getByText(/Matched 3 of 5 traits/)).toBeTruthy();
-    expect(screen.getByText('Gas giant')).toBeTruthy();
-    fireEvent.click(screen.getByRole('button', { name: /submit guess/i }));
-    expect(screen.getByRole('status').textContent).toContain('already submitted that set');
-    expect(document.querySelector('.daily-stats')?.textContent).toContain('1 attempt');
-    enterAnswers(['Venus', 'Saturn', 'Neptune']);
-    fireEvent.click(screen.getByRole('button', { name: /submit guess/i }));
-    expect(screen.getByText('The facts behind your finds')).toBeTruthy();
-    expect(document.querySelector('.daily-stats')?.textContent).toContain('2 attempts');
-    expect(screen.getAllByText('Saturn').length).toBeGreaterThan(0);
+  it('scores overlapping facts once, locks a partial result and permits advancing', () => {
+    render(<App />);
+    selectRound(1);
+    enterAnswers('solar system object', ['Mercury', 'Venus', 'Earth']);
+    submit();
+    expect(screen.getByRole('status').textContent).toContain('Round score: 3/5');
+    expect(document.querySelector('.result-summary')?.textContent).toContain('Matched: Terrestrial planet, Has no natural moon, Has natural moons');
+    expect(document.querySelector('.result-summary')?.textContent).toContain('Missed: Gas giant, Has a ring system');
+    expect(document.querySelector('.daily-stats')?.textContent).toContain('3 / 15 points');
+    expect(screen.getByRole('combobox', { name: 'solar system object answer 1' }).hasAttribute('disabled')).toBe(true);
+    expect(document.querySelector('.submit-button')?.hasAttribute('disabled')).toBe(true);
+    fireEvent.click(screen.getByRole('button', { name: /next question/i }));
+    expect(document.querySelector('.progress-label')?.textContent).toContain('ROUND 3 / 3');
+  });
+
+  it('awards five points for a perfect trio and restores a submitted score after refresh', () => {
+    const view = render(<App />);
+    selectRound(1);
+    enterAnswers('solar system object', ['Mercury', 'Venus', 'Jupiter']);
+    submit();
+    expect(document.querySelector('.score-reveal')?.textContent).toContain('ROUND 2 RESULT');
+    expect(document.querySelector('.daily-stats')?.textContent).toContain('5 / 15 points');
     view.unmount();
 
     render(<App />);
-    fireEvent.click(within(screen.getByRole('navigation', { name: 'Daily rounds' })).getAllByRole('button')[1]);
-    expect(screen.getByText('The facts behind your finds')).toBeTruthy();
-    expect(document.querySelector('.daily-stats')?.textContent).toContain('2 attempts');
-    expect(screen.getAllByText('Saturn').length).toBeGreaterThan(0);
+    selectRound(1);
+    expect(document.querySelector('.score-reveal')?.textContent).toContain('ROUND 2 RESULT · 5/5');
+    expect((screen.getByRole('combobox', { name: 'solar system object answer 1' }) as HTMLInputElement).value).toBe('Mercury');
+    expect(document.querySelector('.submit-button')?.hasAttribute('disabled')).toBe(true);
   });
 
-  it('starts a fresh cabinet at midnight UTC without carrying attempts forward', () => {
+  it('resets the visible daily score at midnight UTC', () => {
     vi.setSystemTime(new Date('2026-12-25T23:59:59.000Z'));
     render(<App />);
-    fireEvent.click(within(screen.getByRole('navigation', { name: 'Daily rounds' })).getAllByRole('button')[1]);
-    enterAnswers(['Venus', 'Earth', 'Mars']);
-    fireEvent.click(screen.getByRole('button', { name: /submit guess/i }));
-    expect(document.querySelector('.daily-stats')?.textContent).toContain('1 attempt');
+    selectRound(1);
+    enterAnswers('solar system object', ['Mercury', 'Venus', 'Earth']);
+    submit();
+    expect(document.querySelector('.daily-stats')?.textContent).toContain('3 / 15 points');
     act(() => { vi.advanceTimersByTime(1100); });
-    expect(screen.getByText('ROUND 1 / 3')).toBeTruthy();
-    expect(screen.getByText('Nature · animals')).toBeTruthy();
-    expect(document.querySelector('.daily-stats')?.textContent).toContain('0 attempts');
+    expect(document.querySelector('.progress-label')?.textContent).toContain('ROUND 1 / 3');
+    expect(document.querySelector('.category-label')?.textContent).toContain('Nature');
+    expect(document.querySelector('.daily-stats')?.textContent).toContain('0 / 15 points');
+    expect(screen.getAllByRole('combobox').every((input) => !(input as HTMLInputElement).disabled)).toBe(true);
   });
 });

@@ -12,7 +12,8 @@
     { "id": "stonework", "label": "Known for monumental stonework" },
     { "id": "classical", "label": "Ancient Greek or Roman" },
     { "id": "ceremonial", "label": "Had a ceremonial or religious role" },
-    { "id": "fortification", "label": "Included defensive fortifications" }
+    { "id": "fortification", "label": "Included defensive fortifications" },
+    { "id": "timber-built", "label": "Traditional timber construction" }
   ],
   "answers": [
     {
@@ -90,6 +91,12 @@
         "precolumbian": { "text": "The site is a major archaeological vestige of the Maya-Toltec civilization.", "source": "https://whc.unesco.org/en/list/483/" },
         "stonework": { "text": "The site contains monumental stone structures, including the pyramid El Castillo.", "source": "https://whc.unesco.org/en/list/483/" },
         "ceremonial": { "text": "Its monuments include temples and ceremonial complexes.", "source": "https://whc.unesco.org/en/list/483/" }
+      }
+    },
+    {
+      "id": "ise-grand-shrine", "canonical": "Ise Grand Shrine", "aliases": ["Ise Jingu", "Ise Jingū", "Ise Shrine"],
+      "facts": {
+        "timber-built": { "text": "Ise Grand Shrine is rebuilt in timber using traditional shrine-building techniques.", "source": "https://www.isejingu.or.jp/en/" }
       }
     }
   ]

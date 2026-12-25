@@ -3,4 +3,6 @@ dist/
 .wrangler/
 .DS_Store
 *.tsbuildinfo
+test-results/
+vitest-results.json
 Daily_Puzzle_Hub_Asset_Pack.zip

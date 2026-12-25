@@ -1,7 +1,7 @@
 {
   "id": "planets",
   "category": "Science",
-  "answerType": "planet",
+  "answerType": "solar system object",
   "traits": [
     { "id": "terrestrial", "label": "Terrestrial planet" },
     { "id": "no-natural-moon", "label": "Has no natural moon" },
@@ -12,7 +12,8 @@
     { "id": "rings", "label": "Has a ring system" },
     { "id": "hottest", "label": "Hottest planet" },
     { "id": "largest", "label": "Largest planet" },
-    { "id": "inner-planet", "label": "Inner planet" }
+    { "id": "inner-planet", "label": "Inner planet" },
+    { "id": "comet", "label": "Comet" }
   ],
   "answers": [
     {
@@ -81,6 +82,12 @@
         "ice-giant": { "text": "Neptune is an ice giant.", "source": "https://science.nasa.gov/solar-system/planets/" },
         "natural-moon": { "text": "Neptune has 16 officially recognized moons, including Triton.", "source": "https://science.nasa.gov/neptune/moons/" },
         "rings": { "text": "Neptune has at least five main rings.", "source": "https://science.nasa.gov/neptune/neptune-facts/" }
+      }
+    },
+    {
+      "id": "halley-comet", "canonical": "Halley's Comet", "aliases": ["Comet Halley", "1P/Halley", "Halley"],
+      "facts": {
+        "comet": { "text": "Halley's Comet is a short-period comet that returns to the inner solar system about every 76 years.", "source": "https://science.nasa.gov/solar-system/comets/1p-halley/" }
       }
     }
   ]

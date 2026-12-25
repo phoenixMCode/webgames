@@ -98,6 +98,12 @@
         "winter-host": { "text": "St. Moritz hosted the Winter Olympic Games in 1928 and 1948.", "source": "https://www.britannica.com/place/Switzerland" },
         "borders-france": { "text": "Switzerland shares a land border with France.", "source": "https://www.britannica.com/place/Switzerland" }
       }
+    },
+    {
+      "id": "kenya", "canonical": "Kenya", "aliases": ["Republic of Kenya"],
+      "facts": {
+        "coastal": { "text": "Kenya has a coastline along the Indian Ocean.", "source": "https://www.britannica.com/place/Kenya" }
+      }
     }
   ]
 }

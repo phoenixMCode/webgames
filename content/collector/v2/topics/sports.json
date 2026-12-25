@@ -1,7 +1,7 @@
 {
   "id": "olympic-sports",
   "category": "Sports",
-  "answerType": "Olympic sport",
+  "answerType": "sport",
   "traits": [
     { "id": "summer-olympic", "label": "Summer Olympic sport" },
     { "id": "team-sport", "label": "Team sport" },
@@ -82,6 +82,12 @@
         "summer-olympic": { "text": "Breaking appeared on the Paris 2024 Summer Olympic programme.", "source": "https://www.olympics.com/ioc/news/gender-equality-and-youth-at-the-heart-of-the-paris-2024-olympic-sports-programme" },
         "individual-sport": { "text": "Breaking battles at Paris 2024 were one-on-one contests.", "source": "https://www.olympics.com/en/sports/breaking/" },
         "debut-2024": { "text": "Breaking made its Olympic debut at Paris 2024.", "source": "https://www.olympics.com/ioc/news/gender-equality-and-youth-at-the-heart-of-the-paris-2024-olympic-sports-programme" }
+      }
+    },
+    {
+      "id": "chess", "canonical": "Chess", "aliases": ["International chess"],
+      "facts": {
+        "board-sport": { "text": "Chess is a board game recognized and organized as a sport by the international chess federation.", "source": "https://www.fide.com/" }
       }
     }
   ]

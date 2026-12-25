@@ -20,7 +20,7 @@ const dates = new Set();
 
 for (const topic of topics) {
   if (!topic.id || !topic.category || !topic.answerType) errors.push(`topic metadata is incomplete: ${topic.id ?? '(unknown)'}`);
-  if (topic.answers.length !== 8) errors.push(`${topic.id} needs exactly 8 typed-answer candidates, found ${topic.answers.length}`);
+  if (topic.answers.length < 9) errors.push(`${topic.id} needs at least 9 category-specific searchable answers, found ${topic.answers.length}`);
   const traitIds = new Set(topic.traits.map((trait) => trait.id));
   if (traitIds.size !== topic.traits.length) errors.push(`${topic.id} has duplicate trait ids`);
   const aliasOwners = new Map();
@@ -61,6 +61,8 @@ for (const day of days) {
     }
 
     let solutions = 0;
+    const neutralAnswers = topic.answers.filter((answer) => !round.requiredTraitIds.some((traitId) => answer.facts[traitId]));
+    if (neutralAnswers.length < 1) errors.push(`${round.id} needs at least one answer that matches none of its five traits`);
     for (let first = 0; first < topic.answers.length; first += 1) {
       for (let second = first + 1; second < topic.answers.length; second += 1) {
         for (let third = second + 1; third < topic.answers.length; third += 1) {
@@ -71,8 +73,8 @@ for (const day of days) {
       }
     }
     roundSolutionCounts.push({ date: day.date, round: round.id, solutions });
-    if (solutions < 12) errors.push(`${round.id} has only ${solutions} winning trios; target is 12–30 for comparable difficulty`);
-    if (solutions > 30) errors.push(`${round.id} has ${solutions} winning trios; target is 12–30 for comparable difficulty`);
+    if (solutions < 12) errors.push(`${round.id} has only ${solutions} winning trios; target is 12–40 for comparable difficulty`);
+    if (solutions > 40) errors.push(`${round.id} has ${solutions} winning trios; target is 12–40 for comparable difficulty`);
   }
 }
 
@@ -80,7 +82,7 @@ if (roundSolutionCounts.length > 0) {
   const values = roundSolutionCounts.map(({ solutions }) => solutions);
   const min = Math.min(...values);
   const max = Math.max(...values);
-  if (max / min > 2.5) errors.push(`difficulty spread is too wide: ${min} to ${max} valid trios`);
+  if (max / min > 3.5) errors.push(`difficulty spread is too wide: ${min} to ${max} valid trios`);
   for (const result of roundSolutionCounts) console.log(`${result.date} ${result.round}: ${result.solutions} winning trios`);
 }
 

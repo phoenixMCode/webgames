@@ -76,6 +76,12 @@
         "egg-layer": { "text": "A queen honey bee lays eggs in the colony’s brood cells.", "source": "https://www.fs.usda.gov/wildflowers/pollinators/animals/bees.shtml" },
         "pollinator": { "text": "Honey bees transfer pollen as they visit flowers for nectar and pollen.", "source": "https://www.fs.usda.gov/wildflowers/pollinators/animals/bees.shtml" }
       }
+    },
+    {
+      "id": "giant-panda", "canonical": "Giant panda", "aliases": ["Panda", "Ailuropoda melanoleuca"],
+      "facts": {
+        "mammal": { "text": "The giant panda is a mammal in the bear family.", "source": "https://www.worldwildlife.org/species/giant-panda" }
+      }
     }
   ]
 }
