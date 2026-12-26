@@ -1,0 +1,25 @@
+{
+  "source": "Editorial canonical names and carefully reviewed everyday aliases for USDA FNDDS entries. FDC IDs remain the stable entity IDs.",
+  "records": {
+    "2709239": { "canonical": "Kiwi", "aliases": ["kiwi fruit", "kiwi fruits", "kiwifruit", "kiwi fruit raw"], "plural": true },
+    "2709283": { "canonical": "Strawberry", "aliases": ["fresh strawberry", "strawberries raw"], "ambiguousAliases": ["berries"], "plural": true },
+    "2709275": { "canonical": "Blueberry", "aliases": ["fresh blueberry", "blueberries raw"], "ambiguousAliases": ["berries"], "plural": true },
+    "2709260": { "canonical": "Pineapple", "aliases": ["fresh pineapple", "pineapple raw"], "plural": true },
+    "2709242": { "canonical": "Mango", "aliases": ["fresh mango", "mango raw", "mangoes"], "plural": true },
+    "2709171": { "canonical": "Orange", "aliases": ["fresh orange", "orange raw"], "plural": true },
+    "2709187": { "canonical": "Orange juice", "aliases": ["fresh orange juice", "freshly squeezed orange juice"], "plural": false },
+    "2709223": { "canonical": "Avocado", "aliases": ["fresh avocado", "avocado raw"], "plural": true },
+    "2709237": { "canonical": "Grape", "aliases": ["fresh grape", "grapes raw"], "plural": true },
+    "2709643": { "canonical": "Broccoli", "aliases": ["fresh broccoli", "broccoli raw"], "plural": false },
+    "2708357": { "canonical": "Pasta", "aliases": ["cooked pasta", "pasta cooked"], "plural": false },
+    "2709614": { "canonical": "Spinach", "aliases": ["fresh spinach", "spinach raw"], "plural": false },
+    "2709270": { "canonical": "Watermelon", "aliases": ["fresh watermelon", "watermelon raw"], "plural": true },
+    "2709254": { "canonical": "Pear", "aliases": ["fresh pear", "pear raw"], "plural": false },
+    "2709249": { "canonical": "Peach", "aliases": ["fresh peach", "peach raw"], "plural": true },
+    "2709719": { "canonical": "Tomato", "aliases": ["fresh tomato", "tomatoes", "tomatoes raw"], "plural": false },
+    "2709784": { "canonical": "Cucumber", "aliases": ["fresh cucumber", "cucumber raw"], "plural": true },
+    "2709783": { "canonical": "Corn", "aliases": ["fresh corn", "corn raw", "raw corn"], "plural": false },
+    "2707152": { "canonical": "Egg", "aliases": ["whole egg", "raw egg", "egg whole raw"], "plural": true },
+    "2708402": { "canonical": "Rice, cooked", "aliases": ["rice cooked", "rice, cooked, nfs"], "plural": false }
+  }
+}

@@ -31,4 +31,20 @@ describe('entity answer field', () => {
     expect(screen.getByText(/Not recognized as a country/)).toBeTruthy();
     expect(input).toHaveProperty('value', 'Atlantis');
   });
+
+  it('keeps ambiguous food names unchanged and explains the ambiguity on blur', () => {
+    const onChange = vi.fn();
+    const topic = {
+      id: 'ambiguous-food', category: 'Food', answerType: 'food', traits: [], answers: [
+        { id: 'bark-snack', canonical: 'Bark', aliases: [], facts: {} },
+        { id: 'bare-fruit', canonical: 'Bare', aliases: [], facts: {} },
+      ],
+    };
+    render(<EntityCombobox index={0} value="Barc" topic={topic} disabled={false} onChange={onChange} />);
+    const input = screen.getByRole('textbox', { name: 'food answer 1' });
+    fireEvent.blur(input);
+    expect(onChange).not.toHaveBeenCalled();
+    expect(input).toHaveProperty('value', 'Barc');
+    expect(screen.getByText(/could be more than one food/i)).toBeTruthy();
+  });
 });

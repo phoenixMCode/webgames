@@ -104,6 +104,43 @@ describe('Collector answer lookup and scoring', () => {
     expect(resolveAnswer('Atlantis', foods)).toBeUndefined();
   });
 
+  it('curates everyday food names and safe plural variants without crossing distinct foods', async () => {
+    await ensureTopicDataLoaded('foods');
+    const foods = topicById.get('foods')!;
+    const expected: Array<[string, string]> = [
+      ['Kiwi', 'fdc-2709239'], ['kiwifruit', 'fdc-2709239'], ['kiwi fruit', 'fdc-2709239'], ['kiwis', 'fdc-2709239'], ['kiwifruut', 'fdc-2709239'],
+      ['strawberry', 'fdc-2709283'], ['strawberries', 'fdc-2709283'], ['blueberry', 'fdc-2709275'], ['blueberries', 'fdc-2709275'],
+      ['pineapple', 'fdc-2709260'], ['mango', 'fdc-2709242'], ['mangoes', 'fdc-2709242'], ['orange', 'fdc-2709171'], ['avocado', 'fdc-2709223'],
+      ['grapes', 'fdc-2709237'], ['broccoli', 'fdc-2709643'], ['pasta', 'fdc-2708357'], ['spinach', 'fdc-2709614'], ['watermelon', 'fdc-2709270'],
+      ['peach', 'fdc-2709249'], ['tomatoes', 'fdc-2709719'], ['cucumber', 'fdc-2709784'], ['corn', 'fdc-2709783'], ['eggs', 'fdc-2707152'],
+    ];
+    for (const [name, id] of expected) expect(resolveAnswer(name, foods)?.id, name).toBe(id);
+
+    expect(resolveAnswer('Kiwi fruit, raw', foods)?.id).toBe('fdc-2709239');
+    expect(resolveAnswer('orange juice', foods)?.id).toBe('fdc-2709187');
+    expect(resolveAnswer('Orange chicken', foods)?.id).toBe('fdc-2706443');
+    expect(resolveAnswer('Mango, dried', foods)?.id).toBe('fdc-2709205');
+    expect(resolveAnswer('Rice', foods)?.id).toBe('rice');
+    expect(resolveAnswerInput('mangoes', foods).kind).toBe('matched');
+    expect(resolveAnswerInput('berries', foods).kind).toBe('ambiguous');
+    expect(resolveAnswerInput('Atlantis', foods).kind).toBe('unknown');
+    expect(resolveAnswerInput('Barc', { id: 'ambiguous-food-test', category: 'Food', answerType: 'food', traits: [], answers: [
+      { id: 'one', canonical: 'Bark', aliases: [], facts: {} }, { id: 'two', canonical: 'Bare', aliases: [], facts: {} },
+    ] }).kind).toBe('ambiguous');
+    expect(assessAnswers(['Kiwi', 'Kiwifruit', 'Mango'], foods, days.find((day) => day.date === '2026-12-26')!.rounds[1]).kind).toBe('duplicate');
+    expect(assessAnswers(['Kiwi', 'Strawberry', 'Blueberry'], foods, days.find((day) => day.date === '2026-12-26')!.rounds[1])).toMatchObject({
+      kind: 'result', score: 2, matched: ['fruit', 'plant-based'], missing: ['grain', 'baked', 'sweet'],
+    });
+    for (const id of ['fdc-2709283', 'fdc-2709275', 'fdc-2709242', 'fdc-2709643', 'fdc-2709614', 'fdc-2709783']) {
+      expect(Object.keys(foods.answers.find((answer) => answer.id === id)?.facts ?? {}), id).not.toHaveLength(0);
+    }
+    expect(foods.answers.find((answer) => answer.id === 'fdc-2709254')?.facts).toHaveProperty('fruit');
+    expect(foods.answers.find((answer) => answer.id === 'fdc-2709254')?.facts).not.toHaveProperty('vegetable');
+    expect(foods.answers.find((answer) => answer.id === 'fdc-2709249')?.facts).toHaveProperty('fruit');
+    expect(foods.answers.find((answer) => answer.id === 'fdc-2709643')?.facts).toHaveProperty('vegetable');
+    expect(foods.answers.find((answer) => answer.id === 'fdc-2709643')?.facts).not.toHaveProperty('fruit');
+  });
+
   it('recognizes additional source-backed familiar wildlife in the broad animal bank', () => {
     const animals = topicById.get('animals-general')!;
     expect(animals.answers.length).toBeGreaterThanOrEqual(20);

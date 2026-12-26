@@ -130,6 +130,55 @@ test('Collector preserves a live deadline and draft across reload and scores the
   expect(stored.days['2026-12-25']['sci-01']?.submitted).not.toBe(true);
 });
 
+test('mobile food round accepts common names, keeps unknown text, and rejects alias duplicates before scoring', async ({ page }) => {
+  test.setTimeout(60_000);
+  const date = '2026-12-26';
+  const flowKey = 'daily-puzzle-hub.collector.flow.v1';
+  await prepare(page, `${date}T12:00:00Z`);
+  await startWithCountdown(page, /play the daily skyward sprint/i, flowKey, date);
+  const fields = page.getByRole('textbox');
+
+  for (const [index, answer] of ['Jamaica', 'United States', 'Japan'].entries()) await fields.nth(index).fill(answer);
+  await page.getByRole('button', { name: /submit and score/i }).click();
+  await waitForEarnedReveal(page, flowKey, date, '.compact-result');
+  await advanceThroughCountdown(page);
+
+  await fields.nth(0).fill('kiwifruit');
+  await expect(fields.nth(0)).toHaveValue('kiwifruit');
+  await expect(page.getByRole('listbox')).toHaveCount(0);
+  await fields.nth(1).fill('strawberries');
+  await fields.nth(2).fill('berries');
+  await expect(fields.nth(0)).toHaveValue('Kiwi');
+  await expect(fields.nth(1)).toHaveValue('Strawberry');
+  await page.getByRole('button', { name: /submit and score/i }).click();
+  await expect(fields.nth(2)).toHaveValue('berries');
+  await expect(fields.nth(2)).toHaveAttribute('aria-invalid', 'true');
+  await expect(page.locator('.answer-explanation')).toContainText('Could be more than one food; add detail');
+
+  await fields.nth(2).fill('Atlantis');
+  await page.getByRole('button', { name: /submit and score/i }).click();
+  await expect(page.locator('.feedback-banner')).toContainText('Check the highlighted answer fields');
+  await expect(fields.nth(2)).toHaveValue('Atlantis');
+  await expect(fields.nth(2)).toHaveAttribute('aria-invalid', 'true');
+
+  await fields.nth(2).fill('kiwi fruit');
+  await page.getByRole('button', { name: /submit and score/i }).click();
+  await expect(page.locator('.feedback-banner')).toContainText('Each of your three answers must be different');
+  const rejected = await page.evaluate(([key, day]) => JSON.parse(localStorage.getItem(key) ?? '{}')[day], [flowKey, date]);
+  expect(rejected?.submitted).not.toBe(true);
+
+  await fields.nth(2).fill('blueberries');
+  await page.getByRole('button', { name: /submit and score/i }).click();
+  await waitForEarnedReveal(page, flowKey, date, '.compact-result');
+  const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('daily-puzzle-hub.collector.v3') ?? 'null'));
+  expect(saved.days[date]['gk-01-2']).toMatchObject({
+    submitted: true,
+    answerIds: ['fdc-2709239', 'fdc-2709283', 'fdc-2709275'],
+    matchedTraitIds: ['fruit', 'plant-based'],
+    missingTraitIds: ['grain', 'baked', 'sweet'],
+  });
+});
+
 test('a countdown survives reload and starts its 60-second deadline only when the prompt appears', async ({ page }) => {
   await prepare(page);
   await page.clock.pauseAt(new Date(await page.evaluate(() => Date.now() + 10_000)));

@@ -10,6 +10,14 @@ const loadedData = await Promise.all([
 const [days, ...topicAndFood] = loadedData;
 const expandedFoodBank = topicAndFood.pop();
 const loadedTopics = topicAndFood;
+const foodCuration = await load('../content/collector/v2/food-curation.json');
+const intentionalFoodAliases = new Map();
+for (const [fdcId, record] of Object.entries(foodCuration.records)) for (const alias of record.ambiguousAliases ?? []) {
+  const key = normalize(alias);
+  const ids = intentionalFoodAliases.get(key) ?? new Set();
+  ids.add(`fdc-${fdcId}`);
+  intentionalFoodAliases.set(key, ids);
+}
 const topics = loadedTopics.map((topic) => topic.id === 'foods'
   ? { ...topic, answers: [...topic.answers, ...expandedFoodBank.answers] }
   : topic);
@@ -62,13 +70,21 @@ for (const topic of topics) {
     const aliases = [answer.canonical, ...(answer.aliases ?? [])];
     for (const alias of aliases) {
       const normalized = normalize(alias);
-      const existing = aliasOwners.get(normalized);
-      if (existing && existing !== answer.id) errors.push(`${topic.id} alias collision “${alias}” between ${existing} and ${answer.id}`);
-      aliasOwners.set(normalized, answer.id);
+      const owners = aliasOwners.get(normalized) ?? new Set();
+      owners.add(answer.id);
+      aliasOwners.set(normalized, owners);
+      const intentional = topic.id === 'foods' ? intentionalFoodAliases.get(normalized) : undefined;
+      if (owners.size > 1 && (!intentional || [...owners].some((id) => !intentional.has(id)))) errors.push(`${topic.id} alias collision “${alias}” between ${[...owners].join(' and ')}`);
     }
     for (const [traitId, fact] of Object.entries(answer.facts ?? {})) {
       if (!traitIds.has(traitId)) errors.push(`${topic.id}/${answer.id} references unknown trait ${traitId}`);
       if (!fact.text?.trim() || !/^https:\/\//i.test(fact.source ?? '')) errors.push(`${topic.id}/${answer.id}/${traitId} needs an explanation and HTTPS source`);
+    }
+  }
+  if (topic.id === 'foods') for (const [alias, expectedOwners] of intentionalFoodAliases) {
+    const actualOwners = aliasOwners.get(alias) ?? new Set();
+    if (actualOwners.size !== expectedOwners.size || [...actualOwners].some((id) => !expectedOwners.has(id))) {
+      errors.push(`foods intended ambiguous alias '${alias}' expected exactly ${[...expectedOwners].join(', ')}, found ${[...actualOwners].join(', ') || 'no owners'}`);
     }
   }
 }
