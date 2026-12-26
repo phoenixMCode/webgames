@@ -8,9 +8,10 @@ type Props = {
   topic: Topic;
   disabled: boolean;
   onChange: (value: string) => void;
+  onSelect?: () => void;
 };
 
-export default function EntityCombobox({ index, value, topic, disabled, onChange }: Props) {
+export default function EntityCombobox({ index, value, topic, disabled, onChange, onSelect }: Props) {
   const generatedId = useId().replace(/:/g, '');
   const inputId = `answer-${generatedId}`;
   const listId = `suggestions-${generatedId}`;
@@ -21,6 +22,7 @@ export default function EntityCombobox({ index, value, topic, disabled, onChange
 
   function choose(canonical: string) {
     onChange(canonical);
+    onSelect?.();
     setOpen(false);
     setActiveIndex(-1);
   }

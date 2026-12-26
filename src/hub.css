@@ -8,3 +8,51 @@
 @media(max-width:680px){.hub-nav{width:calc(100% - 24px);gap:5px}.hub-tab{min-height:45px;justify-content:center;gap:6px;padding:6px}.hub-tab span{font-size:8px}.hub-tab b{font-size:10px}.single-game-layout{padding-top:4px}.domino-route{justify-content:flex-start}.domino-card-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.domino-node-card{min-height:78px}.domino-node-card:hover:not(:disabled){transform:none}.domino-actions{grid-template-columns:auto minmax(0,1fr)}.domino-actions .submit-button{grid-column:1/-1;width:100%}.footnote-clues{grid-template-columns:1fr;gap:7px}.footnote-clue{min-height:85px;display:block;padding:11px 42px 11px 12px}.footnote-clue h3{font-size:15px}.footnote-clue img{top:calc(50% - 13px);right:11px}.footnote-actions{align-items:stretch;flex-direction:column}.footnote-actions .submit-button{width:100%}}
 @media(max-width:680px){.domino-input-grid{grid-template-columns:1fr;gap:9px}.domino-suggestion-list{max-height:190px}}
 @media(max-width:680px){.main-layout{grid-template-columns:minmax(0,1fr)}}
+
+/* Shared palette tokens follow the selected game while success and error colors stay semantic. */
+.app-shell[data-theme="collector"]{--bg:#091c18;--panel:#112b24;--panel2:#17382d;--line:#315440;--cream:#f6efdc;--muted:#b8c6b8;--theme-accent:#efc66c;--gold:var(--theme-accent);--emerald:#277252;--theme-glow:#22533c;--theme-panel:#15352a;--theme-panel-deep:#10261f;--theme-border:#315440}
+.app-shell[data-theme="domino"]{--bg:#0b1327;--panel:#111d39;--panel2:#1a2c52;--line:#39568c;--cream:#f0f4ff;--muted:#adbbda;--theme-accent:#9ec5ff;--gold:var(--theme-accent);--emerald:#4872d6;--theme-glow:#1d3d82;--theme-panel:#17294c;--theme-panel-deep:#101d39;--theme-border:#4163a1}
+.app-shell[data-theme="footnote"]{--bg:#170f20;--panel:#24162e;--panel2:#332043;--line:#59406b;--cream:#f7edfb;--muted:#c3b2c8;--theme-accent:#d2a8ee;--gold:var(--theme-accent);--emerald:#76509b;--theme-glow:#51266a;--theme-panel:#2b1b37;--theme-panel-deep:#1e1428;--theme-border:#654b79}
+.app-shell{color:var(--cream);background:radial-gradient(ellipse at 50% -15%,var(--theme-glow) 0%,var(--bg) 62%)}
+.topbar{border-bottom-color:color-mix(in srgb,var(--gold) 18%,transparent);background:color-mix(in srgb,var(--bg) 93%,#000)}
+.brand-divider{background:color-mix(in srgb,var(--gold) 55%,transparent)}
+.brand-caption{color:var(--muted)}
+.header-date{color:var(--muted)}
+.sound-toggle{min-width:58px;min-height:34px;padding:0 8px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--gold);font:700 9px var(--mono);letter-spacing:.04em;cursor:pointer}
+.sound-toggle[aria-pressed="false"]{color:var(--muted);border-style:dashed}
+.hub-tab{background:var(--panel);border-color:color-mix(in srgb,var(--line) 78%,transparent)}
+.hub-tab:hover{border-color:var(--gold)}
+.hub-tab.active{background:var(--panel2);border-color:var(--gold);box-shadow:inset 0 -2px var(--gold),0 0 18px color-mix(in srgb,var(--gold) 10%,transparent)}
+.hub-tab span,.eyebrow,.category-label,.trait-heading,.round-number{color:var(--gold)}
+.game-heading h1,.question-card h2,.cabinet-heading h2,.footnote-clue h3{color:var(--theme-accent)}
+.round-tab{background:var(--panel);border-color:var(--line)}
+.round-tab.active{background:var(--panel2);border-color:var(--gold)}
+.question-card{background:linear-gradient(145deg,var(--theme-panel),var(--theme-panel-deep) 74%);border-color:var(--theme-border)}
+.question-card h2,.cabinet-heading h2{color:var(--cream)}
+.progress-label{color:var(--gold)}
+.trait-box{background:color-mix(in srgb,var(--theme-panel-deep) 88%,#000);border-color:color-mix(in srgb,var(--theme-border) 72%,transparent)}
+.answer-field>span{color:var(--gold)}
+.answer-field input,.domino-stop-input,.footnote-form input,.review-form textarea{border-color:var(--line)}
+.submit-button:not(:disabled),.next-button{background:var(--gold);color:#111827}
+.submit-button:disabled{background:color-mix(in srgb,var(--emerald) 60%,#35403b);color:#e3e7e2}
+.cabinet-column,.game-side-note{background:linear-gradient(150deg,var(--theme-panel),var(--theme-panel-deep));border-color:var(--theme-border)}
+.icon-button,.help-panel,.quiet-button{border-color:var(--line);background:var(--panel)}
+.help-panel{border-color:var(--theme-border)}
+.side-hint{border-left-color:var(--gold);background:color-mix(in srgb,var(--theme-panel) 70%,var(--bg))}
+.domino-route{background:var(--theme-panel-deep);border-color:var(--theme-border)}
+.route-node,.route-placeholder{background:var(--panel2);border-color:var(--theme-border)}
+.route-node small,.route-placeholder span,.domino-answer-field>label span{color:var(--gold)}
+.domino-suggestion-list{background:var(--panel);border-color:var(--gold)}
+.domino-suggestion-option:hover,.domino-suggestion-option.active{background:var(--panel2);color:var(--gold)}
+.footnote-clue{background:linear-gradient(145deg,var(--panel2),var(--theme-panel-deep));border-color:var(--theme-border)}
+.clue-number{color:var(--gold)}
+.feedback-banner{border-color:#8f6248}
+.feedback-banner.success{background:#173b2a;border-color:#4f8957;color:#baf0ba}
+.feedback-banner.partial{background:#342d20;border-color:#a28142;color:#ffe5a8}
+.reveal-panel{background:var(--theme-panel-deep);border-color:var(--theme-border)}
+.reveal-head p,.share-button,.route-facts a,.matched-fact a,.result-summary strong{color:var(--gold)}
+.pixel-sparkle{background:color-mix(in srgb,var(--emerald) 45%,var(--theme-panel-deep));color:var(--gold)}
+.route-facts p,.solution-list{background:color-mix(in srgb,var(--theme-panel) 72%,var(--bg))}
+.share-button{border-color:var(--gold);background:var(--panel2)}
+.site-footer{border-top-color:color-mix(in srgb,var(--gold) 17%,transparent);color:var(--muted)}
+@media(max-width:680px){.sound-toggle{min-width:52px;padding-inline:6px;font-size:8px}.header-right{gap:8px}.brand-caption{display:none}}

@@ -4,6 +4,7 @@ import DominoGame from './games/domino/DominoGame';
 import FootnoteGame from './games/footnote/FootnoteGame';
 import { assessAnswers, days, displayUtcDate, topicById } from './games/collector/rules';
 import { consecutiveSolvedDays, getRoundProgress, loadProgress, saveProgress, updateRoundProgress, utcDateToday } from './lib/progress';
+import { useUiSounds } from './lib/ui-sounds';
 import type { RoundProgress } from './types';
 import './hub.css';
 
@@ -22,6 +23,7 @@ function App() {
   const [notice, setNotice] = useState('');
   const [copied, setCopied] = useState(false);
   const [helpOpen, setHelpOpen] = useState(false);
+  const { enabled: soundEnabled, toggle: toggleSound, play } = useUiSounds();
   const helpCopy = activeGame === 'domino'
     ? 'Build a four-stop route from start to finish. Check each sourced link after you submit; one wildcard can cover one missing route category.'
     : activeGame === 'footnote'
@@ -57,6 +59,7 @@ function App() {
   }, [today]);
 
   function selectRound(index: number) {
+    if (index !== activeIndex) play('select');
     const round = day.rounds[index];
     const roundTopic = topicById.get(round.topicId)!;
     const item = getRoundProgress(saved, day.date, round.id);
@@ -85,6 +88,8 @@ function App() {
     };
     setSaved((current) => updateRoundProgress(current, day.date, activeRound.id, next));
     setNotice(`Round score: ${result.score}/5. ${result.matched.length} traits matched; ${result.missing.length} missed.`);
+    play(result.score > 0 ? 'correct' : 'incorrect');
+    if (submittedCount === 2) window.setTimeout(() => play('complete'), 220);
   }
 
   async function shareScore() {
@@ -95,7 +100,7 @@ function App() {
     } catch { setNotice('Copy is unavailable in this browser.'); }
   }
 
-  return <div className="app-shell">
+  return <div className="app-shell" data-theme={activeGame}>
     <header className="topbar">
       <a className="brand-lockup" href="#main" aria-label="Daily Puzzle Hub home" onClick={() => setActiveGame('collector')}>
         <img className="brand-mark" src="/assets/collector/branding/wordmark.png" alt="Collector" />
@@ -103,13 +108,14 @@ function App() {
         <span className="brand-caption">DAILY PUZZLE HUB</span>
       </a>
       <div className="header-right"><span className="header-date">{displayUtcDate(day.date, { month: 'short', day: 'numeric' })} · UTC</span>
+        <button className="sound-toggle" onClick={toggleSound} aria-label={soundEnabled ? 'Turn sound off' : 'Turn sound on'} aria-pressed={soundEnabled}>{soundEnabled ? 'SFX ON' : 'SFX OFF'}</button>
         <button className="icon-button help-button" onClick={() => setHelpOpen((open) => !open)} aria-expanded={helpOpen} aria-controls="help-panel" aria-label="How to play">?</button>
       </div>
     </header>
     <nav className="hub-nav" aria-label="Daily games">
-      <button className={activeGame === 'collector' ? 'hub-tab active' : 'hub-tab'} aria-pressed={activeGame === 'collector'} onClick={() => { setActiveGame('collector'); setHelpOpen(false); }}><span>01</span><b>Collector</b></button>
-      <button className={activeGame === 'domino' ? 'hub-tab active' : 'hub-tab'} aria-pressed={activeGame === 'domino'} onClick={() => { setActiveGame('domino'); setHelpOpen(false); }}><span>02</span><b>Domino</b></button>
-      <button className={activeGame === 'footnote' ? 'hub-tab active' : 'hub-tab'} aria-pressed={activeGame === 'footnote'} onClick={() => { setActiveGame('footnote'); setHelpOpen(false); }}><span>03</span><b>Footnote</b></button>
+      <button className={activeGame === 'collector' ? 'hub-tab active' : 'hub-tab'} aria-pressed={activeGame === 'collector'} onClick={() => { if (activeGame !== 'collector') play('select'); setActiveGame('collector'); setHelpOpen(false); }}><span>01</span><b>Collector</b></button>
+      <button className={activeGame === 'domino' ? 'hub-tab active' : 'hub-tab'} aria-pressed={activeGame === 'domino'} onClick={() => { if (activeGame !== 'domino') play('select'); setActiveGame('domino'); setHelpOpen(false); }}><span>02</span><b>Domino</b></button>
+      <button className={activeGame === 'footnote' ? 'hub-tab active' : 'hub-tab'} aria-pressed={activeGame === 'footnote'} onClick={() => { if (activeGame !== 'footnote') play('select'); setActiveGame('footnote'); setHelpOpen(false); }}><span>03</span><b>Footnote</b></button>
     </nav>
     {helpOpen && <aside className="help-panel" id="help-panel"><strong>{activeGame[0].toUpperCase() + activeGame.slice(1)} · How to play</strong><p>{helpCopy}</p><p>Daily progress stays in this browser and rolls over at midnight UTC.</p></aside>}
 
@@ -143,7 +149,7 @@ function App() {
           <form className="guess-form" onSubmit={(event) => { event.preventDefault(); submitGuess(); }}>
             <fieldset disabled={progress.submitted}>
               <legend>YOUR THREE ANSWERS</legend>
-              {inputs.map((value, index) => <EntityCombobox key={`${activeRound.id}-${index}`} index={index} value={value} topic={topic} disabled={progress.submitted} onChange={(next) => changeInput(index, next)} />)}
+              {inputs.map((value, index) => <EntityCombobox key={`${activeRound.id}-${index}`} index={index} value={value} topic={topic} disabled={progress.submitted} onChange={(next) => changeInput(index, next)} onSelect={() => play('select')} />)}
             </fieldset>
             <button className="submit-button" type="submit" disabled={progress.submitted}> {progress.submitted ? 'SCORE LOCKED' : 'SUBMIT AND SCORE'} <span aria-hidden="true">→</span></button>
           </form>
@@ -154,7 +160,7 @@ function App() {
             <div className="fact-list">{traits.filter((trait) => progress.matchedTraitIds.includes(trait.id)).map((trait) => {
               const answer = topic.answers.find((candidate) => progress.answerIds.includes(candidate.id) && candidate.facts[trait.id]);
               if (!answer) return null;
-              return <p className="matched-fact" key={trait.id}><b>{trait.label}:</b> {answer.facts[trait.id].text} <a href={answer.facts[trait.id].source} target="_blank" rel="noreferrer">Source ↗</a></p>;
+              return <p className="matched-fact" key={trait.id}><b>{trait.label}:</b> {answer.facts[trait.id].text} <a href={answer.facts[trait.id].source} target="_blank" rel="noreferrer" onClick={() => play('link')}>Source ↗</a></p>;
             })}</div>
             {activeIndex < 2 ? <button className="next-button" onClick={() => selectRound(activeIndex + 1)}>NEXT QUESTION <span>→</span></button> : complete ? <p className="all-done">That’s all three. Today’s score is {totalScore}/15.</p> : <p className="all-done">Submit the other rounds to finish today’s score.</p>}
           </section>}
@@ -174,8 +180,8 @@ function App() {
         {complete && <pre className="score-preview" aria-label="Spoiler-free scorecard">{scoreText}</pre>}
       </aside>
     </main>}
-    {activeGame === 'domino' && <DominoGame key={`domino-${today}`} date={today} />}
-    {activeGame === 'footnote' && <FootnoteGame key={`footnote-${today}`} date={today} />}
+    {activeGame === 'domino' && <DominoGame key={`domino-${today}`} date={today} onSound={play} />}
+    {activeGame === 'footnote' && <FootnoteGame key={`footnote-${today}`} date={today} onSound={play} />}
     <footer className="site-footer"><span>DAILY PUZZLE HUB · {activeGame.toUpperCase()}</span><span>Progress saves on this device · New puzzles at 00:00 UTC</span></footer>
   </div>;
 }

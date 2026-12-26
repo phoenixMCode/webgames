@@ -1,13 +1,14 @@
 import { useEffect, useState } from 'react';
 import { dailyGameStreak, loadDailyGameProgress, saveDailyGameProgress } from '../../lib/daily-game-progress';
 import { dominoNode, dominoPuzzleForDate, evaluateDominoRoute, searchDominoNodes, type DominoNode } from './rules';
+import type { UiSound } from '../../lib/ui-sounds';
 
 type DominoDay = { attempts: number; score: number; finished: boolean; routeIds: string[]; wildcardUsed: boolean };
 const STORAGE_KEY = 'daily-puzzle-hub.domino.v1';
 const emptyDay = (): DominoDay => ({ attempts: 0, score: 0, finished: false, routeIds: [], wildcardUsed: false });
 const selectedSlots = (routeIds: string[]) => Array.from({ length: 4 }, (_, index) => routeIds[index] ?? '');
 
-export default function DominoGame({ date }: { date: string }) {
+export default function DominoGame({ date, onSound }: { date: string; onSound: (sound: UiSound) => void }) {
   const puzzle = dominoPuzzleForDate(date);
   const [days, setDays] = useState(() => loadDailyGameProgress<DominoDay>(STORAGE_KEY));
   const progress = days[date] ?? emptyDay();
@@ -56,6 +57,8 @@ export default function DominoGame({ date }: { date: string }) {
     const attempts = progress.attempts + 1;
     const score = evaluation.kind === 'scored' ? evaluation.score : 0;
     update({ attempts, score, finished: score > 0 || attempts >= 3 });
+    onSound(score > 0 ? 'correct' : 'incorrect');
+    if (score > 0 || attempts >= 3) window.setTimeout(() => onSound('complete'), 220);
   }
 
   const done = progress.finished;
@@ -99,6 +102,7 @@ export default function DominoGame({ date }: { date: string }) {
               disabled={done}
               onChange={(value) => editSlot(index, value)}
               onSelect={(node) => {
+                onSound('select');
                 setDrafts((current) => current.map((draft, i) => i === index ? node.name : draft));
                 setRouteSlot(index, node.id);
               }}
@@ -111,9 +115,9 @@ export default function DominoGame({ date }: { date: string }) {
           </div>
         </div>
 
-        {!done && progress.attempts > 0 && evaluation && <><p className="feedback-banner partial" role="status">{evaluation.kind === 'scored' ? 'Route accepted.' : evaluation.kind === 'broken-link' ? `The link between stops ${evaluation.brokenAt} and ${evaluation.brokenAt + 1} needs work.` : evaluation.kind === 'missing-categories' ? `Missing category: ${evaluation.missingCategories.map((category) => category.replace('-', ' ')).join(', ')}. Use the wildcard or choose another route.` : 'Each stop must be different.'} {3 - progress.attempts} tries left.</p>{'links' in evaluation && evaluation.links.length > 0 && <div className="route-facts">{evaluation.links.map((link, index) => <p key={`${link.a}-${link.b}-${index}`}><b>{dominoNode(link.a)?.name} → {dominoNode(link.b)?.name}:</b> {link.relation} <a href={link.source} target="_blank" rel="noreferrer">Source ↗</a></p>)}</div>}</>}
+        {!done && progress.attempts > 0 && evaluation && <><p className="feedback-banner partial" role="status">{evaluation.kind === 'scored' ? 'Route accepted.' : evaluation.kind === 'broken-link' ? `The link between stops ${evaluation.brokenAt} and ${evaluation.brokenAt + 1} needs work.` : evaluation.kind === 'missing-categories' ? `Missing category: ${evaluation.missingCategories.map((category) => category.replace('-', ' ')).join(', ')}. Use the wildcard or choose another route.` : 'Each stop must be different.'} {3 - progress.attempts} tries left.</p>{'links' in evaluation && evaluation.links.length > 0 && <div className="route-facts">{evaluation.links.map((link, index) => <p key={`${link.a}-${link.b}-${index}`}><b>{dominoNode(link.a)?.name} → {dominoNode(link.b)?.name}:</b> {link.relation} <a href={link.source} target="_blank" rel="noreferrer" onClick={() => onSound('link')}>Source ↗</a></p>)}</div>}</>}
         {done && <section className="reveal-panel domino-reveal" aria-label="Route result"><div className="reveal-head"><span className="pixel-sparkle" aria-hidden="true">✦</span><div><p>DAILY ROUTE · {progress.score}/5</p><h3>{progress.score ? 'The links line up.' : 'The route is counted.'}</h3></div></div>
-          {result?.kind === 'scored' && <div className="route-facts">{result.links.map((link, index) => <p key={`${link.a}-${link.b}-${index}`}><b>{dominoNode(link.a)?.name} → {dominoNode(link.b)?.name}:</b> {link.relation} <a href={link.source} target="_blank" rel="noreferrer">Source ↗</a></p>)}</div>}
+          {result?.kind === 'scored' && <div className="route-facts">{result.links.map((link, index) => <p key={`${link.a}-${link.b}-${index}`}><b>{dominoNode(link.a)?.name} → {dominoNode(link.b)?.name}:</b> {link.relation} <a href={link.source} target="_blank" rel="noreferrer" onClick={() => onSound('link')}>Source ↗</a></p>)}</div>}
           {!progress.score && <div className="solution-list"><p>Verified routes include:</p>{solutions.map((solution) => <p key={solution.join('→')}>{solution.join(' → ')}</p>)}</div>}
           <p className="result-summary">{progress.score ? `${progress.score} points · ${progress.attempts} ${progress.attempts === 1 ? 'try' : 'tries'} · ${streak} day streak` : `0 points · ${progress.attempts} tries used · ${streak} day streak`}</p>
           <button className="share-button" onClick={share}>SHARE SPOILER-FREE SCORE</button>

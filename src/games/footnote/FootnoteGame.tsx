@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { dailyGameStreak, loadDailyGameProgress, saveDailyGameProgress } from '../../lib/daily-game-progress';
 import { connectionForGuess, footnotePuzzleForDate, isAcceptedConnection } from './rules';
+import type { UiSound } from '../../lib/ui-sounds';
 
 type FootnoteDay = { hintUsed: boolean; attempted: boolean; finished: boolean; score: 0 | 1 | 2 | 3; guess: string; reviewSaved: boolean };
 type ReviewNote = { date: string; puzzleId: string; guess: string; note: string };
@@ -8,7 +9,7 @@ const STORAGE_KEY = 'daily-puzzle-hub.footnote.v1';
 const REVIEW_KEY = 'daily-puzzle-hub.footnote.reviews.v1';
 const emptyDay = (): FootnoteDay => ({ hintUsed: false, attempted: false, finished: false, score: 0, guess: '', reviewSaved: false });
 
-export default function FootnoteGame({ date }: { date: string }) {
+export default function FootnoteGame({ date, onSound }: { date: string; onSound: (sound: UiSound) => void }) {
   const puzzle = footnotePuzzleForDate(date);
   const [days, setDays] = useState(() => loadDailyGameProgress<FootnoteDay>(STORAGE_KEY));
   const [guess, setGuess] = useState(() => loadDailyGameProgress<FootnoteDay>(STORAGE_KEY)[date]?.guess ?? '');
@@ -32,6 +33,8 @@ export default function FootnoteGame({ date }: { date: string }) {
     const matches = isAcceptedConnection(value, puzzle);
     update({ guess: value, attempted: true, finished: matches, score: matches ? progress.hintUsed ? 2 : 3 : 0 });
     setNotice(matches ? 'Connection found.' : 'That wording is not in today’s verified set. Save it as a local review note or reveal the curated connection.');
+    onSound(matches ? 'correct' : 'incorrect');
+    if (matches) window.setTimeout(() => onSound('complete'), 220);
   }
 
   function saveReview() {
@@ -48,6 +51,7 @@ export default function FootnoteGame({ date }: { date: string }) {
     if (progress.finished) return;
     update({ finished: true, score: progress.attempted ? 0 : 1 });
     setNotice(progress.attempted ? 'The curated connection is revealed. Your scored guess remains 0.' : 'Connection revealed for 1 point.');
+    onSound('complete');
   }
 
   const scoreCard = `FOOTNOTE · ${date}\n${progress.score}/3 points\n${streak} day streak`;
@@ -67,7 +71,7 @@ export default function FootnoteGame({ date }: { date: string }) {
         {progress.hintUsed && !progress.finished && <p className="hint-card"><img src="/assets/collector/symbols/lightbulb.png" alt="" />{puzzle.hint}</p>}
         {!progress.attempted && !progress.finished && <form className="footnote-form" onSubmit={submitGuess}>
           <label htmlFor="connection-answer">Your connection</label><input id="connection-answer" value={guess} onChange={(event) => setGuess(event.target.value)} maxLength={100} placeholder="What connects all three?" />
-          <div className="footnote-actions"><button type="button" className="quiet-button" onClick={() => update({ hintUsed: true })} disabled={progress.hintUsed}>GET A HINT · 2 PTS IF SOLVED</button><button type="submit" className="submit-button" disabled={!guess.trim()}>SUBMIT CONNECTION <span aria-hidden="true">→</span></button></div>
+          <div className="footnote-actions"><button type="button" className="quiet-button" onClick={() => { update({ hintUsed: true }); onSound('select'); }} disabled={progress.hintUsed}>GET A HINT · 2 PTS IF SOLVED</button><button type="submit" className="submit-button" disabled={!guess.trim()}>SUBMIT CONNECTION <span aria-hidden="true">→</span></button></div>
         </form>}
 
         {notice && <p className={`feedback-banner ${accepted ? 'success' : 'partial'}`} role="status" aria-live="polite">{notice}</p>}
@@ -80,7 +84,7 @@ export default function FootnoteGame({ date }: { date: string }) {
 
         {progress.finished && <section className="reveal-panel footnote-reveal" aria-label="Connection result"><div className="reveal-head"><span className="pixel-sparkle" aria-hidden="true">✦</span><div><p>DAILY FOOTNOTE · {progress.score}/3</p><h3>{accepted ? 'A shared fact, verified.' : 'Today’s connection'}</h3></div></div>
           <p className="result-summary">{matchedConnection?.explanation ?? 'A few carefully sourced clues share a connection. Read the facts below and compare them.'}</p>
-          <div className="fact-list">{puzzle.clues.map((clue) => <p className="matched-fact" key={clue.name}><b>{clue.name}:</b> {clue.fact} <a href={clue.source} target="_blank" rel="noreferrer">Source ↗</a></p>)}</div>
+          <div className="fact-list">{puzzle.clues.map((clue) => <p className="matched-fact" key={clue.name}><b>{clue.name}:</b> {clue.fact} <a href={clue.source} target="_blank" rel="noreferrer" onClick={() => onSound('link')}>Source ↗</a></p>)}</div>
           <p className="result-summary">{progress.score} points · {streak} day streak</p><button className="share-button" onClick={share}>SHARE SPOILER-FREE SCORE</button>
         </section>}
       </section>

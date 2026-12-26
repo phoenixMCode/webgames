@@ -7,6 +7,72 @@ test.beforeEach(async ({ page }) => {
   await page.reload();
 });
 
+test('game themes switch cleanly and sound stays gesture-driven and muted across reloads', async ({ page }, testInfo) => {
+  await page.addInitScript(() => {
+    const instrumentedWindow = window as Window & { __audioContexts?: number; __soundStarts?: number };
+    instrumentedWindow.__audioContexts = 0;
+    instrumentedWindow.__soundStarts = 0;
+    const NativeAudioContext = window.AudioContext;
+    if (NativeAudioContext) {
+      Object.defineProperty(window, 'AudioContext', { configurable: true, value: class extends NativeAudioContext {
+        constructor(options?: AudioContextOptions) { super(options); instrumentedWindow.__audioContexts = (instrumentedWindow.__audioContexts ?? 0) + 1; }
+      } });
+      const nativeStart = AudioBufferSourceNode.prototype.start;
+      AudioBufferSourceNode.prototype.start = function (...args: [when?: number, offset?: number, duration?: number]) {
+        instrumentedWindow.__soundStarts = (instrumentedWindow.__soundStarts ?? 0) + 1;
+        return nativeStart.apply(this, args);
+      };
+    }
+  });
+  await page.reload();
+  const soundCount = () => page.evaluate(() => (window as Window & { __soundStarts?: number }).__soundStarts ?? 0);
+  expect(await soundCount()).toBe(0);
+  const accent = async () => page.locator('.app-shell').evaluate((shell) => getComputedStyle(shell).getPropertyValue('--theme-accent').trim());
+  const accents = [await accent()];
+  const expectPhoneFits = async () => {
+    if (testInfo.project.name === 'iphone-14') expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+  };
+  expect(await page.locator('.app-shell').getAttribute('data-theme')).toBe('collector');
+  await expectPhoneFits();
+  await page.getByRole('button', { name: 'Turn sound off' }).click();
+  await expect(page.getByRole('button', { name: 'Turn sound on' })).toHaveAttribute('aria-pressed', 'false');
+  expect(await page.evaluate(() => localStorage.getItem('daily-puzzle-hub.sound.v1'))).toBe('off');
+  await page.getByRole('button', { name: /Domino/ }).click();
+  expect(await page.locator('.app-shell').getAttribute('data-theme')).toBe('domino');
+  accents.push(await accent());
+  await expectPhoneFits();
+  expect(await soundCount()).toBe(0);
+  await page.reload();
+  await expect(page.getByRole('button', { name: 'Turn sound on' })).toHaveAttribute('aria-pressed', 'false');
+  await page.getByRole('button', { name: /Footnote/ }).click();
+  expect(await page.locator('.app-shell').getAttribute('data-theme')).toBe('footnote');
+  accents.push(await accent());
+  expect(new Set(accents).size).toBe(3);
+  expect(await soundCount()).toBe(0);
+  await expectPhoneFits();
+  await page.getByRole('button', { name: 'Turn sound on' }).click();
+  await page.getByRole('button', { name: /Collector/ }).click();
+  expect(await page.evaluate(() => (window as Window & { __audioContexts?: number }).__audioContexts ?? 0)).toBeGreaterThan(0);
+  await page.getByRole('button', { name: /Domino/ }).click();
+  const beforeTyping = await soundCount();
+  const firstStop = page.getByRole('combobox', { name: 'Domino stop 1, planet group' });
+  await firstStop.fill('inner');
+  expect(await soundCount()).toBe(beforeTyping);
+  const beforeSelection = await soundCount();
+  await firstStop.press('Enter');
+  expect(await soundCount()).toBeGreaterThan(beforeSelection);
+  for (const [index, name] of ['Venus', 'Solar System', 'The Sun'].entries()) {
+    const input = page.getByRole('combobox', { name: `Domino stop ${index + 2}, ${['planet', 'system', 'star'][index]}` });
+    await input.fill(name);
+    await input.press('Enter');
+  }
+  const beforeScoring = await soundCount();
+  await page.getByRole('button', { name: /check route/i }).click({ force: testInfo.project.name === 'iphone-14' });
+  await expect(page.getByRole('region', { name: 'Route result' })).toContainText('5/5');
+  expect(await soundCount()).toBeGreaterThan(beforeScoring);
+  await expectPhoneFits();
+});
+
 test('Domino builds and scores a four-stop sourced route', async ({ page }, testInfo) => {
   await page.getByRole('button', { name: /Domino/ }).click();
   const first = page.getByRole('combobox', { name: 'Domino stop 1, planet group' });
