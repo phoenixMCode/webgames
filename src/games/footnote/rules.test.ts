@@ -240,6 +240,47 @@ describe('Footnote verified connection rules', () => {
     expect(connectionForGuess('somewhere near a desert', footnotePromptsForDate('2027-01-09')[2])).toBeUndefined();
   });
 
+  it('accepts one ordinary Common answer for every Jan 3-9 puzzle without widening matching', () => {
+    const ordinaryAnswers = [
+      ['farther-than-mars', 'NASA probes'],
+      ['names-in-science', 'scientists'],
+      ['citrus-cousins', 'cheese'],
+      ['stone-and-sun', 'pyramids'],
+      ['worlds-on-page', "children's books"],
+      ['bowed-together', 'string instruments'],
+      ['high-points', 'mountains'],
+      ['three-observatories', 'space telescopes'],
+      ['stories-in-motion', 'Pixar'],
+      ['capital-waterways', 'rivers'],
+      ['game-icons', 'video game characters'],
+      ['lunar-missions', 'Moon missions'],
+      ['seasonal-journeys', 'migrating animals'],
+      ['three-volcanoes', 'volcanoes'],
+      ['cut-through', 'canals'],
+      ['river-mouths', 'deltas'],
+      ['board-moves', 'chess pieces'],
+      ['coffee-methods', 'coffee'],
+      ['stage-favorites', 'musicals'],
+      ['weather-readings', 'weather instruments'],
+      ['drylands', 'deserts'],
+    ] as const;
+    expect(ordinaryAnswers).toHaveLength(21);
+    for (const [id, guess] of ordinaryAnswers) {
+      const puzzle = footnotePuzzles.find((candidate) => candidate.id === id)!;
+      const result = connectionForGuess(guess, puzzle);
+      expect(result, `${id}: ${guess}`).toBe(puzzle.connections[0]);
+      expect(tierForConnection(result!, puzzle.connections.indexOf(result!), puzzle)).toBe('common');
+    }
+
+    const cheesePuzzle = footnotePuzzles.find((candidate) => candidate.id === 'citrus-cousins')!;
+    expect(connectionForGuess('PDO cheese', cheesePuzzle)?.tier).toBe('rare');
+    expect(connectionForGuess('protected geographical indication cheeses', cheesePuzzle)).toBeUndefined();
+    const musicals = footnotePuzzles.find((candidate) => candidate.id === 'stage-favorites')!;
+    expect(connectionForGuess("their London productions opened in the West End", musicals)).toBeDefined();
+    expect(connectionForGuess('first staged in London', musicals)).toBeUndefined();
+    expect(connectionForGuess('London theatre debuts', musicals)).toBeUndefined();
+  });
+
   it('accepts source-backed everyday phrasings for tomorrow and rejects negated or clue-only versions', () => {
     const [sports, heritage, drinks] = footnotePromptsForDate('2026-12-27');
     expect(connectionForGuess('all three are ball sports', sports)).toBeDefined();
