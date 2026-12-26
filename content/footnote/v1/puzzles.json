@@ -38,6 +38,21 @@
             "spinning east to west"
           ],
           "explanation": "Venus, Uranus, and Pluto rotate in a direction opposite most planets. Pluto is a dwarf planet, while Venus and Uranus are planets."
+          ,"special": true,
+          "sources": [
+            "https://science.nasa.gov/venus/venus-facts/",
+            "https://science.nasa.gov/uranus/facts/",
+            "https://science.nasa.gov/dwarf-planets/pluto/facts/"
+          ]
+        },
+        {
+          "aliases": ["solar system bodies", "worlds in our solar system", "objects in the solar system", "members of the solar system"],
+          "explanation": "Venus, Uranus, and Pluto are all bodies in our Solar System, though Pluto is classified as a dwarf planet.",
+          "sources": [
+            "https://science.nasa.gov/venus/venus-facts/",
+            "https://science.nasa.gov/uranus/facts/",
+            "https://science.nasa.gov/dwarf-planets/pluto/facts/"
+          ]
         }
       ],
       "explanation": "Venus, Uranus, and Pluto rotate in a direction opposite most planets. Pluto is a dwarf planet, while Venus and Uranus are planets.",
@@ -126,6 +141,15 @@
             "navigate with echoes"
           ],
           "explanation": "These animals use reflected sound to locate objects or prey."
+        },
+        {
+          "aliases": ["all are mammals", "they are mammals", "mammals", "mammalian animals"],
+          "explanation": "Bats and toothed whales, including dolphins, are mammals; these clues span land-flying and marine mammals.",
+          "sources": [
+            "https://www.si.edu/spotlight/bats/batfacts",
+            "https://www.fisheries.noaa.gov/feature-story/it-dolphin-or-porpoise",
+            "https://www.fisheries.noaa.gov/whales"
+          ]
         }
       ],
       "hint": "Look for one simple fact that applies to all three clues."
@@ -166,7 +190,22 @@
             "botanical fruit",
             "fruits that grow from flowers"
           ],
-          "explanation": "In botanical terms, each develops from a flower and contains seeds; in cooking, people often call them vegetables."
+          "explanation": "In botanical terms, each develops from a flower and contains seeds.",
+          "special": true,
+          "sources": [
+            "https://www.britannica.com/plant/tomato",
+            "https://www.britannica.com/plant/cucumber",
+            "https://www.britannica.com/plant/pumpkin"
+          ]
+        },
+        {
+          "aliases": ["cooking vegetables", "culinary vegetables", "called vegetables in cooking", "used as vegetables in cooking"],
+          "explanation": "Tomatoes, cucumbers, and pumpkins are commonly treated as vegetables in cooking even though botanically they are fruits.",
+          "sources": [
+            "https://www.britannica.com/plant/tomato",
+            "https://www.britannica.com/plant/cucumber",
+            "https://www.britannica.com/plant/pumpkin"
+          ]
         }
       ],
       "hint": "Look for one simple fact that applies to all three clues."
@@ -331,6 +370,21 @@
             "urban rail transit systems"
           ],
           "explanation": "Each city has a rail transit network commonly known as a metro, subway, or underground."
+        },
+        {
+          "aliases": [
+            "all had metro railways by 1904",
+            "metro systems opened before 1905",
+            "each opened its metro before 1905",
+            "all three had underground rail by 1904"
+          ],
+          "explanation": "London's Metropolitan Railway opened in 1863, Paris's Métro opened in 1900, and New York City's first subway opened in 1904. Each city had a metro railway by the end of 1904.",
+          "special": true,
+          "sources": [
+            "https://foi.tfl.gov.uk/FOI-0773-2324/TUBE160%20Heritage%20Leaflet.pdf",
+            "https://www.ratp.fr/en/decouvrir/patrimoine/histoire-metro-parisien",
+            "https://www.nyc.gov/html/records/html/newsletter/april2011.html"
+          ]
         }
       ],
       "hint": "Look for one simple fact that applies to all three clues."
@@ -454,6 +508,15 @@
             "games played across a net"
           ],
           "explanation": "Players send a ball or shuttlecock over a net in each sport."
+        },
+        {
+          "aliases": ["played on courts", "court sports", "sports played on a court", "all are court games"],
+          "explanation": "Tennis, badminton, and volleyball are each played on a marked court, though the court and equipment differ.",
+          "sources": [
+            "https://www.itftennis.com/en/about-us/organisation/rules-and-regulations/",
+            "https://corporate.bwfbadminton.com/statutes/",
+            "https://www.fivb.com/volleyball/the-game/"
+          ]
         }
       ],
       "hint": "Look for one simple fact that applies to all three clues."

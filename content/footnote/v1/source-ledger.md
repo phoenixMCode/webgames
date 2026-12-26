@@ -11,3 +11,5 @@ The 2026-12-25 solar-system puzzle remains. The following fifteen UTC days use f
 | Films, rivers, navigation, transport | Official Disney pages, Britannica, National Geographic, and NOAA | Studio credits, river geography, navigation tools, and wheeled transport |
 
 The local review-note feature remains local-only. No answer or review text is sent to a service.
+
+The city-metros puzzle has a second distinct connection: London had an underground railway by 1863, Paris's Métro opened in 1900, and New York City's first subway opened in 1904. This explicitly marked Special connection is supported by TfL, RATP, and New York City records; it is a separate historical fact from each city's current metro network. Rarity tiers are editorial estimates from the number of independently verified connections in each puzzle, not player-frequency statistics.

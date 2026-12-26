@@ -48,6 +48,7 @@ describe('Collector one-shot rounds', () => {
   it('validates empty, unknown and duplicate names without scoring', () => {
     render(<App />);
     unlockScience();
+    const earnedBeforeInvalid = document.querySelector('.daily-stats')?.textContent;
     enterAnswers('solar system object', ['Mercury', '', 'Jupiter']);
     submit();
     expect(screen.getByRole('status').textContent).toContain('Fill all three');
@@ -57,7 +58,7 @@ describe('Collector one-shot rounds', () => {
     enterAnswers('solar system object', ['Mercury', 'Mercury', 'Jupiter']);
     submit();
     expect(screen.getByRole('status').textContent).toContain('must be different');
-    expect(document.querySelector('.daily-stats')?.textContent).toContain('5 / 15 points');
+    expect(document.querySelector('.daily-stats')?.textContent).toBe(earnedBeforeInvalid);
     expect(screen.getByRole('button', { name: /submit and score/i }).hasAttribute('disabled')).toBe(false);
   });
 
@@ -66,10 +67,10 @@ describe('Collector one-shot rounds', () => {
     unlockScience();
     enterAnswers('solar system object', ['Mercury', 'Venus', 'Earth']);
     submit();
-    expect(screen.getByRole('status').textContent).toContain('Round score: 3/5');
+    expect(screen.getByRole('status').textContent).toContain('3 base +');
     expect(document.querySelector('.result-summary')?.textContent).toContain('Matched: Terrestrial planet, Has no natural moon, Has natural moons');
     expect(document.querySelector('.result-summary')?.textContent).toContain('Missed: Gas giant, Has a ring system');
-    expect(document.querySelector('.daily-stats')?.textContent).toContain('8 / 15 points');
+    expect(document.querySelector('.daily-stats')?.textContent).toContain('/ 45 points');
     expect(screen.getByRole('textbox', { name: 'solar system object answer 1' }).hasAttribute('disabled')).toBe(true);
     expect(document.querySelector('.submit-button')?.hasAttribute('disabled')).toBe(true);
     fireEvent.click(screen.getByRole('button', { name: /next question/i }));
@@ -82,12 +83,14 @@ describe('Collector one-shot rounds', () => {
     enterAnswers('solar system object', ['Mercury', 'Venus', 'Jupiter']);
     submit();
     expect(document.querySelector('.score-reveal')?.textContent).toContain('ROUND 2 RESULT');
-    expect(document.querySelector('.daily-stats')?.textContent).toContain('10 / 15 points');
+    expect(document.querySelector('.daily-stats')?.textContent).toContain('/ 45 points');
+    const saved = JSON.parse(localStorage.getItem('daily-puzzle-hub.collector.v3') ?? 'null');
+    expect(saved.days['2026-12-25']['sci-01']).toMatchObject({ scoringVersion: 2, baseScore: 5, bonusScore: expect.any(Number), earnedTiers: expect.any(Array) });
     view.unmount();
 
     render(<App />);
     selectRound(1);
-    expect(document.querySelector('.score-reveal')?.textContent).toContain('ROUND 2 RESULT · 5/5');
+    expect(document.querySelector('.score-reveal')?.textContent).toContain('ROUND 2 RESULT · 9.5/15 PTS');
     expect((screen.getByRole('textbox', { name: 'solar system object answer 1' }) as HTMLInputElement).value).toBe('Mercury');
     expect(document.querySelector('.submit-button')?.hasAttribute('disabled')).toBe(true);
   });
@@ -98,11 +101,11 @@ describe('Collector one-shot rounds', () => {
     unlockScience();
     enterAnswers('solar system object', ['Mercury', 'Venus', 'Earth']);
     submit();
-    expect(document.querySelector('.daily-stats')?.textContent).toContain('8 / 15 points');
+    expect(document.querySelector('.daily-stats')?.textContent).toContain('/ 45 points');
     act(() => { vi.advanceTimersByTime(1100); });
     expect(document.querySelector('.progress-label')?.textContent).toContain('ROUND 1 / 3');
     expect(document.querySelector('.category-label')?.textContent).toContain('Geography');
-    expect(document.querySelector('.daily-stats')?.textContent).toContain('0 / 15 points');
+    expect(document.querySelector('.daily-stats')?.textContent).toContain('0 / 45 points');
     expect(screen.getAllByRole('textbox')).toHaveLength(3);
     expect((screen.getByRole('textbox', { name: 'country answer 1' }).closest('fieldset') as HTMLFieldSetElement).disabled).toBe(true);
   });

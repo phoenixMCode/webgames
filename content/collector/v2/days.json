@@ -96,11 +96,11 @@
         "title": "Useful things at home",
         "prompt": "Name three distinct familiar answers that collectively match these five traits.",
         "requiredTraitIds": [
-          "read",
-          "write",
           "tell-time",
+          "transport",
+          "wheels",
           "electric",
-          "communicate"
+          "music"
         ]
       },
       {
@@ -110,10 +110,10 @@
         "prompt": "Name three distinct familiar answers that collectively match these five traits.",
         "requiredTraitIds": [
           "uses-ball",
-        "court-sport",
-        "stick",
-        "water-sport",
-        "board-sport"
+          "court-sport",
+          "stick",
+          "water-sport",
+          "board-sport"
         ]
       },
       {
@@ -199,8 +199,8 @@
         "requiredTraitIds": [
           "team-sport",
           "court-sport",
-        "water-sport",
-        "stick",
+          "water-sport",
+          "stick",
           "board-sport"
         ]
       },
@@ -212,9 +212,9 @@
         "requiredTraitIds": [
           "read",
           "write",
-          "transport",
-          "wheels",
-          "communicate"
+          "electric",
+          "music",
+          "eat-drink"
         ]
       }
     ]
@@ -298,10 +298,10 @@
         "title": "Team and individual games",
         "prompt": "Name three distinct familiar answers that collectively match these five traits.",
         "requiredTraitIds": [
-        "team-sport",
+          "team-sport",
           "net",
-        "water-sport",
-        "stick",
+          "water-sport",
+          "stick",
           "board-sport"
         ]
       }
@@ -318,9 +318,9 @@
         "requiredTraitIds": [
           "read",
           "write",
-          "transport",
-          "wheels",
-          "communicate"
+          "communicate",
+          "music",
+          "eat-drink"
         ]
       },
       {
@@ -387,9 +387,9 @@
         "prompt": "Name three distinct familiar answers that collectively match these five traits.",
         "requiredTraitIds": [
           "bird",
-        "insect",
-        "domesticated",
-        "can-fly",
+          "insect",
+          "domesticated",
+          "can-fly",
           "wild"
         ]
       }
@@ -404,11 +404,11 @@
         "title": "Things that move and connect",
         "prompt": "Name three distinct familiar answers that collectively match these five traits.",
         "requiredTraitIds": [
-          "read",
-          "write",
+          "tell-time",
           "transport",
+          "wheels",
           "electric",
-          "communicate"
+          "music"
         ]
       },
       {
@@ -417,10 +417,10 @@
         "title": "A few popular sports",
         "prompt": "Name three distinct familiar answers that collectively match these five traits.",
         "requiredTraitIds": [
-        "court-sport",
-        "net",
-        "water-sport",
-        "stick",
+          "court-sport",
+          "net",
+          "water-sport",
+          "stick",
           "board-sport"
         ]
       },
@@ -505,11 +505,11 @@
         "title": "Useful objects",
         "prompt": "Name three distinct familiar answers that collectively match these five traits.",
         "requiredTraitIds": [
-          "write",
+          "tell-time",
           "transport",
           "wheels",
           "electric",
-          "communicate"
+          "eat-drink"
         ]
       },
       {
@@ -536,11 +536,11 @@
         "title": "Courts, fields, and waves",
         "prompt": "Name three distinct familiar answers that collectively match these five traits.",
         "requiredTraitIds": [
-        "team-sport",
-        "net",
-        "stick",
-        "water-sport",
-        "board-sport"
+          "team-sport",
+          "net",
+          "stick",
+          "water-sport",
+          "board-sport"
         ]
       },
       {
@@ -583,8 +583,8 @@
           "mammal",
           "bird",
           "amphibian",
-        "aquatic",
-        "wild"
+          "aquatic",
+          "wild"
         ]
       },
       {
@@ -624,11 +624,11 @@
         "title": "At home and on the move",
         "prompt": "Name three distinct familiar answers that collectively match these five traits.",
         "requiredTraitIds": [
-          "read",
           "write",
-          "tell-time",
           "electric",
-          "communicate"
+          "communicate",
+          "music",
+          "eat-drink"
         ]
       },
       {
@@ -638,9 +638,9 @@
         "prompt": "Name three distinct familiar answers that collectively match these five traits.",
         "requiredTraitIds": [
           "team-sport",
-        "field-sport",
-        "racket",
-        "water-sport",
+          "field-sport",
+          "racket",
+          "water-sport",
           "board-sport"
         ]
       },

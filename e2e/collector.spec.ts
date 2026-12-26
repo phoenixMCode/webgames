@@ -19,7 +19,7 @@ async function completeRound(page: Page, roundIndex: number, answers: [string, s
     }
   }
   await page.getByRole('button', { name: /submit and score/i }).click();
-  await expect(page.locator('.score-reveal')).toContainText('5/5');
+  await expect(page.locator('.score-reveal')).toContainText('Every trait collected');
 }
 
 test.beforeEach(async ({ page }) => {
@@ -35,11 +35,11 @@ test('scores all three rounds with completed-field canonicalization and persists
   await completeRound(page, 1, ['Mercury', 'Venus', 'Jupiter']);
   await completeRound(page, 2, ['Pyramids of Giza', 'Colosseum', 'Great Wall of China']);
 
-  await expect(page.getByRole('region', { name: 'Cumulative score' })).toContainText('15 / 15 points');
+  await expect(page.getByRole('region', { name: 'Cumulative score' })).toContainText('/ 45 points');
   await expect(page.locator('.finish-stats')).toContainText('1 day streak');
   await expect(page.getByRole('button', { name: /share spoiler-free score/i })).toBeVisible();
   await expect(page.locator('.score-preview')).not.toContainText('France');
-  await expect(page.locator('.score-preview')).toContainText('15/15 points');
+  await expect(page.locator('.score-preview')).toContainText('/45 points');
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
 });
 
@@ -48,7 +48,7 @@ test('mobile fields have no suggestions and canonicalize on Enter and Tab', asyn
   await completeRound(page, 0, ['France', 'Germany', 'Austria'], true);
   await completeRound(page, 1, ['Mercury', 'Venus', 'Jupiter'], true);
   await completeRound(page, 2, ['Pyramids of Giza', 'Colosseum', 'Great Wall of China'], true);
-  await expect(page.getByRole('region', { name: 'Cumulative score' })).toContainText('15 / 15 points');
+  await expect(page.getByRole('region', { name: 'Cumulative score' })).toContainText('/ 45 points');
   const box = await page.locator('.question-card').boundingBox();
   expect(box).not.toBeNull();
   expect(box!.x).toBeGreaterThanOrEqual(0);
@@ -67,7 +67,7 @@ test('scores the reported Jamaica, United States, Japan trio as four of five', a
   await expect(page.getByRole('listbox')).toHaveCount(0);
   await first.press('Enter');
   await expect(first).toHaveValue('Jamaica');
-  await expect(page.locator('.daily-stats')).toContainText('0 / 15 points');
+  await expect(page.locator('.daily-stats')).toContainText('0 / 45 points');
 
   const second = page.getByRole('textbox', { name: 'country answer 2' });
   await second.fill('united states');
@@ -77,7 +77,7 @@ test('scores the reported Jamaica, United States, Japan trio as four of five', a
   await third.fill('japan');
   await page.getByRole('button', { name: /submit and score/i }).click();
 
-  await expect(page.locator('.round-score')).toContainText('4/5');
+  await expect(page.locator('.round-score')).toContainText('4/15');
   await expect(page.locator('.result-summary')).toContainText('North America, Asia, Island country, Has territory in the tropics');
   await expect(page.locator('.result-summary')).toContainText('Landlocked');
 });
@@ -120,7 +120,7 @@ test('scores the expanded December 26 animal prompt from distinct familiar anima
     await page.getByRole('textbox', { name: `animal answer ${index + 1}` }).fill(answer);
   }
   await page.getByRole('button', { name: /submit and score/i }).click();
-  await expect(page.locator('.score-reveal')).toContainText('5/5');
+  await expect(page.locator('.score-reveal')).toContainText('Every trait collected');
 });
 
 test('accepts the expanded December 27 sports bank in a perfect distinct-answer trio', async ({ page }) => {
@@ -138,7 +138,7 @@ test('accepts the expanded December 27 sports bank in a perfect distinct-answer 
     await page.getByRole('textbox', { name: `sport answer ${index + 1}` }).fill(answer);
   }
   await page.getByRole('button', { name: /submit and score/i }).click();
-  await expect(page.locator('.score-reveal')).toContainText('5/5');
+  await expect(page.locator('.score-reveal')).toContainText('Every trait collected');
 });
 
 test('unknown Collector answers remain unchanged and do not consume a score', async ({ page }) => {
@@ -152,7 +152,7 @@ test('unknown Collector answers remain unchanged and do not consume a score', as
   await page.getByRole('textbox', { name: 'country answer 3' }).fill('Germany');
   await page.getByRole('button', { name: /submit and score/i }).click();
   await expect(page.getByRole('status')).toContainText('Check the highlighted answer fields');
-  await expect(page.locator('.daily-stats')).toContainText('0 / 15 points');
+  await expect(page.locator('.daily-stats')).toContainText('0 / 45 points');
 });
 
 test('Skyward Sprint starts on click, preserves its deadline and draft, then scores once at zero', async ({ page }) => {
@@ -168,7 +168,7 @@ test('Skyward Sprint starts on click, preserves its deadline and draft, then sco
   const savedAfterReload = await page.evaluate(() => JSON.parse(localStorage.getItem('daily-puzzle-hub.collector.v3') ?? 'null'));
   expect(savedAfterReload.days['2026-12-25']['geo-01'].deadlineAt).toBe(deadline);
   await page.clock.runFor(60_000);
-  await expect(page.locator('.score-reveal')).toContainText('0/5');
+  await expect(page.locator('.score-reveal')).toContainText('0/15 PTS');
   const submitted = await page.evaluate(() => JSON.parse(localStorage.getItem('daily-puzzle-hub.collector.v3') ?? 'null'));
   expect(submitted.days['2026-12-25']['geo-01'].submitted).toBe(true);
   expect(submitted.days['2026-12-25']['geo-01'].score).toBe(0);

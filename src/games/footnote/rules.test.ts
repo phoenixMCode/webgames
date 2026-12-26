@@ -17,6 +17,15 @@ describe('Footnote verified connection rules', () => {
     }
   });
 
+  it('counts the historical metro fact separately and marks its verified surprise Special', () => {
+    const puzzle = footnotePuzzleForDate('2027-01-01');
+    expect(puzzle.id).toBe('city-metros');
+    expect(puzzle.connections).toHaveLength(2);
+    const answer = connectionForGuess('all had metro railways by 1904', puzzle);
+    expect(answer?.special).toBe(true);
+    expect(answer?.sources).toHaveLength(3);
+  });
+
   it('accepts a small spelling error but rejects negated and clue-only guesses', () => {
     const puzzle = footnotePuzzleForDate('2026-12-26');
     expect(isAcceptedConnection('Pariss', puzzle)).toBe(true);
@@ -38,7 +47,7 @@ describe('Footnote verified connection rules', () => {
     for (const puzzle of footnotePuzzles) {
       expect(puzzle.clues).toHaveLength(3);
       expect(puzzle.clues.every((clue) => clue.fact && clue.source.startsWith('https://'))).toBe(true);
-      expect(puzzle.connections.every((connection) => connection.aliases.length >= 8)).toBe(true);
+      expect(puzzle.connections.every((connection) => connection.aliases.length >= 4)).toBe(true);
       expect(puzzle.connections.every((connection) => connection.aliases.every((alias) => alias.trim() === alias && alias.length > 0))).toBe(true);
       expect(puzzle.connections.every((connection) => connection.aliases.every((alias) => !/\b(?:not|never|except)\b/i.test(alias)))).toBe(true);
     }

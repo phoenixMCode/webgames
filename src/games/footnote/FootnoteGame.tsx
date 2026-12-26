@@ -4,6 +4,7 @@ import { connectionForGuess, footnotePuzzleForDate } from './rules';
 import { emptyFootnoteDay, reconcileFootnoteProgress, type FootnoteDay } from './progress';
 import type { UiSound } from '../../lib/ui-sounds';
 import { Countdown, questionDeadlineAfter, useQuestionClock } from '../../lib/use-question-clock';
+import { formatPoints, rarityForOptionCount, scoreWithTier, tierClass, tierNames } from '../../lib/rarity';
 
 type ReviewNote = { date: string; puzzleId: string; guess: string; note: string };
 const STORAGE_KEY = 'daily-puzzle-hub.footnote.v1';
@@ -35,22 +36,26 @@ export default function FootnoteGame({ date, onSound }: { date: string; onSound:
   function expireQuestion() {
     if (progress.finished) return;
     const value = guess.trim();
-    const matches = Boolean(value && connectionForGuess(value, puzzle));
-    update({ guess: value, attempted: true, finished: true, score: matches ? progress.hintUsed ? 2 : 3 : 0 });
-    setNotice(matches ? `Time is up. Connection found for ${progress.hintUsed ? 2 : 3} points.` : 'Time is up. The connection is revealed; this answer scores 0.');
-    onSound(matches ? 'correct' : 'incorrect');
-    if (matches) window.setTimeout(() => onSound('complete'), 220);
+    const connection = value ? connectionForGuess(value, puzzle) : undefined;
+    const base = connection ? progress.hintUsed ? 2 : 3 : 0;
+    const award = connection ? scoreWithTier(base, connection.special ? 'special' : rarityForOptionCount(puzzle.connections.length), !progress.hintUsed) : scoreWithTier(0, 'common');
+    update({ guess: value, attempted: true, finished: true, score: award.total, scoringVersion: 2, baseScore: award.base, bonusScore: award.bonus, earnedTiers: award.tiers });
+    setNotice(connection ? `Time is up. Connection found: ${formatPoints(award.total)} points (${award.base} base + ${formatPoints(award.bonus)} bonus).` : 'Time is up. The connection is revealed; this answer scores 0.');
+    onSound(connection ? 'correct' : 'incorrect');
+    if (connection) window.setTimeout(() => onSound('complete'), 220);
   }
 
   function submitGuess(event: React.FormEvent) {
     event.preventDefault();
     const value = guess.trim();
     if (!value || !progress.deadlineAt || progress.attempted || progress.finished) return;
-    const matches = Boolean(connectionForGuess(value, puzzle));
-    update({ guess: value, attempted: true, finished: matches, score: matches ? progress.hintUsed ? 2 : 3 : 0 });
-    setNotice(matches ? 'Connection found.' : 'That wording is not in today’s verified set. Save it as a local review note or reveal the curated connection.');
-    onSound(matches ? 'correct' : 'incorrect');
-    if (matches) window.setTimeout(() => onSound('complete'), 220);
+    const connection = connectionForGuess(value, puzzle);
+    const base = connection ? progress.hintUsed ? 2 : 3 : 0;
+    const award = connection ? scoreWithTier(base, connection.special ? 'special' : rarityForOptionCount(puzzle.connections.length), !progress.hintUsed) : scoreWithTier(0, 'common');
+    update({ guess: value, attempted: true, finished: Boolean(connection), score: award.total, scoringVersion: 2, baseScore: award.base, bonusScore: award.bonus, earnedTiers: award.tiers });
+    setNotice(connection ? `Connection found: ${formatPoints(award.total)} points (${award.base} base + ${formatPoints(award.bonus)} bonus).` : 'That wording is not in today’s verified set. Save it as a local review note or reveal the curated connection.');
+    onSound(connection ? 'correct' : 'incorrect');
+    if (connection) window.setTimeout(() => onSound('complete'), 220);
   }
 
   function saveReview() {
@@ -65,21 +70,21 @@ export default function FootnoteGame({ date, onSound }: { date: string; onSound:
 
   function reveal() {
     if (progress.finished) return;
-    update({ finished: true, score: progress.attempted ? 0 : 1 });
+    update({ finished: true, score: progress.attempted ? 0 : 1, scoringVersion: 2, baseScore: progress.attempted ? 0 : 1, bonusScore: 0, earnedTiers: [] });
     setNotice(progress.attempted ? 'The curated connection is revealed. Your scored guess remains 0.' : 'Connection revealed for 1 point.');
     onSound('complete');
   }
 
   const secondsLeft = useQuestionClock(progress.deadlineAt, progress.finished, expireQuestion);
 
-  const scoreCard = `FOOTNOTE · ${date}\n${progress.score}/3 points\n${streak} day streak`;
+  const scoreCard = `FOOTNOTE · ${date}\n${formatPoints(progress.score)}/9 points\n${progress.scoringVersion === 2 ? `${formatPoints(progress.baseScore ?? progress.score)} base + ${formatPoints(progress.bonusScore ?? 0)} bonus · ${tierNames(progress.earnedTiers)}` : 'Legacy score preserved'}\n${streak} day streak`;
   async function share() { try { await navigator.clipboard.writeText(scoreCard); } catch { /* clipboard can be unavailable */ } }
 
   return <main id="main" className="main-layout single-game-layout">
     <section className="game-column">
-      <div className="game-heading"><div><p className="eyebrow">DAILY CONNECTION</p><h1>Footnote</h1></div><div className="daily-stats"><b>{progress.score}</b> / 3 points <span className="stat-dot">·</span><b>{streak}</b> day streak</div></div>
+      <div className="game-heading"><div><p className="eyebrow">DAILY FACT FLIGHT</p><h1>Footnote</h1></div><div className="daily-stats"><b>{formatPoints(progress.score)}</b> / 9 points <span className="stat-dot">·</span><b>{streak}</b> day streak</div></div>
       <section className="question-card footnote-card" aria-labelledby="footnote-title">
-        <div className="question-topline"><span className="category-label">THREE CLUES · ONE CONNECTION</span><span className="progress-label">{progress.finished ? `${progress.score}/3 POINTS` : secondsLeft === undefined ? 'NOT STARTED' : <Countdown seconds={secondsLeft} />}</span></div>
+        <div className="question-topline"><span className="category-label">THREE CLUES · ONE CONNECTION</span><span className="progress-label">{progress.finished ? `${formatPoints(progress.score)}/9 POINTS` : secondsLeft === undefined ? 'NOT STARTED' : <Countdown seconds={secondsLeft} />}</span></div>
         <h2 id="footnote-title">{puzzle.title}</h2>
         <p className="question-prompt">Find one surprising, source-backed fact shared by all three clues. Use your own words or a listed equivalent.</p>
         <div className="footnote-clues">{puzzle.clues.map((clue, index) => <article className="footnote-clue" key={clue.name} style={{ animationDelay: `${index * 90}ms` }}>
@@ -101,10 +106,12 @@ export default function FootnoteGame({ date, onSound }: { date: string; onSound:
           <button className="reveal-link" onClick={reveal}>Reveal the curated connection</button>
         </div>}
 
-        {progress.finished && <section className="reveal-panel footnote-reveal" aria-label="Connection result"><div className="result-scene footnote-scene" aria-hidden="true"><span>✦</span><span>✧</span><span>✦</span></div><div className="reveal-head"><span className="pixel-sparkle" aria-hidden="true">✦</span><div><p>DAILY FOOTNOTE · {progress.score}/3</p><h3>{accepted ? 'A shared fact, verified.' : 'Today’s connection'}</h3></div></div>
+        {progress.finished && <section className={`reveal-panel footnote-reveal ${tierClass(progress.earnedTiers)}`} aria-label="Connection result"><div className="result-scene footnote-scene" aria-hidden="true"><span>✦</span><span>✧</span><span>✦</span></div><div className="reveal-head"><span className="pixel-sparkle" aria-hidden="true">✦</span><div><p>DAILY FOOTNOTE · {formatPoints(progress.score)}/9 PTS</p><h3>{accepted ? 'A shared fact, verified.' : 'Today’s connection'}</h3></div></div>
           <p className="result-summary">{matchedConnection?.explanation ?? 'A few carefully sourced clues share a connection. Read the facts below and compare them.'}</p>
           <div className="fact-list">{puzzle.clues.map((clue) => <p className="matched-fact" key={clue.name}><b>{clue.name}:</b> {clue.fact} <a href={clue.source} target="_blank" rel="noreferrer" onClick={() => onSound('link')}>Source ↗</a></p>)}</div>
-          <p className="result-summary">{progress.score} points · {streak} day streak</p><button className="share-button" onClick={share}>SHARE SPOILER-FREE SCORE</button>
+          {matchedConnection?.sources?.length ? <div className="fact-list" aria-label="Connection sources">{matchedConnection.sources.map((source) => <p className="matched-fact" key={source}><a href={source} target="_blank" rel="noreferrer" onClick={() => onSound('link')}>Connection source ↗</a></p>)}</div> : null}
+          <p className="tier-award"><b>{tierNames(progress.earnedTiers)}</b> · {progress.scoringVersion === 2 ? `${formatPoints(progress.baseScore ?? progress.score)} base + ${formatPoints(progress.bonusScore ?? 0)} bonus` : 'Legacy score preserved'}. Editorial rarity is estimated from distinct verified connections; aliases do not count separately. Hints and reveals earn no rarity bonus.</p>
+          <p className="result-summary">{formatPoints(progress.score)} points · {streak} day streak</p><button className="share-button" onClick={share}>SHARE SPOILER-FREE SCORE</button>
         </section>}
       </section>
     </section>

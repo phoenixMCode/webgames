@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { dominoPuzzleForDate, dominoPuzzles, evaluateDominoRoute, resolveDominoNode } from './rules';
+import { dominoPuzzleForDate, dominoPuzzles, evaluateDominoRoute, resolveDominoNode, rewardDominoRoute, countValidDominoRoutes } from './rules';
 
 describe('Domino sourced route rules', () => {
   it('accepts either curated four-stop route for the daily puzzle', () => {
@@ -27,6 +27,27 @@ describe('Domino sourced route rules', () => {
     const wildcardRoute = ['sun', 'solar-system', 'saturn', 'jupiter'];
     expect(evaluateDominoRoute(wildcardRoute, future, false)).toMatchObject({ kind: 'missing-categories', missingCategories: ['planet-group'] });
     expect(evaluateDominoRoute(wildcardRoute, future, true)).toMatchObject({ kind: 'scored', score: 4, missingCategories: ['planet-group'] });
+  });
+
+  it('uses estimated alternate-route counts and awards Special only for an unlisted verified path', () => {
+    const narrow = dominoPuzzleForDate('2026-12-26');
+    expect(countValidDominoRoutes(narrow)).toBe(1);
+    expect(rewardDominoRoute(narrow.solutions[0], narrow, 5)).toMatchObject({ base: 5, bonus: 5, total: 10, tiers: ['deep-cut'] });
+
+    const broad = dominoPuzzleForDate('2027-01-09');
+    expect(countValidDominoRoutes(broad)).toBe(20);
+    expect(rewardDominoRoute(broad.solutions[0], broad, 5)).toMatchObject({ base: 5, bonus: 0, total: 5, tiers: ['common'] });
+    let specialRoute: string[] | undefined;
+    for (const a of broad.poolIds) for (const b of broad.poolIds) for (const c of broad.poolIds) for (const d of broad.poolIds) {
+      const route = [a, b, c, d];
+      if (specialRoute || evaluateDominoRoute(route, broad, true).kind !== 'scored') continue;
+      if (!broad.solutions.some((solution) => solution.join('|') === route.join('|'))) specialRoute = route;
+    }
+    expect(specialRoute).toBeDefined();
+    const specialBase = evaluateDominoRoute(specialRoute!, broad, true);
+    if (specialBase.kind !== 'scored') throw new Error('expected a valid linked special route');
+    expect(rewardDominoRoute(specialRoute!, broad, specialBase.score)).toMatchObject({ base: specialBase.score, bonus: specialBase.score * 2, total: specialBase.score * 3, tiers: ['special'] });
+    expect(rewardDominoRoute(['moon', 'voyager-2', 'jupiter', 'inner-planets'], narrow, 0)).toMatchObject({ total: 0, bonus: 0, tiers: [] });
   });
 
   it('requires four unique stops and a sourced link between every neighbor', () => {

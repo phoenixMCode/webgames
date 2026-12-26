@@ -1,4 +1,5 @@
 import data from '../../../content/domino/v1/puzzles.json';
+import { rarityForOptionCount, scoreWithTier, type TieredAward } from '../../lib/rarity';
 
 export type DominoNode = { id: string; name: string; aliases?: string[]; category: string; categoryLabel: string };
 export type DominoLink = { a: string; b: string; relation: string; source: string };
@@ -86,4 +87,39 @@ export function evaluateDominoRoute(routeIds: string[], puzzle: DominoPuzzle, wi
   const missingCategories = puzzle.requiredCategories.filter((category) => !categories.has(category));
   if (missingCategories.length > (wildcardUsed ? 1 : 0)) return { kind: 'missing-categories', missingCategories, links };
   return { kind: 'scored', score: missingCategories.length ? 4 : 5, links, missingCategories };
+}
+
+const routeCountCache = new Map<string, number>();
+export function countValidDominoRoutes(puzzle: DominoPuzzle, limit = 20): number {
+  const cached = routeCountCache.get(puzzle.id);
+  if (cached !== undefined) return cached;
+  let count = 0;
+  const route: string[] = [];
+  const visit = (lastId: string, used: Set<string>) => {
+    if (count >= limit) return;
+    if (route.length === 4) {
+      if (dominoLink(lastId, puzzle.endId, puzzle) && evaluateDominoRoute(route, puzzle, true).kind === 'scored') count += 1;
+      return;
+    }
+    for (const id of puzzle.poolIds) {
+      if (used.has(id) || !dominoLink(lastId, id, puzzle)) continue;
+      route.push(id);
+      used.add(id);
+      visit(id, used);
+      used.delete(id);
+      route.pop();
+      if (count >= limit) break;
+    }
+  };
+  visit(puzzle.startId, new Set([puzzle.startId, puzzle.endId]));
+  routeCountCache.set(puzzle.id, count);
+  return count;
+}
+
+export function rewardDominoRoute(routeIds: string[], puzzle: DominoPuzzle, baseScore: number): TieredAward {
+  if (baseScore <= 0 || evaluateDominoRoute(routeIds, puzzle, true).kind !== 'scored') return scoreWithTier(0, 'common');
+  const routeKey = routeIds.join('|');
+  const curated = puzzle.solutions.some((solution) => solution.join('|') === routeKey);
+  const tier = !curated ? 'special' : rarityForOptionCount(countValidDominoRoutes(puzzle));
+  return scoreWithTier(baseScore, tier);
 }

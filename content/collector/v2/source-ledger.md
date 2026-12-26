@@ -22,7 +22,7 @@ Territory-in-the-tropics facts are derived from the public-domain [Natural Earth
 
 Common general-knowledge answer additions include everyday foods, animals, objects, sports, animated films, and landmarks. Each added trait retains a direct HTTPS source in its topic JSON (Britannica, Australian Museum, NOAA, U.S. Forest Service, official sports bodies, Disney/Pixar, or UNESCO). The records are bundled locally and add ordinary valid answers without network calls at play time.
 
-Seven future rounds use adjusted five-trait sets to keep their validated winning-trio counts within the 12–40 range after these additions. The current UTC day is unchanged.
+Seven future rounds use adjusted five-trait sets to keep their validated winning-trio counts within the 12â€“40 range after these additions. The current UTC day is unchanged.
 
 ## USDA FNDDS searchable food registry
 
@@ -40,4 +40,14 @@ To keep the future animal prompts comparable after adding wildlife, the remainin
 
 The general sports bank now includes Rugby sevens, Skateboarding, Breaking, and Chess, reusing their already verified sport-form facts from World Rugby, Olympics.com (without its Olympic-history attributes in the active general bank), and FIDE. This grows that active topic from 13 to 17 names. These are valid searchable answers even in rounds where they match none of the selected traits.
 
-The active general-sports answer bank now has 21 names, adding Rugby sevens, Skateboarding, Breaking, Chess, Lacrosse, Cricket, Ice hockey, and Rowing. Added facts use governing-body sources: World Rugby, Olympics.com sport pages, FIDE, World Lacrosse, ICC, IIHF, and World Rowing. Olympic appearance/debut facts are excluded from the general topic. Future sports prompts were rebalanced after the additions; their valid-trio counts remain within the validator's 12–40 comparison band. Narrow equipment traits such as stick or board still have only three named candidates and are reported.
+The active general-sports answer bank now has 21 names, adding Rugby sevens, Skateboarding, Breaking, Chess, Lacrosse, Cricket, Ice hockey, and Rowing. Added facts use governing-body sources: World Rugby, Olympics.com sport pages, FIDE, World Lacrosse, ICC, IIHF, and World Rowing. Olympic appearance/debut facts are excluded from the general topic. Future sports prompts were rebalanced after the additions; their valid-trio counts remain within the validator's 12â€“40 comparison band. Narrow equipment traits such as stick or board still have only three named candidates and are reported.
+
+## Rarity estimate and scoring
+
+Collector's per-trait estimate uses the number of unique verified answers in the active question bank for that trait: 20+ Common ×1, 10–19 Uncommon ×1.25, 5–9 Rare ×1.5, and fewer than five Deep Cut ×2. A single verified answer that covers at least four of the question's five traits is Special ×3. These are transparent game-option counts, not claimed popularity or player-frequency statistics. Each distinct matched trait is one base point, multiplied once by its strongest contributing answer tier; aliases and overlapping answers never duplicate a trait score.
+
+The everyday-object topic now includes common and less-obvious answers: reading publications, writing tools, specialist clocks, electronic devices, wheeled transport, kitchenware, and instruments. Each added trait has a direct Britannica reference page. The answer bank contains 36 canonical object entities. The future Dec 27 round was rebalanced to tell-time, transport, wheels, electric, and music traits, producing 28 verified winning trios.
+
+The active general sports topic adds Rugby union, Water polo, and Team handball from World Rugby, World Aquatics, and the International Handball Federation; its existing Golf entity now has consolidated source-backed facts. The topic contains 24 unique canonical entities and expands the candidate range for field, water, court, ball, and individual sport traits without adding Olympic-history trivia.
+
+The other upcoming object prompts were also rebalanced against the 36-entity category bank: Dec 29, Jan 1, Jan 3, Jan 5, and Jan 8 now yield 32, 32, 28, 28, and 32 distinct valid trios respectively. Along with Dec 27's 28, these avoid the prior 525–781 trio spread while retaining five sourced traits and neutral answers.

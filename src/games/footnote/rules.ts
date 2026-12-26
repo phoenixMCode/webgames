@@ -1,7 +1,7 @@
 import data from '../../../content/footnote/v1/puzzles.json';
 
 export type FootnoteClue = { name: string; detail: string; fact: string; source: string };
-export type FootnoteConnection = { aliases: string[]; explanation: string };
+export type FootnoteConnection = { aliases: string[]; explanation: string; special?: boolean; sources?: string[] };
 export type FootnotePuzzle = { id: string; date: string; title: string; clues: FootnoteClue[]; connections: FootnoteConnection[]; hint: string };
 export const footnotePuzzles = data.puzzles as FootnotePuzzle[];
 

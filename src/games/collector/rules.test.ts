@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { assessAnswers, days, ensureTopicDataLoaded, resolveAnswer, resolveAnswerInput, topicById } from './rules';
+import { assessAnswers, days, ensureTopicDataLoaded, resolveAnswer, resolveAnswerInput, scoreCollectorResult, topicById } from './rules';
+import type { Topic } from '../../types';
 
 describe('Collector answer lookup and scoring', () => {
   const science = topicById.get('planets')!;
@@ -54,6 +55,22 @@ describe('Collector answer lookup and scoring', () => {
     const result = assessAnswers(['Mercury', 'Venus', 'Jupiter'], science, scienceRound);
     expect(result.kind).toBe('result');
     if (result.kind === 'result') expect(result.score).toBe(5);
+  });
+
+  it('awards one tiered unit per matched trait and marks exceptional multi-trait coverage Special', () => {
+    const traits = ['a', 'b', 'c', 'd', 'e'];
+    const topic: Topic = {
+      id: 'tier-test', category: 'Test', answerType: 'answer', traits: traits.map((id) => ({ id, label: id })), answers: [
+        { id: 'exceptional', canonical: 'Exceptional', aliases: [], facts: { a: { text: 'a', source: 'https://example.test/a' }, b: { text: 'b', source: 'https://example.test/b' }, c: { text: 'c', source: 'https://example.test/c' }, d: { text: 'd', source: 'https://example.test/d' } } },
+        { id: 'fifth', canonical: 'Fifth', aliases: [], facts: { e: { text: 'e', source: 'https://example.test/e' } } },
+        { id: 'neutral', canonical: 'Neutral', aliases: [], facts: {} },
+      ],
+    };
+    const round = { id: 'tier-round', topicId: topic.id, title: 'Test', prompt: 'Test', requiredTraitIds: traits };
+    const result = assessAnswers(['Exceptional', 'Fifth', 'Neutral'], topic, round);
+    expect(result.kind).toBe('result');
+    if (result.kind !== 'result') throw new Error('expected a scored result');
+    expect(scoreCollectorResult(result, topic, round)).toMatchObject({ base: 5, bonus: 9, total: 14, tiers: ['special', 'special', 'special', 'special', 'deep-cut'] });
   });
 
   it('scores the reported Jamaica, United States, Japan combination at four points', () => {

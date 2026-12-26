@@ -261,12 +261,12 @@
       ],
       "facts": {
         "individual-sport": {
-          "text": "Golf can be played as an individual sport.",
-          "source": "https://www.randa.org/en/rog/the-rules-of-golf"
+          "text": "Golf is commonly played by an individual or a pair against other players.",
+          "source": "https://www.randa.org/en/rog/the-rules-of-golf/rule-1"
         },
         "uses-ball": {
-          "text": "Golf uses a ball.",
-          "source": "https://www.randa.org/en/rog/the-rules-of-golf"
+          "text": "A golf player strikes a small ball toward a series of holes.",
+          "source": "https://www.randa.org/en/rog/the-rules-of-golf/rule-1"
         }
       }
     },
@@ -398,10 +398,22 @@
       "canonical": "Lacrosse",
       "aliases": [],
       "facts": {
-        "team-sport": { "text": "Field lacrosse is played by two teams.", "source": "https://worldlacrosse.sport/discipline-mens-field/" },
-        "uses-ball": { "text": "Lacrosse players carry, throw, or bat a rubber ball with their sticks.", "source": "https://worldlacrosse.sport/discipline-mens-field/" },
-        "field-sport": { "text": "Men’s field lacrosse is an outdoor field sport.", "source": "https://worldlacrosse.sport/discipline-mens-field/" },
-        "stick": { "text": "Lacrosse players use long-handled sticks to catch, carry, and pass the ball.", "source": "https://worldlacrosse.sport/discipline-mens-field/" }
+        "team-sport": {
+          "text": "Field lacrosse is played by two teams.",
+          "source": "https://worldlacrosse.sport/discipline-mens-field/"
+        },
+        "uses-ball": {
+          "text": "Lacrosse players carry, throw, or bat a rubber ball with their sticks.",
+          "source": "https://worldlacrosse.sport/discipline-mens-field/"
+        },
+        "field-sport": {
+          "text": "Men’s field lacrosse is an outdoor field sport.",
+          "source": "https://worldlacrosse.sport/discipline-mens-field/"
+        },
+        "stick": {
+          "text": "Lacrosse players use long-handled sticks to catch, carry, and pass the ball.",
+          "source": "https://worldlacrosse.sport/discipline-mens-field/"
+        }
       }
     },
     {
@@ -409,9 +421,18 @@
       "canonical": "Cricket",
       "aliases": [],
       "facts": {
-        "team-sport": { "text": "Traditional cricket is played between two teams of eleven players.", "source": "https://www.icc-cricket.com/criiio/about" },
-        "uses-ball": { "text": "Traditional cricket is played with a hard ball and a bat.", "source": "https://www.icc-cricket.com/criiio/about" },
-        "field-sport": { "text": "Cricket matches use a pitch and outfield for play.", "source": "https://www.icc-cricket.com/about/cricket/rules-and-regulations/playing-conditions" }
+        "team-sport": {
+          "text": "Traditional cricket is played between two teams of eleven players.",
+          "source": "https://www.icc-cricket.com/criiio/about"
+        },
+        "uses-ball": {
+          "text": "Traditional cricket is played with a hard ball and a bat.",
+          "source": "https://www.icc-cricket.com/criiio/about"
+        },
+        "field-sport": {
+          "text": "Cricket matches use a pitch and outfield for play.",
+          "source": "https://www.icc-cricket.com/about/cricket/rules-and-regulations/playing-conditions"
+        }
       }
     },
     {
@@ -419,17 +440,96 @@
       "canonical": "Ice hockey",
       "aliases": [],
       "facts": {
-        "team-sport": { "text": "Ice hockey is played by opposing teams on the ice.", "source": "https://blob.iihf.com/iihf-media/iihfmvc/media/downloads/rule%20book/2026-27_iihf_rule_book.pdf" },
-        "stick": { "text": "Ice hockey players use a stick to carry, pass, and shoot the puck.", "source": "https://blob.iihf.com/iihf-media/iihfmvc/media/downloads/rule%20book/2026-27_iihf_rule_book.pdf" }
+        "team-sport": {
+          "text": "Ice hockey is played by opposing teams on the ice.",
+          "source": "https://blob.iihf.com/iihf-media/iihfmvc/media/downloads/rule%20book/2026-27_iihf_rule_book.pdf"
+        },
+        "stick": {
+          "text": "Ice hockey players use a stick to carry, pass, and shoot the puck.",
+          "source": "https://blob.iihf.com/iihf-media/iihfmvc/media/downloads/rule%20book/2026-27_iihf_rule_book.pdf"
+        }
       }
     },
     {
       "id": "general-rowing",
       "canonical": "Rowing",
-      "aliases": ["Crew"],
+      "aliases": [
+        "Crew"
+      ],
       "facts": {
-        "individual-sport": { "text": "Rowing includes single-scull events with one rower.", "source": "https://worldrowing.com/technical/rules/" },
-        "water-sport": { "text": "Rowing propels boats over water using oars.", "source": "https://worldrowing.com/technical/rules/" }
+        "individual-sport": {
+          "text": "Rowing includes single-scull events with one rower.",
+          "source": "https://worldrowing.com/technical/rules/"
+        },
+        "water-sport": {
+          "text": "Rowing propels boats over water using oars.",
+          "source": "https://worldrowing.com/technical/rules/"
+        }
+      }
+    },
+    {
+      "id": "general-rugby-union",
+      "canonical": "Rugby union",
+      "aliases": [
+        "rugby",
+        "rugby football"
+      ],
+      "facts": {
+        "team-sport": {
+          "text": "Rugby union is played by two teams of fifteen players.",
+          "source": "https://www.world.rugby/the-game/laws/law/3"
+        },
+        "uses-ball": {
+          "text": "Rugby union players pass and carry an oval ball.",
+          "source": "https://www.world.rugby/the-game/laws/law/2"
+        },
+        "field-sport": {
+          "text": "Rugby union is played on a rectangular field of play.",
+          "source": "https://www.world.rugby/the-game/laws/law/1"
+        }
+      }
+    },
+    {
+      "id": "general-water-polo",
+      "canonical": "Water polo",
+      "aliases": [
+        "water polo sport"
+      ],
+      "facts": {
+        "team-sport": {
+          "text": "Water polo is a team game played in a pool.",
+          "source": "https://www.worldaquatics.com/water-polo"
+        },
+        "uses-ball": {
+          "text": "Players advance and throw a ball toward the opposing goal.",
+          "source": "https://www.worldaquatics.com/water-polo"
+        },
+        "water-sport": {
+          "text": "Water polo is played by swimmers in a pool.",
+          "source": "https://www.worldaquatics.com/water-polo"
+        }
+      }
+    },
+    {
+      "id": "general-team-handball",
+      "canonical": "Team handball",
+      "aliases": [
+        "handball",
+        "team handball sport"
+      ],
+      "facts": {
+        "team-sport": {
+          "text": "Team handball is played by two teams of seven players on court.",
+          "source": "https://www.ihf.info/handball-basics"
+        },
+        "uses-ball": {
+          "text": "Players pass and throw a handball toward the goal.",
+          "source": "https://www.ihf.info/handball-basics"
+        },
+        "court-sport": {
+          "text": "Team handball is played on a court with goals at both ends.",
+          "source": "https://www.ihf.info/handball-basics"
+        }
       }
     }
   ]

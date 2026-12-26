@@ -11,6 +11,7 @@ import animalsGeneralData from '../../../content/collector/v2/topics/animals-gen
 import everydayObjectsData from '../../../content/collector/v2/topics/everyday-objects.json';
 import sportsGeneralData from '../../../content/collector/v2/topics/sports-general.json';
 import type { Answer, Day, Round, Topic } from '../../types';
+import { awardTieredUnits, rarityForOptionCount, strongestTier, type TieredAward } from '../../lib/rarity';
 
 export const days = daysData as Day[];
 const manualFoods = foodsData as unknown as Topic;
@@ -134,6 +135,18 @@ export function assessAnswers(inputs: string[], topic: Topic, round: Round) {
   const matched = round.requiredTraitIds.filter((traitId) => factsByTrait.get(traitId)?.some((answer) => selectedIds.has(answer.id)));
   const missing = round.requiredTraitIds.filter((traitId) => !matched.includes(traitId));
   return { kind: 'result' as const, answers, matched, missing, score: matched.length };
+}
+
+export function scoreCollectorResult(result: Extract<ReturnType<typeof assessAnswers>, { kind: 'result' }>, topic: Topic, round: Round): TieredAward {
+  const indexes = questionAnswerIndex(topic, round);
+  const exceptional = result.answers.find((answer) => round.requiredTraitIds.filter((traitId) => Boolean(answer.facts[traitId])).length >= 4);
+  const tiers = result.matched.map((traitId) => {
+    const contributors = result.answers.filter((answer) => Boolean(answer.facts[traitId]));
+    if (exceptional && contributors.some((answer) => answer.id === exceptional.id)) return 'special' as const;
+    const traitTier = rarityForOptionCount(indexes.get(traitId)?.length ?? 0);
+    return strongestTier(contributors.map(() => traitTier));
+  });
+  return awardTieredUnits(tiers);
 }
 
 export function displayUtcDate(date: string, options: Intl.DateTimeFormatOptions = { month: 'long', day: 'numeric', year: 'numeric' }): string {

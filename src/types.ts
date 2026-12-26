@@ -12,5 +12,9 @@ export type RoundProgress = {
   missingTraitIds: string[];
   deadlineAt?: number;
   draftInputs?: string[];
+  scoringVersion?: 2;
+  baseScore?: number;
+  bonusScore?: number;
+  earnedTiers?: import('./lib/rarity').RarityTier[];
 };
 export type DailyProgress = { version: 3; days: Record<string, Record<string, RoundProgress>> };

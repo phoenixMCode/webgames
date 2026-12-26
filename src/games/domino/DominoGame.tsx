@@ -1,10 +1,11 @@
 import { useEffect, useState } from 'react';
 import { dailyGameStreak, loadDailyGameProgress, saveDailyGameProgress } from '../../lib/daily-game-progress';
-import { dominoNode, dominoPuzzleForDate, evaluateDominoRoute, resolveDominoNode } from './rules';
+import { dominoNode, dominoPuzzleForDate, evaluateDominoRoute, resolveDominoNode, rewardDominoRoute } from './rules';
 import type { UiSound } from '../../lib/ui-sounds';
 import { Countdown, questionDeadlineAfter, useQuestionClock } from '../../lib/use-question-clock';
+import { formatPoints, tierClass, tierNames } from '../../lib/rarity';
 
-type DominoDay = { attempts: number; score: number; finished: boolean; routeIds: string[]; wildcardUsed: boolean; deadlineAt?: number; drafts?: string[] };
+type DominoDay = { attempts: number; score: number; finished: boolean; routeIds: string[]; wildcardUsed: boolean; deadlineAt?: number; drafts?: string[]; scoringVersion?: 2; baseScore?: number; bonusScore?: number; earnedTiers?: import('../../lib/rarity').RarityTier[] };
 const STORAGE_KEY = 'daily-puzzle-hub.domino.v1';
 const emptyDay = (): DominoDay => ({ attempts: 0, score: 0, finished: false, routeIds: [], wildcardUsed: false });
 const selectedSlots = (routeIds: string[]) => Array.from({ length: 4 }, (_, index) => routeIds[index] ?? '');
@@ -95,7 +96,7 @@ export default function DominoGame({ date, onSound }: { date: string; onSound: (
     }
     if (expired && !candidateRouteIds.every(Boolean)) {
       const attempts = progress.attempts + 1;
-      update({ attempts, score: 0, finished: true, drafts: routeDrafts });
+      update({ attempts, score: 0, finished: true, drafts: routeDrafts, scoringVersion: 2, baseScore: 0, bonusScore: 0, earnedTiers: [] });
       onSound('incorrect');
       return;
     }
@@ -114,17 +115,19 @@ export default function DominoGame({ date, onSound }: { date: string; onSound: (
     setDrafts(() => resolutions.map((resolution) => resolution.kind === 'matched' ? resolution.node.name : ''));
     update({ routeIds });
     const attempts = progress.attempts + 1;
-    const score = routeEvaluation.kind === 'scored' ? routeEvaluation.score : 0;
-    update({ attempts, score, finished: expired || score > 0 || attempts >= 3 });
-    onSound(score > 0 ? 'correct' : 'incorrect');
-    if (score > 0 || attempts >= 3) window.setTimeout(() => onSound('complete'), 220);
+    const baseScore = routeEvaluation.kind === 'scored' ? routeEvaluation.score : 0;
+    const award = rewardDominoRoute(routeIds, puzzle, baseScore);
+    const score = award.total;
+    update({ attempts, score, finished: expired || score > 0 || attempts >= 3, scoringVersion: 2, baseScore: award.base, bonusScore: award.bonus, earnedTiers: award.tiers });
+    onSound(baseScore > 0 ? 'correct' : 'incorrect');
+    if (baseScore > 0 || attempts >= 3) window.setTimeout(() => onSound('complete'), 220);
   }
 
   const secondsLeft = useQuestionClock(progress.deadlineAt, progress.finished, () => submitRoute(true));
 
   const done = progress.finished;
   const result = done && completeRoute ? evaluateDominoRoute(progress.routeIds, puzzle, progress.wildcardUsed) : undefined;
-  const scoreCard = `DOMINO · ${date}\n${progress.score}/5 points\n${progress.attempts} route ${progress.attempts === 1 ? 'try' : 'tries'}\n${streak} day streak`;
+  const scoreCard = `DOMINO · ${date}\n${formatPoints(progress.score)}/15 points\n${progress.scoringVersion === 2 ? `${formatPoints(progress.baseScore ?? progress.score)} base + ${formatPoints(progress.bonusScore ?? 0)} bonus · ${tierNames(progress.earnedTiers)}` : 'Legacy score preserved'}\n${progress.attempts} route ${progress.attempts === 1 ? 'try' : 'tries'}\n${streak} day streak`;
 
   async function share() {
     try { await navigator.clipboard.writeText(scoreCard); } catch { /* clipboard can be unavailable */ }
@@ -133,9 +136,9 @@ export default function DominoGame({ date, onSound }: { date: string; onSound: (
   const solutions = puzzle.solutions.map((route) => [start.name, ...route.map((id) => dominoNode(id)!.name), end.name]);
   return <main id="main" className="main-layout single-game-layout">
     <section className="game-column">
-      <div className="game-heading"><div><p className="eyebrow">DAILY CHAINFALL</p><h1>Domino</h1></div><div className="daily-stats"><b>{progress.score}</b> / 5 points <span className="stat-dot">·</span><b>{streak}</b> day streak</div></div>
+      <div className="game-heading"><div><p className="eyebrow">DAILY CHAINFALL</p><h1>Domino</h1></div><div className="daily-stats"><b>{formatPoints(progress.score)}</b> / 15 points <span className="stat-dot">·</span><b>{streak}</b> day streak</div></div>
       <section className="question-card domino-card" aria-labelledby="domino-title">
-        <div className="question-topline"><span className="category-label">CURATED CONNECTIONS</span><span className="progress-label">{done ? `${progress.score}/5 POINTS` : secondsLeft === undefined ? 'NOT STARTED' : <Countdown seconds={secondsLeft} />}</span></div>
+        <div className="question-topline"><span className="category-label">CURATED CONNECTIONS</span><span className="progress-label">{done ? `${formatPoints(progress.score)}/15 POINTS` : secondsLeft === undefined ? 'NOT STARTED' : <Countdown seconds={secondsLeft} />}</span></div>
         <h2 id="domino-title">{puzzle.title}</h2>
         <p className="question-prompt">Build a path with exactly four distinct stops. Every neighboring pair needs a sourced link. Fill each category hint; one wildcard can cover one missing category for one point.</p>
 
@@ -175,10 +178,11 @@ export default function DominoGame({ date, onSound }: { date: string; onSound: (
         </div>
 
         {!done && progress.attempts > 0 && evaluation && <><p className="feedback-banner partial" role="status">{evaluation.kind === 'scored' ? 'Route accepted.' : evaluation.kind === 'broken-link' ? `The link between stops ${evaluation.brokenAt} and ${evaluation.brokenAt + 1} needs work.` : evaluation.kind === 'missing-categories' ? `Missing category: ${evaluation.missingCategories.map((category) => category.replace('-', ' ')).join(', ')}. Use the wildcard or choose another route.` : 'Each stop must be different.'} {3 - progress.attempts} tries left.</p>{'links' in evaluation && evaluation.links.length > 0 && <div className="route-facts">{evaluation.links.map((link, index) => <p key={`${link.a}-${link.b}-${index}`}><b>{dominoNode(link.a)?.name} → {dominoNode(link.b)?.name}:</b> {link.relation} <a href={link.source} target="_blank" rel="noreferrer" onClick={() => onSound('link')}>Source ↗</a></p>)}</div>}</>}
-        {done && <section className="reveal-panel domino-reveal" aria-label="Route result"><div className="result-scene domino-scene" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></div><div className="reveal-head"><span className="pixel-sparkle" aria-hidden="true">✦</span><div><p>DAILY ROUTE · {progress.score}/5</p><h3>{progress.score ? 'The links line up.' : 'The route is counted.'}</h3></div></div>
+        {done && <section className={`reveal-panel domino-reveal ${tierClass(progress.earnedTiers)}`} aria-label="Route result"><div className="result-scene domino-scene" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></div><div className="reveal-head"><span className="pixel-sparkle" aria-hidden="true">✦</span><div><p>DAILY ROUTE · {formatPoints(progress.score)}/15 PTS</p><h3>{progress.score ? 'The links line up.' : 'The route is counted.'}</h3></div></div>
           {result?.kind === 'scored' && <div className="route-facts">{result.links.map((link, index) => <p key={`${link.a}-${link.b}-${index}`}><b>{dominoNode(link.a)?.name} → {dominoNode(link.b)?.name}:</b> {link.relation} <a href={link.source} target="_blank" rel="noreferrer" onClick={() => onSound('link')}>Source ↗</a></p>)}</div>}
           {!progress.score && <div className="solution-list"><p>Verified routes include:</p>{solutions.map((solution) => <p key={solution.join('→')}>{solution.join(' → ')}</p>)}</div>}
-          <p className="result-summary">{progress.score ? `${progress.score} points · ${progress.attempts} ${progress.attempts === 1 ? 'try' : 'tries'} · ${streak} day streak` : `0 points · ${progress.attempts} tries used · ${streak} day streak`}</p>
+          <p className="tier-award"><b>{tierNames(progress.earnedTiers)}</b> · {progress.scoringVersion === 2 ? `${formatPoints(progress.baseScore ?? progress.score)} base + ${formatPoints(progress.bonusScore ?? 0)} bonus` : 'Legacy score preserved'}. Estimated tier reflects verified alternate routes in today’s graph.</p>
+          <p className="result-summary">{progress.score ? `${formatPoints(progress.score)} points · ${progress.attempts} ${progress.attempts === 1 ? 'try' : 'tries'} · ${streak} day streak` : `0 points · ${progress.attempts} tries used · ${streak} day streak`}</p>
           <button className="share-button" onClick={share}>SHARE SPOILER-FREE SCORE</button>
         </section>}
       </section>

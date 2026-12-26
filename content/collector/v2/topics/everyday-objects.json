@@ -215,6 +215,227 @@
           "source": "https://www.britannica.com/art/piano"
         }
       }
+    },
+    {
+      "id": "pen",
+      "canonical": "Pen",
+      "aliases": ["pens", "writing pen"],
+      "facts": { "write": { "text": "A pen is a writing instrument that applies ink to a surface.", "source": "https://www.britannica.com/technology/pen-writing-instrument" } }
+    },
+    {
+      "id": "newspaper",
+      "canonical": "Newspaper",
+      "aliases": ["newspapers", "daily paper"],
+      "facts": { "read": { "text": "A newspaper is a regularly published source of news and information for readers.", "source": "https://www.britannica.com/topic/newspaper" } }
+    },
+    {
+      "id": "magazine",
+      "canonical": "Magazine",
+      "aliases": ["magazines", "periodical"],
+      "facts": { "read": { "text": "A magazine is a periodical publication containing articles and other material for readers.", "source": "https://www.britannica.com/topic/magazine-publishing" } }
+    },
+    {
+      "id": "keyboard",
+      "canonical": "Keyboard",
+      "aliases": ["computer keyboard", "keyboards"],
+      "facts": { "write": { "text": "A computer keyboard enters letters and other commands into a computer.", "source": "https://www.britannica.com/technology/computer-keyboard" } }
+    },
+    {
+      "id": "marker",
+      "canonical": "Marker",
+      "aliases": ["felt-tip pen", "markers"],
+      "facts": { "write": { "text": "A marker is a pen-like writing tool with a porous tip and ink reservoir.", "source": "https://www.britannica.com/technology/pen-writing-instrument" } }
+    },
+    {
+      "id": "typewriter",
+      "canonical": "Typewriter",
+      "aliases": ["typewriters"],
+      "facts": { "write": { "text": "A typewriter prints characters on paper when its keys are pressed.", "source": "https://www.britannica.com/technology/typewriter" } }
+    },
+    {
+      "id": "alarm-clock",
+      "canonical": "Alarm clock",
+      "aliases": ["alarm clocks", "alarm"],
+      "facts": { "tell-time": { "text": "An alarm clock displays the time and can sound an alarm at a set time.", "source": "https://www.britannica.com/technology/clock" } }
+    },
+    {
+      "id": "timer",
+      "canonical": "Timer",
+      "aliases": ["timers", "kitchen timer"],
+      "facts": { "tell-time": { "text": "A timer measures a set interval of time and signals when it ends.", "source": "https://www.britannica.com/technology/clock" } }
+    },
+    {
+      "id": "stopwatch",
+      "canonical": "Stopwatch",
+      "aliases": ["stopwatches", "stop watch"],
+      "facts": { "tell-time": { "text": "A stopwatch measures elapsed time, commonly in seconds and fractions of a second.", "source": "https://www.britannica.com/technology/stopwatch" } }
+    },
+    {
+      "id": "digital-clock",
+      "canonical": "Digital clock",
+      "aliases": ["digital clocks"],
+      "facts": {
+        "tell-time": { "text": "A digital clock displays time numerically using electronic components.", "source": "https://www.britannica.com/technology/clock" },
+        "electric": { "text": "A digital clock uses electronic components to display time.", "source": "https://www.britannica.com/technology/clock" }
+      }
+    },
+    {
+      "id": "wall-clock",
+      "canonical": "Wall clock",
+      "aliases": ["wall clocks"],
+      "facts": { "tell-time": { "text": "A wall clock is mounted to display the time in a room.", "source": "https://www.britannica.com/technology/clock" } }
+    },
+    {
+      "id": "grandfather-clock",
+      "canonical": "Grandfather clock",
+      "aliases": ["grandfather clocks", "longcase clock"],
+      "facts": { "tell-time": { "text": "A grandfather clock is a tall, weight-driven clock that displays time.", "source": "https://www.britannica.com/technology/clock" } }
+    },
+    {
+      "id": "cuckoo-clock",
+      "canonical": "Cuckoo clock",
+      "aliases": ["cuckoo clocks"],
+      "facts": { "tell-time": { "text": "A cuckoo clock is a clock that announces the hours with a small mechanical bird.", "source": "https://www.britannica.com/technology/clock" } }
+    },
+    {
+      "id": "sundial",
+      "canonical": "Sundial",
+      "aliases": ["sundials"],
+      "facts": { "tell-time": { "text": "A sundial tells time from the position of a shadow cast by the Sun.", "source": "https://www.britannica.com/technology/sundial" } }
+    },
+    {
+      "id": "hourglass",
+      "canonical": "Hourglass",
+      "aliases": ["hourglasses", "sand timer"],
+      "facts": { "tell-time": { "text": "An hourglass measures an interval as sand flows between two chambers.", "source": "https://www.britannica.com/technology/hourglass" } }
+    },
+    {
+      "id": "tablet-computer",
+      "canonical": "Tablet",
+      "aliases": ["tablet computer", "tablets", "ipad"],
+      "facts": {
+        "read": { "text": "A tablet computer uses a touchscreen to display digital text and other information.", "source": "https://www.britannica.com/technology/tablet-computer" },
+        "write": { "text": "A tablet computer accepts text input through its touchscreen or an attached keyboard.", "source": "https://www.britannica.com/technology/tablet-computer" },
+        "electric": { "text": "A tablet computer is an electronic computing device.", "source": "https://www.britannica.com/technology/tablet-computer" },
+        "communicate": { "text": "A tablet can connect people through electronic communication services.", "source": "https://www.britannica.com/technology/tablet-computer" }
+      }
+    },
+    {
+      "id": "radio",
+      "canonical": "Radio",
+      "aliases": ["radio receiver", "radios"],
+      "facts": {
+        "electric": { "text": "A radio receiver uses electronic circuits to receive broadcasts.", "source": "https://www.britannica.com/technology/radio" },
+        "communicate": { "text": "Radio broadcasting sends information and sound to listeners at a distance.", "source": "https://www.britannica.com/technology/radio" }
+      }
+    },
+    {
+      "id": "television",
+      "canonical": "Television",
+      "aliases": ["TV", "televisions"],
+      "facts": {
+        "electric": { "text": "A television is an electronic system for delivering moving images and sound to a receiver.", "source": "https://www.britannica.com/technology/television-technology" },
+        "communicate": { "text": "Television broadcasts communicate moving images and sound to an audience.", "source": "https://www.britannica.com/technology/television-technology" }
+      }
+    },
+    {
+      "id": "digital-camera",
+      "canonical": "Digital camera",
+      "aliases": ["digital cameras", "camera"],
+      "facts": { "electric": { "text": "A digital camera records photographs as electronic image data.", "source": "https://www.britannica.com/technology/digital-camera" } }
+    },
+    {
+      "id": "lamp",
+      "canonical": "Lamp",
+      "aliases": ["lamps", "desk lamp"],
+      "facts": { "electric": { "text": "An electric lamp produces light when electrical current passes through it.", "source": "https://www.britannica.com/technology/lamp" } }
+    },
+    {
+      "id": "refrigerator",
+      "canonical": "Refrigerator",
+      "aliases": ["fridge", "refrigerators"],
+      "facts": { "electric": { "text": "A refrigerator removes heat from an insulated compartment to keep its contents cool.", "source": "https://www.britannica.com/technology/refrigerator" } }
+    },
+    {
+      "id": "microwave-oven",
+      "canonical": "Microwave oven",
+      "aliases": ["microwave", "microwave ovens"],
+      "facts": { "electric": { "text": "A microwave oven heats food using electromagnetic waves generated by the appliance.", "source": "https://www.britannica.com/technology/microwave-oven" } }
+    },
+    {
+      "id": "train",
+      "canonical": "Train",
+      "aliases": ["trains", "railway train"],
+      "facts": {
+        "transport": { "text": "A train is a series of rail vehicles that carries passengers or freight.", "source": "https://www.britannica.com/technology/railroad" },
+        "wheels": { "text": "Railway cars move on wheels along tracks.", "source": "https://www.britannica.com/technology/railroad" }
+      }
+    },
+    {
+      "id": "bus",
+      "canonical": "Bus",
+      "aliases": ["buses", "public bus"],
+      "facts": {
+        "transport": { "text": "A bus is a vehicle designed to carry passengers by road.", "source": "https://www.britannica.com/technology/bus-vehicle" },
+        "wheels": { "text": "A bus is a road vehicle supported by wheels.", "source": "https://www.britannica.com/technology/bus-vehicle" }
+      }
+    },
+    {
+      "id": "truck",
+      "canonical": "Truck",
+      "aliases": ["trucks", "lorry", "lorries"],
+      "facts": {
+        "transport": { "text": "A truck is a motor vehicle designed to transport cargo by road.", "source": "https://www.britannica.com/technology/truck" },
+        "wheels": { "text": "A truck is a road vehicle that runs on wheels.", "source": "https://www.britannica.com/technology/truck" }
+      }
+    },
+    {
+      "id": "skateboard",
+      "canonical": "Skateboard",
+      "aliases": ["skateboards"],
+      "facts": {
+        "transport": { "text": "A skateboard is a short board mounted on small wheels and ridden standing up.", "source": "https://www.britannica.com/sports/skateboarding" },
+        "wheels": { "text": "A skateboard is a board mounted on small wheels.", "source": "https://www.britannica.com/sports/skateboarding" }
+      }
+    },
+    {
+      "id": "wheelchair",
+      "canonical": "Wheelchair",
+      "aliases": ["wheelchairs", "manual wheelchair"],
+      "facts": {
+        "transport": { "text": "A wheelchair is a chair mounted on wheels for mobility.", "source": "https://www.britannica.com/technology/wheelchair" },
+        "wheels": { "text": "A wheelchair has wheels to support and move its user.", "source": "https://www.britannica.com/technology/wheelchair" }
+      }
+    },
+    {
+      "id": "fork",
+      "canonical": "Fork",
+      "aliases": ["forks"],
+      "facts": { "eat-drink": { "text": "A fork is a pronged utensil used for handling food while eating.", "source": "https://www.britannica.com/dictionary/fork" } }
+    },
+    {
+      "id": "cup",
+      "canonical": "Cup",
+      "aliases": ["cups", "drinking cup"],
+      "facts": { "eat-drink": { "text": "A cup is a small container from which people drink.", "source": "https://www.britannica.com/dictionary/cup" } }
+    },
+    {
+      "id": "bowl",
+      "canonical": "Bowl",
+      "aliases": ["bowls"],
+      "facts": { "eat-drink": { "text": "A bowl is a round, open container used for serving or eating food.", "source": "https://www.britannica.com/dictionary/bowl" } }
+    },
+    {
+      "id": "drum",
+      "canonical": "Drum",
+      "aliases": ["drums"],
+      "facts": { "music": { "text": "A drum is a percussion instrument sounded by striking its stretched membrane or shell.", "source": "https://www.britannica.com/art/drum" } }
+    },
+    {
+      "id": "flute",
+      "canonical": "Flute",
+      "aliases": ["flutes"],
+      "facts": { "music": { "text": "A flute is a wind instrument that produces sound as air is directed across an opening.", "source": "https://www.britannica.com/art/flute" } }
     }
   ]
 }
