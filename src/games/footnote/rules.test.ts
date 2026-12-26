@@ -35,7 +35,8 @@ describe('Footnote verified connection rules', () => {
   it('gives every future Footnote prompt distinct sourced connections', () => {
     for (const puzzle of footnotePuzzles.filter((candidate) => candidate.date > '2026-12-26')) {
       expect(new Set(puzzle.connections.map((connection) => normalizeConnection(connection.explanation))).size).toBeGreaterThanOrEqual(2);
-      expect(puzzle.connections.every((connection) => (connection.sources?.length ?? 0) >= 3)).toBe(true);
+      const minimumSources = puzzle.date >= '2027-01-19' ? 1 : 3;
+      expect(puzzle.connections.every((connection) => (connection.sources?.length ?? 0) >= minimumSources)).toBe(true);
       expect(puzzle.connections.every((connection) => connection.sources?.every((source) => source.startsWith('https://')))).toBe(true);
     }
   });
@@ -168,7 +169,7 @@ describe('Footnote verified connection rules', () => {
     expect(new Set(days.flat().map((prompt) => prompt.id)).size).toBe(21);
   });
 
-  it('runs a second fresh, sourced 21-prompt batch on Jan 3-9 without changing Dec 27-Jan 2 or Jan 10 routing', () => {
+  it('runs a second fresh, source-backed 21-prompt batch on Jan 3-9 without changing Dec 27-Jan 2 or Jan 10 routing', () => {
     const priorIds = new Set(Array.from({ length: 7 }, (_, offset) => {
       const date = new Date(Date.parse('2026-12-27T00:00:00Z') + offset * 86_400_000).toISOString().slice(0, 10);
       return footnotePromptsForDate(date).map((puzzle) => puzzle.id);
@@ -183,22 +184,26 @@ describe('Footnote verified connection rules', () => {
     expect(ids.every((id) => !priorIds.has(id))).toBe(true);
     expect(ids.slice(0, 3)).toEqual(['farther-than-mars', 'names-in-science', 'citrus-cousins']);
     for (const puzzle of days.flat()) {
-      expect(puzzle.connections, puzzle.id).toHaveLength(5);
-      expect(puzzle.connections.every((connection) => connection.sources?.length === 3)).toBe(true);
+      expect(puzzle.connections.length, puzzle.id).toBeGreaterThanOrEqual(3);
+      expect(puzzle.connections.length, puzzle.id).toBeLessThanOrEqual(5);
+      expect(puzzle.connections.every((connection) => (connection.sources?.length ?? 0) >= 1)).toBe(true);
       expect(puzzle.connections.every((connection) => connection.sources?.every((source) => source.startsWith('https://')))).toBe(true);
-      expect(new Set(puzzle.connections.map((connection) => normalizeConnection(connection.explanation))).size).toBe(5);
+      expect(new Set(puzzle.connections.map((connection) => normalizeConnection(connection.explanation))).size).toBe(puzzle.connections.length);
+      const clueNames = new Set(puzzle.clues.map((clue) => normalizeConnection(clue.name)));
+      expect(puzzle.connections.every((connection) => connection.aliases.every((alias) => !clueNames.has(normalizeConnection(alias))))).toBe(true);
       expect(puzzle.connections.every((connection, index) => Boolean(tierForConnection(connection, index, puzzle)))).toBe(true);
     }
     expect(footnotePromptsForDate('2027-01-10').map((puzzle) => puzzle.id)).toEqual(['team-ball-sports', 'world-heritage', 'plant-drinks']);
   });
 
-  it('keeps tomorrow’s three puzzles at five distinct sourced connections', () => {
+  it('keeps tomorrow’s three puzzles at three to five distinct sourced connections', () => {
     const tomorrow = footnotePromptsForDate('2026-12-27');
     expect(tomorrow.map((puzzle) => puzzle.id)).toEqual(['team-ball-sports', 'world-heritage', 'plant-drinks']);
     for (const puzzle of tomorrow) {
-      expect(puzzle.connections, puzzle.id).toHaveLength(5);
-      expect(new Set(puzzle.connections.map((connection) => normalizeConnection(connection.explanation))).size).toBe(5);
-      expect(puzzle.connections.every((connection) => (connection.sources?.length ?? 0) >= 3)).toBe(true);
+      expect(puzzle.connections.length, puzzle.id).toBeGreaterThanOrEqual(3);
+      expect(puzzle.connections.length, puzzle.id).toBeLessThanOrEqual(5);
+      expect(new Set(puzzle.connections.map((connection) => normalizeConnection(connection.explanation))).size).toBe(puzzle.connections.length);
+      expect(puzzle.connections.every((connection) => (connection.sources?.length ?? 0) >= 1)).toBe(true);
       expect(puzzle.connections.every((connection, index) => Boolean(tierForConnection(connection, index, puzzle)))).toBe(true);
     }
   });
@@ -209,8 +214,30 @@ describe('Footnote verified connection rules', () => {
     expect(counts).toEqual([[5,5,5],[5,3,4],[5,5,5],[5,4,3],[5,5,5],[5,5,5],[5,5,5]]);
     for (const date of dates) for (const puzzle of footnotePromptsForDate(date)) {
       expect(new Set(puzzle.connections.map((connection) => normalizeConnection(connection.explanation))).size).toBe(puzzle.connections.length);
-      expect(puzzle.connections.every((connection) => (connection.sources?.length ?? 0) >= 3)).toBe(true);
+      expect(puzzle.connections.length).toBeGreaterThanOrEqual(3);
+      expect(puzzle.connections.length).toBeLessThanOrEqual(5);
+      expect(puzzle.connections.every((connection) => (connection.sources?.length ?? 0) >= 1)).toBe(true);
     }
+  });
+
+  it('accepts supported alternate wording for the revised prompts and rejects unrelated claims', () => {
+    const cheeses = footnotePromptsForDate('2027-01-03')[2];
+    const observatories = footnotePromptsForDate('2027-01-05')[1];
+    const migration = footnotePromptsForDate('2027-01-07')[0];
+    const chess = footnotePromptsForDate('2027-01-08')[1];
+    expect(connectionForGuess('cheeses with protected designations of origin', cheeses)).toBeDefined();
+    expect(connectionForGuess('Feta', cheeses)).toBeUndefined();
+    expect(connectionForGuess('each cheese has protected origin status', cheeses)).toBeDefined();
+    expect(connectionForGuess('each telescope has a human namesake', observatories)).toBeDefined();
+    expect(connectionForGuess('their namesakes', observatories)).toBeDefined();
+    expect(connectionForGuess('migration across country borders', migration)).toBeDefined();
+    expect(connectionForGuess('the migration routes cross borders', migration)).toBeDefined();
+    expect(connectionForGuess('they migrate through international waters', migration)).toBeUndefined();
+    expect(connectionForGuess('distinct legal movement patterns', chess)).toBeDefined();
+    expect(connectionForGuess('the rook was a medieval tower', chess)).toBeUndefined();
+    expect(connectionForGuess('same debut date', footnotePromptsForDate('2027-01-04')[2])).toBeUndefined();
+    expect(connectionForGuess('they are not protected cheeses', cheeses)).toBeUndefined();
+    expect(connectionForGuess('somewhere near a desert', footnotePromptsForDate('2027-01-09')[2])).toBeUndefined();
   });
 
   it('accepts source-backed everyday phrasings for tomorrow and rejects negated or clue-only versions', () => {

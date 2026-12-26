@@ -36,18 +36,18 @@ Added general-knowledge links include official federation/substitution facts for
 
 Titles and hints were neutralized so they don't state the shared answer. Historical selection uses the original three-prompt sliding window for all dates through Dec 26, preserving dates before Dec 25 as well as launch-day saved rounds. The 21-puzzle non-overlapping rotation begins Dec 27.
 
-## Second fresh daily batch — Jan 3–9, 2027
+## Second fresh daily batch — Jan 3–9, 2027 (reviewed revision)
 
-The Jan 3–9 UTC dates use a second bank of 21 distinct prompts, added in `puzzles-jan03-09.json`. The first bank remains unchanged and is scheduled again from Jan 10; the second bank is likewise kept as a separate set of records. Historic Dec 25–26 selection, the original 19-puzzle result-reconciliation bank, and saved score semantics remain unchanged. Every new connection has four authored answer phrasings and cites the three clue-specific references unless a connection has a more precise source set.
+The Jan 3–9 UTC dates use a second bank of 21 distinct prompts, added in `puzzles-jan03-09.json`. The first bank remains unchanged and is scheduled again from Jan 10; the second bank is likewise kept as a separate set of records. Historic Dec 25–26 selection, the original 19-puzzle result-reconciliation bank, and saved score semantics remain unchanged. New prompts now keep three to five independently written connections, and each connection carries its own explicitly authored HTTPS references. Runtime and validation no longer fill missing connection citations by copying the clue references.
 
 | Scheduled dates | Prompt subjects | Source-backed fact areas |
 | --- | --- | --- |
-| Jan 3 | Outer-planet spacecraft; Nobel scientists; citrus fruit | NASA mission histories and power systems; Nobel Prize biographies, Royal Society of Chemistry, USGS/IAU lunar nomenclature; Britannica citrus profiles |
+| Jan 3 | Outer-planet spacecraft; Nobel scientists; protected-origin cheeses | NASA mission histories and power systems; Nobel Prize biographies and Royal Society of Chemistry element histories; EU, Parmigiano Reggiano consortium, and Foods from Spain product specifications |
 | Jan 4 | Egyptian pyramids; classic fantasy books; bowed strings | Britannica and National Geographic; British Library and Library of Congress; instrument references |
-| Jan 5 | Continental high points; space observatories; Pixar films | USGS, NASA and UNESCO protected areas; NASA/Chandra; Pixar and Academy of Motion Picture Arts and Sciences |
+| Jan 5 | Continental high points; space observatories; Pixar films | USGS, NASA and UNESCO protected areas; NASA, Webb FAQ, and Chandra; Pixar and Academy of Motion Picture Arts and Sciences |
 | Jan 6 | Capital rivers; video-game characters; Apollo landings | London Museum, UNESCO and Britannica; Nintendo, Sega and Bandai Namco; NASA mission histories |
 | Jan 7 | Migratory species; volcanoes; canals | Cornell Lab, U.S. Fish and Wildlife Service, International Whaling Commission; Smithsonian Global Volcanism Program; Britannica canal histories |
 | Jan 8 | River deltas; chess pieces; coffee preparations | Britannica, USGS and UNESCO; FIDE Laws of Chess; Britannica and National Coffee Association |
-| Jan 9 | West End musicals; weather instruments; deserts | Official production pages and Olivier Awards; National Weather Service; Britannica and NASA Earth Observatory |
+| Jan 9 | West End musicals; weather instruments; deserts | Official production histories; National Weather Service; Britannica and NASA Earth Observatory |
 
-The five-link prompts use separately authored facts. The factual points include Jupiter flybys and radioisotope power; lunar craters named for Curie, Einstein, and Bohr; the botanical hesperidium type; pyramid orientation; instrument tuning; observation bands; the distinct Apollo 11/12/17 milestones; and chess-piece etymology. Rarity labels are editorial judgments about answer specificity, not player frequency. No runtime API is used.
+Review removed repeated or weakly supported claims: citrus overlap, book-length tautology, seasonal/international-waters wording, generic trade and weather overlaps, the false rook history, the date-span claim, and the incorrect crater association. The Nobel-science puzzle now uses element names instead of lunar craters; the cheese puzzle uses PDO status, milk sources, and required maturation; the observatory puzzle cites NASA's Webb FAQ for its namesake fact; and the theatre puzzle no longer claims Olivier recognition without direct support for all three productions. Every new connection has at least one explicit HTTPS citation in its own record. The authored sources were checked against the stated claim; references may support more than one independently described fact only where their page actually documents those details. Rarity labels are editorial judgments about answer specificity, not player frequency. No runtime API is used.

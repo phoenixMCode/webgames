@@ -310,7 +310,8 @@ test('iPhone 14 accepts an authored without-phrase in a future UTC Footnote roun
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });
 
-test('iPhone 14 scores a source-backed answer from the new Jan 3 UTC Footnote batch', async ({ page }, testInfo) => {
+test('iPhone 14 completes all three revised Jan 3 UTC Footnote prompts', async ({ page }, testInfo) => {
+  test.setTimeout(60_000);
   test.skip(testInfo.project.name !== 'iphone-14', 'The new UTC content batch is exercised on iPhone 14.');
   const date = '2027-01-03';
   const flowKey = 'daily-puzzle-hub.footnote.flow.v2';
@@ -320,14 +321,23 @@ test('iPhone 14 scores a source-backed answer from the new Jan 3 UTC Footnote ba
   await expect(page.getByRole('heading', { name: 'A long way out' })).toBeVisible();
   await startWithCountdown(page, /play the daily archive quest/i, flowKey, date);
   const input = page.getByRole('textbox', { name: 'Your connection' });
-  await input.fill('Jupiter flybys');
+  await input.fill('flew past Jupiter');
   await expect(page.locator('.chain-feedback, .compact-result')).toHaveCount(0);
   await page.getByRole('button', { name: /submit connection/i }).click();
   await waitForEarnedReveal(page, flowKey, date, '.compact-result.chain-feedback');
   await expect(page.locator('.compact-result.chain-feedback')).toContainText('points');
+  await advanceThroughCountdown(page);
+  await page.getByRole('textbox', { name: 'Your connection' }).fill('won a Nobel Prize in Physics');
+  await page.getByRole('button', { name: /submit connection/i }).click();
+  await waitForEarnedReveal(page, flowKey, date, '.compact-result.chain-feedback');
+  await advanceThroughCountdown(page);
+  await page.getByRole('textbox', { name: 'Your connection' }).fill('PDO cheeses');
+  await page.getByRole('button', { name: /submit connection/i }).click();
+  await waitForEarnedReveal(page, flowKey, date, '.compact-result.chain-feedback');
   const saved = await page.evaluate(([key, day]) => JSON.parse(localStorage.getItem(key) ?? '{}')[day], ['daily-puzzle-hub.footnote.daily.v2', date]);
-  expect(saved.rounds[0].guess).toBe('Jupiter flybys');
-  expect(saved.rounds[0].score).toBeGreaterThan(0);
+  expect(saved.rounds).toHaveLength(3);
+  expect(saved.rounds.map((round: { guess: string; score: number }) => round.guess)).toEqual(['flew past Jupiter', 'won a Nobel Prize in Physics', 'PDO cheeses']);
+  expect(saved.rounds.every((round: { score: number }) => round.score > 0)).toBe(true);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });
 

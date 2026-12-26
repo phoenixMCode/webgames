@@ -5,13 +5,9 @@ export type FootnoteClue = { name: string; detail: string; fact: string; source:
 export type FootnoteConnection = { aliases: string[]; explanation: string; special?: boolean; tier?: import('../../lib/rarity').RarityTier; sources?: string[] };
 export type FootnotePuzzle = { id: string; date: string; title: string; clues: FootnoteClue[]; connections: FootnoteConnection[]; hint: string };
 const legacyPuzzles = data.puzzles as FootnotePuzzle[];
-const jan03To09Puzzles = (jan03To09Data.puzzles as FootnotePuzzle[]).map((puzzle) => ({
-  ...puzzle,
-  connections: puzzle.connections.map((connection) => ({
-    ...connection,
-    sources: connection.sources?.length ? connection.sources : puzzle.clues.map((clue) => clue.source),
-  })),
-}));
+// Keep claim-level citations exactly as authored; clue references are not
+// silently treated as evidence for every shared connection.
+const jan03To09Puzzles = jan03To09Data.puzzles as FootnotePuzzle[];
 export const footnotePuzzles = [...legacyPuzzles, ...jan03To09Puzzles];
 const legacyPuzzleBankSize = 19;
 

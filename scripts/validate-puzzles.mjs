@@ -26,14 +26,9 @@ const [domino, footnoteBase, footnoteJan03To09] = await Promise.all([
   load('../content/footnote/v1/puzzles.json'),
   load('../content/footnote/v1/puzzles-jan03-09.json'),
 ]);
+const newFootnoteIds = new Set(footnoteJan03To09.puzzles.map((puzzle) => puzzle.id));
 const footnote = {
-  puzzles: [...footnoteBase.puzzles, ...footnoteJan03To09.puzzles.map((puzzle) => ({
-    ...puzzle,
-    connections: puzzle.connections.map((connection) => ({
-      ...connection,
-      sources: connection.sources?.length ? connection.sources : puzzle.clues.map((clue) => clue.source),
-    })),
-  }))],
+  puzzles: [...footnoteBase.puzzles, ...footnoteJan03To09.puzzles],
 };
 const topicById = new Map(topics.map((topic) => [topic.id, topic]));
 const errors = [];
@@ -182,10 +177,15 @@ for (const puzzle of footnote.puzzles) {
     if (!clue.name?.trim() || !clue.fact?.trim() || !/^https:\/\//i.test(clue.source ?? '')) errors.push(`Footnote ${puzzle.id}/${clue.name ?? '(unnamed clue)'} needs a sourced fact`);
   }
   if (!puzzle.connections?.length) errors.push(`Footnote ${puzzle.id} needs at least one curated connection`);
+  if (newFootnoteIds.has(puzzle.id) && (puzzle.connections.length < 3 || puzzle.connections.length > 5)) errors.push(`New Footnote ${puzzle.id} needs three to five distinct authored connections`);
   const aliasOwners = new Map();
   for (const connection of puzzle.connections ?? []) {
     if (!Array.isArray(connection.aliases) || connection.aliases.length < 3 || connection.aliases.some((alias) => !alias.trim())) errors.push(`Footnote ${puzzle.id} needs three nonempty accepted phrasings per connection`);
-    if (puzzle.date > '2026-12-26' && (!Array.isArray(connection.sources) || connection.sources.length < 3 || connection.sources.some((source) => !/^https:\/\//i.test(source)))) errors.push(`Footnote ${puzzle.id} needs three source links per future connection`);
+    if (newFootnoteIds.has(puzzle.id) && (!Array.isArray(connection.sources) || connection.sources.length < 1 || connection.sources.some((source) => !/^https:\/\//i.test(source)))) errors.push(`New Footnote ${puzzle.id} needs explicit claim-level HTTPS sources per connection`);
+    if (newFootnoteIds.has(puzzle.id)) {
+      const clueNames = new Set((puzzle.clues ?? []).map((clue) => normalize(clue.name)));
+      for (const alias of connection.aliases ?? []) if (clueNames.has(normalize(alias))) errors.push(`New Footnote ${puzzle.id} has clue-only answer alias: ${alias}`);
+    }
     for (const alias of connection.aliases ?? []) {
       const normalized = normalize(alias);
       const owner = aliasOwners.get(normalized);
