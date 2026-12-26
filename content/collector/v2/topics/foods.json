@@ -239,6 +239,36 @@
           "source": "https://www.britannica.com/topic/yogurt"
         }
       }
+    },
+    {
+      "id": "potato",
+      "canonical": "Potato",
+      "aliases": [
+        "potatoes"
+      ],
+      "facts": {
+        "vegetable": {
+          "text": "The potato is an edible tuber grown as a food crop.",
+          "source": "https://www.britannica.com/plant/potato"
+        },
+        "plant-based": {
+          "text": "Potatoes are tubers of the potato plant.",
+          "source": "https://www.britannica.com/plant/potato"
+        }
+      }
+    },
+    {
+      "id": "chicken-meat",
+      "canonical": "Chicken",
+      "aliases": [
+        "chicken meat"
+      ],
+      "facts": {
+        "savory": {
+          "text": "Chicken is poultry meat used in many savory dishes.",
+          "source": "https://www.britannica.com/topic/chicken-poultry"
+        }
+      }
     }
   ]
 }

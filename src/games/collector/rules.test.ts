@@ -67,6 +67,16 @@ describe('Collector answer lookup and scoring', () => {
     expect(result.missing).toEqual(['landlocked']);
   });
 
+  it('resolves common additions across the active everyday topic banks', () => {
+    expect(resolveAnswer('bananas', topicById.get('foods')!)?.id).toBe('banana');
+    expect(resolveAnswer('penguin', topicById.get('animals-general')!)?.id).toBe('penguin');
+    expect(resolveAnswer('bike', topicById.get('everyday-objects')!)?.id).toBe('bicycle');
+    expect(resolveAnswer('association football', topicById.get('sports-general')!)?.id).toBe('football');
+    expect(resolveAnswer('Nemo', topicById.get('animated-films')!)?.id).toBe('finding-nemo');
+    expect(resolveAnswer('the Great Wall', topicById.get('heritage')!)?.id).toBe('great-wall');
+    expect(resolveAnswer('koala', topicById.get('wildlife')!)?.id).toBe('koala');
+  });
+
   it('validates distinct topics, broad banks and a neutral answer in every scheduled round', () => {
     for (const day of days) {
       expect(day.rounds).toHaveLength(3);

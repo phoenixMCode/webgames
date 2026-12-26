@@ -3,98 +3,327 @@
   "category": "Pop culture",
   "answerType": "film",
   "traits": [
-    { "id": "animated", "label": "Animated feature" },
-    { "id": "disney-animation", "label": "Walt Disney Animation Studios film" },
-    { "id": "pixar", "label": "Pixar film" },
-    { "id": "musical", "label": "Musical" },
-    { "id": "academy-award", "label": "Received an Academy Award" },
-    { "id": "before-2000", "label": "Released before 2000" },
-    { "id": "after-2000", "label": "Released after 2000" },
-    { "id": "ocean-story", "label": "Ocean story" }
+    {
+      "id": "animated",
+      "label": "Animated feature"
+    },
+    {
+      "id": "disney-animation",
+      "label": "Walt Disney Animation Studios film"
+    },
+    {
+      "id": "pixar",
+      "label": "Pixar film"
+    },
+    {
+      "id": "musical",
+      "label": "Musical"
+    },
+    {
+      "id": "academy-award",
+      "label": "Received an Academy Award"
+    },
+    {
+      "id": "before-2000",
+      "label": "Released before 2000"
+    },
+    {
+      "id": "after-2000",
+      "label": "Released after 2000"
+    },
+    {
+      "id": "ocean-story",
+      "label": "Ocean story"
+    }
   ],
   "answers": [
     {
-      "id": "toy-story", "canonical": "Toy Story", "aliases": ["Disney Pixar Toy Story"],
+      "id": "toy-story",
+      "canonical": "Toy Story",
+      "aliases": [
+        "Disney Pixar Toy Story"
+      ],
       "facts": {
-        "animated": { "text": "Toy Story is an animated feature film.", "source": "https://www.pixar.com/toy-story/" },
-        "pixar": { "text": "Toy Story was produced by Pixar Animation Studios.", "source": "https://www.pixar.com/toy-story/" },
-        "academy-award": { "text": "Toy Story received the Academy’s Special Achievement Award at the 1996 Oscars.", "source": "https://www.oscars.org/oscars/ceremonies/1996" },
-        "before-2000": { "text": "Toy Story opened in 1995.", "source": "https://www.pixar.com/toy-story/" }
+        "animated": {
+          "text": "Toy Story is an animated feature film.",
+          "source": "https://www.pixar.com/toy-story/"
+        },
+        "pixar": {
+          "text": "Toy Story was produced by Pixar Animation Studios.",
+          "source": "https://www.pixar.com/toy-story/"
+        },
+        "academy-award": {
+          "text": "Toy Story received the Academy’s Special Achievement Award at the 1996 Oscars.",
+          "source": "https://www.oscars.org/oscars/ceremonies/1996"
+        },
+        "before-2000": {
+          "text": "Toy Story opened in 1995.",
+          "source": "https://www.pixar.com/toy-story/"
+        }
       }
     },
     {
-      "id": "frozen", "canonical": "Frozen", "aliases": ["Disney Frozen", "Frozen (2013)"],
+      "id": "frozen",
+      "canonical": "Frozen",
+      "aliases": [
+        "Disney Frozen",
+        "Frozen (2013)"
+      ],
       "facts": {
-        "animated": { "text": "Frozen is an animated feature from Walt Disney Animation Studios.", "source": "https://thewaltdisneycompany.com/news/celebrating-10-years-of-disney-animations-frozen/" },
-        "disney-animation": { "text": "Frozen was released by Walt Disney Animation Studios in 2013.", "source": "https://thewaltdisneycompany.com/news/celebrating-10-years-of-disney-animations-frozen/" },
-        "musical": { "text": "Frozen features original songs, including “Let It Go.”", "source": "https://thewaltdisneycompany.com/news/celebrating-10-years-of-disney-animations-frozen/" },
-        "academy-award": { "text": "Frozen received Academy Awards for animated feature and original song.", "source": "https://www.oscars.org/oscars/ceremonies/2014" },
-        "after-2000": { "text": "Frozen was released in 2013.", "source": "https://thewaltdisneycompany.com/news/celebrating-10-years-of-disney-animations-frozen/" }
+        "animated": {
+          "text": "Frozen is an animated feature from Walt Disney Animation Studios.",
+          "source": "https://thewaltdisneycompany.com/news/celebrating-10-years-of-disney-animations-frozen/"
+        },
+        "disney-animation": {
+          "text": "Frozen was released by Walt Disney Animation Studios in 2013.",
+          "source": "https://thewaltdisneycompany.com/news/celebrating-10-years-of-disney-animations-frozen/"
+        },
+        "musical": {
+          "text": "Frozen features original songs, including “Let It Go.”",
+          "source": "https://thewaltdisneycompany.com/news/celebrating-10-years-of-disney-animations-frozen/"
+        },
+        "academy-award": {
+          "text": "Frozen received Academy Awards for animated feature and original song.",
+          "source": "https://www.oscars.org/oscars/ceremonies/2014"
+        },
+        "after-2000": {
+          "text": "Frozen was released in 2013.",
+          "source": "https://thewaltdisneycompany.com/news/celebrating-10-years-of-disney-animations-frozen/"
+        }
       }
     },
     {
-      "id": "lion-king", "canonical": "The Lion King", "aliases": ["Lion King", "Disney's The Lion King", "The Lion King (1994)"],
+      "id": "lion-king",
+      "canonical": "The Lion King",
+      "aliases": [
+        "Lion King",
+        "Disney's The Lion King",
+        "The Lion King (1994)"
+      ],
       "facts": {
-        "animated": { "text": "The 1994 Lion King is an animated feature film.", "source": "https://movies.disney.com/the-lion-king" },
-        "disney-animation": { "text": "The Lion King was produced by Walt Disney Feature Animation.", "source": "https://movies.disney.com/the-lion-king" },
-        "musical": { "text": "The Lion King is a musical with songs by Elton John and Tim Rice.", "source": "https://movies.disney.com/the-lion-king" },
-        "academy-award": { "text": "The Lion King won Academy Awards for its score and original song.", "source": "https://www.oscars.org/oscars/ceremonies/1995" },
-        "before-2000": { "text": "The Lion King was released in 1994.", "source": "https://movies.disney.com/the-lion-king" }
+        "animated": {
+          "text": "The 1994 Lion King is an animated feature film.",
+          "source": "https://movies.disney.com/the-lion-king"
+        },
+        "disney-animation": {
+          "text": "The Lion King was produced by Walt Disney Feature Animation.",
+          "source": "https://movies.disney.com/the-lion-king"
+        },
+        "musical": {
+          "text": "The Lion King is a musical with songs by Elton John and Tim Rice.",
+          "source": "https://movies.disney.com/the-lion-king"
+        },
+        "academy-award": {
+          "text": "The Lion King won Academy Awards for its score and original song.",
+          "source": "https://www.oscars.org/oscars/ceremonies/1995"
+        },
+        "before-2000": {
+          "text": "The Lion King was released in 1994.",
+          "source": "https://movies.disney.com/the-lion-king"
+        }
       }
     },
     {
-      "id": "finding-nemo", "canonical": "Finding Nemo", "aliases": ["Nemo", "Disney Pixar Finding Nemo"],
+      "id": "finding-nemo",
+      "canonical": "Finding Nemo",
+      "aliases": [
+        "Nemo",
+        "Disney Pixar Finding Nemo"
+      ],
       "facts": {
-        "animated": { "text": "Finding Nemo is an animated feature film.", "source": "https://www.pixar.com/feature-films/" },
-        "pixar": { "text": "Finding Nemo was produced by Pixar Animation Studios.", "source": "https://www.pixar.com/feature-films/" },
-        "academy-award": { "text": "Finding Nemo won the Academy Award for animated feature.", "source": "https://www.oscars.org/oscars/ceremonies/2004" },
-        "after-2000": { "text": "Finding Nemo was released in 2003.", "source": "https://www.pixar.com/feature-films/" },
-        "ocean-story": { "text": "The story follows a clownfish crossing the ocean to find his son.", "source": "https://thewaltdisneycompany.com/news/national-film-registry-selections/" }
+        "animated": {
+          "text": "Finding Nemo is an animated feature film.",
+          "source": "https://www.pixar.com/feature-films/"
+        },
+        "pixar": {
+          "text": "Finding Nemo was produced by Pixar Animation Studios.",
+          "source": "https://www.pixar.com/feature-films/"
+        },
+        "academy-award": {
+          "text": "Finding Nemo won the Academy Award for animated feature.",
+          "source": "https://www.oscars.org/oscars/ceremonies/2004"
+        },
+        "after-2000": {
+          "text": "Finding Nemo was released in 2003.",
+          "source": "https://www.pixar.com/feature-films/"
+        },
+        "ocean-story": {
+          "text": "The story follows a clownfish crossing the ocean to find his son.",
+          "source": "https://thewaltdisneycompany.com/news/national-film-registry-selections/"
+        }
       }
     },
     {
-      "id": "beauty-beast", "canonical": "Beauty and the Beast", "aliases": ["Beauty & the Beast", "Disney's Beauty and the Beast", "Beauty and the Beast (1991)"],
+      "id": "beauty-beast",
+      "canonical": "Beauty and the Beast",
+      "aliases": [
+        "Beauty & the Beast",
+        "Disney's Beauty and the Beast",
+        "Beauty and the Beast (1991)"
+      ],
       "facts": {
-        "animated": { "text": "The 1991 Beauty and the Beast is an animated feature film.", "source": "https://movies.disney.com/beauty-and-the-beast" },
-        "disney-animation": { "text": "Beauty and the Beast was produced by Walt Disney Feature Animation.", "source": "https://movies.disney.com/beauty-and-the-beast" },
-        "musical": { "text": "Beauty and the Beast includes songs by Alan Menken and Howard Ashman.", "source": "https://movies.disney.com/beauty-and-the-beast" },
-        "academy-award": { "text": "Beauty and the Beast won Academy Awards for its score and original song.", "source": "https://www.oscars.org/oscars/ceremonies/1992" },
-        "before-2000": { "text": "Beauty and the Beast was released in 1991.", "source": "https://movies.disney.com/beauty-and-the-beast" }
+        "animated": {
+          "text": "The 1991 Beauty and the Beast is an animated feature film.",
+          "source": "https://movies.disney.com/beauty-and-the-beast"
+        },
+        "disney-animation": {
+          "text": "Beauty and the Beast was produced by Walt Disney Feature Animation.",
+          "source": "https://movies.disney.com/beauty-and-the-beast"
+        },
+        "musical": {
+          "text": "Beauty and the Beast includes songs by Alan Menken and Howard Ashman.",
+          "source": "https://movies.disney.com/beauty-and-the-beast"
+        },
+        "academy-award": {
+          "text": "Beauty and the Beast won Academy Awards for its score and original song.",
+          "source": "https://www.oscars.org/oscars/ceremonies/1992"
+        },
+        "before-2000": {
+          "text": "Beauty and the Beast was released in 1991.",
+          "source": "https://movies.disney.com/beauty-and-the-beast"
+        }
       }
     },
     {
-      "id": "coco", "canonical": "Coco", "aliases": ["Disney Pixar Coco", "Coco (2017)"],
+      "id": "coco",
+      "canonical": "Coco",
+      "aliases": [
+        "Disney Pixar Coco",
+        "Coco (2017)"
+      ],
       "facts": {
-        "animated": { "text": "Coco is an animated feature film.", "source": "https://www.pixar.com/feature-films/" },
-        "pixar": { "text": "Coco was produced by Pixar Animation Studios.", "source": "https://www.pixar.com/feature-films/" },
-        "musical": { "text": "Music and songs are central to Coco’s story.", "source": "https://www.pixar.com/feature-films/" },
-        "academy-award": { "text": "Coco won Academy Awards for animated feature and original song.", "source": "https://www.oscars.org/oscars/ceremonies/2018" },
-        "after-2000": { "text": "Coco was released in 2017.", "source": "https://www.pixar.com/feature-films/" }
+        "animated": {
+          "text": "Coco is an animated feature film.",
+          "source": "https://www.pixar.com/feature-films/"
+        },
+        "pixar": {
+          "text": "Coco was produced by Pixar Animation Studios.",
+          "source": "https://www.pixar.com/feature-films/"
+        },
+        "musical": {
+          "text": "Music and songs are central to Coco’s story.",
+          "source": "https://www.pixar.com/feature-films/"
+        },
+        "academy-award": {
+          "text": "Coco won Academy Awards for animated feature and original song.",
+          "source": "https://www.oscars.org/oscars/ceremonies/2018"
+        },
+        "after-2000": {
+          "text": "Coco was released in 2017.",
+          "source": "https://www.pixar.com/feature-films/"
+        }
       }
     },
     {
-      "id": "moana", "canonical": "Moana", "aliases": ["Disney Moana", "Moana (2016)"],
+      "id": "moana",
+      "canonical": "Moana",
+      "aliases": [
+        "Disney Moana",
+        "Moana (2016)"
+      ],
       "facts": {
-        "animated": { "text": "Moana is an animated feature from Walt Disney Animation Studios.", "source": "https://movies.disney.com/moana" },
-        "disney-animation": { "text": "Moana was made by Walt Disney Animation Studios.", "source": "https://movies.disney.com/moana" },
-        "musical": { "text": "Moana features original songs, including “How Far I’ll Go.”", "source": "https://movies.disney.com/moana" },
-        "after-2000": { "text": "Moana was released in 2016.", "source": "https://movies.disney.com/moana" },
-        "ocean-story": { "text": "Moana sets out across the ocean on a voyage of discovery.", "source": "https://movies.disney.com/moana" }
+        "animated": {
+          "text": "Moana is an animated feature from Walt Disney Animation Studios.",
+          "source": "https://movies.disney.com/moana"
+        },
+        "disney-animation": {
+          "text": "Moana was made by Walt Disney Animation Studios.",
+          "source": "https://movies.disney.com/moana"
+        },
+        "musical": {
+          "text": "Moana features original songs, including “How Far I’ll Go.”",
+          "source": "https://movies.disney.com/moana"
+        },
+        "after-2000": {
+          "text": "Moana was released in 2016.",
+          "source": "https://movies.disney.com/moana"
+        },
+        "ocean-story": {
+          "text": "Moana sets out across the ocean on a voyage of discovery.",
+          "source": "https://movies.disney.com/moana"
+        }
       }
     },
     {
-      "id": "incredibles", "canonical": "The Incredibles", "aliases": ["Incredibles", "Disney Pixar The Incredibles"],
+      "id": "incredibles",
+      "canonical": "The Incredibles",
+      "aliases": [
+        "Incredibles",
+        "Disney Pixar The Incredibles"
+      ],
       "facts": {
-        "animated": { "text": "The Incredibles is an animated feature film.", "source": "https://www.pixar.com/the-incredibles/" },
-        "pixar": { "text": "The Incredibles was produced by Pixar Animation Studios.", "source": "https://www.pixar.com/the-incredibles/" },
-        "academy-award": { "text": "The Incredibles won the Academy Award for animated feature.", "source": "https://www.oscars.org/oscars/ceremonies/2005" },
-        "after-2000": { "text": "The Incredibles was released in 2004.", "source": "https://www.pixar.com/the-incredibles/" }
+        "animated": {
+          "text": "The Incredibles is an animated feature film.",
+          "source": "https://www.pixar.com/the-incredibles/"
+        },
+        "pixar": {
+          "text": "The Incredibles was produced by Pixar Animation Studios.",
+          "source": "https://www.pixar.com/the-incredibles/"
+        },
+        "academy-award": {
+          "text": "The Incredibles won the Academy Award for animated feature.",
+          "source": "https://www.oscars.org/oscars/ceremonies/2005"
+        },
+        "after-2000": {
+          "text": "The Incredibles was released in 2004.",
+          "source": "https://www.pixar.com/the-incredibles/"
+        }
       }
     },
     {
-      "id": "dune-2021", "canonical": "Dune", "aliases": ["Dune (2021)", "Dune: Part One"],
+      "id": "dune-2021",
+      "canonical": "Dune",
+      "aliases": [
+        "Dune (2021)",
+        "Dune: Part One"
+      ],
       "facts": {
-        "after-2000": { "text": "Denis Villeneuve's Dune was released in 2021.", "source": "https://www.warnerbros.com/movies/dune" }
+        "after-2000": {
+          "text": "Denis Villeneuve's Dune was released in 2021.",
+          "source": "https://www.warnerbros.com/movies/dune"
+        }
+      }
+    },
+    {
+      "id": "cars",
+      "canonical": "Cars",
+      "aliases": [
+        "Disney Pixar Cars"
+      ],
+      "facts": {
+        "animated": {
+          "text": "Cars is an animated feature film.",
+          "source": "https://www.pixar.com/cars/"
+        },
+        "pixar": {
+          "text": "Cars was produced by Pixar Animation Studios.",
+          "source": "https://www.pixar.com/cars/"
+        },
+        "after-2000": {
+          "text": "Cars opened in 2006.",
+          "source": "https://www.pixar.com/cars/"
+        }
+      }
+    },
+    {
+      "id": "ratatouille",
+      "canonical": "Ratatouille",
+      "aliases": [
+        "Disney Pixar Ratatouille"
+      ],
+      "facts": {
+        "animated": {
+          "text": "Ratatouille is an animated feature film.",
+          "source": "https://www.pixar.com/ratatouille/"
+        },
+        "pixar": {
+          "text": "Ratatouille was produced by Pixar Animation Studios.",
+          "source": "https://www.pixar.com/ratatouille/"
+        },
+        "after-2000": {
+          "text": "Ratatouille opened in 2007.",
+          "source": "https://www.pixar.com/ratatouille/"
+        }
       }
     }
   ]

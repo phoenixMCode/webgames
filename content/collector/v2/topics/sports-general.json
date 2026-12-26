@@ -71,7 +71,9 @@
       "canonical": "Soccer",
       "aliases": [
         "Association football",
-        "Football"
+        "Football",
+        "association football",
+        "football"
       ],
       "facts": {
         "team-sport": {

@@ -136,7 +136,9 @@
       "aliases": [
         "telephone",
         "smartphone",
-        "mobile phone"
+        "mobile phone",
+        "smart phone",
+        "cell phone"
       ],
       "facts": {
         "electric": {
@@ -198,6 +200,19 @@
         "eat-drink": {
           "text": "A spoon is a utensil used for eating or serving food.",
           "source": "https://www.britannica.com/dictionary/spoon"
+        }
+      }
+    },
+    {
+      "id": "piano",
+      "canonical": "Piano",
+      "aliases": [
+        "pianos"
+      ],
+      "facts": {
+        "music": {
+          "text": "A piano is a keyboard musical instrument.",
+          "source": "https://www.britannica.com/art/piano"
         }
       }
     }

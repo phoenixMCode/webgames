@@ -1,4 +1,4 @@
-﻿# Collector v2 source ledger
+# Collector v2 source ledger
 
 Collector preserves its 2026-12-25 day and the existing answer banks. From 2026-12-26 UTC it rotates among broader world geography, familiar food and drink, common animals, everyday objects, familiar sports, animated films, and globally recognized landmarks. Each fact in the topic JSON carries its own HTTPS source URL; this ledger groups the sources by topic.
 
@@ -19,3 +19,7 @@ The validator enumerates all three-answer combinations and checks at least 12 wi
 The world-geography answer bank is a static snapshot of 195 country records. Country names, ISO alpha-2/alpha-3 codes, and UN continental-region classifications are aligned with the [UN M49 overview](https://unstats.un.org/unsd/methodology/m49/overview/). Common and official names, alternate spellings, and landlocked metadata are also derived from the [mledoze/countries dataset](https://github.com/mledoze/countries), distributed under the [Open Database License (ODbL)](https://opendatacommons.org/licenses/odbl/1-0/); this derived country registry is attributed here and shared under ODbL terms.
 
 Territory-in-the-tropics facts are derived from the public-domain [Natural Earth Admin 0 country boundaries](https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/) by checking whether country polygons intersect the latitudes between the Tropics of Cancer and Capricorn. Coastline facts use the same boundaries. Island-country facts use a curated list of countries whose national territory is composed of islands; continental countries are excluded. The snapshot is bundled locally, so gameplay makes no country-data network requests.
+
+Common general-knowledge answer additions include everyday foods, animals, objects, sports, animated films, and landmarks. Each added trait retains a direct HTTPS source in its topic JSON (Britannica, Australian Museum, NOAA, U.S. Forest Service, official sports bodies, Disney/Pixar, or UNESCO). The records are bundled locally and add ordinary valid answers without network calls at play time.
+
+Seven future rounds use adjusted five-trait sets to keep their validated winning-trio counts within the 12–40 range after these additions. The current UTC day is unchanged.

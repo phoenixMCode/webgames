@@ -125,7 +125,7 @@
           "animated",
           "disney-animation",
           "pixar",
-          "musical",
+          "before-2000",
           "ocean-story"
         ]
       }
@@ -231,7 +231,7 @@
           "animated",
           "disney-animation",
           "pixar",
-          "musical",
+          "before-2000",
           "ocean-story"
         ]
       },
@@ -243,7 +243,7 @@
         "requiredTraitIds": [
           "unesco",
           "europe",
-          "asia",
+          "africa",
           "stonework",
           "ceremonial"
         ]
@@ -285,7 +285,7 @@
         "title": "Air, water, and land",
         "prompt": "Name three distinct familiar answers that collectively match these five traits.",
         "requiredTraitIds": [
-          "bird",
+          "amphibian",
           "aquatic",
           "lays-eggs",
           "can-fly",
@@ -345,7 +345,7 @@
           "animated",
           "disney-animation",
           "pixar",
-          "musical",
+          "before-2000",
           "ocean-story"
         ]
       }
@@ -451,7 +451,7 @@
           "animated",
           "disney-animation",
           "pixar",
-          "musical",
+          "before-2000",
           "ocean-story"
         ]
       },
@@ -565,7 +565,7 @@
           "animated",
           "disney-animation",
           "pixar",
-          "musical",
+          "before-2000",
           "ocean-story"
         ]
       }

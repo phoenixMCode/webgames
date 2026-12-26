@@ -237,6 +237,49 @@
           "source": "https://www.si.edu/spotlight/buginfo/butterflies"
         }
       }
+    },
+    {
+      "id": "elephant",
+      "canonical": "Elephant",
+      "aliases": [
+        "elephants"
+      ],
+      "facts": {
+        "mammal": {
+          "text": "Elephants are large mammals in the family Elephantidae.",
+          "source": "https://www.britannica.com/animal/elephant-mammal"
+        },
+        "wild": {
+          "text": "Elephants live in wild populations in Africa and Asia.",
+          "source": "https://www.worldwildlife.org/species/elephant"
+        }
+      }
+    },
+    {
+      "id": "honeybee",
+      "canonical": "Honey bee",
+      "aliases": [
+        "honeybee",
+        "honey bees"
+      ],
+      "facts": {
+        "insect": {
+          "text": "Honey bees are insects in the order Hymenoptera.",
+          "source": "https://www.britannica.com/animal/honeybee"
+        },
+        "lays-eggs": {
+          "text": "A queen honey bee lays eggs in the colony.",
+          "source": "https://www.britannica.com/animal/honeybee"
+        },
+        "can-fly": {
+          "text": "Worker honey bees fly to collect nectar and pollen.",
+          "source": "https://www.britannica.com/animal/honeybee"
+        },
+        "wild": {
+          "text": "Honey bees can form wild colonies as well as managed hives.",
+          "source": "https://www.britannica.com/animal/honeybee"
+        }
+      }
     }
   ]
 }
