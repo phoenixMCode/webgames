@@ -267,6 +267,22 @@ test('Footnote shows one connection prompt at a time and gives no correctness si
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });
 
+test('Footnote future rotation keeps natural phrasing private until submit and scores the verified connection', async ({ page }) => {
+  await prepare(page, '2026-12-27T12:00:00Z');
+  await page.getByRole('button', { name: '03 Footnote' }).click();
+  await page.getByRole('dialog', { name: 'How to play Footnote' }).getByRole('button', { name: /got it/i }).click();
+  await expect(page.getByRole('heading', { name: 'Three ways to move a ball' })).toBeVisible();
+  await startWithCountdown(page, /play the daily archive quest/i, 'daily-puzzle-hub.footnote.flow.v2', '2026-12-27');
+  const input = page.getByRole('textbox', { name: 'Your connection' });
+  await input.fill('all three are ball sports');
+  await expect(input).toHaveValue('all three are ball sports');
+  await expect(page.locator('.chain-feedback, .compact-result')).toHaveCount(0);
+  await page.getByRole('button', { name: /submit connection/i }).click();
+  await waitForEarnedReveal(page, 'daily-puzzle-hub.footnote.flow.v2', '2026-12-27', '.compact-result.chain-feedback');
+  await expect(page.locator('.compact-result.chain-feedback')).toContainText('ball');
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+});
+
 test('Footnote scores three prompts once, preserves the active deadline and auto-locks the final timeout', async ({ page }) => {
   test.setTimeout(60_000);
   await prepare(page, '2026-12-26T12:00:00Z');

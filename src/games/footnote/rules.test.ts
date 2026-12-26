@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { connectionForGuess, footnotePromptsForDate, footnotePuzzleForDate, footnotePuzzles, isAcceptedConnection, normalizeConnection } from './rules';
+import { connectionForGuess, footnotePromptsForDate, footnotePuzzleForDate, footnotePuzzles, isAcceptedConnection, normalizeConnection, type FootnotePuzzle } from './rules';
 import { tierForConnection } from './FootnoteGame';
 
 describe('Footnote verified connection rules', () => {
@@ -64,6 +64,30 @@ describe('Footnote verified connection rules', () => {
     expect(isAcceptedConnection('London', puzzle)).toBe(false);
   });
 
+  it('accepts controlled natural phrasings, articles, plurals and accents after exact aliases', () => {
+    const paris = footnotePuzzleForDate('2026-12-26');
+    expect(connectionForGuess('all three are landmarks in Paris', paris)?.explanation).toContain('Paris');
+    expect(connectionForGuess('they are all the landmarks in Paris', paris)?.explanation).toContain('Paris');
+    expect(connectionForGuess('they all are in Paris', paris)?.explanation).toContain('Paris');
+    expect(connectionForGuess('all three are UNESCO World Heritage sites', paris)?.explanation).toContain('UNESCO');
+    const citrus = footnotePuzzles.find((puzzle) => puzzle.id === 'citrus-fruit')!;
+    expect(connectionForGuess('they are all HÉSPERIDIA', citrus)?.special).toBe(true);
+    expect(connectionForGuess('citrus fruits', citrus)).toBeDefined();
+  });
+
+  it('does not match negation, arbitrary substring, clue-only claims or ambiguous fuzzy spellings', () => {
+    const paris = footnotePuzzleForDate('2026-12-26');
+    for (const guess of ['not Paris', 'they are not all in Paris', 'without Paris', 'no connection to Paris', 'isn’t in Paris', 'Parisian-ish', 'the Eiffel Tower']) {
+      expect(connectionForGuess(guess, paris), guess).toBeUndefined();
+    }
+    const synthetic: FootnotePuzzle = { ...paris, connections: [
+      { aliases: ['Paris'], explanation: 'First exact answer' },
+      { aliases: ['Paria'], explanation: 'Second nearby answer' },
+    ] };
+    expect(connectionForGuess('Paris', synthetic)?.explanation).toBe('First exact answer');
+    expect(connectionForGuess('Parib', synthetic)).toBeUndefined();
+  });
+
   it('rotates the sourced sample puzzle bank daily', () => {
     expect(footnotePuzzleForDate('2026-12-25').id).not.toBe(footnotePuzzleForDate('2026-12-26').id);
     expect(footnotePuzzleForDate('2027-01-10').id).toBe('solar-neighbors');
@@ -77,6 +101,40 @@ describe('Footnote verified connection rules', () => {
     expect(prompts[0].id).toBe('paris-landmarks');
     expect(new Set(prompts.map((puzzle) => puzzle.id)).size).toBe(3);
     expect(prompts.every((puzzle) => puzzle.clues.length === 3 && puzzle.connections.length >= 1)).toBe(true);
+  });
+
+  it('preserves historical prompt order and gives seven future days fresh, non-overlapping triples', () => {
+    expect(footnotePromptsForDate('2026-12-25').map((prompt) => prompt.id)).toEqual(['reverse-spin', 'paris-landmarks', 'echo-location']);
+    expect(footnotePromptsForDate('2026-12-26').map((prompt) => prompt.id)).toEqual(['paris-landmarks', 'echo-location', 'botanical-fruit']);
+    const historic = new Set(['reverse-spin', 'paris-landmarks', 'echo-location', 'botanical-fruit']);
+    const days = Array.from({ length: 7 }, (_, offset) => {
+      const date = new Date(Date.parse('2026-12-27T00:00:00Z') + offset * 86_400_000).toISOString().slice(0, 10);
+      return footnotePromptsForDate(date);
+    });
+    for (const prompts of days) {
+      expect(prompts).toHaveLength(3);
+      expect(new Set(prompts.map((prompt) => prompt.id)).size).toBe(3);
+      expect(prompts.every((prompt) => !historic.has(prompt.id))).toBe(true);
+    }
+    for (let day = 1; day < days.length; day += 1) {
+      expect(days[day].some((prompt) => days[day - 1].some((previous) => previous.id === prompt.id))).toBe(false);
+    }
+    expect(new Set(days.flat().map((prompt) => prompt.id)).size).toBe(21);
+  });
+
+  it('gives new broad prompts five sourced distinct facts and an editorial Special tier', () => {
+    for (const id of ['cephalopods', 'citrus-fruit', 'inner-planets', 'fox-family', 'panthera-cats', 'flightless-birds']) {
+      const puzzle = footnotePuzzles.find((candidate) => candidate.id === id)!;
+      expect(puzzle.connections).toHaveLength(5);
+      expect(new Set(puzzle.connections.map((connection) => normalizeConnection(connection.explanation))).size).toBe(5);
+      expect(puzzle.connections.every((connection) => connection.sources?.length === 3 && (connection.tier || connection.special))).toBe(true);
+      expect(puzzle.connections.every((connection) => connection.aliases.length >= 4)).toBe(true);
+    }
+    const citrus = footnotePuzzles.find((puzzle) => puzzle.id === 'citrus-fruit')!;
+    const special = citrus.connections.find((connection) => connection.special);
+    expect(special && tierForConnection(special, citrus.connections.indexOf(special), citrus)).toBe('special');
+    const birds = footnotePuzzles.find((puzzle) => puzzle.id === 'flightless-birds')!;
+    expect(connectionForGuess('they are all unable to fly', birds)).toBeDefined();
   });
 
   it('keeps upcoming clue facts sourced and aliases precise', () => {

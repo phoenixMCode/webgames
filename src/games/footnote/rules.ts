@@ -4,6 +4,7 @@ export type FootnoteClue = { name: string; detail: string; fact: string; source:
 export type FootnoteConnection = { aliases: string[]; explanation: string; special?: boolean; tier?: import('../../lib/rarity').RarityTier; sources?: string[] };
 export type FootnotePuzzle = { id: string; date: string; title: string; clues: FootnoteClue[]; connections: FootnoteConnection[]; hint: string };
 export const footnotePuzzles = data.puzzles as FootnotePuzzle[];
+const legacyPuzzleBankSize = 19;
 
 export function normalizeConnection(value: string): string {
   return value.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLocaleLowerCase().replace(/[^\p{Letter}\p{Number}]+/gu, ' ').trim().replace(/\s+/g, ' ');
@@ -13,13 +14,38 @@ export function footnotePuzzleForDate(date: string): FootnotePuzzle {
   const first = Date.parse(`${footnotePuzzles[0].date}T00:00:00Z`);
   const target = Date.parse(`${date}T00:00:00Z`);
   const dayIndex = Math.floor((target - first) / 86_400_000);
-  return footnotePuzzles[((dayIndex % footnotePuzzles.length) + footnotePuzzles.length) % footnotePuzzles.length];
+  return footnotePuzzles[((dayIndex % legacyPuzzleBankSize) + legacyPuzzleBankSize) % legacyPuzzleBankSize];
 }
 
 export function footnotePromptsForDate(date: string): FootnotePuzzle[] {
-  const first = Date.parse(`${footnotePuzzles[0].date}T00:00:00Z`);
-  const dayIndex = Math.floor((Date.parse(`${date}T00:00:00Z`) - first) / 86_400_000);
-  return [0, 1, 2].map((offset) => footnotePuzzles[((dayIndex + offset) % footnotePuzzles.length + footnotePuzzles.length) % footnotePuzzles.length]);
+  // These two dates already have saved rounds. Keep their original prompt order
+  // even as the future schedule is rebuilt to avoid the sliding-window repeats.
+  const historicIds: Record<string, string[]> = {
+    '2026-12-25': ['reverse-spin', 'paris-landmarks', 'echo-location'],
+    '2026-12-26': ['paris-landmarks', 'echo-location', 'botanical-fruit'],
+  };
+  const historic = historicIds[date];
+  if (historic) return historic.map((id) => footnotePuzzles.find((puzzle) => puzzle.id === id)!);
+
+  const futureIds = [
+    'team-ball-sports', 'world-heritage', 'plant-drinks',
+    'city-metros', 'pollinators', 'egg-layers',
+    'net-games', 'three-rivers', 'disney-animation',
+    'wheeled-transport', 'maps-and-navigation', 'eating-utensils',
+    'solar-neighbors', 'world-museums', 'net-sports',
+    'cephalopods', 'citrus-fruit', 'inner-planets',
+    'fox-family', 'panthera-cats', 'flightless-birds',
+  ];
+  const firstFuture = Date.parse('2026-12-27T00:00:00Z');
+  const target = Date.parse(`${date}T00:00:00Z`);
+  const day = Math.floor((target - firstFuture) / 86_400_000);
+  const start = ((day * 3) % futureIds.length + futureIds.length) % futureIds.length;
+  return [0, 1, 2].map((offset) => {
+    const id = futureIds[(start + offset) % futureIds.length];
+    const puzzle = footnotePuzzles.find((candidate) => candidate.id === id);
+    if (!puzzle) throw new Error(`Footnote schedule references missing puzzle: ${id}`);
+    return puzzle;
+  });
 }
 
 export function isAcceptedConnection(guess: string, puzzle: FootnotePuzzle): boolean {
@@ -69,7 +95,49 @@ function safelyMatchesAlias(guess: string, alias: string): boolean {
 
 export function connectionForGuess(guess: string, puzzle: FootnotePuzzle): FootnoteConnection | undefined {
   const normalized = normalizeConnection(guess);
-  if (!normalized) return undefined;
-  const matches = puzzle.connections.filter((connection) => connection.aliases.some((alias) => safelyMatchesAlias(normalized, normalizeConnection(alias))));
-  return matches.length === 1 ? matches[0] : undefined;
+  if (!normalized || hasExplicitNegation(normalized)) return undefined;
+
+  const aliases = puzzle.connections.map((connection) => ({ connection, values: connection.aliases.map(normalizeConnection) }));
+  const exact = aliases.filter(({ values }) => values.includes(normalized)).map(({ connection }) => connection);
+  if (exact.length) return exact.length === 1 ? exact[0] : undefined;
+
+  const candidates = new Set([normalized]);
+  const wrappers = /^(?:all three are|they are all|they all are|all of them are|all three were|they were all|they all were|each of them is|each one is|each is|they are each|all three have|they all have|all of them have|each has|they each have)\s+/;
+  const stripped = normalized.replace(wrappers, '');
+  if (stripped !== normalized) candidates.add(stripped);
+  for (const candidate of [...candidates]) {
+    if (/^(?:the|a|an)\s+/.test(candidate)) candidates.add(candidate.replace(/^(?:the|a|an)\s+/, ''));
+  }
+  for (const candidate of [...candidates]) {
+    for (const plural of safeNumberVariants(candidate)) candidates.add(plural);
+  }
+
+  const normalizedMatches = aliases.filter(({ values }) => values.some((alias) => candidates.has(alias))).map(({ connection }) => connection);
+  if (normalizedMatches.length) return uniqueConnection(normalizedMatches);
+
+  const typoMatches = aliases.filter(({ values }) => values.some((alias) => [...candidates].some((candidate) => safelyMatchesAlias(candidate, alias)))).map(({ connection }) => connection);
+  return uniqueConnection(typoMatches);
+}
+
+function uniqueConnection(matches: FootnoteConnection[]): FootnoteConnection | undefined {
+  return new Set(matches).size === 1 ? matches[0] : undefined;
+}
+
+function hasExplicitNegation(value: string): boolean {
+  return /\b(?:not|never|without|except|isnt|arent|wasnt|werent|dont|doesnt|didnt|no|isn t|aren t|wasn t|weren t|don t|doesn t|didn t)\b/.test(value);
+}
+
+function safeNumberVariants(value: string): string[] {
+  const words = value.split(' ');
+  const last = words.at(-1) ?? '';
+  if (!last || last.length < 4) return [];
+  const variants: string[] = [];
+  const add = (word: string) => variants.push([...words.slice(0, -1), word].join(' '));
+  if (last.endsWith('ies') && last.length > 4) add(`${last.slice(0, -3)}y`);
+  else if (last.endsWith('es') && last.length > 5) add(last.slice(0, -2));
+  else if (last.endsWith('s') && !last.endsWith('ss') && last.length > 4) add(last.slice(0, -1));
+  if (/(?:s|x|z|ch|sh)$/.test(last)) add(`${last}es`);
+  else if (last.endsWith('y') && !/[aeiou]y$/.test(last)) add(`${last.slice(0, -1)}ies`);
+  else add(`${last}s`);
+  return variants;
 }

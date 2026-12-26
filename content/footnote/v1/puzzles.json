@@ -1081,6 +1081,114 @@
         { "aliases": ["court sports", "played on courts", "each has a marked court", "court games"], "explanation": "All three are played on marked courts with boundaries that define in or out.", "sources": ["https://www.itftennis.com/en/about-us/organisation/rules-and-regulations/", "https://corporate.bwfbadminton.com/statutes/", "https://www.fivb.com/volleyball/the-game/"] }
       ],
       "hint": "Compare the court, equipment, and ways a point begins."
+    },
+    {
+      "id": "cephalopods",
+      "date": "2027-01-13",
+      "title": "Smart ocean invertebrates",
+      "clues": [
+        { "name": "Octopus", "detail": "An eight-armed ocean animal", "fact": "Octopuses are cephalopod mollusks with arms and can use ink defensively.", "source": "https://ocean.si.edu/ocean-life/invertebrates/octopuses-squids-and-relatives" },
+        { "name": "Squid", "detail": "A fast-swimming relative", "fact": "Squids are marine cephalopods with arms and tentacles.", "source": "https://repository.library.noaa.gov/view/noaa/9658" },
+        { "name": "Cuttlefish", "detail": "A color-changing hunter", "fact": "Cuttlefish are marine cephalopods related to squid and octopuses.", "source": "https://ocean.si.edu/ocean-life/invertebrates/taking-defensive-stance" }
+      ],
+      "connections": [
+        { "aliases": ["cephalopods", "head foot mollusks", "head-footed mollusks", "cephalopod mollusks", "they are all cephalopods"], "explanation": "Octopuses, squid, and cuttlefish are all cephalopods, a group whose name means ‘head-foot.’", "tier": "uncommon", "sources": ["https://ocean.si.edu/ocean-life/invertebrates/octopuses-squids-and-relatives", "https://repository.library.noaa.gov/view/noaa/9658", "https://ocean.si.edu/ocean-life/invertebrates/taking-defensive-stance"] },
+        { "aliases": ["mollusks", "molluscs", "soft bodied invertebrates", "they are mollusks"], "explanation": "All three belong to the mollusk family of invertebrates.", "tier": "common", "sources": ["https://ocean.si.edu/ocean-life/invertebrates/octopuses-squids-and-relatives", "https://repository.library.noaa.gov/view/noaa/9658", "https://ocean.si.edu/ocean-life/invertebrates/taking-defensive-stance"] },
+        { "aliases": ["marine animals", "ocean animals", "sea animals", "they live in the ocean"], "explanation": "Each clue is a marine animal that lives in the ocean.", "tier": "common", "sources": ["https://ocean.si.edu/ocean-life/invertebrates/octopuses-squids-and-relatives", "https://repository.library.noaa.gov/view/noaa/9658", "https://ocean.si.edu/ocean-life/invertebrates/taking-defensive-stance"] },
+        { "aliases": ["arms around the mouth", "appendages around the mouth", "arms and tentacles", "tentacles around the head"], "explanation": "Their arms or tentacles surround the mouth at the animal’s head end.", "tier": "rare", "sources": ["https://ocean.si.edu/ocean-life/invertebrates/octopuses-squids-and-relatives", "https://repository.library.noaa.gov/view/noaa/9658", "https://repository.library.noaa.gov/view/noaa/40223"] },
+        { "aliases": ["ink for defense", "they can release ink", "ink as a defense", "squirt ink to escape"], "explanation": "Octopuses, squid, and cuttlefish can release ink as a defense against predators.", "tier": "deep-cut", "sources": ["https://ocean.si.edu/ocean-life/invertebrates/beautiful-and-deadly-octopus", "https://cdn.oceanservice.noaa.gov/oceanserviceprod/education/for_fun/OceanDiversityChallenge.pdf", "https://spo.nmfs.noaa.gov/Fishery%20Leaflets/leaflet524.pdf"] }
+      ],
+      "hint": "Compare their animal group, body plan, and ways they avoid predators."
+    },
+    {
+      "id": "citrus-fruit",
+      "date": "2027-01-14",
+      "title": "Bright citrus fruits",
+      "clues": [
+        { "name": "Orange", "detail": "A sweet everyday citrus", "fact": "Oranges are citrus fruits in the rue family.", "source": "https://www.britannica.com/plant/orange-fruit" },
+        { "name": "Lemon", "detail": "A sour yellow citrus", "fact": "Lemons are citrus fruits and botanical berries called hesperidia.", "source": "https://www.britannica.com/plant/lemon" },
+        { "name": "Lime", "detail": "A small green citrus", "fact": "Limes are citrus fruits in the rue family.", "source": "https://www.britannica.com/plant/lime" }
+      ],
+      "connections": [
+        { "aliases": ["citrus fruits", "citrus", "citrus family", "fruits in the citrus genus", "they are all citrus"], "explanation": "Oranges, lemons, and limes are all citrus fruits.", "tier": "common", "sources": ["https://www.britannica.com/plant/orange-fruit", "https://www.britannica.com/plant/lemon", "https://www.britannica.com/plant/lime"] },
+        { "aliases": ["rutaceae", "rue family", "members of the rue family", "plants in rutaceae"], "explanation": "The orange, lemon, and lime belong to the Rutaceae, or rue, family.", "tier": "deep-cut", "sources": ["https://www.britannica.com/plant/orange-fruit", "https://www.britannica.com/plant/lemon", "https://www.britannica.com/plant/lime"] },
+        { "aliases": ["hesperidia", "hesperidium", "citrus berries", "specialized berries"], "explanation": "Botanically, these citrus fruits are hesperidia, a specialized kind of berry.", "special": true, "sources": ["https://www.britannica.com/plant/orange-fruit", "https://www.britannica.com/plant/lemon", "https://www.britannica.com/plant/lime"] },
+        { "aliases": ["contain citric acid", "citric acid", "acidic fruits", "they contain fruit acids"], "explanation": "All three contain citric acid, which contributes to their tart taste.", "tier": "uncommon", "sources": ["https://www.britannica.com/plant/orange-fruit", "https://www.britannica.com/plant/lemon", "https://www.britannica.com/plant/lime"] },
+        { "aliases": ["vitamin c", "sources of vitamin c", "contain vitamin c", "ascorbic acid"], "explanation": "Each is a dietary source of vitamin C (ascorbic acid).", "tier": "common", "sources": ["https://www.britannica.com/plant/orange-fruit", "https://www.britannica.com/plant/lemon", "https://www.britannica.com/plant/lime"] }
+      ],
+      "hint": "Look beyond their familiar colors to their botanical family and fruit type."
+    },
+    {
+      "id": "inner-planets",
+      "date": "2027-01-15",
+      "title": "The rocky inner worlds",
+      "clues": [
+        { "name": "Mercury", "detail": "The closest planet to the Sun", "fact": "Mercury is a small rocky terrestrial planet in the inner Solar System.", "source": "https://science.nasa.gov/mercury/" },
+        { "name": "Venus", "detail": "A bright world with a thick atmosphere", "fact": "Venus is a rocky terrestrial planet in the inner Solar System.", "source": "https://science.nasa.gov/venus/" },
+        { "name": "Mars", "detail": "The red planet", "fact": "Mars is a rocky terrestrial planet in the inner Solar System.", "source": "https://science.nasa.gov/mars/" }
+      ],
+      "connections": [
+        { "aliases": ["terrestrial planets", "rocky planets", "inner rocky planets", "they are all rocky worlds"], "explanation": "Mercury, Venus, and Mars are terrestrial, or rocky, planets.", "tier": "common", "sources": ["https://science.nasa.gov/mercury/", "https://science.nasa.gov/venus/", "https://science.nasa.gov/mars/"] },
+        { "aliases": ["inner planets", "the inner solar system", "inner solar system planets", "they orbit inside the asteroid belt"], "explanation": "All three are inner planets, orbiting the Sun inside the asteroid belt.", "tier": "common", "sources": ["https://science.nasa.gov/mercury/", "https://science.nasa.gov/venus/", "https://science.nasa.gov/mars/"] },
+        { "aliases": ["named for roman deities", "roman gods and goddesses", "named after roman gods", "roman deity names"], "explanation": "Their English names come from Roman deities: Mercury, Venus, and Mars.", "tier": "uncommon", "sources": ["https://science.nasa.gov/mercury/", "https://science.nasa.gov/venus/", "https://science.nasa.gov/mars/"] },
+        { "aliases": ["solid surfaces", "have rocky surfaces", "they have solid ground", "solid ground"], "explanation": "Each has a solid rocky surface, unlike the gas and ice giants.", "tier": "rare", "sources": ["https://science.nasa.gov/mercury/", "https://science.nasa.gov/venus/", "https://science.nasa.gov/mars/"] },
+        { "aliases": ["all orbit the sun", "they orbit the sun", "solar orbits", "each goes around the sun"], "explanation": "Each planet travels around the Sun on its own orbit.", "tier": "common", "sources": ["https://science.nasa.gov/mercury/", "https://science.nasa.gov/venus/", "https://science.nasa.gov/mars/"] }
+      ],
+      "hint": "Think about the planets’ shared structure, location, and names."
+    },
+    {
+      "id": "fox-family",
+      "date": "2027-01-16",
+      "title": "Foxes around the world",
+      "clues": [
+        { "name": "Red fox", "detail": "A familiar fox found across the Northern Hemisphere", "fact": "The red fox is a mammal in the dog family.", "source": "https://www.britannica.com/animal/red-fox-mammal" },
+        { "name": "Arctic fox", "detail": "A fox adapted to polar regions", "fact": "The Arctic fox is a small mammal in the dog family.", "source": "https://www.britannica.com/animal/Arctic-fox" },
+        { "name": "Fennec fox", "detail": "A small desert fox with large ears", "fact": "The fennec is a fox species and member of the dog family.", "source": "https://www.britannica.com/animal/fennec" }
+      ],
+      "connections": [
+        { "aliases": ["foxes", "they are all foxes", "fox species", "members of the fox family"], "explanation": "The red fox, Arctic fox, and fennec are all foxes.", "tier": "common", "sources": ["https://www.britannica.com/animal/red-fox-mammal", "https://www.britannica.com/animal/Arctic-fox", "https://www.britannica.com/animal/fennec"] },
+        { "aliases": ["canids", "canine family", "dog family", "members of canidae"], "explanation": "All three belong to Canidae, the dog family.", "tier": "uncommon", "sources": ["https://www.britannica.com/animal/red-fox-mammal", "https://www.britannica.com/animal/Arctic-fox", "https://www.britannica.com/animal/fennec"] },
+        { "aliases": ["mammals", "they are mammals", "mammal species", "warm blooded animals"], "explanation": "Each is a mammal.", "tier": "common", "sources": ["https://www.britannica.com/animal/red-fox-mammal", "https://www.britannica.com/animal/Arctic-fox", "https://www.britannica.com/animal/fennec"] },
+        { "aliases": ["live birth", "give birth to live young", "they give birth", "mammals give birth to live young"], "explanation": "Like other canids, these foxes give birth to live young rather than laying eggs.", "tier": "rare", "sources": ["https://www.britannica.com/animal/red-fox-mammal", "https://www.britannica.com/animal/Arctic-fox", "https://www.britannica.com/animal/fennec"] },
+        { "aliases": ["fur coats", "covered in fur", "they have fur", "fur for insulation"], "explanation": "Each has a coat of fur; the Arctic fox’s seasonal coat is a notable cold-weather adaptation.", "tier": "deep-cut", "sources": ["https://www.britannica.com/animal/red-fox-mammal", "https://www.britannica.com/animal/Arctic-fox", "https://www.britannica.com/animal/fennec"] }
+      ],
+      "hint": "Compare their taxonomy, reproduction, and body coverings."
+    },
+    {
+      "id": "panthera-cats",
+      "date": "2027-01-17",
+      "title": "The roaring big cats",
+      "clues": [
+        { "name": "Lion", "detail": "A social cat native to parts of Africa and India", "fact": "The lion is a large cat in the genus Panthera.", "source": "https://www.britannica.com/animal/lion" },
+        { "name": "Tiger", "detail": "A striped cat native to Asia", "fact": "The tiger is a large cat in the genus Panthera.", "source": "https://www.britannica.com/animal/tiger" },
+        { "name": "Jaguar", "detail": "A spotted cat native to the Americas", "fact": "The jaguar is a large cat in the genus Panthera.", "source": "https://www.britannica.com/animal/jaguar-mammal" }
+      ],
+      "connections": [
+        { "aliases": ["panthera", "panthera genus", "members of panthera", "big cats in panthera"], "explanation": "Lions, tigers, and jaguars are all members of the genus Panthera.", "tier": "deep-cut", "sources": ["https://www.britannica.com/animal/lion", "https://www.britannica.com/animal/tiger", "https://www.britannica.com/animal/jaguar-mammal"] },
+        { "aliases": ["cats", "big cats", "felines", "members of the cat family"], "explanation": "Each is a member of the cat family, Felidae.", "tier": "common", "sources": ["https://www.britannica.com/animal/lion", "https://www.britannica.com/animal/tiger", "https://www.britannica.com/animal/jaguar-mammal"] },
+        { "aliases": ["mammals", "they are mammals", "mammal species", "warm blooded animals"], "explanation": "All three are mammals.", "tier": "common", "sources": ["https://www.britannica.com/animal/lion", "https://www.britannica.com/animal/tiger", "https://www.britannica.com/animal/jaguar-mammal"] },
+        { "aliases": ["carnivores", "meat eating mammals", "they eat meat", "carnivorous cats"], "explanation": "These cats are carnivorous predators.", "tier": "uncommon", "sources": ["https://www.britannica.com/animal/lion", "https://www.britannica.com/animal/tiger", "https://www.britannica.com/animal/jaguar-mammal"] },
+        { "aliases": ["roaring cats", "they can roar", "cats that roar", "a powerful roar"], "explanation": "Unlike most cats, these Panthera species can produce a roar.", "special": true, "sources": ["https://www.britannica.com/animal/lion", "https://www.britannica.com/animal/tiger", "https://www.britannica.com/animal/jaguar-mammal"] }
+      ],
+      "hint": "Think about what these famous predators share in their scientific classification and voices."
+    },
+    {
+      "id": "flightless-birds",
+      "date": "2027-01-18",
+      "title": "Birds that stay grounded",
+      "clues": [
+        { "name": "Penguin", "detail": "A seabird that swims with flipper-like wings", "fact": "Penguins are flightless birds that lay eggs.", "source": "https://www.britannica.com/animal/penguin" },
+        { "name": "Ostrich", "detail": "A very large running bird", "fact": "Ostriches are flightless birds with feathers and beaks.", "source": "https://www.britannica.com/animal/ostrich" },
+        { "name": "Kiwi (bird)", "detail": "A small nocturnal bird from New Zealand", "fact": "Kiwis are flightless birds that lay eggs and have long bills.", "source": "https://www.doc.govt.nz/nature/native-animals/birds/birds-a-z/kiwi/" }
+      ],
+      "connections": [
+        { "aliases": ["birds", "bird species", "they are birds", "avian animals"], "explanation": "Penguins, ostriches, and kiwis are all birds.", "tier": "common", "sources": ["https://www.britannica.com/animal/penguin", "https://www.britannica.com/animal/ostrich", "https://www.doc.govt.nz/nature/native-animals/birds/birds-a-z/kiwi/"] },
+        { "aliases": ["flightless birds", "flightless species", "unable to fly", "incapable of flight"], "explanation": "All three are flightless birds.", "tier": "uncommon", "sources": ["https://www.britannica.com/animal/penguin", "https://www.britannica.com/animal/ostrich", "https://www.doc.govt.nz/nature/native-animals/birds/birds-a-z/kiwi/"] },
+        { "aliases": ["feathers", "covered in feathers", "they have feathers", "feathered animals"], "explanation": "Each has feathers, the defining body covering of birds.", "tier": "common", "sources": ["https://www.britannica.com/animal/penguin", "https://www.britannica.com/animal/ostrich", "https://www.doc.govt.nz/nature/native-animals/birds/birds-a-z/kiwi/"] },
+        { "aliases": ["lay eggs", "egg laying birds", "they lay eggs", "reproduce by laying eggs"], "explanation": "Each reproduces by laying eggs.", "tier": "common", "sources": ["https://www.britannica.com/animal/penguin", "https://www.britannica.com/animal/ostrich", "https://www.doc.govt.nz/nature/native-animals/birds/birds-a-z/kiwi/"] },
+        { "aliases": ["beaks", "they have beaks", "bills", "birds with bills"], "explanation": "All three birds have a beak or bill, shaped differently for their diets.", "tier": "rare", "sources": ["https://www.britannica.com/animal/penguin", "https://www.britannica.com/animal/ostrich", "https://www.doc.govt.nz/nature/native-animals/birds/birds-a-z/kiwi/"] }
+      ],
+      "hint": "Compare their bird anatomy and how they move through the world."
     }
   ]
 }
