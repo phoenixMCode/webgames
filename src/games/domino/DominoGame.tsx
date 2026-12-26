@@ -124,11 +124,6 @@ export default function DominoGame({ date, onSound }: { date: string; onSound: (
         </section>}
       </section>
     </section>
-    <aside className="cabinet-column game-side-note"><div className="cabinet-heading"><div><p className="eyebrow">THE RULE</p><h2>Follow the links</h2></div><img src="/assets/collector/symbols/link.png" alt="" /></div>
-      <p>Type a stop and choose a suggestion. Each connection is checked after you submit, so no answer list or links are shown in advance.</p>
-      <p>Five points for all {puzzle.requiredCategories.length} required categories. If one category is missing, spend the wildcard for four points. Three tries; no score can be added twice.</p>
-      <p className="side-hint">Streaks are counted only after the day's route is finished.</p>
-    </aside>
   </main>;
 }
 

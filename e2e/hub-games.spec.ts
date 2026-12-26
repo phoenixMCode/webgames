@@ -5,6 +5,47 @@ test.beforeEach(async ({ page }) => {
   await page.goto('/');
   await page.evaluate(() => localStorage.clear());
   await page.reload();
+  await page.getByRole('dialog', { name: 'How to play Collector' }).getByRole('button', { name: /got it/i }).click();
+  await page.evaluate(() => {
+    for (const game of ['domino', 'footnote']) localStorage.setItem(`daily-puzzle-hub.help.${game}.v1`, 'seen');
+  });
+});
+
+test('first-visit instructions are per game, dismissible, and reopen from help', async ({ page }, testInfo) => {
+  await page.evaluate(() => {
+    for (const game of ['collector', 'domino', 'footnote']) localStorage.removeItem(`daily-puzzle-hub.help.${game}.v1`);
+  });
+  await page.reload();
+  const collectorHelp = page.getByRole('dialog', { name: 'How to play Collector' });
+  await expect(collectorHelp).toBeVisible();
+  await expect(collectorHelp).toContainText('Submit once');
+  expect(await collectorHelp.locator('button[aria-label="Close how to play"]').evaluate((element) => element === document.activeElement)).toBe(true);
+  await page.keyboard.press('Escape');
+  await expect(collectorHelp).toHaveCount(0);
+  expect(await page.evaluate(() => localStorage.getItem('daily-puzzle-hub.help.collector.v1'))).toBe('seen');
+
+  await page.getByRole('button', { name: /Domino/ }).click();
+  const dominoHelp = page.getByRole('dialog', { name: 'How to play Domino' });
+  await expect(dominoHelp).toBeVisible();
+  await expect(dominoHelp).toContainText('wildcard');
+  await dominoHelp.getByRole('button', { name: /got it/i }).click();
+  expect(await page.evaluate(() => localStorage.getItem('daily-puzzle-hub.help.domino.v1'))).toBe('seen');
+
+  await page.getByRole('button', { name: /Footnote/ }).click();
+  const footnoteHelp = page.getByRole('dialog', { name: 'How to play Footnote' });
+  await expect(footnoteHelp).toBeVisible();
+  if (testInfo.project.name === 'iphone-14') expect(await footnoteHelp.boundingBox()).not.toBeNull();
+  await page.keyboard.press('Escape');
+  await expect(footnoteHelp).toHaveCount(0);
+  expect(await page.evaluate(() => localStorage.getItem('daily-puzzle-hub.help.footnote.v1'))).toBe('seen');
+
+  await page.getByRole('button', { name: 'How to play' }).click();
+  await expect(footnoteHelp).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(page.getByRole('button', { name: 'How to play' })).toBeFocused();
+  if (testInfo.project.name === 'iphone-14') {
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+  }
 });
 
 test('game themes switch cleanly and sound stays gesture-driven and muted across reloads', async ({ page }, testInfo) => {
@@ -28,7 +69,9 @@ test('game themes switch cleanly and sound stays gesture-driven and muted across
   const soundCount = () => page.evaluate(() => (window as Window & { __soundStarts?: number }).__soundStarts ?? 0);
   expect(await soundCount()).toBe(0);
   const accent = async () => page.locator('.app-shell').evaluate((shell) => getComputedStyle(shell).getPropertyValue('--theme-accent').trim());
+  const panelSurface = async () => page.locator('.question-card').evaluate((card) => `${getComputedStyle(card).backgroundImage}|${getComputedStyle(card.querySelector('h2')!).color}`);
   const accents = [await accent()];
+  const surfaces = [await panelSurface()];
   const expectPhoneFits = async () => {
     if (testInfo.project.name === 'iphone-14') expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
   };
@@ -40,6 +83,7 @@ test('game themes switch cleanly and sound stays gesture-driven and muted across
   await page.getByRole('button', { name: /Domino/ }).click();
   expect(await page.locator('.app-shell').getAttribute('data-theme')).toBe('domino');
   accents.push(await accent());
+  surfaces.push(await panelSurface());
   await expectPhoneFits();
   expect(await soundCount()).toBe(0);
   await page.reload();
@@ -47,7 +91,9 @@ test('game themes switch cleanly and sound stays gesture-driven and muted across
   await page.getByRole('button', { name: /Footnote/ }).click();
   expect(await page.locator('.app-shell').getAttribute('data-theme')).toBe('footnote');
   accents.push(await accent());
+  surfaces.push(await panelSurface());
   expect(new Set(accents).size).toBe(3);
+  expect(new Set(surfaces).size).toBe(3);
   expect(await soundCount()).toBe(0);
   await expectPhoneFits();
   await page.getByRole('button', { name: 'Turn sound on' }).click();

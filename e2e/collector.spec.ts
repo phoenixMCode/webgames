@@ -42,6 +42,7 @@ test.beforeEach(async ({ page }) => {
   await page.goto('/');
   await page.evaluate(() => localStorage.clear());
   await page.reload();
+  await page.getByRole('dialog', { name: 'How to play Collector' }).getByRole('button', { name: /got it/i }).click();
 });
 
 test('scores all three rounds with keyboard search and persists the final spoiler-free score', async ({ page }) => {

@@ -89,10 +89,5 @@ export default function FootnoteGame({ date, onSound }: { date: string; onSound:
         </section>}
       </section>
     </section>
-    <aside className="cabinet-column game-side-note"><div className="cabinet-heading"><div><p className="eyebrow">HOW TO PLAY</p><h2>Make the link</h2></div><img src="/assets/collector/symbols/lightbulb.png" alt="" /></div>
-      <p>Write one factual connection that applies to all three clues. A few curated phrasings count; case and punctuation do not matter.</p>
-      <p>A hint lowers a correct score from three to two. Reveal earns one point if you have not submitted a guess. A different idea can be saved for your own review notes.</p>
-      <p className="side-hint">Connection bank and explanations are curated locally. Nothing is sent to an API.</p>
-    </aside>
   </main>;
 }

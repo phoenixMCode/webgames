@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import EntityCombobox from './games/collector/EntityCombobox';
 import DominoGame from './games/domino/DominoGame';
 import FootnoteGame from './games/footnote/FootnoteGame';
@@ -8,8 +8,32 @@ import { useUiSounds } from './lib/ui-sounds';
 import type { RoundProgress } from './types';
 import './hub.css';
 
+type GameId = 'collector' | 'domino' | 'footnote';
+const helpKey = (game: GameId) => `daily-puzzle-hub.help.${game}.v1`;
+function hasSeenHelp(game: GameId) {
+  try { return localStorage.getItem(helpKey(game)) === 'seen'; } catch { return false; }
+}
+
+const helpContent: Record<GameId, { title: string; steps: string[]; example: string }> = {
+  collector: {
+    title: 'How to play Collector',
+    steps: ['Choose three different answer suggestions.', 'Together, your answers can match the five traits.', 'Submit once. Each unique trait is worth one point.'],
+    example: 'If two answers share a trait, that trait still counts once.',
+  },
+  domino: {
+    title: 'How to play Domino',
+    steps: ['The start and finish are fixed. Fill the four stop slots in order.', 'Type, then choose a suggestion. Every neighboring pair needs a sourced link.', 'Check your route. The wildcard can cover one missing category for one point.'],
+    example: 'A city and its country can be neighbors when a source confirms the link.',
+  },
+  footnote: {
+    title: 'How to play Footnote',
+    steps: ['Read all three clues.', 'Enter one verified fact that connects them. A hint is available.', 'Submit one guess, or reveal the connection for one point.'],
+    example: 'Your connection must apply to all three clues.',
+  },
+};
+
 function App() {
-  const [activeGame, setActiveGame] = useState<'collector' | 'domino' | 'footnote'>('collector');
+  const [activeGame, setActiveGame] = useState<GameId>('collector');
   const [today, setToday] = useState(utcDateToday);
   const liveDay = days.find((candidate) => candidate.date === today);
   const day = useMemo(() => liveDay ?? { ...days[0], date: today }, [liveDay, today]);
@@ -22,13 +46,9 @@ function App() {
   const [inputs, setInputs] = useState(['', '', '']);
   const [notice, setNotice] = useState('');
   const [copied, setCopied] = useState(false);
-  const [helpOpen, setHelpOpen] = useState(false);
+  const [helpOpen, setHelpOpen] = useState(() => !hasSeenHelp('collector'));
+  const helpButtonRef = useRef<HTMLButtonElement>(null);
   const { enabled: soundEnabled, toggle: toggleSound, play } = useUiSounds();
-  const helpCopy = activeGame === 'domino'
-    ? 'Build a four-stop route from start to finish. Check each sourced link after you submit; one wildcard can cover one missing route category.'
-    : activeGame === 'footnote'
-      ? 'Find one verified fact shared by all three clues. A hint lowers a correct score; an unrecognized idea can be saved as a note on this device.'
-      : 'Choose three different answers. Together, they can match up to five traits. Submit once to score this round.';
   const activeRound = day.rounds[activeIndex];
   const topic = topicById.get(activeRound.topicId)!;
   const progress = getRoundProgress(saved, day.date, activeRound.id);
@@ -57,6 +77,18 @@ function App() {
     }, Math.max(0, nextUtcMidnight - now.getTime() + 30));
     return () => window.clearTimeout(timer);
   }, [today]);
+
+  function selectGame(game: GameId) {
+    if (game !== activeGame) play('select');
+    setActiveGame(game);
+    setHelpOpen(!hasSeenHelp(game));
+  }
+
+  function dismissHelp() {
+    try { localStorage.setItem(helpKey(activeGame), 'seen'); } catch { /* help can still be dismissed for this visit */ }
+    setHelpOpen(false);
+    window.setTimeout(() => helpButtonRef.current?.focus(), 0);
+  }
 
   function selectRound(index: number) {
     if (index !== activeIndex) play('select');
@@ -102,22 +134,22 @@ function App() {
 
   return <div className="app-shell" data-theme={activeGame}>
     <header className="topbar">
-      <a className="brand-lockup" href="#main" aria-label="Daily Puzzle Hub home" onClick={() => setActiveGame('collector')}>
+      <a className="brand-lockup" href="#main" aria-label="Daily Puzzle Hub home" onClick={() => selectGame('collector')}>
         <img className="brand-mark" src="/assets/collector/branding/wordmark.png" alt="Collector" />
         <span className="brand-divider" />
         <span className="brand-caption">DAILY PUZZLE HUB</span>
       </a>
       <div className="header-right"><span className="header-date">{displayUtcDate(day.date, { month: 'short', day: 'numeric' })} · UTC</span>
         <button className="sound-toggle" onClick={toggleSound} aria-label={soundEnabled ? 'Turn sound off' : 'Turn sound on'} aria-pressed={soundEnabled}>{soundEnabled ? 'SFX ON' : 'SFX OFF'}</button>
-        <button className="icon-button help-button" onClick={() => setHelpOpen((open) => !open)} aria-expanded={helpOpen} aria-controls="help-panel" aria-label="How to play">?</button>
+        <button ref={helpButtonRef} className="icon-button help-button" onClick={() => setHelpOpen(true)} aria-expanded={helpOpen} aria-controls="help-dialog" aria-label="How to play">?</button>
       </div>
     </header>
     <nav className="hub-nav" aria-label="Daily games">
-      <button className={activeGame === 'collector' ? 'hub-tab active' : 'hub-tab'} aria-pressed={activeGame === 'collector'} onClick={() => { if (activeGame !== 'collector') play('select'); setActiveGame('collector'); setHelpOpen(false); }}><span>01</span><b>Collector</b></button>
-      <button className={activeGame === 'domino' ? 'hub-tab active' : 'hub-tab'} aria-pressed={activeGame === 'domino'} onClick={() => { if (activeGame !== 'domino') play('select'); setActiveGame('domino'); setHelpOpen(false); }}><span>02</span><b>Domino</b></button>
-      <button className={activeGame === 'footnote' ? 'hub-tab active' : 'hub-tab'} aria-pressed={activeGame === 'footnote'} onClick={() => { if (activeGame !== 'footnote') play('select'); setActiveGame('footnote'); setHelpOpen(false); }}><span>03</span><b>Footnote</b></button>
+      <button className={activeGame === 'collector' ? 'hub-tab active' : 'hub-tab'} aria-pressed={activeGame === 'collector'} onClick={() => selectGame('collector')}><span>01</span><b>Collector</b></button>
+      <button className={activeGame === 'domino' ? 'hub-tab active' : 'hub-tab'} aria-pressed={activeGame === 'domino'} onClick={() => selectGame('domino')}><span>02</span><b>Domino</b></button>
+      <button className={activeGame === 'footnote' ? 'hub-tab active' : 'hub-tab'} aria-pressed={activeGame === 'footnote'} onClick={() => selectGame('footnote')}><span>03</span><b>Footnote</b></button>
     </nav>
-    {helpOpen && <aside className="help-panel" id="help-panel"><strong>{activeGame[0].toUpperCase() + activeGame.slice(1)} · How to play</strong><p>{helpCopy}</p><p>Daily progress stays in this browser and rolls over at midnight UTC.</p></aside>}
+    {helpOpen && <HowToPlayDialog game={activeGame} onClose={dismissHelp} />}
 
     {activeGame === 'collector' && <main id="main" className="main-layout">
       <section className="game-column" aria-label="Daily Collector game">
@@ -191,4 +223,37 @@ export default App;
 function pluralAnswerType(value: string): string {
   if (value === 'country') return 'countries';
   return `${value}s`;
+}
+
+function HowToPlayDialog({ game, onClose }: { game: GameId; onClose: () => void }) {
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const firstButtonRef = useRef<HTMLButtonElement>(null);
+  const content = helpContent[game];
+
+  useEffect(() => {
+    firstButtonRef.current?.focus();
+    function onKeyDown(event: KeyboardEvent) {
+      if (event.key === 'Escape') { event.preventDefault(); onClose(); return; }
+      if (event.key !== 'Tab') return;
+      const buttons = dialogRef.current?.querySelectorAll<HTMLElement>('button:not([disabled])');
+      if (!buttons?.length) return;
+      const first = buttons[0];
+      const last = buttons[buttons.length - 1];
+      if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+      else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+    }
+    document.addEventListener('keydown', onKeyDown);
+    return () => document.removeEventListener('keydown', onKeyDown);
+  }, [onClose]);
+
+  return <div className="help-overlay" onClick={(event) => { if (event.target === event.currentTarget) onClose(); }}>
+    <div className="help-dialog" id="help-dialog" ref={dialogRef} role="dialog" aria-modal="true" aria-labelledby="help-title" aria-describedby="help-example">
+      <div className="help-dialog-heading"><div><p className="eyebrow">QUICK START</p><h2 id="help-title">{content.title}</h2></div>
+        <button ref={firstButtonRef} className="help-dialog-close" onClick={onClose} aria-label="Close how to play">×</button>
+      </div>
+      <ol>{content.steps.map((step) => <li key={step}>{step}</li>)}</ol>
+      <p className="help-example" id="help-example"><strong>Example:</strong> {content.example}</p>
+      <button className="submit-button help-dialog-done" onClick={onClose}>GOT IT · LET’S PLAY</button>
+    </div>
+  </div>;
 }

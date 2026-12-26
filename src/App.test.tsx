@@ -6,6 +6,7 @@ beforeEach(() => {
   vi.useFakeTimers();
   vi.setSystemTime(new Date('2026-12-25T12:00:00.000Z'));
   localStorage.clear();
+  localStorage.setItem('daily-puzzle-hub.help.collector.v1', 'seen');
 });
 afterEach(() => { cleanup(); vi.useRealTimers(); });
 
