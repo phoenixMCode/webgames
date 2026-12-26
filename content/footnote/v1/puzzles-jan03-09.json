@@ -1,0 +1,382 @@
+{
+  "puzzles": [
+    {
+      "id": "farther-than-mars",
+      "date": "2027-01-19",
+      "title": "A long way out",
+      "clues": [
+        { "name": "Pioneer 10", "detail": "A probe sent toward Jupiter", "fact": "NASA's Pioneer 10 made the first spacecraft flyby of Jupiter.", "source": "https://science.nasa.gov/mission/pioneer-10/" },
+        { "name": "Voyager 1", "detail": "A distant robotic explorer", "fact": "Voyager 1 is a NASA spacecraft that flew past Jupiter and Saturn.", "source": "https://science.nasa.gov/mission/voyager/voyager-1/" },
+        { "name": "New Horizons", "detail": "A mission to a distant icy world", "fact": "New Horizons used Jupiter for a gravity assist on its way to Pluto.", "source": "https://science.nasa.gov/mission/new-horizons/" }
+      ],
+      "connections": [
+        { "tier": "common", "aliases": ["robotic spacecraft", "uncrewed space probes", "robot explorers", "spacecraft without crews"], "explanation": "All three are robotic spacecraft sent to explore the outer Solar System." },
+        { "tier": "uncommon", "aliases": ["Jupiter flybys", "flew past Jupiter", "visited Jupiter on a flyby", "Jupiter encounters"], "explanation": "Each spacecraft made a close flyby of Jupiter." },
+        { "tier": "rare", "aliases": ["radioisotope power", "powered by RTGs", "radioisotope thermoelectric generators", "nuclear electric generators"], "explanation": "Each used radioisotope thermoelectric generators for electrical power far from the Sun." },
+        { "tier": "deep-cut", "aliases": ["launched from Cape Canaveral", "Cape Canaveral launches", "Florida spaceport launches", "launched from Florida"], "explanation": "All three launched from Cape Canaveral in Florida." },
+        { "tier": "uncommon", "aliases": ["crossed the asteroid belt", "journeyed beyond Mars", "outer Solar System missions", "travelled past Mars"], "explanation": "All three traveled beyond Mars toward destinations in the outer Solar System." }
+      ],
+      "hint": "Compare how they were powered and where their journeys took them."
+    },
+    {
+      "id": "names-in-science",
+      "date": "2027-01-20",
+      "title": "A lasting mark",
+      "clues": [
+        { "name": "Marie Curie", "detail": "A pioneering researcher born in Warsaw", "fact": "Curie shared the 1903 Nobel Prize in Physics and later received the Chemistry prize.", "source": "https://www.nobelprize.org/prizes/physics/1903/marie-curie/biographical/" },
+        { "name": "Albert Einstein", "detail": "A theoretical physicist born in Germany", "fact": "Einstein received the 1921 Nobel Prize in Physics.", "source": "https://www.nobelprize.org/prizes/physics/1921/einstein/biographical/" },
+        { "name": "Niels Bohr", "detail": "A Danish physicist", "fact": "Bohr received the 1922 Nobel Prize in Physics.", "source": "https://www.nobelprize.org/prizes/physics/1922/bohr/biographical/" }
+      ],
+      "connections": [
+        { "tier": "common", "aliases": ["physics Nobel laureates", "Nobel Prize in Physics winners", "won the physics Nobel", "Nobel-winning physicists"], "explanation": "Each received a Nobel Prize in Physics." },
+        { "tier": "uncommon", "aliases": ["European-born scientists", "born in Europe", "Europe-born physicists", "European birthplaces"], "explanation": "Curie, Einstein, and Bohr were all born in Europe." },
+        { "tier": "rare", "aliases": ["elements named for them", "chemical elements bear their names", "curium einsteinium and bohrium", "their names are on the periodic table"], "explanation": "Curium, einsteinium, and bohrium were named in honor of members of this trio." , "sources": ["https://periodic-table.rsc.org/element/96/Curium", "https://periodic-table.rsc.org/element/99/Einsteinium", "https://periodic-table.rsc.org/element/107/Bohrium"] },
+        { "tier": "deep-cut", "aliases": ["lunar craters named after them", "craters on the Moon bear their names", "Curie Einstein and Bohr craters", "their names appear on lunar craters"], "explanation": "The Moon has IAU-adopted craters named Curie, Einstein, and Bohr.", "sources": ["https://planetarynames.wr.usgs.gov/Feature/1350", "https://planetarynames.wr.usgs.gov/Feature/1745", "https://planetarynames.wr.usgs.gov/Feature/Bohr"] },
+        { "tier": "uncommon", "aliases": ["research in modern physics", "made major physics discoveries", "contributed to physics", "scientists who changed physics"], "explanation": "Their research shaped major areas of modern physics, including radioactivity, relativity, and atomic theory." }
+      ],
+      "hint": "Look at their prizes, namesakes, and research legacy."
+    },
+    {
+      "id": "citrus-cousins",
+      "date": "2027-01-21",
+      "title": "Bright flavors",
+      "clues": [
+        { "name": "Orange", "detail": "A sweet, round orchard fruit", "fact": "The orange is an edible citrus fruit with an aromatic rind.", "source": "https://www.britannica.com/plant/orange-fruit" },
+        { "name": "Lemon", "detail": "A tart yellow fruit", "fact": "Lemons are citrus fruits used for juice and their aromatic peel.", "source": "https://www.britannica.com/plant/lemon" },
+        { "name": "Lime", "detail": "A small, tart green fruit", "fact": "Limes are citrus fruits with aromatic peel and vitamin C.", "source": "https://www.britannica.com/plant/lime-fruit" }
+      ],
+      "connections": [
+        { "tier": "common", "aliases": ["citrus fruits", "citrus", "orange lemon and lime", "used for juice and flavor"], "explanation": "Orange, lemon, and lime are widely used for juice and flavor in foods and drinks." },
+        { "tier": "special", "special": true, "aliases": ["hesperidia", "hesperidium fruits", "botanical hesperidia", "citrus berry type"], "explanation": "Botanists classify the citrus fruit as a hesperidium, a specialized berry with a leathery rind." },
+        { "tier": "rare", "aliases": ["vitamin C sources", "contain vitamin C", "vitamin C rich fruit", "sources of ascorbic acid"], "explanation": "All three provide vitamin C." },
+        { "tier": "deep-cut", "aliases": ["aromatic oil in the rind", "oils in citrus peels", "fragrant peel oils", "rind contains essential oils"], "explanation": "Their rinds contain aromatic oils used for flavor and fragrance." },
+        { "tier": "uncommon", "aliases": ["evergreen citrus trees", "grow on evergreen trees", "evergreen fruit trees", "citrus trees keep leaves year round"], "explanation": "The trees that bear these fruits are evergreen." }
+      ],
+      "hint": "Think about the fruit’s botanical structure and what is in its peel."
+    },
+    {
+      "id": "stone-and-sun",
+      "date": "2027-01-22",
+      "title": "Desert geometry",
+      "clues": [
+        { "name": "Great Pyramid of Giza", "detail": "A huge monument on the Giza plateau", "fact": "The Great Pyramid was built for the pharaoh Khufu in Egypt's Fourth Dynasty.", "source": "https://www.britannica.com/topic/Great-Pyramid-of-Giza" },
+        { "name": "Pyramid of Khafre", "detail": "A royal monument beside the Giza plateau", "fact": "Khafre's pyramid complex was built during Egypt's Fourth Dynasty.", "source": "https://www.britannica.com/topic/Pyramid-of-Khafre" },
+        { "name": "Red Pyramid", "detail": "A large pyramid at Dahshur", "fact": "The Red Pyramid was built for the Fourth-Dynasty pharaoh Snefru.", "source": "https://www.britannica.com/topic/Red-Pyramid" }
+      ],
+      "connections": [
+        { "tier": "common", "aliases": ["Egyptian pyramids", "pyramids in Egypt", "ancient Egyptian pyramids", "Old Kingdom pyramids"], "explanation": "All three are major pyramids built in ancient Egypt." },
+        { "tier": "uncommon", "aliases": ["royal tombs", "pharaohs burial monuments", "tombs for Egyptian kings", "burial places for pharaohs"], "explanation": "Each was built as a royal funerary monument for an Egyptian pharaoh." },
+        { "tier": "rare", "aliases": ["Fourth Dynasty monuments", "built in Egypts fourth dynasty", "fourth dynasty pyramids", "monuments of Snefru Khufu and Khafre"], "explanation": "The Red Pyramid, Great Pyramid, and Pyramid of Khafre date to Egypt's Fourth Dynasty." },
+        { "tier": "deep-cut", "aliases": ["limestone construction", "built with limestone", "limestone pyramid masonry", "limestone used in all three"], "explanation": "Limestone was used in the construction of each pyramid." },
+        { "tier": "special", "special": true, "aliases": ["aligned to the cardinal directions", "oriented north south east west", "precisely aligned pyramids", "cardinally aligned monuments"], "explanation": "Each pyramid was laid out with striking alignment to the cardinal directions.", "sources": ["https://www.nationalgeographic.com/history/article/giza-pyramids", "https://web.ujaen.es/investiga/egiptologia/journalarchitecture/downloads/JAEA2/JAEA2-2017.pdf#page=7", "https://www.britannica.com/topic/Red-Pyramid"] }
+      ],
+      "hint": "Compare the rulers, time period, and construction of these monuments."
+    },
+    {
+      "id": "worlds-on-page",
+      "date": "2027-01-23",
+      "title": "Beyond the familiar",
+      "clues": [
+        { "name": "Alice's Adventures in Wonderland", "detail": "A Victorian story by Lewis Carroll", "fact": "The 1865 book follows Alice into Wonderland.", "source": "https://www.britishlibrary.cn/en/works/alice-in-wonderland/" },
+        { "name": "The Wonderful Wizard of Oz", "detail": "A book by L. Frank Baum", "fact": "Baum's 1900 fantasy follows Dorothy to the land of Oz.", "source": "https://www.loc.gov/item/03032405/" },
+        { "name": "Peter and Wendy", "detail": "A story by J. M. Barrie", "fact": "Barrie's 1911 novel tells of Peter Pan and Neverland.", "source": "https://blogs.loc.gov/catbird/2017/05/pirates-of-english-literature/" }
+      ],
+      "connections": [
+        { "tier": "common", "aliases": ["children's fantasy books", "classic children's fantasy", "fantasy stories for young readers", "children's fantasy literature"], "explanation": "These are classic English-language works of children's fantasy." },
+        { "tier": "uncommon", "aliases": ["young heroes enter other worlds", "child protagonists in fantasy lands", "children travel to imaginary worlds", "young characters visit magical lands"], "explanation": "Each story sends a young protagonist into a distinct imagined world." },
+        { "tier": "rare", "aliases": ["published as books", "book editions of fantasy stories", "literary works in book form", "novel length storybooks"], "explanation": "Each has a published book-length version that became a lasting literary work." },
+        { "tier": "deep-cut", "aliases": ["adapted for stage and screen", "stage and film adaptations", "stories made into plays and movies", "many theatrical and film versions"], "explanation": "All three stories have inspired stage and screen adaptations." },
+        { "tier": "uncommon", "aliases": ["English language originals", "written originally in English", "English language children's classics", "originally English works"], "explanation": "The original works were written in English." }
+      ],
+      "hint": "Compare the kind of story and where the young characters find themselves."
+    },
+    {
+      "id": "bowed-together",
+      "date": "2027-01-24",
+      "title": "A shared section",
+      "clues": [
+        { "name": "Violin", "detail": "A small, high-pitched orchestral instrument", "fact": "The violin is a bowed string instrument, usually with four strings.", "source": "https://www.britannica.com/art/violin" },
+        { "name": "Viola", "detail": "A string instrument between violin and cello in size", "fact": "The viola is played with a bow and usually has four strings tuned in fifths.", "source": "https://www.britannica.com/art/viola" },
+        { "name": "Cello", "detail": "A large string instrument played seated", "fact": "The cello is a bowed instrument with four strings, commonly used in orchestras.", "source": "https://www.britannica.com/art/violoncello" }
+      ],
+      "connections": [
+        { "tier": "common", "aliases": ["bowed string instruments", "bowed strings", "string instruments played with a bow", "bow instruments in the string family"], "explanation": "Violin, viola, and cello are bowed string instruments." },
+        { "tier": "uncommon", "aliases": ["usually four strings", "four string instruments", "each usually has four strings", "four strings apiece"], "explanation": "Each instrument is ordinarily made with four strings." },
+        { "tier": "rare", "aliases": ["tuned in fifths", "strings tuned by fifths", "fifths tuning", "tuned a fifth apart"], "explanation": "Their strings are conventionally tuned in fifths." },
+        { "tier": "deep-cut", "aliases": ["orchestral string section", "members of the orchestra strings", "string section instruments", "played in orchestral string sections"], "explanation": "All three are standard members of an orchestra's string section." },
+        { "tier": "uncommon", "aliases": ["sound from vibrating strings", "strings vibrate to make sound", "bow sets strings vibrating", "vibrating strings create the tone"], "explanation": "Their musical tone comes from vibrating strings amplified by the instrument's body." }
+      ],
+      "hint": "Think about how each instrument is played and tuned."
+    },
+    {
+      "id": "high-points",
+      "date": "2027-01-25",
+      "title": "Above the map",
+      "clues": [
+        { "name": "Mount Everest", "detail": "A Himalayan summit on the Nepal-China border", "fact": "Everest is the highest mountain above sea level.", "source": "https://www.britannica.com/place/Mount-Everest" },
+        { "name": "Mount Kilimanjaro", "detail": "A high volcanic massif in Tanzania", "fact": "Kilimanjaro is Africa's highest mountain.", "source": "https://earthobservatory.nasa.gov/images/151929/kilimanjaro" },
+        { "name": "Denali", "detail": "A high peak in Alaska", "fact": "Denali is the highest point in North America.", "source": "https://www.usgs.gov/news/featured-story/old-name-officially-returns-nations-highest-peak" }
+      ],
+      "connections": [
+        { "tier": "common", "aliases": ["seven summits", "members of the seven summits", "seven summit trio", "part of the seven summits challenge"], "explanation": "Everest, Kilimanjaro, and Denali are three members of the Seven Summits climbing challenge." },
+        { "tier": "uncommon", "aliases": ["mountains with glaciers", "glaciated peaks", "glaciers on their slopes", "ice and glaciers on the mountains"], "explanation": "All three mountains support glaciers at high elevations." },
+        { "tier": "rare", "aliases": ["climbed by mountaineering expeditions", "summited by climbing expeditions", "mountaineering destinations", "high altitude climbing objectives"], "explanation": "Each has a documented history of mountaineering expeditions reaching its summit." },
+        { "tier": "deep-cut", "aliases": ["all exceed five thousand metres", "each is over 5000 meters high", "peaks above five kilometres elevation", "all rise higher than 5000 m"], "explanation": "Each summit rises more than 5,000 metres above sea level.", "sources": ["https://www.britannica.com/place/Mount-Everest", "https://www.usgs.gov/news/featured-story/old-name-officially-returns-nations-highest-peak", "https://earthobservatory.nasa.gov/images/151929/kilimanjaro"] },
+        { "tier": "uncommon", "aliases": ["protected national park landscapes", "inside national parks", "national parks protect these mountain landscapes", "mountains within protected parks"], "explanation": "Each lies within a protected national park landscape: Sagarmatha, Kilimanjaro, or Denali.", "sources": ["https://whc.unesco.org/en/list/120/", "https://whc.unesco.org/en/list/403/", "https://www.nps.gov/dena/index.htm"] }
+      ],
+      "hint": "Compare their places on a world map and what lies high on their slopes."
+    },
+    {
+      "id": "three-observatories",
+      "date": "2027-01-26",
+      "title": "Windows on the sky",
+      "clues": [
+        { "name": "Hubble Space Telescope", "detail": "An observatory orbiting Earth", "fact": "Hubble observes ultraviolet, visible, and some infrared light.", "source": "https://science.nasa.gov/mission/hubble/" },
+        { "name": "James Webb Space Telescope", "detail": "An observatory operating near the Sun-Earth L2 point", "fact": "Webb is an infrared space observatory with a segmented mirror.", "source": "https://science.nasa.gov/mission/webb/fact-sheet/" },
+        { "name": "Chandra X-ray Observatory", "detail": "A telescope for high-energy space observations", "fact": "Chandra detects X-rays from energetic objects in the universe.", "source": "https://chandra.harvard.edu/about/" }
+      ],
+      "connections": [
+        { "tier": "common", "aliases": ["space telescopes", "space observatories", "telescopes in space", "orbiting astronomy observatories"], "explanation": "Hubble, Webb, and Chandra are space-based astronomical observatories." },
+        { "tier": "uncommon", "aliases": ["NASA space observatories", "NASA led telescopes", "NASA astronomy missions", "NASA operated observatories"], "explanation": "NASA leads or operates each observatory, with international partners on some missions." },
+        { "tier": "rare", "aliases": ["observe different wavelengths", "see beyond visible light", "ultraviolet infrared and x rays", "multi wavelength astronomy"], "explanation": "Together they observe different parts of the electromagnetic spectrum, including ultraviolet, infrared, and X-rays." },
+        { "tier": "deep-cut", "aliases": ["reflecting telescopes", "use mirrors to collect light", "mirror based observatories", "reflect light to instruments"], "explanation": "Each uses mirror-based optics to collect and focus incoming radiation." },
+        { "tier": "special", "special": true, "aliases": ["named for scientists", "honor astronomers and scientists", "namesakes are scientists", "named after scientific figures"], "explanation": "Their names honor astronomers and science leaders Edwin Hubble, James Webb, and Subrahmanyan Chandrasekhar (Chandra)." }
+      ],
+      "hint": "Compare what kinds of light they collect and the people behind their names."
+    },
+    {
+      "id": "stories-in-motion",
+      "date": "2027-01-27",
+      "title": "Small worlds, big stories",
+      "clues": [
+        { "name": "Toy Story", "detail": "A 1995 film about a group of toys", "fact": "Toy Story was Pixar's first feature film and the first computer-animated feature.", "source": "https://www.oscars.org/collection-highlights/toy-story" },
+        { "name": "Finding Nemo", "detail": "A film following a young clownfish and his father", "fact": "Finding Nemo is a Pixar feature film released in 2003.", "source": "https://www.pixar.com/finding-nemo" },
+        { "name": "Ratatouille", "detail": "A film set in a Paris kitchen", "fact": "Ratatouille is a Pixar feature film about a rat who wants to cook.", "source": "https://www.pixar.com/ratatouille" }
+      ],
+      "connections": [
+        { "tier": "common", "aliases": ["Pixar feature films", "films from Pixar", "Pixar animated movies", "Pixar theatrical features"], "explanation": "Toy Story, Finding Nemo, and Ratatouille are Pixar feature films." },
+        { "tier": "uncommon", "aliases": ["computer animated features", "computer generated animation", "CG animated movies", "made with computer animation"], "explanation": "All three are computer-animated feature films." },
+        { "tier": "rare", "aliases": ["released by Disney", "Disney theatrical releases", "distributed by Walt Disney Pictures", "Disney released Pixar films"], "explanation": "Each was released theatrically by Walt Disney Pictures." },
+        { "tier": "deep-cut", "aliases": ["Academy Award winners", "won an Oscar", "Academy Award recognized films", "received Academy Awards"], "explanation": "Each received an Academy Award: Toy Story earned a special achievement award, while the other two won Best Animated Feature." },
+        { "tier": "uncommon", "aliases": ["nonhuman central characters", "toys fish and a rat lead the stories", "stories led by nonhuman characters", "nonhuman heroes"], "explanation": "The central heroes include toys, a fish, and a rat rather than only human characters." }
+      ],
+      "hint": "Look at the studio, animation method, and kind of hero in each story."
+    },
+    {
+      "id": "capital-waterways",
+      "date": "2027-01-28",
+      "title": "Through the city",
+      "clues": [
+        { "name": "River Thames", "detail": "A tidal river passing through London", "fact": "The Thames passes through London and reaches the North Sea through its estuary.", "source": "https://www.londonmuseum.org.uk/collections/london-stories/londons-river-thames/" },
+        { "name": "River Seine", "detail": "A river running through Paris", "fact": "Paris is built along a bend in the Seine.", "source": "https://whc.unesco.org/en/list/600/" },
+        { "name": "River Tiber", "detail": "A river flowing through Rome", "fact": "The Tiber has shaped Rome's transport and settlement history.", "source": "https://www.britannica.com/place/Tiber-River" }
+      ],
+      "connections": [
+        { "tier": "common", "aliases": ["rivers through European capitals", "capital city rivers", "rivers in London Paris and Rome", "European capital waterways"], "explanation": "The Thames, Seine, and Tiber flow through the major European capitals London, Paris, and Rome." },
+        { "tier": "uncommon", "aliases": ["bridges cross all three", "famous bridges over the rivers", "bridged urban waterways", "crossed by historic city bridges"], "explanation": "Each river is crossed by many notable bridges in its city." },
+        { "tier": "rare", "aliases": ["historic trade routes", "used for transport and commerce", "river trade in the capitals", "waterways shaped city trade"], "explanation": "River transport and trade helped shape the histories of all three capitals." },
+        { "tier": "deep-cut", "aliases": ["reach the sea", "flow to coastal waters", "drain to the sea", "end in a sea or estuary"], "explanation": "Each river eventually reaches the sea: the Thames through an estuary, the Seine through the English Channel, and the Tiber into the Tyrrhenian Sea." },
+        { "tier": "uncommon", "aliases": ["urban river ecosystems", "wildlife lives in these rivers", "city rivers support wildlife", "habitats within capital waterways"], "explanation": "Their urban waterways support wildlife as well as transport and recreation." }
+      ],
+      "hint": "Think about how these waterways shaped the places beside them."
+    },
+    {
+      "id": "game-icons",
+      "date": "2027-01-29",
+      "title": "A familiar face",
+      "clues": [
+        { "name": "Mario", "detail": "A red-capped hero from a long-running game series", "fact": "Mario first appeared in Nintendo's Donkey Kong in 1981.", "source": "https://www.nintendo.com/us/character/mario/" },
+        { "name": "Sonic the Hedgehog", "detail": "A fast blue game character", "fact": "Sonic debuted in a Sega game in 1991.", "source": "https://www.sega.com/sonic" },
+        { "name": "Pac-Man", "detail": "A round yellow character from an arcade classic", "fact": "Pac-Man was created by Toru Iwatani and released by Namco in 1980.", "source": "https://www.bandainamcoent.com/games/pac-man" }
+      ],
+      "connections": [
+        { "tier": "common", "aliases": ["video game characters", "game protagonists", "video game icons", "characters from video games"], "explanation": "Mario, Sonic, and Pac-Man are characters from video games." },
+        { "tier": "uncommon", "aliases": ["Japanese game creations", "created in Japan", "Japanese video game characters", "characters from Japanese game companies"], "explanation": "They originated with Japanese game creators or companies." },
+        { "tier": "rare", "aliases": ["game company mascots", "Nintendo Sega and Namco icons", "mascots for game makers", "recognizable video game mascots"], "explanation": "Each became a recognizable mascot or flagship character for a major game company." },
+        { "tier": "deep-cut", "aliases": ["debuted between 1980 and 1991", "first appeared in the 1980s or early 1990s", "game debuts across three decades", "introduced from 1980 to 1991"], "explanation": "Their first appearances span 1980, 1981, and 1991." },
+        { "tier": "uncommon", "aliases": ["own long running game series", "star in their own games", "each headlines a game franchise", "their own video game franchises"], "explanation": "Each went on to headline a long-running game franchise." }
+      ],
+      "hint": "Look for the companies and eras behind these familiar characters."
+    },
+    {
+      "id": "lunar-missions",
+      "date": "2027-01-30",
+      "title": "Three journeys",
+      "clues": [
+        { "name": "Apollo 11", "detail": "A mission remembered for its first lunar landing", "fact": "Apollo 11 carried the first crew to land on the Moon.", "source": "https://www.nasa.gov/mission/apollo-11/" },
+        { "name": "Apollo 12", "detail": "A precision landing in the Ocean of Storms", "fact": "Apollo 12 was the second crewed lunar landing mission.", "source": "https://www.nasa.gov/mission/apollo-12/" },
+        { "name": "Apollo 17", "detail": "The final Apollo lunar landing", "fact": "Apollo 17 was the Apollo program's last crewed lunar landing.", "source": "https://www.nasa.gov/mission/apollo-17/" }
+      ],
+      "connections": [
+        { "tier": "common", "aliases": ["Apollo lunar landing missions", "crewed Moon landings", "Apollo missions that landed on the Moon", "human lunar landing missions"], "explanation": "All three Apollo missions landed astronauts on the Moon." },
+        { "tier": "uncommon", "aliases": ["launched on Saturn V", "Saturn Five rocket launches", "used Saturn V rockets", "launched by a Saturn V"], "explanation": "Each launched on a Saturn V rocket." },
+        { "tier": "rare", "aliases": ["three person crews", "crews of three astronauts", "three astronauts aboard", "three crew members each"], "explanation": "Each mission launched with a crew of three astronauts." },
+        { "tier": "deep-cut", "aliases": ["brought lunar rocks home", "returned Moon samples to Earth", "collected lunar samples", "brought back Moon rocks and soil"], "explanation": "Astronauts on all three collected lunar material that was returned to Earth." },
+        { "tier": "special", "special": true, "aliases": ["first second and final lunar landings", "Apollo 11 12 and 17 milestones", "from the first to the last Moon landing", "spanned the first and last Apollo landings"], "explanation": "Together these missions span Apollo's first, second, and final crewed lunar landings." }
+      ],
+      "hint": "Compare their launches, crews, and places in the Apollo timeline."
+    },
+    {
+      "id": "seasonal-journeys",
+      "date": "2027-01-31",
+      "title": "A long journey",
+      "clues": [
+        { "name": "Arctic tern", "detail": "A seabird seen in polar regions", "fact": "Arctic terns migrate between Arctic breeding areas and southern wintering grounds.", "source": "https://www.allaboutbirds.org/guide/Arctic_Tern/" },
+        { "name": "Monarch butterfly", "detail": "An orange-and-black insect", "fact": "Some monarch populations migrate between Canada, the United States, and Mexico.", "source": "https://www.fws.gov/species/monarch-danaus-plexippus" },
+        { "name": "Humpback whale", "detail": "A large whale known for its songs", "fact": "Most humpback populations make seasonal journeys between feeding and breeding areas.", "source": "https://iwc.int/about-whales/whale-species/humpback-whale" }
+      ],
+      "connections": [
+        { "tier": "common", "aliases": ["migratory animals", "animals that migrate", "long distance migrants", "seasonal migrating species"], "explanation": "Arctic terns, monarch butterflies, and humpback whales are migratory animals." },
+        { "tier": "uncommon", "aliases": ["seasonal journeys", "migrate with the seasons", "annual migration routes", "seasonal migration journeys"], "explanation": "Their long movements follow seasonal cycles between different habitats." },
+        { "tier": "rare", "aliases": ["cross international borders", "migrate across countries", "international migration routes", "cross borders during migration"], "explanation": "Their routes cross national boundaries and international waters." },
+        { "tier": "deep-cut", "aliases": ["long distance navigation", "navigate over great distances", "orient during migration", "find their way across long routes"], "explanation": "Each species has navigation adaptations that help it travel over great distances." },
+        { "tier": "uncommon", "aliases": ["migration threatened by environmental change", "habitat changes affect migration", "climate change affects their journeys", "human changes to migration habitat"], "explanation": "Environmental change and human activity can disrupt the habitats and routes these migrants depend on." }
+      ],
+      "hint": "Compare the journeys between seasonal feeding, breeding, and resting places."
+    },
+    {
+      "id": "three-volcanoes",
+      "date": "2027-02-01",
+      "title": "A restless landscape",
+      "clues": [
+        { "name": "Mount Fuji", "detail": "A high cone-shaped mountain in Japan", "fact": "Fuji is a stratovolcano and Japan's highest mountain.", "source": "https://volcano.si.edu/volcano.cfm?vn=283030" },
+        { "name": "Mount Etna", "detail": "A mountain on the island of Sicily", "fact": "Etna is an active volcano on Sicily.", "source": "https://volcano.si.edu/volcano.cfm?vn=211060" },
+        { "name": "Mount Vesuvius", "detail": "A volcano overlooking the Bay of Naples", "fact": "Vesuvius is an active volcano in southern Italy.", "source": "https://volcano.si.edu/volcano.cfm?vn=211020" }
+      ],
+      "connections": [
+        { "tier": "common", "aliases": ["stratovolcanoes", "composite volcanoes", "layered cone volcanoes", "volcanic mountains"], "explanation": "Fuji, Etna, and Vesuvius are stratovolcanoes, also called composite volcanoes." },
+        { "tier": "uncommon", "aliases": ["active volcanoes", "volcanoes with recorded activity", "historically active volcanoes", "volcanoes that may erupt again"], "explanation": "All three are classified as active volcanoes with documented eruptive histories." },
+        { "tier": "rare", "aliases": ["subduction zone volcanoes", "formed above convergent plate boundaries", "volcanoes linked to subduction", "tectonic plate convergence volcanoes"], "explanation": "All three are associated with volcanism above convergent plate boundaries and subduction zones." },
+        { "tier": "deep-cut", "aliases": ["landmarks near populated places", "volcanoes beside major communities", "near densely populated regions", "famous peaks near cities"], "explanation": "Each is a prominent volcano near populated regions and major communities." },
+        { "tier": "uncommon", "aliases": ["volcanic peaks in different countries", "in Japan and Italy", "Japanese and Italian volcanoes", "located in three countries"], "explanation": "They are volcanic landmarks in Japan and Italy, with Etna and Vesuvius on different parts of Italy." }
+      ],
+      "hint": "Think about their shape, activity, and nearby communities."
+    },
+    {
+      "id": "cut-through",
+      "date": "2027-02-02",
+      "title": "A route across land",
+      "clues": [
+        { "name": "Panama Canal", "detail": "A waterway across Central America", "fact": "The Panama Canal connects the Atlantic and Pacific oceans using locks.", "source": "https://www.britannica.com/topic/Panama-Canal" },
+        { "name": "Suez Canal", "detail": "A waterway in northeastern Egypt", "fact": "The Suez Canal links the Mediterranean Sea and the Red Sea.", "source": "https://www.britannica.com/topic/Suez-Canal" },
+        { "name": "Erie Canal", "detail": "A historic waterway in New York State", "fact": "The Erie Canal connected the Hudson River with the Great Lakes.", "source": "https://www.britannica.com/topic/Erie-Canal" }
+      ],
+      "connections": [
+        { "tier": "common", "aliases": ["navigable canals", "man made shipping canals", "artificial waterways for boats", "canals used for navigation"], "explanation": "The Panama, Suez, and Erie canals are human-made navigable waterways." },
+        { "tier": "uncommon", "aliases": ["shortened shipping routes", "made trade journeys shorter", "created more direct water routes", "cut travel distances for ships"], "explanation": "Each created a more direct route for commercial water transport." },
+        { "tier": "rare", "aliases": ["connect larger bodies of water", "link waterways and seas", "join major water routes", "connect seas rivers or lakes"], "explanation": "Each connects larger bodies of water that were otherwise separated by land or distance." },
+        { "tier": "deep-cut", "aliases": ["changed regional trade", "reshaped commerce", "changed shipping and trade patterns", "important to international or regional trade"], "explanation": "Their construction changed trade and transport patterns across their regions." },
+        { "tier": "uncommon", "aliases": ["built in different centuries", "opened in different eras", "nineteenth and twentieth century canals", "different historical construction periods"], "explanation": "They opened in different periods: the Erie in the 1820s, Suez in the 1860s, and Panama in the 1910s." }
+      ],
+      "hint": "Consider what ships can reach more directly because these routes exist."
+    },
+    {
+      "id": "river-mouths",
+      "date": "2027-02-03",
+      "title": "Where water spreads out",
+      "clues": [
+        { "name": "Nile Delta", "detail": "A broad lowland at the Mediterranean coast", "fact": "The Nile forms a delta where it reaches the Mediterranean Sea.", "source": "https://www.britannica.com/place/Nile-River" },
+        { "name": "Mississippi River Delta", "detail": "A changing wetland region in Louisiana", "fact": "The Mississippi carries sediment toward its delta and the Gulf of Mexico.", "source": "https://www.usgs.gov/centers/wetland-and-aquatic-research-center/science/mississippi-river-delta" },
+        { "name": "Ganges-Brahmaputra Delta", "detail": "A vast delta region in South Asia", "fact": "The Ganges and Brahmaputra rivers build one of the world's largest deltas.", "source": "https://www.britannica.com/place/Ganges-Brahmaputra-Delta" }
+      ],
+      "connections": [
+        { "tier": "common", "aliases": ["river deltas", "deltas formed by rivers", "river mouth wetlands", "sediment built river mouths"], "explanation": "These are large river deltas formed where rivers spread toward the sea." },
+        { "tier": "uncommon", "aliases": ["sediment deposits", "built from river sediment", "rivers deposit silt there", "sediment accumulates at the river mouth"], "explanation": "Their landforms are shaped by sediment carried and deposited by rivers." },
+        { "tier": "rare", "aliases": ["wetland habitats", "coastal wetlands", "delta wetlands and marshes", "wetlands at river mouths"], "explanation": "All three delta regions include extensive wetland habitats.", "sources": ["https://www.britannica.com/place/Nile-River", "https://www.usgs.gov/centers/wetland-and-aquatic-research-center/science/mississippi-river-delta", "https://whc.unesco.org/en/list/452/"] },
+        { "tier": "deep-cut", "aliases": ["settlements and agriculture", "farming and communities in the deltas", "delta settlements and farmland", "people farm and live in delta lowlands"], "explanation": "Each delta supports settlements and agriculture." },
+        { "tier": "uncommon", "aliases": ["flood prone lowlands", "at risk from floods", "flooding shapes the delta", "low lying flood landscapes"], "explanation": "Their low-lying landscapes are shaped by floods and changing river channels." }
+      ],
+      "hint": "Look at what rivers carry and what happens as their flow reaches the coast."
+    },
+    {
+      "id": "board-moves",
+      "date": "2027-02-04",
+      "title": "Three different moves",
+      "clues": [
+        { "name": "Knight", "detail": "A chess piece shown as a horse", "fact": "A knight moves in an L shape and can jump over pieces.", "source": "https://www.fide.com/FIDE/handbook/LawsOfChess.pdf" },
+        { "name": "Bishop", "detail": "A chess piece with a diagonal path", "fact": "A bishop moves diagonally across the chessboard.", "source": "https://www.fide.com/FIDE/handbook/LawsOfChess.pdf" },
+        { "name": "Rook", "detail": "A chess piece shaped like a tower", "fact": "A rook moves along ranks and files.", "source": "https://www.fide.com/FIDE/handbook/LawsOfChess.pdf" }
+      ],
+      "connections": [
+        { "tier": "common", "aliases": ["chess pieces", "pieces in chess", "chessmen", "pieces on a chessboard"], "explanation": "The knight, bishop, and rook are chess pieces." },
+        { "tier": "uncommon", "aliases": ["start on the back rank", "begin behind the pawns", "back rank starting pieces", "start on a player's home row"], "explanation": "At the start of a game, all three are placed on a player's back rank behind the pawns." },
+        { "tier": "rare", "aliases": ["distinct movement patterns", "each moves differently", "different legal moves", "unique ways to move in chess"], "explanation": "Each has a distinct legal movement pattern on the board." },
+        { "tier": "deep-cut", "aliases": ["can capture opposing pieces", "capture pieces by moving onto them", "take an opponents chess piece", "can be used to capture"], "explanation": "Each can capture an opposing piece by moving to its occupied square." },
+        { "tier": "special", "special": true, "aliases": ["medieval roles and objects", "named after a knight bishop and tower", "chess names from medieval life", "reflect medieval military and religious roles"], "explanation": "Their names evoke medieval life: mounted knights, church bishops, and a rook whose name traces back to a Persian chariot term." }
+      ],
+      "hint": "Compare their starting places, names, and legal paths."
+    },
+    {
+      "id": "coffee-methods",
+      "date": "2027-02-05",
+      "title": "A cup prepared differently",
+      "clues": [
+        { "name": "Espresso", "detail": "A small, concentrated coffee drink", "fact": "Espresso is made by forcing hot water through finely ground coffee under pressure.", "source": "https://www.britannica.com/topic/espresso" },
+        { "name": "Turkish coffee", "detail": "A finely ground coffee prepared in a small pot", "fact": "Turkish coffee is brewed with very finely ground coffee and traditionally served unfiltered.", "source": "https://www.britannica.com/topic/coffee" },
+        { "name": "Cold brew coffee", "detail": "A coffee drink steeped without hot water", "fact": "Cold brew is made by steeping ground coffee in cool water for an extended time.", "source": "https://www.ncausa.org/About-Coffee/How-to-Brew-Coffee" }
+      ],
+      "connections": [
+        { "tier": "common", "aliases": ["coffee preparations", "coffee brewing methods", "ways to prepare coffee", "coffee drinks made from beans"], "explanation": "Espresso, Turkish coffee, and cold brew are coffee preparations." },
+        { "tier": "uncommon", "aliases": ["use ground coffee", "brewed from ground beans", "coffee grounds are steeped or extracted", "made using ground coffee beans"], "explanation": "All begin with ground roasted coffee beans and water." },
+        { "tier": "rare", "aliases": ["contain caffeine", "caffeinated coffee drinks", "coffee with caffeine", "naturally contain coffee caffeine"], "explanation": "Each contains caffeine from the coffee used to make it." },
+        { "tier": "deep-cut", "aliases": ["different extraction methods", "pressure immersion and cold steeping", "prepared by distinct brewing techniques", "different water and coffee contact methods"], "explanation": "They differ in how water contacts the grounds: pressure extraction, hot immersion, or long cold steeping." },
+        { "tier": "uncommon", "aliases": ["coffee traditions around the world", "regional coffee customs", "coffee culture in different places", "distinct cultural coffee styles"], "explanation": "Each is associated with a distinct coffee-serving tradition." }
+      ],
+      "hint": "Think about how water meets the grounds in each cup."
+    },
+    {
+      "id": "stage-favorites",
+      "date": "2027-02-06",
+      "title": "A long run on stage",
+      "clues": [
+        { "name": "The Phantom of the Opera", "detail": "A musical set in a Paris opera house", "fact": "The musical began its West End run in 1986 and is based on Gaston Leroux's novel.", "source": "https://lwtheatres.co.uk/whats-on/the-phantom-of-the-opera/" },
+        { "name": "Les Misérables", "detail": "A musical set during political upheaval in France", "fact": "The musical is adapted from Victor Hugo's novel and opened in London in 1985.", "source": "https://www.lesmis.com/london/about-the-show" },
+        { "name": "Cats", "detail": "A musical featuring a gathering of cats", "fact": "Cats is based on T. S. Eliot's poetry collection and opened in London's West End in 1981.", "source": "https://www.catsthemusical.com/history" }
+      ],
+      "connections": [
+        { "tier": "common", "aliases": ["stage musicals", "West End musicals", "musical theatre shows", "musicals performed on stage"], "explanation": "The Phantom of the Opera, Les Misérables, and Cats are stage musicals." },
+        { "tier": "uncommon", "aliases": ["opened in London's West End", "West End premieres", "first staged in London", "London musical theatre debuts"], "explanation": "All three opened in London's West End." },
+        { "tier": "rare", "aliases": ["adapted from books or poetry", "based on literary works", "stage adaptations of books", "inspired by earlier writing"], "explanation": "Each draws on earlier literature: a novel, a novel, and a poetry collection." },
+        { "tier": "deep-cut", "aliases": ["won Olivier Awards", "Olivier Award winning musicals", "received London theatre awards", "honored by the Olivier Awards"], "explanation": "Each production has received Olivier Award recognition." },
+        { "tier": "uncommon", "aliases": ["long running West End hits", "ran for decades in London", "West End long runners", "long lived London productions"], "explanation": "Each became a long-running West End production." }
+      ],
+      "hint": "Compare where the productions began and what inspired their stories."
+    },
+    {
+      "id": "weather-readings",
+      "date": "2027-02-07",
+      "title": "Reading the air",
+      "clues": [
+        { "name": "Thermometer", "detail": "A familiar instrument with a temperature scale", "fact": "A thermometer measures temperature.", "source": "https://www.weather.gov/jetstream/thermometers" },
+        { "name": "Barometer", "detail": "An instrument with a dial or digital display", "fact": "A barometer measures atmospheric pressure.", "source": "https://www.weather.gov/jetstream/pressure" },
+        { "name": "Hygrometer", "detail": "An instrument used with humidity readings", "fact": "A hygrometer measures humidity in the air.", "source": "https://www.weather.gov/jetstream/humidity" }
+      ],
+      "connections": [
+        { "tier": "common", "aliases": ["weather instruments", "meteorological measuring tools", "instruments for observing weather", "weather station instruments"], "explanation": "Thermometers, barometers, and hygrometers are common instruments for observing weather." },
+        { "tier": "uncommon", "aliases": ["measure properties of the air", "atmospheric measurements", "measure temperature pressure and humidity", "record atmospheric conditions"], "explanation": "Together they measure air temperature, atmospheric pressure, and humidity." },
+        { "tier": "rare", "aliases": ["used in weather forecasting", "help forecast the weather", "weather observations for forecasts", "forecasting instruments"], "explanation": "Their readings help meteorologists describe and forecast weather conditions." },
+        { "tier": "deep-cut", "aliases": ["analog and digital versions", "available as digital or analog tools", "come in dial and electronic forms", "analog scales and digital sensors"], "explanation": "Each type is available in analog and electronic forms." },
+        { "tier": "uncommon", "aliases": ["combined in weather stations", "used together at weather stations", "weather stations collect all three readings", "part of a meteorological station"], "explanation": "Weather stations commonly combine these measurements to track local conditions." }
+      ],
+      "hint": "Each tool measures a different part of the air around us."
+    },
+    {
+      "id": "drylands",
+      "date": "2027-02-08",
+      "title": "Life with little rain",
+      "clues": [
+        { "name": "Sahara", "detail": "A vast region across northern Africa", "fact": "The Sahara is a hot desert with very low precipitation.", "source": "https://www.britannica.com/place/Sahara-desert-Africa" },
+        { "name": "Gobi Desert", "detail": "A large desert across Mongolia and northern China", "fact": "The Gobi is a cold desert with large seasonal temperature changes.", "source": "https://www.britannica.com/place/Gobi" },
+        { "name": "Atacama Desert", "detail": "A dry region along western South America", "fact": "The Atacama is among the driest nonpolar deserts on Earth.", "source": "https://earthobservatory.nasa.gov/images/151948/the-atacama-desert" }
+      ],
+      "connections": [
+        { "tier": "common", "aliases": ["major deserts", "arid regions", "large drylands", "world deserts"], "explanation": "The Sahara, Gobi, and Atacama are major desert regions." },
+        { "tier": "uncommon", "aliases": ["very low precipitation", "little rainfall", "receive very little rain", "extremely dry climates"], "explanation": "Each receives very little precipitation compared with most inhabited regions." },
+        { "tier": "rare", "aliases": ["large day and night temperature changes", "hot days and cold nights", "wide daily temperature ranges", "temperatures change sharply after sunset"], "explanation": "Dry air and clear skies can produce large temperature changes between day and night.", "sources": ["https://www.marines.mil/portals/1/Publications/FMFRP%200-53%20Afoot%20in%20the%20Desert.pdf", "https://www.britannica.com/place/Gobi", "https://earthobservatory.nasa.gov/images/151948/the-atacama-desert"] },
+        { "tier": "deep-cut", "aliases": ["adapted desert wildlife and plants", "life adapted to dry conditions", "desert species survive with little water", "plants and animals adapted to aridity"], "explanation": "Plants and animals in all three regions have adaptations for scarce water and harsh conditions." },
+        { "tier": "uncommon", "aliases": ["people live in desert settlements", "human communities in deserts", "inhabited drylands", "people adapt to desert environments"], "explanation": "Human communities have long lived in parts of each desert using local water sources and routes." }
+      ],
+      "hint": "Compare the climate and the ways life adapts to it."
+    }
+  ]
+}

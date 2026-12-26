@@ -21,10 +21,20 @@ for (const [fdcId, record] of Object.entries(foodCuration.records)) for (const a
 const topics = loadedTopics.map((topic) => topic.id === 'foods'
   ? { ...topic, answers: [...topic.answers, ...expandedFoodBank.answers] }
   : topic);
-const [domino, footnote] = await Promise.all([
+const [domino, footnoteBase, footnoteJan03To09] = await Promise.all([
   load('../content/domino/v1/puzzles.json'),
   load('../content/footnote/v1/puzzles.json'),
+  load('../content/footnote/v1/puzzles-jan03-09.json'),
 ]);
+const footnote = {
+  puzzles: [...footnoteBase.puzzles, ...footnoteJan03To09.puzzles.map((puzzle) => ({
+    ...puzzle,
+    connections: puzzle.connections.map((connection) => ({
+      ...connection,
+      sources: connection.sources?.length ? connection.sources : puzzle.clues.map((clue) => clue.source),
+    })),
+  }))],
+};
 const topicById = new Map(topics.map((topic) => [topic.id, topic]));
 const errors = [];
 const roundSolutionCounts = [];

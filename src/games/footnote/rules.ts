@@ -1,9 +1,18 @@
 import data from '../../../content/footnote/v1/puzzles.json';
+import jan03To09Data from '../../../content/footnote/v1/puzzles-jan03-09.json';
 
 export type FootnoteClue = { name: string; detail: string; fact: string; source: string };
 export type FootnoteConnection = { aliases: string[]; explanation: string; special?: boolean; tier?: import('../../lib/rarity').RarityTier; sources?: string[] };
 export type FootnotePuzzle = { id: string; date: string; title: string; clues: FootnoteClue[]; connections: FootnoteConnection[]; hint: string };
-export const footnotePuzzles = data.puzzles as FootnotePuzzle[];
+const legacyPuzzles = data.puzzles as FootnotePuzzle[];
+const jan03To09Puzzles = (jan03To09Data.puzzles as FootnotePuzzle[]).map((puzzle) => ({
+  ...puzzle,
+  connections: puzzle.connections.map((connection) => ({
+    ...connection,
+    sources: connection.sources?.length ? connection.sources : puzzle.clues.map((clue) => clue.source),
+  })),
+}));
+export const footnotePuzzles = [...legacyPuzzles, ...jan03To09Puzzles];
 const legacyPuzzleBankSize = 19;
 
 export function normalizeConnection(value: string): string {
@@ -37,6 +46,13 @@ export function footnotePromptsForDate(date: string): FootnotePuzzle[] {
     'solar-neighbors', 'world-museums', 'net-sports',
     'cephalopods', 'citrus-fruit', 'inner-planets',
     'fox-family', 'panthera-cats', 'flightless-birds',
+    'farther-than-mars', 'names-in-science', 'citrus-cousins',
+    'stone-and-sun', 'worlds-on-page', 'bowed-together',
+    'high-points', 'three-observatories', 'stories-in-motion',
+    'capital-waterways', 'game-icons', 'lunar-missions',
+    'seasonal-journeys', 'three-volcanoes', 'cut-through',
+    'river-mouths', 'board-moves', 'coffee-methods',
+    'stage-favorites', 'weather-readings', 'drylands',
   ];
   const firstFuture = Date.parse('2026-12-27T00:00:00Z');
   const target = Date.parse(`${date}T00:00:00Z`);

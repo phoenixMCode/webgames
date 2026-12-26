@@ -26,7 +26,7 @@ Three upcoming clue sets now have a third distinct fact, each supported for all 
 
 Dec 25 and Dec 26 retain their exact three-prompt order. From Dec 27 the rotation uses an explicit 21-prompt bank in consecutive groups of three. The seven dates Dec 27–Jan 2 each have a fresh triple; none of the 21 prompt IDs repeats within those seven dates, and no prompt repeats on adjacent dates. The two historical triples are excluded from the future rotation. After that first week the deterministic rotation continues through the same bank. Six new clue sets (cephalopods, citrus, inner planets, foxes, Panthera cats, and flightless birds) each contain five distinct facts with three references, one for each clue. Sources include Smithsonian Ocean and NOAA for cephalopods, NASA Solar System Exploration for planets, North Carolina State Extension and botanical references for citrus, Britannica for the animal profiles, and New Zealand's Department of Conservation for kiwi. Citrus hesperidium and the Panthera roar are marked Special as unusually specific, verified game connections. All tiers are editorial judgments, not estimates of player frequency.
 
-Connection acceptance now checks exact curated aliases first, then controlled “all three are”/“they are all” sentence forms, safe articles and singular/plural forms, and finally a unique small typo match. Accent normalization remains. Explicit negative wording is rejected before any matching; clue names or arbitrary substrings do not qualify by themselves. Matching runs only when the answer is submitted, so typing still reveals no correctness signal.
+Connection acceptance now checks exact curated aliases first, then controlled “all three are”/“they are all” sentence forms, safe articles and singular/plural forms, and finally a unique small typo match. Accent normalization remains. The explicit-negation guard rejects unlisted negative wording before wrapper or typo matching, while unique authored exact phrasings such as “without a telescope” remain valid. Clue names or arbitrary substrings do not qualify by themselves. Matching runs only when the answer is submitted, so typing still reveals no correctness signal.
 
 ## Seven-day scheduled connection expansion — 2026-12-26
 
@@ -35,3 +35,19 @@ The scheduled coverage is now: Dec 27 (5/5/5), Dec 28 (5/3/4), Dec 29 (5/5/5), D
 Added general-knowledge links include official federation/substitution facts for the three sports; site countries, materials, and dates for the heritage places; regional origins, caffeine, and cultural serving practices for the drinks; transit agencies, line networks, and river crossings; multiple facts for court games, rivers, films, and transport; and a degree-measurement link for compass/map/globe. Newer high-count clue sets were revised to avoid restating broad taxonomy or the same physical feature: cephalopod hearts/color change/jet propulsion, planet craters and naked-eye visibility, and varied geographic facts for the animals. Source links remain offline content references; no gameplay request calls an external service.
 
 Titles and hints were neutralized so they don't state the shared answer. Historical selection uses the original three-prompt sliding window for all dates through Dec 26, preserving dates before Dec 25 as well as launch-day saved rounds. The 21-puzzle non-overlapping rotation begins Dec 27.
+
+## Second fresh daily batch — Jan 3–9, 2027
+
+The Jan 3–9 UTC dates use a second bank of 21 distinct prompts, added in `puzzles-jan03-09.json`. The first bank remains unchanged and is scheduled again from Jan 10; the second bank is likewise kept as a separate set of records. Historic Dec 25–26 selection, the original 19-puzzle result-reconciliation bank, and saved score semantics remain unchanged. Every new connection has four authored answer phrasings and cites the three clue-specific references unless a connection has a more precise source set.
+
+| Scheduled dates | Prompt subjects | Source-backed fact areas |
+| --- | --- | --- |
+| Jan 3 | Outer-planet spacecraft; Nobel scientists; citrus fruit | NASA mission histories and power systems; Nobel Prize biographies, Royal Society of Chemistry, USGS/IAU lunar nomenclature; Britannica citrus profiles |
+| Jan 4 | Egyptian pyramids; classic fantasy books; bowed strings | Britannica and National Geographic; British Library and Library of Congress; instrument references |
+| Jan 5 | Continental high points; space observatories; Pixar films | USGS, NASA and UNESCO protected areas; NASA/Chandra; Pixar and Academy of Motion Picture Arts and Sciences |
+| Jan 6 | Capital rivers; video-game characters; Apollo landings | London Museum, UNESCO and Britannica; Nintendo, Sega and Bandai Namco; NASA mission histories |
+| Jan 7 | Migratory species; volcanoes; canals | Cornell Lab, U.S. Fish and Wildlife Service, International Whaling Commission; Smithsonian Global Volcanism Program; Britannica canal histories |
+| Jan 8 | River deltas; chess pieces; coffee preparations | Britannica, USGS and UNESCO; FIDE Laws of Chess; Britannica and National Coffee Association |
+| Jan 9 | West End musicals; weather instruments; deserts | Official production pages and Olivier Awards; National Weather Service; Britannica and NASA Earth Observatory |
+
+The five-link prompts use separately authored facts. The factual points include Jupiter flybys and radioisotope power; lunar craters named for Curie, Einstein, and Bohr; the botanical hesperidium type; pyramid orientation; instrument tuning; observation bands; the distinct Apollo 11/12/17 milestones; and chess-piece etymology. Rarity labels are editorial judgments about answer specificity, not player frequency. No runtime API is used.

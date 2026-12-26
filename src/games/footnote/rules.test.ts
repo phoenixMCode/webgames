@@ -168,6 +168,30 @@ describe('Footnote verified connection rules', () => {
     expect(new Set(days.flat().map((prompt) => prompt.id)).size).toBe(21);
   });
 
+  it('runs a second fresh, sourced 21-prompt batch on Jan 3-9 without changing Dec 27-Jan 2 or Jan 10 routing', () => {
+    const priorIds = new Set(Array.from({ length: 7 }, (_, offset) => {
+      const date = new Date(Date.parse('2026-12-27T00:00:00Z') + offset * 86_400_000).toISOString().slice(0, 10);
+      return footnotePromptsForDate(date).map((puzzle) => puzzle.id);
+    }).flat());
+    const days = Array.from({ length: 7 }, (_, offset) => {
+      const date = new Date(Date.parse('2027-01-03T00:00:00Z') + offset * 86_400_000).toISOString().slice(0, 10);
+      return footnotePromptsForDate(date);
+    });
+    const ids = days.flat().map((puzzle) => puzzle.id);
+    expect(ids).toHaveLength(21);
+    expect(new Set(ids).size).toBe(21);
+    expect(ids.every((id) => !priorIds.has(id))).toBe(true);
+    expect(ids.slice(0, 3)).toEqual(['farther-than-mars', 'names-in-science', 'citrus-cousins']);
+    for (const puzzle of days.flat()) {
+      expect(puzzle.connections, puzzle.id).toHaveLength(5);
+      expect(puzzle.connections.every((connection) => connection.sources?.length === 3)).toBe(true);
+      expect(puzzle.connections.every((connection) => connection.sources?.every((source) => source.startsWith('https://')))).toBe(true);
+      expect(new Set(puzzle.connections.map((connection) => normalizeConnection(connection.explanation))).size).toBe(5);
+      expect(puzzle.connections.every((connection, index) => Boolean(tierForConnection(connection, index, puzzle)))).toBe(true);
+    }
+    expect(footnotePromptsForDate('2027-01-10').map((puzzle) => puzzle.id)).toEqual(['team-ball-sports', 'world-heritage', 'plant-drinks']);
+  });
+
   it('keeps tomorrow’s three puzzles at five distinct sourced connections', () => {
     const tomorrow = footnotePromptsForDate('2026-12-27');
     expect(tomorrow.map((puzzle) => puzzle.id)).toEqual(['team-ball-sports', 'world-heritage', 'plant-drinks']);

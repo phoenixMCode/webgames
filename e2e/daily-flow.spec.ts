@@ -310,6 +310,27 @@ test('iPhone 14 accepts an authored without-phrase in a future UTC Footnote roun
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });
 
+test('iPhone 14 scores a source-backed answer from the new Jan 3 UTC Footnote batch', async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== 'iphone-14', 'The new UTC content batch is exercised on iPhone 14.');
+  const date = '2027-01-03';
+  const flowKey = 'daily-puzzle-hub.footnote.flow.v2';
+  await prepare(page, `${date}T12:00:00Z`);
+  await page.getByRole('button', { name: '03 Footnote' }).click();
+  await page.getByRole('dialog', { name: 'How to play Footnote' }).getByRole('button', { name: /got it/i }).click();
+  await expect(page.getByRole('heading', { name: 'A long way out' })).toBeVisible();
+  await startWithCountdown(page, /play the daily archive quest/i, flowKey, date);
+  const input = page.getByRole('textbox', { name: 'Your connection' });
+  await input.fill('Jupiter flybys');
+  await expect(page.locator('.chain-feedback, .compact-result')).toHaveCount(0);
+  await page.getByRole('button', { name: /submit connection/i }).click();
+  await waitForEarnedReveal(page, flowKey, date, '.compact-result.chain-feedback');
+  await expect(page.locator('.compact-result.chain-feedback')).toContainText('points');
+  const saved = await page.evaluate(([key, day]) => JSON.parse(localStorage.getItem(key) ?? '{}')[day], ['daily-puzzle-hub.footnote.daily.v2', date]);
+  expect(saved.rounds[0].guess).toBe('Jupiter flybys');
+  expect(saved.rounds[0].score).toBeGreaterThan(0);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+});
+
 test('Footnote scores three prompts once, preserves the active deadline and auto-locks the final timeout', async ({ page }) => {
   test.setTimeout(60_000);
   await prepare(page, '2026-12-26T12:00:00Z');
