@@ -246,3 +246,18 @@ test('Footnote accepts a common phrasing for a familiar next-day connection', as
   await expect(page.getByRole('region', { name: 'Connection result' })).toContainText('3/3');
   await expect(page.locator('.footnote-reveal')).toContainText('well-known landmark in Paris');
 });
+
+test('Footnote restores a previously rejected Paris guess without replaying the round', async ({ page }) => {
+  await page.clock.setFixedTime(new Date('2026-12-26T00:05:00Z'));
+  await page.evaluate(() => localStorage.setItem('daily-puzzle-hub.footnote.v1', JSON.stringify({
+    '2026-12-26': { hintUsed: false, attempted: true, finished: true, score: 1, guess: 'Paris', reviewSaved: true },
+    '2026-12-25': { hintUsed: true, attempted: true, finished: true, score: 0, guess: 'not retrograde rotation', reviewSaved: false },
+  })));
+  await page.reload();
+  await page.getByRole('button', { name: /Footnote/ }).click();
+  await expect(page.getByRole('region', { name: 'Connection result' })).toContainText('3/3');
+  await expect(page.locator('.footnote-reveal h3')).toContainText('verified');
+  const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('daily-puzzle-hub.footnote.v1') ?? '{}'));
+  expect(saved['2026-12-26']).toMatchObject({ attempted: true, finished: true, score: 3, guess: 'Paris', reviewSaved: true });
+  expect(saved['2026-12-25']).toMatchObject({ score: 0, guess: 'not retrograde rotation' });
+});

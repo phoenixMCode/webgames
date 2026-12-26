@@ -20,7 +20,48 @@ export function isAcceptedConnection(guess: string, puzzle: FootnotePuzzle): boo
   return Boolean(connectionForGuess(guess, puzzle));
 }
 
+function differsByOneTypo(left: string, right: string): boolean {
+  if (left === right || Math.abs(left.length - right.length) > 1 || Math.max(left.length, right.length) < 5 || Math.min(left.length, right.length) < 4) return false;
+  if (left.length === right.length) {
+    const differences = [...left].flatMap((character, index) => character === right[index] ? [] : [index]);
+    if (differences.length === 1) return true;
+    if (differences.length !== 2 || differences[1] !== differences[0] + 1) return false;
+    const first = differences[0];
+    return left[first] === right[first + 1] && left[first + 1] === right[first];
+  }
+
+  const longer = left.length > right.length ? left : right;
+  const shorter = left.length > right.length ? right : left;
+  let longIndex = 0;
+  let shortIndex = 0;
+  let skipped = false;
+  while (longIndex < longer.length && shortIndex < shorter.length) {
+    if (longer[longIndex] === shorter[shortIndex]) {
+      longIndex += 1;
+      shortIndex += 1;
+    } else if (skipped) return false;
+    else {
+      skipped = true;
+      longIndex += 1;
+    }
+  }
+  return true;
+}
+
+function safelyMatchesAlias(guess: string, alias: string): boolean {
+  if (guess === alias) return true;
+  const guessWords = guess.split(' ');
+  const aliasWords = alias.split(' ');
+  if (guessWords.length !== aliasWords.length) return false;
+  let typoCount = 0;
+  for (let index = 0; index < guessWords.length; index += 1) {
+    if (guessWords[index] === aliasWords[index]) continue;
+    if (!differsByOneTypo(guessWords[index], aliasWords[index]) || ++typoCount > 1) return false;
+  }
+  return typoCount === 1;
+}
+
 export function connectionForGuess(guess: string, puzzle: FootnotePuzzle): FootnoteConnection | undefined {
   const normalized = normalizeConnection(guess);
-  return normalized ? puzzle.connections.find((connection) => connection.aliases.some((alias) => normalizeConnection(alias) === normalized)) : undefined;
+  return normalized ? puzzle.connections.find((connection) => connection.aliases.some((alias) => safelyMatchesAlias(normalized, normalizeConnection(alias)))) : undefined;
 }

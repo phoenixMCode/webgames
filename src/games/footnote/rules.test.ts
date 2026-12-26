@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { connectionForGuess, footnotePuzzleForDate, isAcceptedConnection, normalizeConnection } from './rules';
+import { connectionForGuess, footnotePuzzleForDate, footnotePuzzles, isAcceptedConnection, normalizeConnection } from './rules';
 
 describe('Footnote verified connection rules', () => {
   it('normalizes case, accents, punctuation and spaces without broad fuzzy matching', () => {
@@ -12,6 +12,19 @@ describe('Footnote verified connection rules', () => {
     const puzzle = footnotePuzzleForDate('2026-12-26');
     expect(connectionForGuess('landmarks in Paris', puzzle)?.explanation).toContain('Paris');
     expect(connectionForGuess('Paris cultural landmarks', puzzle)?.explanation).toContain('Paris');
+    for (const wording of ['Paris', 'Paris France', 'in Paris', 'all are in Paris', 'they are all in Paris']) {
+      expect(isAcceptedConnection(wording, puzzle)).toBe(true);
+    }
+  });
+
+  it('accepts a small spelling error but rejects negated and clue-only guesses', () => {
+    const puzzle = footnotePuzzleForDate('2026-12-26');
+    expect(isAcceptedConnection('Pariss', puzzle)).toBe(true);
+    expect(isAcceptedConnection('Prais', puzzle)).toBe(true);
+    expect(isAcceptedConnection('not Paris', puzzle)).toBe(false);
+    expect(isAcceptedConnection('all are not in Paris', puzzle)).toBe(false);
+    expect(isAcceptedConnection('the Eiffel Tower is in Paris', puzzle)).toBe(false);
+    expect(isAcceptedConnection('London', puzzle)).toBe(false);
   });
 
   it('rotates the sourced sample puzzle bank daily', () => {
@@ -20,12 +33,12 @@ describe('Footnote verified connection rules', () => {
   });
 
   it('keeps upcoming clue facts sourced and aliases precise', () => {
-    for (let index = 1; index < 15; index += 1) {
-      const date = new Date(Date.UTC(2026, 11, 25 + index)).toISOString().slice(0, 10);
-      const puzzle = footnotePuzzleForDate(date);
+    for (const puzzle of footnotePuzzles) {
       expect(puzzle.clues).toHaveLength(3);
       expect(puzzle.clues.every((clue) => clue.fact && clue.source.startsWith('https://'))).toBe(true);
-      expect(puzzle.connections.every((connection) => connection.aliases.length >= 3)).toBe(true);
+      expect(puzzle.connections.every((connection) => connection.aliases.length >= 8)).toBe(true);
+      expect(puzzle.connections.every((connection) => connection.aliases.every((alias) => alias.trim() === alias && alias.length > 0))).toBe(true);
+      expect(puzzle.connections.every((connection) => connection.aliases.every((alias) => !/\b(?:not|never|except)\b/i.test(alias)))).toBe(true);
     }
   });
 });

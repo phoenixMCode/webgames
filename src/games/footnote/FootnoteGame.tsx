@@ -1,36 +1,35 @@
 import { useEffect, useState } from 'react';
 import { dailyGameStreak, loadDailyGameProgress, saveDailyGameProgress } from '../../lib/daily-game-progress';
-import { connectionForGuess, footnotePuzzleForDate, isAcceptedConnection } from './rules';
+import { connectionForGuess, footnotePuzzleForDate } from './rules';
+import { emptyFootnoteDay, reconcileFootnoteProgress, type FootnoteDay } from './progress';
 import type { UiSound } from '../../lib/ui-sounds';
 
-type FootnoteDay = { hintUsed: boolean; attempted: boolean; finished: boolean; score: 0 | 1 | 2 | 3; guess: string; reviewSaved: boolean };
 type ReviewNote = { date: string; puzzleId: string; guess: string; note: string };
 const STORAGE_KEY = 'daily-puzzle-hub.footnote.v1';
 const REVIEW_KEY = 'daily-puzzle-hub.footnote.reviews.v1';
-const emptyDay = (): FootnoteDay => ({ hintUsed: false, attempted: false, finished: false, score: 0, guess: '', reviewSaved: false });
 
 export default function FootnoteGame({ date, onSound }: { date: string; onSound: (sound: UiSound) => void }) {
   const puzzle = footnotePuzzleForDate(date);
-  const [days, setDays] = useState(() => loadDailyGameProgress<FootnoteDay>(STORAGE_KEY));
-  const [guess, setGuess] = useState(() => loadDailyGameProgress<FootnoteDay>(STORAGE_KEY)[date]?.guess ?? '');
+  const [days, setDays] = useState(() => reconcileFootnoteProgress(loadDailyGameProgress<FootnoteDay>(STORAGE_KEY)));
+  const [guess, setGuess] = useState(() => days[date]?.guess ?? '');
   const [reviewOpen, setReviewOpen] = useState(false);
   const [reviewText, setReviewText] = useState('');
   const [notice, setNotice] = useState('');
-  const progress = days[date] ?? emptyDay();
+  const progress = days[date] ?? emptyFootnoteDay();
   const streak = dailyGameStreak(days, date, (entry) => entry.finished);
   const matchedConnection = connectionForGuess(progress.guess, puzzle);
   const accepted = progress.finished && progress.score > 0 && Boolean(matchedConnection);
 
   useEffect(() => { saveDailyGameProgress(STORAGE_KEY, days); }, [days]);
   function update(change: Partial<FootnoteDay>) {
-    setDays((current) => ({ ...current, [date]: { ...(current[date] ?? emptyDay()), ...change } }));
+    setDays((current) => ({ ...current, [date]: { ...(current[date] ?? emptyFootnoteDay()), ...change } }));
   }
 
   function submitGuess(event: React.FormEvent) {
     event.preventDefault();
     const value = guess.trim();
     if (!value || progress.attempted || progress.finished) return;
-    const matches = isAcceptedConnection(value, puzzle);
+    const matches = Boolean(connectionForGuess(value, puzzle));
     update({ guess: value, attempted: true, finished: matches, score: matches ? progress.hintUsed ? 2 : 3 : 0 });
     setNotice(matches ? 'Connection found.' : 'That wording is not in today’s verified set. Save it as a local review note or reveal the curated connection.');
     onSound(matches ? 'correct' : 'incorrect');
