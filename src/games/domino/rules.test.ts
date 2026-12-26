@@ -23,6 +23,7 @@ describe('Domino sourced route rules', () => {
     expect(evaluateDominoRoute(alternate, today, false)).toMatchObject({ kind: 'scored', score: 5 });
 
     const future = dominoPuzzleForDate('2027-01-09');
+    expect(future.solutions.length).toBeGreaterThanOrEqual(19);
     const wildcardRoute = ['sun', 'solar-system', 'saturn', 'jupiter'];
     expect(evaluateDominoRoute(wildcardRoute, future, false)).toMatchObject({ kind: 'missing-categories', missingCategories: ['planet-group'] });
     expect(evaluateDominoRoute(wildcardRoute, future, true)).toMatchObject({ kind: 'scored', score: 4, missingCategories: ['planet-group'] });
