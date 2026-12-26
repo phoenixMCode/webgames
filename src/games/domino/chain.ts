@@ -169,6 +169,7 @@ export function chainPuzzleForDate(date: string): ChainPuzzle {
   const day = Math.floor((Date.parse(`${date}T00:00:00Z`) - Date.parse('2026-12-25T00:00:00Z')) / 86_400_000);
   const patterns: [ChainCategory, ChainCategory, ChainCategory][] = [
     ['city','city','city'], ['country','city','city'], ['animal','city','city'], ['object','city','city'], ['sport','city','city'], ['film','city','city'], ['heritage','city','city'], ['city','country','city'], ['country','country','city'],
+    ['city','animal','city'], ['city','object','city'], ['city','sport','city'], ['city','film','city'], ['city','heritage','city'],
   ];
   const preferred = ((day % patterns.length) + patterns.length) % patterns.length;
   const familiarAnchorNames = new Set(['Riyadh','Rome','Rabat','Rio de Janeiro','London','Paris','Tokyo','New York City','Cairo','Delhi','Mumbai','Singapore','Seoul','Sydney','Mexico City','Lima','Buenos Aires','Toronto','Cape Town','Manila','Bogota']);
@@ -196,22 +197,40 @@ export function chainPuzzleForDate(date: string): ChainPuzzle {
     // This lower bound ranks options without enumerating a potentially huge Cartesian route space.
     return { first: first.length, minSecond: first.length ? 5 : 0, minThird: first.length ? 5 : 0, completePathLowerBound: first.length * 25 };
   };
-  const rotated = futurePatterns.map((_, offset) => futurePatterns[(preferred + offset) % futurePatterns.length]);
-  const choices = rotated.flatMap((categories, offset) => letters.map((letter) => ({ categories, letter, offset, stats: coverage(categories, letter) })))
-    .filter((choice) => choice.stats.first >= 5 && choice.stats.minSecond >= 5 && choice.stats.minThird >= 5 && choice.stats.completePathLowerBound > 0)
-    .sort((a, b) => {
-      // Guarantee useful branching first; then retain the daily category rotation when close.
-      const breadthA = Math.min(a.stats.minSecond, a.stats.minThird);
-      const breadthB = Math.min(b.stats.minSecond, b.stats.minThird);
-      return breadthB - breadthA || (b.stats.minSecond + b.stats.minThird) - (a.stats.minSecond + a.stats.minThird) || a.offset - b.offset || b.stats.first - a.stats.first;
+  const previousDate = new Date(Date.parse(`${date}T00:00:00Z`) - 86_400_000).toISOString().slice(0, 10);
+  const previousAnchor = day > 1 ? chainPuzzleForDate(previousDate).startAnchor : '';
+  let selected: [ChainCategory, ChainCategory, ChainCategory] | undefined;
+  let startAnchor = '';
+  // Rotate over eligible patterns first, then their eligible final letters and
+  // familiar anchors. Never rank by raw city count: 5+20 valid paths is enough.
+  for (const firstChoiceFloor of [20, 5]) {
+    const eligiblePatterns = futurePatterns.flatMap((categories, patternIndex) => {
+      const candidates = letters
+        .map((letter) => ({ letter, first: coverage(categories, letter).first }))
+        .filter((choice) => choice.first >= firstChoiceFloor)
+        .sort((a, b) => a.letter.localeCompare(b.letter));
+      return candidates.length ? [{ categories, patternIndex, candidates }] : [];
     });
-  const broadest = choices[0];
-  const preferredChoice = choices.find((choice) => choice.offset === 0 && choice.stats.first >= 20);
-  const best = preferredChoice ?? choices.find((choice) => choice.stats.first >= 20) ?? broadest;
-  const selected = best?.categories ?? ['city','city','city'];
-  const requiredLetter = best?.letter ?? 'A';
-  const sameLetterAnchors = anchors.filter((anchor) => chainLetter(anchor.canonical) === requiredLetter);
-  const startAnchor = sameLetterAnchors[(day % sameLetterAnchors.length)]?.canonical ?? 'Eiffel Tower';
+    if (!eligiblePatterns.length) continue;
+    const patternChoiceIndex = ((day - 2) % eligiblePatterns.length + eligiblePatterns.length) % eligiblePatterns.length;
+    const patternChoice = eligiblePatterns[patternChoiceIndex];
+    const letterStart = (day * 3 + patternChoice.patternIndex) % patternChoice.candidates.length;
+    for (let letterOffset = 0; letterOffset < patternChoice.candidates.length && !startAnchor; letterOffset += 1) {
+      const { letter: requiredLetter } = patternChoice.candidates[(letterStart + letterOffset) % patternChoice.candidates.length];
+      const sameLetterAnchors = anchors.filter((anchor) => chainLetter(anchor.canonical) === requiredLetter);
+      const anchorStart = (day * 7 + patternChoice.patternIndex) % sameLetterAnchors.length;
+      for (let anchorOffset = 0; anchorOffset < sameLetterAnchors.length; anchorOffset += 1) {
+        const candidateAnchor = sameLetterAnchors[(anchorStart + anchorOffset) % sameLetterAnchors.length]?.canonical;
+        if (!candidateAnchor || candidateAnchor === previousAnchor) continue;
+        selected = patternChoice.categories;
+        startAnchor = candidateAnchor;
+        break;
+      }
+    }
+    if (startAnchor) break;
+  }
+  selected ??= ['city','city','city'];
+  startAnchor ||= 'Eiffel Tower';
   const puzzle: ChainPuzzle = { id: `chain-${date}`, title: ['The Letter Trail','Around the World','Wildlife Chain','Everyday Links','City to Nature','Screen to Street'][preferred % 6], categories: selected, startAnchor, fallbacks: ['', '', ''], bankVersion: 'geonames-v1' };
   puzzleCache.set(date, puzzle);
   return puzzle;

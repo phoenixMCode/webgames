@@ -29,6 +29,12 @@ describe('Domino active typed-chain v2 coverage', () => {
 
   it('enforces at least five distinct reachable answers in every future prompt position', () => {
     const dates = Array.from({ length: 14 }, (_, index) => new Date(Date.UTC(2026, 11, 27 + index)).toISOString().slice(0, 10));
+    const selectedPuzzles = dates.map((date) => chainPuzzleForDate(date));
+    expect(new Set(selectedPuzzles.map((puzzle) => puzzle.startAnchor)).size).toBeGreaterThanOrEqual(5);
+    expect(new Set(selectedPuzzles.map((puzzle) => puzzle.categories.join('->'))).size).toBeGreaterThanOrEqual(4);
+    for (let index = 1; index < selectedPuzzles.length; index += 1) {
+      expect(selectedPuzzles[index].startAnchor, `${dates[index]} anchor changes from previous day`).not.toBe(selectedPuzzles[index - 1].startAnchor);
+    }
     for (const date of dates) {
       const puzzle = chainPuzzleForDate(date);
       expect(puzzle.bankVersion, date).toBe('geonames-v1');
