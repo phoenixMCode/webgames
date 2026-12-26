@@ -889,10 +889,10 @@
           "sources": ["https://www.britannica.com/place/Nile-River", "https://www.britannica.com/place/Amazon-River", "https://www.britannica.com/place/Yangtze-River"]
         },
         {
-          "aliases": ["river deltas", "each has a delta", "they form deltas", "deltas at their mouths"],
-          "explanation": "All three rivers form large deltas where they approach their mouths.",
+          "aliases": ["drainage basins over a million square kilometers", "basins larger than one million square kilometers", "million square kilometre river basins", "all have enormous drainage basins", "basins over 1 million km2"],
+          "explanation": "Each river has a drainage basin larger than one million square kilometres.",
           "tier": "rare",
-          "sources": ["https://www.britannica.com/place/Nile-River", "https://www.britannica.com/place/Amazon-River", "https://www.britannica.com/place/Yangtze-River"]
+          "sources": ["https://www.fao.org/4/y5716b/y5716b01.htm", "https://www.fao.org/4/an762e/an762e01.pdf", "https://www.fao.org/4/ac804E/ac804e04.htm"]
         },
         {
           "aliases": ["major cities on their banks", "they flow by major cities", "cities along the rivers", "river cities"],
@@ -1329,7 +1329,7 @@
       ],
       "connections": [
         { "aliases": ["panthera", "panthera genus", "members of panthera", "big cats in panthera"], "explanation": "Lions, tigers, and jaguars are all members of the genus Panthera.", "tier": "deep-cut", "sources": ["https://www.britannica.com/animal/lion", "https://www.britannica.com/animal/tiger", "https://www.britannica.com/animal/jaguar-mammal"] },
-        { "aliases": ["three continents", "Africa Asia and the Americas", "ranges on three continents", "they live across three continents"], "explanation": "Lions have ranges in Africa and India, tigers in Asia, and jaguars in the Americas.", "tier": "uncommon", "sources": ["https://www.britannica.com/animal/lion", "https://www.britannica.com/animal/tiger", "https://www.britannica.com/animal/jaguar-mammal"] },
+        { "aliases": ["Africa Asia and the Americas", "different native regions", "ranges across Africa Asia and the Americas", "they live in different regions of the world"], "explanation": "Lions have ranges in Africa and India, tigers in Asia, and jaguars in the Americas.", "tier": "uncommon", "sources": ["https://www.britannica.com/animal/lion", "https://www.britannica.com/animal/tiger", "https://www.britannica.com/animal/jaguar-mammal"] },
         { "aliases": ["apex predators", "top predators", "top of the food chain", "large predators in their habitats"], "explanation": "In their native ecosystems, these large cats can act as top predators.", "tier": "rare", "sources": ["https://www.britannica.com/animal/lion", "https://www.britannica.com/animal/tiger", "https://www.britannica.com/animal/jaguar-mammal"] },
         { "aliases": ["carnivores", "meat eating mammals", "they eat meat", "carnivorous cats"], "explanation": "These cats are carnivorous predators.", "tier": "uncommon", "sources": ["https://www.britannica.com/animal/lion", "https://www.britannica.com/animal/tiger", "https://www.britannica.com/animal/jaguar-mammal"] },
         { "aliases": ["roaring cats", "they can roar", "cats that roar", "a powerful roar"], "explanation": "Unlike most cats, these Panthera species can produce a roar.", "special": true, "sources": ["https://www.britannica.com/animal/lion", "https://www.britannica.com/animal/tiger", "https://www.britannica.com/animal/jaguar-mammal"] }
