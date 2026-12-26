@@ -260,7 +260,7 @@ function App() {
             <div className="answer-awards">{answerAwards.map(({answer, award}) => <p key={answer.id}><b>{answer.canonical}</b><span>{tierNames(award.tiers)} · {formatPoints(award.total)} pts</span></p>)}</div>
             <p className="result-summary"><strong>Matched:</strong> {progress.matchedTraitIds.length ? traits.filter((trait) => progress.matchedTraitIds.includes(trait.id)).map((trait) => trait.label).join(', ') : 'none'}<br/><strong>Missed:</strong> {progress.missingTraitIds.length ? traits.filter((trait) => progress.missingTraitIds.includes(trait.id)).map((trait) => trait.label).join(', ') : 'none'}</p>
             <details className="result-facts"><summary>Verified facts</summary>{traits.filter((trait) => progress.matchedTraitIds.includes(trait.id)).map((trait) => {const answer=topic.answers.find((candidate)=>progress.answerIds.includes(candidate.id)&&candidate.facts[trait.id]);return answer?<p className="matched-fact" key={trait.id}><b>{trait.label}:</b> {answer.facts[trait.id].text}</p>:null;})}</details>
-            {activeIndex < 2 && <p className="all-done" role="status">Next round in {feedback.secondsUntilAdvance} seconds.</p>}
+            {activeIndex < 2 && <p className="all-done" role="status">Next round in {feedback.secondsUntilAdvance} {feedback.secondsUntilAdvance === 1 ? 'second' : 'seconds'}.</p>}
           </section>}
 
           <h2 id="question-title">{activeRound.title}</h2><p className="question-prompt">{activeRound.prompt}</p>
@@ -293,7 +293,7 @@ function App() {
               if (!answer) return null;
               return <p className="matched-fact" key={trait.id}><b>{trait.label}:</b> {answer.facts[trait.id].text} <a href={answer.facts[trait.id].source} target="_blank" rel="noreferrer" onClick={() => play('link')}>Source ↗</a></p>;
             })}</div>
-            {flow.phase === 'feedback' && activeIndex < 2 && <p className="all-done" role="status">Next round in {feedback.secondsUntilAdvance} seconds.</p>}
+            {flow.phase === 'feedback' && activeIndex < 2 && <p className="all-done" role="status">Next round in {feedback.secondsUntilAdvance} {feedback.secondsUntilAdvance === 1 ? 'second' : 'seconds'}.</p>}
             {complete && <><p className="all-done">Milestone reached: 3/3 rounds. Today’s score is {formatPoints(totalScore)}/45.</p>{alternativeFacts.length > 0 && <section className="postgame-discoveries" aria-label="Other verified answers"><h4>A few other verified finds</h4>{alternativeFacts.map(({ answer, traitId, fact }) => <p key={`${answer.id}:${traitId}`}><b>{answer.canonical}</b> · {fact.text} <a href={fact.source} target="_blank" rel="noreferrer" onClick={() => play('link')}>Source ↗</a></p>)}</section>}</>}
           </section>}
         </section>

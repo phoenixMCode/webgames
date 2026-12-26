@@ -607,6 +607,119 @@
           "source": "https://www.ghibli.jp/works/ponyo/"
         }
       }
+    },
+    {
+      "id": "inside-out",
+      "canonical": "Inside Out",
+      "aliases": [
+        "Inside Out (2015)"
+      ],
+      "facts": {
+        "animated": {
+          "text": "Inside Out is an animated feature film.",
+          "source": "https://movies.disney.com/inside-out"
+        },
+        "pixar": {
+          "text": "Inside Out was produced by Pixar Animation Studios.",
+          "source": "https://movies.disney.com/inside-out"
+        },
+        "academy-award": {
+          "text": "Inside Out won the Academy Award for Animated Feature Film.",
+          "source": "https://www.oscars.org/oscars/ceremonies/2016"
+        },
+        "after-2000": {
+          "text": "Inside Out was released in 2015.",
+          "source": "https://movies.disney.com/inside-out"
+        }
+      }
+    },
+    {
+      "id": "brave",
+      "canonical": "Brave",
+      "aliases": [
+        "Brave (2012)"
+      ],
+      "facts": {
+        "animated": {
+          "text": "Brave is an animated feature film.",
+          "source": "https://movies.disney.com/brave"
+        },
+        "pixar": {
+          "text": "Brave was produced by Pixar Animation Studios.",
+          "source": "https://movies.disney.com/brave"
+        },
+        "after-2000": {
+          "text": "Brave was released in 2012.",
+          "source": "https://movies.disney.com/brave"
+        }
+      }
+    },
+    {
+      "id": "soul",
+      "canonical": "Soul",
+      "aliases": [
+        "Soul (2020)"
+      ],
+      "facts": {
+        "animated": {
+          "text": "Soul is an animated feature film.",
+          "source": "https://movies.disney.com/soul"
+        },
+        "pixar": {
+          "text": "Soul was produced by Pixar Animation Studios.",
+          "source": "https://movies.disney.com/soul"
+        },
+        "after-2000": {
+          "text": "Soul was released in 2020.",
+          "source": "https://movies.disney.com/soul"
+        }
+      }
+    },
+    {
+      "id": "elemental",
+      "canonical": "Elemental",
+      "aliases": [
+        "Elemental (2023)"
+      ],
+      "facts": {
+        "animated": {
+          "text": "Elemental is an animated feature film.",
+          "source": "https://movies.disney.com/elemental"
+        },
+        "pixar": {
+          "text": "Elemental was produced by Pixar Animation Studios.",
+          "source": "https://movies.disney.com/elemental"
+        },
+        "after-2000": {
+          "text": "Elemental was released in 2023.",
+          "source": "https://movies.disney.com/elemental"
+        }
+      }
+    },
+    {
+      "id": "encanto",
+      "canonical": "Encanto",
+      "aliases": [
+        "Encanto (2021)"
+      ],
+      "facts": {
+        "animated": {
+          "text": "Encanto is an animated feature film.",
+          "source": "https://movies.disney.com/encanto"
+        },
+        "disney-animation": {
+          "text": "Encanto was produced by Walt Disney Animation Studios.",
+          "source": "https://movies.disney.com/encanto"
+        },
+        "musical": {
+          "text": "Encanto is a musical animated film.",
+          "source": "https://movies.disney.com/encanto"
+        },
+        "after-2000": {
+          "text": "Encanto was released in 2021.",
+          "source": "https://movies.disney.com/encanto"
+        }
+      }
     }
   ]
 }

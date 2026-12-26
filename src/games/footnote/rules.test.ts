@@ -66,7 +66,9 @@ describe('Footnote verified connection rules', () => {
 
   it('rotates the sourced sample puzzle bank daily', () => {
     expect(footnotePuzzleForDate('2026-12-25').id).not.toBe(footnotePuzzleForDate('2026-12-26').id);
-    expect(footnotePuzzleForDate('2027-01-10').id).toBe(footnotePuzzleForDate('2026-12-25').id);
+    expect(footnotePuzzleForDate('2027-01-10').id).toBe('solar-neighbors');
+    expect(footnotePuzzleForDate('2027-01-11').id).toBe('world-museums');
+    expect(footnotePuzzleForDate('2027-01-12').id).toBe('net-sports');
   });
 
   it('keeps exactly three distinct prompts per UTC day and retains the dated first prompt', () => {
@@ -85,5 +87,20 @@ describe('Footnote verified connection rules', () => {
       expect(puzzle.connections.every((connection) => connection.aliases.every((alias) => alias.trim() === alias && alias.length > 0))).toBe(true);
       expect(puzzle.connections.every((connection) => connection.aliases.every((alias) => !/\b(?:not|never|except)\b/i.test(alias)))).toBe(true);
     }
+  });
+
+  it('gives the new future prompts five independently verified common connections', () => {
+    for (const date of ['2027-01-10','2027-01-11','2027-01-12']) {
+      const puzzle = footnotePuzzleForDate(date);
+      expect(puzzle.connections, date).toHaveLength(5);
+      expect(new Set(puzzle.connections.map((connection) => normalizeConnection(connection.explanation))).size).toBe(5);
+      expect(puzzle.connections.every((connection) => connection.sources?.length === 3)).toBe(true);
+      expect(puzzle.connections.every((connection) => connection.aliases.length >= 4)).toBe(true);
+    }
+    expect(connectionForGuess('all orbit the Sun', footnotePuzzleForDate('2027-01-10'))).toBeDefined();
+    expect(connectionForGuess('they have ancient Egyptian collections', footnotePuzzleForDate('2027-01-11'))).toBeDefined();
+    expect(connectionForGuess('each sport can be played in doubles', footnotePuzzleForDate('2027-01-12'))).toBeDefined();
+    expect(connectionForGuess('they are not museums', footnotePuzzleForDate('2027-01-11'))).toBeUndefined();
+    expect(connectionForGuess('not a planet', footnotePuzzleForDate('2027-01-10'))).toBeUndefined();
   });
 });

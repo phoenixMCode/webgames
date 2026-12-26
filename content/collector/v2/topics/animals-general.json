@@ -424,163 +424,390 @@
     {
       "id": "animal-domestic-chicken",
       "canonical": "Chicken",
-      "aliases": ["Chickens", "Domestic chicken"],
+      "aliases": [
+        "Chickens",
+        "Domestic chicken"
+      ],
       "facts": {
-        "bird": { "text": "The domestic chicken is a bird in the pheasant family.", "source": "https://www.britannica.com/animal/chicken" },
-        "domesticated": { "text": "People have kept chickens as domesticated poultry for thousands of years.", "source": "https://www.britannica.com/animal/chicken" },
-        "lays-eggs": { "text": "Hens lay eggs.", "source": "https://www.britannica.com/animal/chicken" }
+        "bird": {
+          "text": "The domestic chicken is a bird in the pheasant family.",
+          "source": "https://www.britannica.com/animal/chicken"
+        },
+        "domesticated": {
+          "text": "People have kept chickens as domesticated poultry for thousands of years.",
+          "source": "https://www.britannica.com/animal/chicken"
+        },
+        "lays-eggs": {
+          "text": "Hens lay eggs.",
+          "source": "https://www.britannica.com/animal/chicken"
+        }
       }
     },
     {
       "id": "animal-domestic-duck",
       "canonical": "Domestic duck",
-      "aliases": ["Duck", "Ducks", "Pekin duck"],
+      "aliases": [
+        "Duck",
+        "Ducks",
+        "Pekin duck"
+      ],
       "facts": {
-        "bird": { "text": "Ducks are waterfowl birds.", "source": "https://www.britannica.com/animal/duck" },
-        "aquatic": { "text": "Ducks are adapted to life on and around water.", "source": "https://www.britannica.com/animal/duck" },
-        "domesticated": { "text": "The domestic duck is raised worldwide for food and other uses.", "source": "https://www.britannica.com/animal/duck" },
-        "lays-eggs": { "text": "Female ducks lay eggs.", "source": "https://www.britannica.com/animal/duck" }
+        "bird": {
+          "text": "Ducks are waterfowl birds.",
+          "source": "https://www.britannica.com/animal/duck"
+        },
+        "aquatic": {
+          "text": "Ducks are adapted to life on and around water.",
+          "source": "https://www.britannica.com/animal/duck"
+        },
+        "domesticated": {
+          "text": "The domestic duck is raised worldwide for food and other uses.",
+          "source": "https://www.britannica.com/animal/duck"
+        },
+        "lays-eggs": {
+          "text": "Female ducks lay eggs.",
+          "source": "https://www.britannica.com/animal/duck"
+        },
+        "can-fly": {
+          "text": "Most duck species are able to fly.",
+          "source": "https://www.britannica.com/animal/duck"
+        }
       }
     },
     {
       "id": "animal-domestic-goose",
       "canonical": "Domestic goose",
-      "aliases": ["Goose", "Geese", "Domestic geese"],
+      "aliases": [
+        "Goose",
+        "Geese",
+        "Domestic geese"
+      ],
       "facts": {
-        "bird": { "text": "Geese are large waterfowl birds.", "source": "https://www.britannica.com/animal/goose-bird" },
-        "aquatic": { "text": "Geese commonly live near freshwater and wetlands.", "source": "https://www.britannica.com/animal/goose-bird" },
-        "domesticated": { "text": "The domestic goose is kept as poultry.", "source": "https://www.britannica.com/animal/goose-bird" },
-        "lays-eggs": { "text": "Female geese lay eggs.", "source": "https://www.britannica.com/animal/goose-bird" }
+        "bird": {
+          "text": "Geese are large waterfowl birds.",
+          "source": "https://www.britannica.com/animal/goose-bird"
+        },
+        "aquatic": {
+          "text": "Geese commonly live near freshwater and wetlands.",
+          "source": "https://www.britannica.com/animal/goose-bird"
+        },
+        "domesticated": {
+          "text": "The domestic goose is kept as poultry.",
+          "source": "https://www.britannica.com/animal/goose-bird"
+        },
+        "lays-eggs": {
+          "text": "Female geese lay eggs.",
+          "source": "https://www.britannica.com/animal/goose-bird"
+        }
       }
     },
     {
       "id": "animal-owl",
       "canonical": "Owl",
-      "aliases": ["Owls", "Barn owl"],
+      "aliases": [
+        "Owls",
+        "Barn owl"
+      ],
       "facts": {
-        "bird": { "text": "Owls are birds in the order Strigiformes.", "source": "https://www.britannica.com/animal/owl" },
-        "lays-eggs": { "text": "Owls lay eggs in nests or cavities.", "source": "https://www.britannica.com/animal/owl" },
-        "can-fly": { "text": "Owls are flying birds with adaptations for quiet flight.", "source": "https://www.britannica.com/animal/owl" },
-        "wild": { "text": "Owls occur as wild birds on every continent except Antarctica.", "source": "https://www.britannica.com/animal/owl" }
+        "bird": {
+          "text": "Owls are birds in the order Strigiformes.",
+          "source": "https://www.britannica.com/animal/owl"
+        },
+        "lays-eggs": {
+          "text": "Owls lay eggs in nests or cavities.",
+          "source": "https://www.britannica.com/animal/owl"
+        },
+        "can-fly": {
+          "text": "Owls are flying birds with adaptations for quiet flight.",
+          "source": "https://www.britannica.com/animal/owl"
+        },
+        "wild": {
+          "text": "Owls occur as wild birds on every continent except Antarctica.",
+          "source": "https://www.britannica.com/animal/owl"
+        }
       }
     },
     {
       "id": "animal-mallard",
       "canonical": "Mallard",
-      "aliases": ["Mallard duck", "Anas platyrhynchos"],
+      "aliases": [
+        "Mallard duck",
+        "Anas platyrhynchos"
+      ],
       "facts": {
-        "bird": { "text": "The mallard is a dabbling duck and a bird.", "source": "https://www.fws.gov/species/mallard-anas-platyrhynchos" },
-        "aquatic": { "text": "Mallards are found in freshwater habitats and swim on ponds and wetlands.", "source": "https://www.fws.gov/species/mallard-anas-platyrhynchos" },
-        "lays-eggs": { "text": "Mallard nests can contain up to 13 eggs.", "source": "https://www.fws.gov/species/mallard-anas-platyrhynchos" },
-        "can-fly": { "text": "Mallard chicks are strong enough to fly by fall migration.", "source": "https://www.fws.gov/species/mallard-anas-platyrhynchos" },
-        "wild": { "text": "Mallards occur in wild populations across North America and other regions.", "source": "https://www.fws.gov/species/mallard-anas-platyrhynchos" }
+        "bird": {
+          "text": "The mallard is a dabbling duck and a bird.",
+          "source": "https://www.fws.gov/species/mallard-anas-platyrhynchos"
+        },
+        "aquatic": {
+          "text": "Mallards are found in freshwater habitats and swim on ponds and wetlands.",
+          "source": "https://www.fws.gov/species/mallard-anas-platyrhynchos"
+        },
+        "lays-eggs": {
+          "text": "Mallard nests can contain up to 13 eggs.",
+          "source": "https://www.fws.gov/species/mallard-anas-platyrhynchos"
+        },
+        "can-fly": {
+          "text": "Mallard chicks are strong enough to fly by fall migration.",
+          "source": "https://www.fws.gov/species/mallard-anas-platyrhynchos"
+        },
+        "wild": {
+          "text": "Mallards occur in wild populations across North America and other regions.",
+          "source": "https://www.fws.gov/species/mallard-anas-platyrhynchos"
+        }
       }
     },
     {
       "id": "animal-canada-goose",
       "canonical": "Canada goose",
-      "aliases": ["Canada geese", "Canadian goose", "Branta canadensis"],
+      "aliases": [
+        "Canada geese",
+        "Canadian goose",
+        "Branta canadensis"
+      ],
       "facts": {
-        "bird": { "text": "Canada geese are large waterbirds.", "source": "https://www.allaboutbirds.org/guide/canada_goose/id/" },
-        "aquatic": { "text": "Canada geese swim and forage in lakes, rivers, ponds, and other waters.", "source": "https://www.allaboutbirds.org/guide/canada_goose/id/" },
-        "can-fly": { "text": "Canada geese are often seen flying in pairs or flocks.", "source": "https://www.allaboutbirds.org/guide/canada_goose/id/" },
-        "wild": { "text": "Wild Canada geese live across North America and are widespread in parks and fields.", "source": "https://www.allaboutbirds.org/guide/canada_goose/id/" }
+        "bird": {
+          "text": "Canada geese are large waterbirds.",
+          "source": "https://www.allaboutbirds.org/guide/canada_goose/id/"
+        },
+        "aquatic": {
+          "text": "Canada geese swim and forage in lakes, rivers, ponds, and other waters.",
+          "source": "https://www.allaboutbirds.org/guide/canada_goose/id/"
+        },
+        "can-fly": {
+          "text": "Canada geese are often seen flying in pairs or flocks.",
+          "source": "https://www.allaboutbirds.org/guide/canada_goose/id/"
+        },
+        "wild": {
+          "text": "Wild Canada geese live across North America and are widespread in parks and fields.",
+          "source": "https://www.allaboutbirds.org/guide/canada_goose/id/"
+        }
       }
     },
     {
       "id": "animal-pigeon",
       "canonical": "Rock pigeon",
-      "aliases": ["Pigeon", "Pigeons", "Rock dove"],
+      "aliases": [
+        "Pigeon",
+        "Pigeons",
+        "Rock dove"
+      ],
       "facts": {
-        "bird": { "text": "The rock pigeon is a bird in the dove family Columbidae.", "source": "https://www.britannica.com/animal/rock-dove" },
-        "domesticated": { "text": "Rock pigeons have long been domesticated and kept by people.", "source": "https://www.britannica.com/animal/rock-dove" },
-        "lays-eggs": { "text": "Pigeons lay eggs in nests.", "source": "https://www.britannica.com/animal/rock-dove" },
-        "can-fly": { "text": "Rock pigeons are flying birds.", "source": "https://www.britannica.com/animal/rock-dove" },
-        "wild": { "text": "Feral rock pigeons live in wild populations in cities and cliffs.", "source": "https://www.britannica.com/animal/rock-dove" }
+        "bird": {
+          "text": "The rock pigeon is a bird in the dove family Columbidae.",
+          "source": "https://www.britannica.com/animal/rock-dove"
+        },
+        "domesticated": {
+          "text": "Rock pigeons have long been domesticated and kept by people.",
+          "source": "https://www.britannica.com/animal/rock-dove"
+        },
+        "lays-eggs": {
+          "text": "Pigeons lay eggs in nests.",
+          "source": "https://www.britannica.com/animal/rock-dove"
+        },
+        "can-fly": {
+          "text": "Rock pigeons are flying birds.",
+          "source": "https://www.britannica.com/animal/rock-dove"
+        },
+        "wild": {
+          "text": "Feral rock pigeons live in wild populations in cities and cliffs.",
+          "source": "https://www.britannica.com/animal/rock-dove"
+        }
       }
     },
     {
       "id": "animal-salamander",
       "canonical": "Salamander",
-      "aliases": ["Salamanders", "Newt"],
+      "aliases": [
+        "Salamanders",
+        "Newt"
+      ],
       "facts": {
-        "amphibian": { "text": "Salamanders are amphibians in the order Caudata.", "source": "https://www.britannica.com/animal/salamander" },
-        "aquatic": { "text": "Many salamanders have aquatic larvae or live in wet habitats.", "source": "https://www.britannica.com/animal/salamander" },
-        "lays-eggs": { "text": "Most salamanders lay eggs, often in water or damp places.", "source": "https://www.britannica.com/animal/salamander" },
-        "wild": { "text": "Salamanders live as wild amphibians in a range of habitats.", "source": "https://www.britannica.com/animal/salamander" }
+        "amphibian": {
+          "text": "Salamanders are amphibians in the order Caudata.",
+          "source": "https://www.britannica.com/animal/salamander"
+        },
+        "aquatic": {
+          "text": "Many salamanders have aquatic larvae or live in wet habitats.",
+          "source": "https://www.britannica.com/animal/salamander"
+        },
+        "lays-eggs": {
+          "text": "Most salamanders lay eggs, often in water or damp places.",
+          "source": "https://www.britannica.com/animal/salamander"
+        },
+        "wild": {
+          "text": "Salamanders live as wild amphibians in a range of habitats.",
+          "source": "https://www.britannica.com/animal/salamander"
+        }
       }
     },
     {
       "id": "animal-toad",
       "canonical": "Toad",
-      "aliases": ["Toads", "Common toad"],
+      "aliases": [
+        "Toads",
+        "Common toad"
+      ],
       "facts": {
-        "amphibian": { "text": "Toads are amphibians in the frog order Anura.", "source": "https://www.britannica.com/animal/toad" },
-        "aquatic": { "text": "Toads return to water to breed and lay eggs.", "source": "https://www.britannica.com/animal/toad" },
-        "lays-eggs": { "text": "Female toads lay eggs in water, often in strings.", "source": "https://www.britannica.com/animal/toad" },
-        "wild": { "text": "Toads are found as wild amphibians in many regions.", "source": "https://www.britannica.com/animal/toad" }
+        "amphibian": {
+          "text": "Toads are amphibians in the frog order Anura.",
+          "source": "https://www.britannica.com/animal/toad"
+        },
+        "aquatic": {
+          "text": "Toads return to water to breed and lay eggs.",
+          "source": "https://www.britannica.com/animal/toad"
+        },
+        "lays-eggs": {
+          "text": "Female toads lay eggs in water, often in strings.",
+          "source": "https://www.britannica.com/animal/toad"
+        },
+        "wild": {
+          "text": "Toads are found as wild amphibians in many regions.",
+          "source": "https://www.britannica.com/animal/toad"
+        }
       }
     },
     {
       "id": "animal-axolotl",
       "canonical": "Axolotl",
-      "aliases": ["Mexican walking fish", "Ambystoma mexicanum"],
+      "aliases": [
+        "Mexican walking fish",
+        "Ambystoma mexicanum"
+      ],
       "facts": {
-        "amphibian": { "text": "The axolotl is an amphibian salamander native to Mexico.", "source": "https://www.britannica.com/animal/axolotl" },
-        "aquatic": { "text": "Axolotls remain aquatic throughout their lives.", "source": "https://www.britannica.com/animal/axolotl" },
-        "lays-eggs": { "text": "Female axolotls lay eggs in water.", "source": "https://www.britannica.com/animal/axolotl" },
-        "wild": { "text": "Axolotls have a critically endangered wild population in the Xochimilco lake system.", "source": "https://www.britannica.com/animal/axolotl" }
+        "amphibian": {
+          "text": "The axolotl is an amphibian salamander native to Mexico.",
+          "source": "https://www.britannica.com/animal/axolotl"
+        },
+        "aquatic": {
+          "text": "Axolotls remain aquatic throughout their lives.",
+          "source": "https://www.britannica.com/animal/axolotl"
+        },
+        "lays-eggs": {
+          "text": "Female axolotls lay eggs in water.",
+          "source": "https://www.britannica.com/animal/axolotl"
+        },
+        "wild": {
+          "text": "Axolotls have a critically endangered wild population in the Xochimilco lake system.",
+          "source": "https://www.britannica.com/animal/axolotl"
+        }
       }
     },
     {
       "id": "animal-ant",
       "canonical": "Ant",
-      "aliases": ["Ants", "Garden ant"],
+      "aliases": [
+        "Ants",
+        "Garden ant"
+      ],
       "facts": {
-        "insect": { "text": "Ants are social insects in the family Formicidae.", "source": "https://www.britannica.com/animal/ant" },
-        "lays-eggs": { "text": "Ant queens lay eggs in the colony.", "source": "https://www.britannica.com/animal/ant" },
-        "wild": { "text": "Ants form wild colonies in many terrestrial habitats.", "source": "https://www.britannica.com/animal/ant" }
+        "insect": {
+          "text": "Ants are social insects in the family Formicidae.",
+          "source": "https://www.britannica.com/animal/ant"
+        },
+        "lays-eggs": {
+          "text": "Ant queens lay eggs in the colony.",
+          "source": "https://www.britannica.com/animal/ant"
+        },
+        "wild": {
+          "text": "Ants form wild colonies in many terrestrial habitats.",
+          "source": "https://www.britannica.com/animal/ant"
+        }
       }
     },
     {
       "id": "animal-mosquito",
       "canonical": "Mosquito",
-      "aliases": ["Mosquitoes", "Mosquitos"],
+      "aliases": [
+        "Mosquitoes",
+        "Mosquitos"
+      ],
       "facts": {
-        "insect": { "text": "Mosquitoes are insects in the family Culicidae.", "source": "https://www.cdc.gov/mosquitoes/about/index.html" },
-        "aquatic": { "text": "Mosquito larvae live in water.", "source": "https://www.cdc.gov/mosquitoes/about/index.html" },
-        "lays-eggs": { "text": "Female mosquitoes lay eggs in or near water.", "source": "https://www.cdc.gov/mosquitoes/about/index.html" },
-        "can-fly": { "text": "Adult mosquitoes fly.", "source": "https://www.cdc.gov/mosquitoes/about/index.html" },
-        "wild": { "text": "Mosquitoes occur in wild populations around the world.", "source": "https://www.cdc.gov/mosquitoes/about/index.html" }
+        "insect": {
+          "text": "Mosquitoes are insects in the family Culicidae.",
+          "source": "https://www.cdc.gov/mosquitoes/about/index.html"
+        },
+        "aquatic": {
+          "text": "Mosquito larvae live in water.",
+          "source": "https://www.cdc.gov/mosquitoes/about/index.html"
+        },
+        "lays-eggs": {
+          "text": "Female mosquitoes lay eggs in or near water.",
+          "source": "https://www.cdc.gov/mosquitoes/about/index.html"
+        },
+        "can-fly": {
+          "text": "Adult mosquitoes fly.",
+          "source": "https://www.cdc.gov/mosquitoes/about/index.html"
+        },
+        "wild": {
+          "text": "Mosquitoes occur in wild populations around the world.",
+          "source": "https://www.cdc.gov/mosquitoes/about/index.html"
+        }
       }
     },
     {
       "id": "animal-ladybug",
       "canonical": "Ladybug",
-      "aliases": ["Ladybird", "Lady beetle", "Ladybugs"],
+      "aliases": [
+        "Ladybird",
+        "Lady beetle",
+        "Ladybugs"
+      ],
       "facts": {
-        "insect": { "text": "Ladybugs are beetles, and therefore insects.", "source": "https://www.si.edu/spotlight/buginfo/ladybugs" },
-        "lays-eggs": { "text": "Female ladybugs lay eggs on plants.", "source": "https://www.si.edu/spotlight/buginfo/ladybugs" },
-        "can-fly": { "text": "Ladybugs have wings and can fly.", "source": "https://www.si.edu/spotlight/buginfo/ladybugs" },
-        "wild": { "text": "Ladybugs are common wild insects in gardens and other habitats.", "source": "https://www.si.edu/spotlight/buginfo/ladybugs" }
+        "insect": {
+          "text": "Ladybugs are beetles, and therefore insects.",
+          "source": "https://www.si.edu/spotlight/buginfo/ladybugs"
+        },
+        "lays-eggs": {
+          "text": "Female ladybugs lay eggs on plants.",
+          "source": "https://www.si.edu/spotlight/buginfo/ladybugs"
+        },
+        "can-fly": {
+          "text": "Ladybugs have wings and can fly.",
+          "source": "https://www.si.edu/spotlight/buginfo/ladybugs"
+        },
+        "wild": {
+          "text": "Ladybugs are common wild insects in gardens and other habitats.",
+          "source": "https://www.si.edu/spotlight/buginfo/ladybugs"
+        }
       }
     },
     {
       "id": "animal-cow",
       "canonical": "Cow",
-      "aliases": ["Cattle", "Domestic cattle", "Cows"],
+      "aliases": [
+        "Cattle",
+        "Domestic cattle",
+        "Cows"
+      ],
       "facts": {
-        "mammal": { "text": "Cattle are mammals in the family Bovidae.", "source": "https://www.britannica.com/animal/cattle" },
-        "domesticated": { "text": "Cattle were domesticated and are raised worldwide.", "source": "https://www.britannica.com/animal/cattle" }
+        "mammal": {
+          "text": "Cattle are mammals in the family Bovidae.",
+          "source": "https://www.britannica.com/animal/cattle"
+        },
+        "domesticated": {
+          "text": "Cattle were domesticated and are raised worldwide.",
+          "source": "https://www.britannica.com/animal/cattle"
+        }
       }
     },
     {
       "id": "animal-pig",
       "canonical": "Pig",
-      "aliases": ["Pigs", "Domestic pig", "Swine"],
+      "aliases": [
+        "Pigs",
+        "Domestic pig",
+        "Swine"
+      ],
       "facts": {
-        "mammal": { "text": "Pigs are mammals in the family Suidae.", "source": "https://www.britannica.com/animal/pig" },
-        "domesticated": { "text": "The domestic pig is raised as livestock around the world.", "source": "https://www.britannica.com/animal/pig" }
+        "mammal": {
+          "text": "Pigs are mammals in the family Suidae.",
+          "source": "https://www.britannica.com/animal/pig"
+        },
+        "domesticated": {
+          "text": "The domestic pig is raised as livestock around the world.",
+          "source": "https://www.britannica.com/animal/pig"
+        }
       }
     },
     {
@@ -598,6 +825,148 @@
           "text": "Humpback whales live in oceans.",
           "source": "https://www.fisheries.noaa.gov/species/humpback-whale"
         }
+      }
+    },
+    {
+      "id": "goat",
+      "canonical": "Goat",
+      "aliases": [
+        "goats"
+      ],
+      "facts": {
+        "mammal": {
+          "text": "Goats are hoofed mammals.",
+          "source": "https://www.britannica.com/animal/goat"
+        },
+        "domesticated": {
+          "text": "Goats have been domesticated for thousands of years.",
+          "source": "https://www.britannica.com/animal/goat"
+        }
+      }
+    },
+    {
+      "id": "sheep",
+      "canonical": "Sheep",
+      "aliases": [
+        "domestic sheep"
+      ],
+      "facts": {
+        "mammal": {
+          "text": "Sheep are domesticated mammals raised around the world.",
+          "source": "https://www.britannica.com/animal/sheep"
+        },
+        "domesticated": {
+          "text": "Sheep are among the earliest domesticated animals.",
+          "source": "https://www.britannica.com/animal/sheep"
+        }
+      }
+    },
+    {
+      "id": "rabbit",
+      "canonical": "Rabbit",
+      "aliases": [
+        "rabbits"
+      ],
+      "facts": {
+        "mammal": {
+          "text": "Rabbits are small mammals.",
+          "source": "https://www.britannica.com/animal/rabbit"
+        },
+        "domesticated": {
+          "text": "Domestic rabbits are kept as companion animals and livestock.",
+          "source": "https://www.britannica.com/animal/rabbit"
+        }
+      }
+    },
+    {
+      "id": "parrot",
+      "canonical": "Parrot",
+      "aliases": [
+        "parrots"
+      ],
+      "facts": {
+        "bird": {
+          "text": "Parrots are colorful birds with strong curved bills.",
+          "source": "https://www.britannica.com/animal/parrot"
+        },
+        "can-fly": {
+          "text": "Most parrots are capable of flight.",
+          "source": "https://www.britannica.com/animal/parrot"
+        },
+        "wild": {
+          "text": "Parrots occur naturally in tropical and subtropical regions.",
+          "source": "https://www.britannica.com/animal/parrot"
+        }
+      }
+    },
+    {
+      "id": "crocodile",
+      "canonical": "Crocodile",
+      "aliases": [
+        "crocodiles"
+      ],
+      "facts": {
+        "aquatic": {
+          "text": "Crocodiles spend much of their time in water.",
+          "source": "https://www.britannica.com/animal/crocodile-order"
+        },
+        "lays-eggs": {
+          "text": "Female crocodiles lay eggs in nests.",
+          "source": "https://www.britannica.com/animal/crocodile-order"
+        },
+        "wild": {
+          "text": "Crocodiles are wild reptiles.",
+          "source": "https://www.britannica.com/animal/crocodile-order"
+        }
+      }
+    },
+    {
+      "id": "octopus",
+      "canonical": "Octopus",
+      "aliases": [
+        "octopuses"
+      ],
+      "facts": {
+        "aquatic": {
+          "text": "Octopuses are marine animals.",
+          "source": "https://www.britannica.com/animal/octopus-mollusk"
+        },
+        "wild": {
+          "text": "Octopuses are cephalopod mollusks living in the sea.",
+          "source": "https://www.britannica.com/animal/octopus-mollusk"
+        }
+      }
+    },
+    {
+      "id": "salmon",
+      "canonical": "Salmon",
+      "aliases": [
+        "salmon fish"
+      ],
+      "facts": {
+        "aquatic": {
+          "text": "Salmon live in water and many migrate between rivers and the ocean.",
+          "source": "https://www.britannica.com/animal/salmon-fish"
+        },
+        "lays-eggs": {
+          "text": "Salmon reproduce by laying eggs.",
+          "source": "https://www.britannica.com/animal/salmon-fish"
+        },
+        "wild": {
+          "text": "Wild salmon are fish native to northern waters.",
+          "source": "https://www.britannica.com/animal/salmon-fish"
+        }
+      }
+    },
+    {
+      "id": "bullfrog",
+      "canonical": "Bullfrog",
+      "aliases": ["American bullfrog"],
+      "facts": {
+        "amphibian": { "text": "Bullfrogs are large amphibians in the frog family.", "source": "https://www.britannica.com/animal/bullfrog" },
+        "aquatic": { "text": "Bullfrogs live in and around freshwater.", "source": "https://www.britannica.com/animal/bullfrog" },
+        "lays-eggs": { "text": "Female bullfrogs lay eggs in water.", "source": "https://www.britannica.com/animal/bullfrog" },
+        "wild": { "text": "Bullfrogs live in wild freshwater habitats.", "source": "https://www.britannica.com/animal/bullfrog" }
       }
     }
   ]

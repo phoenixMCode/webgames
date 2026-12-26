@@ -4,7 +4,7 @@ import type { RarityTier } from './rarity';
 import type { UiSound } from './ui-sounds';
 
 export function StartCountdown({ seconds }: { seconds: number }) {
-  return <div className="launch-countdown" role="timer" aria-label={seconds ? `Prompt begins in ${seconds} seconds` : 'Prompt starting'} aria-live="polite"><span>{seconds || 'GO'}</span><small>{seconds ? 'GET READY' : 'PROMPT STARTING'}</small></div>;
+  return <div className="launch-countdown" role="timer" aria-label={seconds ? `Prompt begins in ${seconds} ${seconds === 1 ? 'second' : 'seconds'}` : 'Prompt starting'} aria-live="polite"><span>{seconds || 'GO'}</span><small>{seconds ? 'GET READY' : 'PROMPT STARTING'}</small></div>;
 }
 
 export function useFeedbackWindow(flow: DailyFlow): { visible: boolean; secondsUntilAdvance: number; secondsUntilPrompt: number } {

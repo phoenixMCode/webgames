@@ -30,7 +30,7 @@ export function useQuestionClock(deadlineAt: number | undefined, locked: boolean
 
 export function Countdown({ seconds }: { seconds: number }) {
   const urgent = seconds <= 10;
-  return <span className={`question-countdown ${urgent ? 'urgent' : ''}`} role="timer" aria-label={`${seconds} seconds remaining`} aria-live="off">
+  return <span className={`question-countdown ${urgent ? 'urgent' : ''}`} role="timer" aria-label={`${seconds} ${seconds === 1 ? 'second' : 'seconds'} remaining`} aria-live="off">
     <span aria-hidden="true">{seconds}</span><span className="countdown-unit">s</span>
   </span>;
 }

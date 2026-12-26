@@ -1027,6 +1027,60 @@
         }
       ],
       "hint": "Look for one simple fact that applies to all three clues."
+    },
+    {
+      "id": "solar-neighbors",
+      "date": "2027-01-10",
+      "title": "Neighbors in the solar system",
+      "clues": [
+        { "name": "Venus", "detail": "A bright planet close to Earth", "fact": "Venus is a rocky planet in the Solar System.", "source": "https://science.nasa.gov/venus/" },
+        { "name": "Mars", "detail": "The red planet", "fact": "Mars is a planet in the Solar System.", "source": "https://science.nasa.gov/mars/" },
+        { "name": "Jupiter", "detail": "The largest planet", "fact": "Jupiter is a planet in the Solar System.", "source": "https://science.nasa.gov/jupiter/" }
+      ],
+      "connections": [
+        { "aliases": ["planets", "three planets", "solar system planets", "all are planets"], "explanation": "Venus, Mars, and Jupiter are all planets in our Solar System.", "sources": ["https://science.nasa.gov/venus/", "https://science.nasa.gov/mars/", "https://science.nasa.gov/jupiter/"] },
+        { "aliases": ["they orbit the sun", "all orbit the sun", "each orbits our sun", "they go around the sun"], "explanation": "Each of these planets follows an orbit around the Sun.", "sources": ["https://science.nasa.gov/venus/", "https://science.nasa.gov/mars/", "https://science.nasa.gov/jupiter/"] },
+        { "aliases": ["named for roman gods", "roman deity names", "named after roman gods", "names of roman gods"], "explanation": "Their English names come from Roman deities: Venus, Mars, and Jupiter.", "sources": ["https://science.nasa.gov/venus/", "https://science.nasa.gov/mars/", "https://science.nasa.gov/jupiter/"] },
+        { "aliases": ["visible to the naked eye", "can be seen without a telescope", "visible without a telescope", "seen with the unaided eye"], "explanation": "All three can be seen from Earth with the unaided eye when they are above the horizon.", "sources": ["https://science.nasa.gov/solar-system/planets/", "https://science.nasa.gov/mars/", "https://science.nasa.gov/jupiter/"] },
+        { "aliases": ["they rotate", "rotate on an axis", "each rotates", "all rotate"], "explanation": "Venus, Mars, and Jupiter each rotate on an axis, though at very different rates.", "sources": ["https://science.nasa.gov/venus/", "https://science.nasa.gov/mars/", "https://science.nasa.gov/jupiter/"] }
+      ],
+      "hint": "Look for facts about how these familiar planets move and how people first named them."
+    },
+    {
+      "id": "world-museums",
+      "date": "2027-01-11",
+      "title": "Collections across cultures",
+      "clues": [
+        { "name": "The Louvre", "detail": "A museum in Paris", "fact": "The Louvre is a major public museum with collections from many periods.", "source": "https://www.louvre.fr/en/explore/the-palace/a-brief-history-of-the-louvre" },
+        { "name": "The British Museum", "detail": "A museum in London", "fact": "The British Museum collects and displays objects from human history.", "source": "https://www.britishmuseum.org/about-us/british-museum-story/history" },
+        { "name": "The Metropolitan Museum of Art", "detail": "A museum in New York City", "fact": "The Met presents art from many cultures and periods.", "source": "https://www.metmuseum.org/about-the-met/history" }
+      ],
+      "connections": [
+        { "aliases": ["museums", "art museums", "world museums", "public museums"], "explanation": "All three are public museums with collections displayed for visitors.", "sources": ["https://www.louvre.fr/en/explore/the-palace/a-brief-history-of-the-louvre", "https://www.britishmuseum.org/about-us/british-museum-story/history", "https://www.metmuseum.org/about-the-met/history"] },
+        { "aliases": ["ancient egyptian collections", "egyptian antiquities", "they have egyptian artifacts", "they have ancient egyptian collections"], "explanation": "Each museum has a substantial collection or gallery devoted to ancient Egyptian objects.", "sources": ["https://collections.louvre.fr/en/", "https://www.britishmuseum.org/collection/galleries/egyptian-sculpture", "https://www.metmuseum.org/departments/egyptian-art"] },
+        { "aliases": ["greek and roman art", "classical antiquities", "ancient greek and roman collections", "classical art"], "explanation": "Each has collections of ancient Greek and Roman art or antiquities.", "sources": ["https://www.louvre.fr/en/explore/the-palace/greek-antiquities", "https://www.britishmuseum.org/collection/galleries/greece-rome", "https://www.metmuseum.org/departments/greek-and-roman-art"] },
+        { "aliases": ["opened before 1900", "old museums", "all opened before 1900", "opened in the eighteenth or nineteenth century"], "explanation": "The Louvre opened as a museum in 1793, the British Museum in 1759, and the Met in 1872.", "sources": ["https://www.louvre.fr/en/explore/the-palace/a-brief-history-of-the-louvre", "https://www.britishmuseum.org/about-us/british-museum-story/history", "https://www.metmuseum.org/about-the-met/history"] },
+        { "aliases": ["collections from around the world", "global collections", "art from many cultures", "art and objects from many regions"], "explanation": "Their collections span objects and artworks made in many regions and cultures.", "sources": ["https://www.louvre.fr/en/explore/the-palace/a-brief-history-of-the-louvre", "https://www.britishmuseum.org/about-us/british-museum-story/history", "https://www.metmuseum.org/about-the-met/history"] }
+      ],
+      "hint": "Think about the kinds of collections and the institutions that care for them."
+    },
+    {
+      "id": "net-sports",
+      "date": "2027-01-12",
+      "title": "Across the net",
+      "clues": [
+        { "name": "Tennis", "detail": "A racket sport played on a court", "fact": "Tennis can be played in singles or doubles.", "source": "https://www.itftennis.com/en/about-us/organisation/rules-and-regulations/" },
+        { "name": "Badminton", "detail": "A racket sport played with a shuttlecock", "fact": "Badminton is played as singles or doubles.", "source": "https://corporate.bwfbadminton.com/statutes/" },
+        { "name": "Beach volleyball", "detail": "A two-player-per-side court sport", "fact": "Beach volleyball is played by pairs across a net.", "source": "https://www.fivb.com/volleyball/the-game/" }
+      ],
+      "connections": [
+        { "aliases": ["net sports", "played over a net", "a net separates the sides", "sports played across a net"], "explanation": "A net separates the opponents in tennis, badminton, and beach volleyball.", "sources": ["https://www.itftennis.com/en/about-us/organisation/rules-and-regulations/", "https://corporate.bwfbadminton.com/statutes/", "https://www.fivb.com/volleyball/the-game/"] },
+        { "aliases": ["olympic sports", "played at the olympics", "all olympic events", "they are in the olympics"], "explanation": "Tennis, badminton, and beach volleyball are all Olympic sports.", "sources": ["https://olympics.com/en/sports/tennis/", "https://olympics.com/en/sports/badminton/", "https://olympics.com/en/sports/beach-volleyball/"] },
+        { "aliases": ["doubles formats", "can be played in pairs", "each sport can be played in doubles", "two players per side"], "explanation": "Each sport has a doubles or pairs format with two players on a side.", "sources": ["https://www.itftennis.com/en/about-us/organisation/rules-and-regulations/", "https://corporate.bwfbadminton.com/statutes/", "https://www.fivb.com/volleyball/the-game/"] },
+        { "aliases": ["they use a serve", "each has a service", "serve starts play", "players serve to begin a rally"], "explanation": "Each sport uses a serve to start a point or rally.", "sources": ["https://www.itftennis.com/en/about-us/organisation/rules-and-regulations/", "https://corporate.bwfbadminton.com/statutes/", "https://www.fivb.com/volleyball/the-game/"] },
+        { "aliases": ["court sports", "played on courts", "each has a marked court", "court games"], "explanation": "All three are played on marked courts with boundaries that define in or out.", "sources": ["https://www.itftennis.com/en/about-us/organisation/rules-and-regulations/", "https://corporate.bwfbadminton.com/statutes/", "https://www.fivb.com/volleyball/the-game/"] }
+      ],
+      "hint": "Compare the court, equipment, and ways a point begins."
     }
   ]
 }

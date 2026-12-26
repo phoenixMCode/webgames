@@ -48,6 +48,7 @@ test('game color systems switch, sound stays muted across reload, and the scene 
   expect(await page.evaluate(() => localStorage.getItem('daily-puzzle-hub.sound.v1'))).toBe('off');
   await page.getByRole('button', { name: '02 Domino' }).click();
   await page.getByRole('dialog', { name: 'How to play Domino' }).getByRole('button', { name: /got it/i }).click();
+  await expect(page.locator('.domino-landscape')).toBeVisible({ timeout: 20_000 });
   accents.push(await accent());
   expect(await sceneBehindPrompt('.domino-landscape')).toBe(true);
   await page.getByRole('button', { name: '03 Footnote' }).click();

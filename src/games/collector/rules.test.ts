@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { assessAnswers, days, ensureTopicDataLoaded, resolveAnswer, resolveAnswerInput, scoreCollectorResult, topicById } from './rules';
+import { assessAnswers, days, ensureTopicDataLoaded, questionAnswerIndex, resolveAnswer, resolveAnswerInput, scoreCollectorResult, topicById } from './rules';
 import type { Topic } from '../../types';
 
 describe('Collector answer lookup and scoring', () => {
@@ -138,6 +138,33 @@ describe('Collector answer lookup and scoring', () => {
       expect(round.requiredTraitIds.every((id) => topic.answers.filter((answer) => answer.facts[id]).length >= 4), `${day.date} ${round.id} trait pool`).toBe(true);
       expect(topic.answers.filter((answer) => round.requiredTraitIds.some((id) => answer.facts[id])).length, `${day.date} ${round.id} qualifying entities`).toBeGreaterThanOrEqual(20);
       expect(topic.answers.some((answer) => !round.requiredTraitIds.some((id) => answer.facts[id])), `${day.date} ${round.id} neutral`).toBe(true);
+    }
+  });
+
+  it('expands the thin sports, object, film and animal banks with sourced canonical choices', () => {
+    const expected = [
+      ['animals-general', 43, ['Goat','Duck','Bullfrog','Salmon']],
+      ['everyday-objects', 53, ['Laptop computer','Mug','Motorcycle']],
+      ['sports-general', 34, ['Netball','Squash','Padel','Canoe sprint']],
+      ['animated-films', 27, ['Inside Out','Up','Encanto']],
+    ] as const;
+    for (const [topicId, minimum, examples] of expected) {
+      const topic = topicById.get(topicId)!;
+      expect(topic.answers.length, topicId).toBeGreaterThanOrEqual(minimum);
+      for (const example of examples) expect(resolveAnswer(example, topic), `${topicId}: ${example}`).toBeDefined();
+      expect(topic.answers.every((answer) => Object.values(answer.facts).every((fact) => /^https:\/\//.test(fact.source))), `${topicId} sources`).toBe(true);
+    }
+  });
+
+  it('checks candidate counts against each scheduled thin-topic prompt', () => {
+    for (const day of days.filter((candidate) => candidate.date > '2026-12-26')) for (const round of day.rounds) {
+      if (!['animals-general','everyday-objects','sports-general','animated-films'].includes(round.topicId)) continue;
+      const topic = topicById.get(round.topicId)!;
+      const relative = questionAnswerIndex(topic, round);
+      for (const traitId of round.requiredTraitIds) expect(relative.get(traitId)?.length, `${day.date} ${round.id} ${traitId}`).toBeGreaterThanOrEqual(5);
+      const qualifying = topic.answers.filter((answer) => round.requiredTraitIds.some((traitId) => Boolean(answer.facts[traitId])));
+      expect(qualifying.length, `${day.date} ${round.id} qualifying choices`).toBeGreaterThanOrEqual(20);
+      expect(topic.answers.some((answer) => !round.requiredTraitIds.some((traitId) => answer.facts[traitId])), `${day.date} ${round.id} neutral distractor`).toBe(true);
     }
   });
 

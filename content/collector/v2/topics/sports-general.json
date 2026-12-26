@@ -531,6 +531,192 @@
           "source": "https://www.ihf.info/handball-basics"
         }
       }
+    },
+    {
+      "id": "netball",
+      "canonical": "Netball",
+      "aliases": [
+        "net ball"
+      ],
+      "facts": {
+        "team-sport": {
+          "text": "Netball is played by two teams.",
+          "source": "https://netball.sport/game/netball-basics"
+        },
+        "uses-ball": {
+          "text": "Players pass a ball to score in netball.",
+          "source": "https://netball.sport/game/netball-basics"
+        },
+        "court-sport": {
+          "text": "Netball is played on a marked court.",
+          "source": "https://netball.sport/game/netball-basics"
+        },
+        "net": {
+          "text": "Netball uses raised rings as scoring targets.",
+          "source": "https://netball.sport/game/netball-basics"
+        }
+      }
+    },
+    {
+      "id": "softball",
+      "canonical": "Softball",
+      "aliases": [
+        "fastpitch softball"
+      ],
+      "facts": {
+        "team-sport": {
+          "text": "Softball is a team sport.",
+          "source": "https://www.wbsc.org/en/organisation/softball"
+        },
+        "uses-ball": {
+          "text": "Softball is played with a ball and bat.",
+          "source": "https://www.wbsc.org/en/organisation/softball"
+        },
+        "field-sport": {
+          "text": "Softball is played on a field with bases.",
+          "source": "https://www.wbsc.org/en/organisation/softball"
+        }
+      }
+    },
+    {
+      "id": "squash",
+      "canonical": "Squash",
+      "aliases": [
+        "squash racquets"
+      ],
+      "facts": {
+        "individual-sport": {
+          "text": "Squash is commonly played as singles between two players.",
+          "source": "https://www.worldsquash.org/squash/"
+        },
+        "court-sport": {
+          "text": "Squash is played inside a court.",
+          "source": "https://www.worldsquash.org/squash/"
+        },
+        "racket": {
+          "text": "Players strike a small ball with rackets in squash.",
+          "source": "https://www.worldsquash.org/squash/"
+        }
+      }
+    },
+    {
+      "id": "padel",
+      "canonical": "Padel",
+      "aliases": [
+        "paddle tennis"
+      ],
+      "facts": {
+        "team-sport": {
+          "text": "Padel is generally played in doubles.",
+          "source": "https://www.padelfip.com/what-is-padel/"
+        },
+        "uses-ball": {
+          "text": "Padel is played with a ball.",
+          "source": "https://www.padelfip.com/what-is-padel/"
+        },
+        "court-sport": {
+          "text": "Padel is played on an enclosed court.",
+          "source": "https://www.padelfip.com/what-is-padel/"
+        },
+        "net": {
+          "text": "A net divides the padel court.",
+          "source": "https://www.padelfip.com/what-is-padel/"
+        },
+        "racket": {
+          "text": "Padel players use solid perforated rackets.",
+          "source": "https://www.padelfip.com/what-is-padel/"
+        }
+      }
+    },
+    {
+      "id": "american-football",
+      "canonical": "American football",
+      "aliases": [
+        "gridiron"
+      ],
+      "facts": {
+        "team-sport": {
+          "text": "American football is played by opposing teams.",
+          "source": "https://operations.nfl.com/learn-the-game/nfl-basics/"
+        },
+        "uses-ball": {
+          "text": "Players advance an oval ball in American football.",
+          "source": "https://operations.nfl.com/learn-the-game/nfl-basics/"
+        },
+        "field-sport": {
+          "text": "American football is played on a marked field.",
+          "source": "https://operations.nfl.com/learn-the-game/nfl-basics/"
+        }
+      }
+    },
+    {
+      "id": "fencing",
+      "canonical": "Fencing",
+      "aliases": [
+        "foil fencing"
+      ],
+      "facts": {
+        "individual-sport": {
+          "text": "Fencing bouts are contests between individual fencers.",
+          "source": "https://olympics.com/en/sports/fencing/"
+        }
+      }
+    },
+    {
+      "id": "gymnastics",
+      "canonical": "Gymnastics",
+      "aliases": [
+        "artistic gymnastics"
+      ],
+      "facts": {
+        "individual-sport": {
+          "text": "Artistic gymnastics includes individual apparatus events.",
+          "source": "https://olympics.com/en/sports/artistic-gymnastics/"
+        }
+      }
+    },
+    {
+      "id": "canoe-sprint",
+      "canonical": "Canoe sprint",
+      "aliases": [
+        "sprint canoe"
+      ],
+      "facts": {
+        "individual-sport": {
+          "text": "Canoe sprint has individual and crew races.",
+          "source": "https://olympics.com/en/sports/canoe-sprint/"
+        },
+        "water-sport": {
+          "text": "Canoe sprint races take place on water.",
+          "source": "https://olympics.com/en/sports/canoe-sprint/"
+        }
+      }
+    },
+    {
+      "id": "taekwondo",
+      "canonical": "Taekwondo",
+      "aliases": [
+        "Korean taekwondo"
+      ],
+      "facts": {
+        "individual-sport": {
+          "text": "Taekwondo includes individual combat contests.",
+          "source": "https://olympics.com/en/sports/taekwondo/"
+        }
+      }
+    },
+    {
+      "id": "archery",
+      "canonical": "Archery",
+      "aliases": [
+        "target archery"
+      ],
+      "facts": {
+        "individual-sport": {
+          "text": "Archery includes individual target competition.",
+          "source": "https://olympics.com/en/sports/archery/"
+        }
+      }
     }
   ]
 }

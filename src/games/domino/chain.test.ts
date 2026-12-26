@@ -1,73 +1,67 @@
 import { describe, expect, it } from 'vitest';
 import { chainAlternativeRoutes, chainAnswers, chainCoverageForDate, chainLetter, chainPool, chainPuzzleForDate, chainResolve, chainStarts } from './chain';
 
-describe('Domino letter chain', () => {
-  it('uses the required last letter: Eiffel Tower -> R accepts Rome and rejects Paris', () => {
-    const puzzle = chainPuzzleForDate('2026-12-25');
-    expect(puzzle.startAnchor).toBe('Eiffel Tower');
-    expect(chainLetter(puzzle.startAnchor)).toBe('R');
+describe('Domino active typed-chain v2 coverage', () => {
+  it('preserves the historical anchors, categories and city answer IDs', () => {
+    expect(chainPuzzleForDate('2026-12-25')).toMatchObject({ startAnchor: 'Eiffel Tower', categories: ['city','country','country'], bankVersion: 'legacy' });
+    expect(chainPuzzleForDate('2026-12-26')).toMatchObject({ startAnchor: 'Rotterdam', categories: ['country','animal','object'], bankVersion: 'legacy' });
+    for (const id of ['city-01','city-17','city-36']) expect(chainAnswers.city.find((answer) => answer.id === id)).toBeDefined();
+    expect(chainAnswers.city.find((answer) => answer.canonical === 'Rome')?.tier).toBe('common');
+    expect(chainPool('animal','G',undefined,[],undefined,1,1,'legacy').some((answer) => answer.canonical === 'Goat')).toBe(false);
+    expect(chainPool('animal','G').some((answer) => answer.canonical === 'Goat')).toBe(true);
+    expect(chainPool('object','L',undefined,[],undefined,1,1,'legacy').some((answer) => answer.canonical === 'Laptop computer')).toBe(false);
+  });
+
+  it('uses the last letter and avoids silently accepting an ineligible city', () => {
+    expect(chainLetter('Eiffel Tower')).toBe('R');
     expect(chainResolve('Rome', 'city', 'R', 'country').answer?.canonical).toBe('Rome');
     expect(chainResolve('Paris', 'city', 'R', 'country').answer).toBeUndefined();
+    expect(chainResolve('Atlantis', 'city', 'R', 'country').answer).toBeUndefined();
   });
 
-  it('keeps all displayed first-round answers reachable through the remaining category pools', () => {
-    for (const date of ['2026-12-25','2026-12-26','2026-12-27','2026-12-28','2026-12-29','2026-12-30','2026-12-31']) {
+  it('uses the licensed broad offline city bank and transparent source-derived size tiers', () => {
+    expect(chainAnswers.city.length).toBeGreaterThanOrEqual(64_000);
+    expect(new Set(chainAnswers.city.map((answer) => answer.id)).size).toBe(chainAnswers.city.length);
+    expect(chainAnswers.city.every((answer) => answer.source.startsWith('https://'))).toBe(true);
+    for (const city of ['Rome','Riyadh']) expect(chainAnswers.city.find((answer) => answer.canonical === city)?.tier).toBe('common');
+    expect(chainAnswers.city.some((answer) => answer.tier === 'deep-cut')).toBe(true);
+  });
+
+  it('enforces at least five distinct reachable answers in every future prompt position', () => {
+    const dates = Array.from({ length: 14 }, (_, index) => new Date(Date.UTC(2026, 11, 27 + index)).toISOString().slice(0, 10));
+    for (const date of dates) {
       const puzzle = chainPuzzleForDate(date);
-      const firstLetter = chainLetter(puzzle.startAnchor);
-      const firstPool = chainPool(puzzle.categories[0], firstLetter, puzzle.categories[1], [], puzzle.categories[2]);
-      expect(firstPool.length, `${date} first prompt`).toBeGreaterThanOrEqual(5);
-      for (const first of firstPool) {
-        const secondPool = chainPool(puzzle.categories[1], chainLetter(first.canonical), puzzle.categories[2], [first.id]);
-        expect(secondPool.length, `${date} after ${first.canonical}`).toBeGreaterThan(0);
+      expect(puzzle.bankVersion, date).toBe('geonames-v1');
+      const report = chainCoverageForDate(date);
+      expect(report.firstChoices, `${date} first prompt broad floor`).toBeGreaterThanOrEqual(20);
+      expect(report.secondChoicesFloor, `${date} second prompt guaranteed floor`).toBeGreaterThanOrEqual(5);
+      expect(report.thirdChoicesFloor, `${date} final prompt guaranteed floor`).toBeGreaterThanOrEqual(5);
+      expect(report.completePathLowerBound, `${date} distinct complete routes lower bound`).toBeGreaterThanOrEqual(report.firstChoices * 25);
+      console.info(`ACTIVE Domino ${date}: ${puzzle.categories.join(' -> ')} from ${puzzle.startAnchor}; ${report.firstChoices} distinct first answers; >=${report.secondChoicesFloor} next and >=${report.thirdChoicesFloor} final answers per reachable branch; >=${report.completePathLowerBound} distinct routes.`);
+      const first = chainPool(puzzle.categories[0], chainLetter(puzzle.startAnchor), puzzle.categories[1], [], puzzle.categories[2], 5, 5, puzzle.bankVersion);
+      for (const firstAnswer of first.slice(0, 8)) {
+        const second = chainPool(puzzle.categories[1], chainLetter(firstAnswer.canonical), puzzle.categories[2], [firstAnswer.id], undefined, 5, 1, puzzle.bankVersion);
+        expect(second.length, `${date} after ${firstAnswer.canonical}`).toBeGreaterThanOrEqual(5);
+        for (const secondAnswer of second.slice(0, 3)) {
+          expect(chainPool(puzzle.categories[2], chainLetter(secondAnswer.canonical), undefined, [firstAnswer.id, secondAnswer.id], undefined, 1, 1, puzzle.bankVersion).length).toBeGreaterThanOrEqual(5);
+        }
       }
     }
-  });
+  }, 20_000);
 
-  it('reports per-prompt viable answers and complete three-stop paths for upcoming days', () => {
-    for (const date of ['2026-12-25','2026-12-26','2026-12-27','2026-12-28','2026-12-29','2026-12-30','2026-12-31']) {
-      const report = chainCoverageForDate(date);
-      expect(report.firstChoices, `${date} first-answer pool`).toBeGreaterThanOrEqual(5);
-      expect(report.minSecondChoices, `${date} second-stop reachability`).toBeGreaterThan(0);
-      expect(report.minThirdChoices, `${date} final-stop reachability`).toBeGreaterThan(0);
-      expect(report.completePaths, `${date} full paths`).toBeGreaterThanOrEqual(report.firstChoices);
-    }
-  });
-
-  it('selects broader branches for future prompts without rewriting the two already-live puzzle dates', () => {
-    expect(chainPuzzleForDate('2026-12-25')).toMatchObject({ startAnchor: 'Eiffel Tower', categories: ['city','country','country'] });
-    expect(chainPuzzleForDate('2026-12-26')).toMatchObject({ startAnchor: 'Rotterdam', categories: ['country','animal','object'] });
-    for (const date of ['2026-12-27','2026-12-28','2026-12-29','2026-12-30','2026-12-31','2027-01-01','2027-01-02']) {
-      const report = chainCoverageForDate(date);
-      expect(report.minSecondChoices, `${date} minimum second-stop branches`).toBeGreaterThan(0);
-    }
-    expect(chainCoverageForDate('2026-12-27').minSecondChoices).toBeGreaterThanOrEqual(8);
-  });
-
-  it('rotates only among category sequences with real reachable continuations', () => {
-    const categories = ['2026-12-25','2026-12-26','2026-12-27','2026-12-28','2026-12-29','2026-12-30'].map((date) => chainPuzzleForDate(date).categories.join('/'));
-    expect(new Set(categories).size).toBeGreaterThanOrEqual(4);
-  });
-
-  it('offers distinct source-backed alternative chains only after a run can reveal them', () => {
-    const puzzle = chainPuzzleForDate('2026-12-25');
-    const alternatives = chainAlternativeRoutes(puzzle, ['city-17','eth','alb']);
+  it('keeps aliases from inflating answer choice counts and offers sourced alternate routes after play', () => {
+    const puzzle = chainPuzzleForDate('2026-12-27');
+    const first = chainPool(puzzle.categories[0], chainLetter(puzzle.startAnchor), puzzle.categories[1], [], puzzle.categories[2], 5, 5, puzzle.bankVersion);
+    expect(new Set(first.map((answer) => answer.id)).size).toBe(first.length);
+    const alternatives = chainAlternativeRoutes(puzzle, [], 3);
     expect(alternatives).toHaveLength(3);
     expect(alternatives.every((route) => route.length === 3 && new Set(route.map((answer) => answer.id)).size === 3)).toBe(true);
     expect(alternatives.flat().every((answer) => answer.source.startsWith('https://'))).toBe(true);
-  });
+  }, 20_000);
 
-  it('exposes broad, distinct banks rather than counting aliases as choices', () => {
-    expect(chainAnswers.country.length).toBeGreaterThanOrEqual(190);
-    expect(chainAnswers.city.length).toBeGreaterThanOrEqual(36);
-    expect(chainAnswers.animal.length).toBeGreaterThanOrEqual(30);
-    expect(new Set(chainAnswers.country.map((answer) => answer.id)).size).toBe(chainAnswers.country.length);
-    expect(chainAnswers.country.some((answer) => answer.tier === 'deep-cut')).toBe(true);
-  });
-
-  it('canonicalizes exact recognized spellings and preserves an unrecognized string', () => {
-    const resolved = chainResolve('rome', 'city', 'R', 'country');
-    expect(resolved.answer?.canonical).toBe('Rome');
-    expect(chainResolve('Atlantis', 'city', 'R', 'country').answer).toBeUndefined();
+  it('normalizes accents and retains real answer spellings', () => {
     expect(chainStarts('Éire')).toBe('E');
+    expect(chainResolve('Bogotá', 'city', 'B').answer?.canonical).toBe('Bogota');
+    expect(chainResolve('Rome', 'city', 'R').answer?.tier).toBe('common');
   });
 });

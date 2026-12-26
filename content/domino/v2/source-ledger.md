@@ -4,8 +4,23 @@ The daily letter game reuses canonical entities and aliases from the local Colle
 
 - Countries: the UN Statistics Division M49 regional classification and associated country records in `content/collector/v2/topics/world-geography.json`.
 - Animals, household objects, sports, animated films and heritage sites: the corresponding topic JSON banks and their per-fact source URLs.
-- Cities: 36 canonical city entities, including the original R-start pool and additional globally distributed cities. Names, entity identity and aliases link to Wikidata CC0 pages; the QIDs are recorded in `src/games/domino/chain.ts`.
+- Cities: future typed-chain puzzles use an offline GeoNames city bank; the 36 original Wikidata city entities remain frozen for already-played dates.
 
 Rarity labels are editorial estimates attached to canonical entities. They are not player-frequency measurements. Completing all three consecutive valid links earns the Domino-specific Special tier on the final answer; aliases do not create separate answers or awards.
 
 Future route selection now evaluates each category sequence and starting letter against the actual local answer graph, preserving reachable paths and preferring wider branches. The two live dates (2026-12-25 and 2026-12-26) retain their prior anchors and category order. Letter chains can still have a single legal continuation at some branches because names are finite and letter endings are uneven; aliases are not counted as additional choices.
+
+GeoNames offline cities5000 derivative
+
+- `geonames-cities.json` is generated from GeoNames `cities5000.zip` (70,285 source records), deduplicated to 64,189 distinct ASCII city names. It is stored in 26 initial-letter buckets as compact tuples of GeoNames ID, ASCII name, an empty reserved alias field, and the precomputed editorial size tier. City entries link to their GeoNames record; answer normalization handles accent and punctuation variants.
+- Source dataset: [GeoNames export](https://www.geonames.org/export/); [GeoNames terms](https://www.geonames.org/about.html), CC BY 4.0. Required credit: GeoNames. The dataset is “as is.”
+- Domino estimates city answer rarity from local listed population bands (>=1M Common, >=300k Uncommon, >=100k Rare, below 100k Deep Cut). This is an editorial city-size proxy only, not player-answer frequency or a claim that larger means more popular.
+
+## Focused answer breadth revision — 2026-12-26
+
+- The offline city bank now has 64,253 normalized distinct answer names from GeoNames `cities5000`; duplicates are collapsed by normalized name, not counted through aliases. Existing `city-01`–`city-36` records keep their IDs and remain the isolated bank for Dec 25–26 saved routes. New future entries use GeoNames IDs and cite their individual GeoNames records.
+- `chain.ts` indexes all city names in memory by starting letter. Future typed-chain puzzles are selected from broad category patterns only when every reachable first answer has at least five distinct eligible next answers and every reachable second answer has at least five final answers. The active validator checks this exact eligibility rule and reports a conservative complete-route lower bound; it does not enumerate the huge Cartesian set of city routes.
+- City tier labels use source population bands as a clearly described city-size editorial estimate. Rome and Riyadh both land in Common. No player popularity or answer-frequency data is claimed.
+- Future routes are fully typed last-letter chains. The active validator reports at least five distinct reachable choices for each subsequent prompt on every checked future route; the lower bound is at least 625 complete routes even on country-heavy patterns. Legacy 2026-12-25/26 routes retain the old acceptance bank and scores.
+- GeoNames expansion increases the production entry bundle to 2.47 MB (about 734 KB gzip); keep this load cost visible for a later data-splitting follow-up.
+- Domino's animal and object banks also inherit the expanded source-backed Collector catalogs. No answer-pool edit changes existing dated route anchors, legacy route records, or saved score totals.

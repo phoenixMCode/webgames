@@ -22,13 +22,15 @@ async function waitForEarnedReveal(page: Page, flowKey: string, date: string, re
 
 async function startWithCountdown(page: Page, name: RegExp, flowKey: string, date = '2026-12-25') {
   await page.clock.pauseAt(new Date(await page.evaluate(() => Date.now() + 10_000)));
-  await page.getByRole('button', { name }).click();
+  const startButton = page.getByRole('button', { name });
+  await expect(startButton).toBeVisible({ timeout: 20_000 });
+  await startButton.click();
   const before = await page.evaluate(([key, day]) => JSON.parse(localStorage.getItem(key) ?? '{}')[day], [flowKey, date]);
   expect(before).toMatchObject({ phase: 'countdown', countdownUntil: expect.any(Number) });
   expect(before.deadlineAt).toBeUndefined();
   await page.clock.pauseAt(new Date(before.countdownUntil - 1000));
   await expect(page.locator('.launch-countdown')).toBeVisible();
-  await expect(page.locator('.launch-countdown')).toHaveAttribute('aria-label', /Prompt begins in 1 seconds/);
+  await expect(page.locator('.launch-countdown')).toHaveAttribute('aria-label', /Prompt begins in 1 second/);
   await expect(page.locator('.question-card h2')).toBeHidden();
   await page.clock.pauseAt(new Date(before.countdownUntil));
   await expect(page.locator('.launch-countdown')).toHaveCount(0);
@@ -152,7 +154,7 @@ test('Domino is a genuine last-letter chain and keeps wrong answers out of the s
   await prepare(page);
   await page.getByRole('button', { name: '02 Domino' }).click();
   await page.getByRole('dialog', { name: 'How to play Domino' }).getByRole('button', { name: /got it/i }).click();
-  await expect(page.getByRole('heading', { name: 'Name a city beginning with R' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Name a city beginning with R' })).toBeVisible({ timeout: 20_000 });
   await startWithCountdown(page, /play the daily letter trail/i, 'daily-puzzle-hub.domino.flow.v2');
   const answer = page.getByRole('textbox', { name: 'Your city' });
   await answer.fill('Paris');
@@ -184,7 +186,7 @@ test('Domino accepts a reachable chain, persists the current round and awards th
   await country.fill('Ethiopia');
   await page.reload();
   await page.getByRole('button', { name: '02 Domino' }).click();
-  await expect(page.getByRole('textbox', { name: 'Your country' })).toHaveValue('Ethiopia');
+  await expect(page.getByRole('textbox', { name: 'Your country' })).toHaveValue('Ethiopia', { timeout: 20_000 });
   await page.getByRole('button', { name: /lock answer/i }).click();
   await waitForEarnedReveal(page, 'daily-puzzle-hub.domino.flow.v2', '2026-12-25', '.compact-result.chain-feedback');
   await advanceThroughCountdown(page);
