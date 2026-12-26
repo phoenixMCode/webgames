@@ -14,12 +14,12 @@ describe('shared daily game hub', () => {
     expect(document.querySelector('.app-shell')?.getAttribute('data-theme')).toBe('domino');
     expect(screen.getByRole('heading', { name: 'Domino' })).toBeTruthy();
     expect(screen.queryByRole('textbox', { name: 'country answer 1' })).toBeNull();
-    expect(screen.getByRole('button', { name: /play the daily chainfall/i })).toBeTruthy();
+    expect(screen.getByRole('button', { name: /play the daily letter trail/i })).toBeTruthy();
     fireEvent.click(screen.getByRole('button', { name: /Footnote/ }));
     expect(document.querySelector('.app-shell')?.getAttribute('data-theme')).toBe('footnote');
     expect(screen.getByRole('heading', { name: 'Footnote' })).toBeTruthy();
     expect(document.querySelectorAll('.footnote-clue')).toHaveLength(3);
-    expect(screen.getByRole('button', { name: /play the daily fact flight/i })).toBeTruthy();
+    expect(screen.getByRole('button', { name: /play the daily archive quest/i })).toBeTruthy();
     fireEvent.click(screen.getByRole('button', { name: /Collector/ }));
     expect(document.querySelector('.app-shell')?.getAttribute('data-theme')).toBe('collector');
     expect(screen.getByRole('textbox', { name: 'country answer 1' })).toBeTruthy();

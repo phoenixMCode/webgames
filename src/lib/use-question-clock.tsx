@@ -25,7 +25,7 @@ export function useQuestionClock(deadlineAt: number | undefined, locked: boolean
     return () => window.clearInterval(interval);
   }, [deadlineAt, locked]);
 
-  return deadlineAt ? Math.max(0, Math.ceil((deadlineAt - now) / 1000)) : undefined;
+  return deadlineAt ? Math.min(60, Math.max(0, Math.ceil((deadlineAt - now) / 1000))) : undefined;
 }
 
 export function Countdown({ seconds }: { seconds: number }) {

@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { connectionForGuess, footnotePuzzleForDate, footnotePuzzles, isAcceptedConnection, normalizeConnection } from './rules';
+import { connectionForGuess, footnotePromptsForDate, footnotePuzzleForDate, footnotePuzzles, isAcceptedConnection, normalizeConnection } from './rules';
+import { tierForConnection } from './FootnoteGame';
 
 describe('Footnote verified connection rules', () => {
   it('normalizes case, accents, punctuation and spaces without broad fuzzy matching', () => {
@@ -12,9 +13,14 @@ describe('Footnote verified connection rules', () => {
     const puzzle = footnotePuzzleForDate('2026-12-26');
     expect(connectionForGuess('landmarks in Paris', puzzle)?.explanation).toContain('Paris');
     expect(connectionForGuess('Paris cultural landmarks', puzzle)?.explanation).toContain('Paris');
+    expect(connectionForGuess('along the Seine', puzzle)?.explanation).toContain('banks of the Seine');
+    expect(connectionForGuess('UNESCO World Heritage site', puzzle)?.sources).toContain('https://whc.unesco.org/en/list/600');
     for (const wording of ['Paris', 'Paris France', 'in Paris', 'all are in Paris', 'they are all in Paris']) {
       expect(isAcceptedConnection(wording, puzzle)).toBe(true);
     }
+    expect(isAcceptedConnection('not on the Seine', puzzle)).toBe(false);
+    expect(isAcceptedConnection('all are near the Eiffel Tower', puzzle)).toBe(false);
+    expect(puzzle.connections.map((connection, index) => tierForConnection(connection, index, puzzle))).toEqual(['common','uncommon','rare']);
   });
 
   it('counts the historical metro fact separately and marks its verified surprise Special', () => {
@@ -49,6 +55,14 @@ describe('Footnote verified connection rules', () => {
   it('rotates the sourced sample puzzle bank daily', () => {
     expect(footnotePuzzleForDate('2026-12-25').id).not.toBe(footnotePuzzleForDate('2026-12-26').id);
     expect(footnotePuzzleForDate('2027-01-10').id).toBe(footnotePuzzleForDate('2026-12-25').id);
+  });
+
+  it('keeps exactly three distinct prompts per UTC day and retains the dated first prompt', () => {
+    const prompts = footnotePromptsForDate('2026-12-26');
+    expect(prompts).toHaveLength(3);
+    expect(prompts[0].id).toBe('paris-landmarks');
+    expect(new Set(prompts.map((puzzle) => puzzle.id)).size).toBe(3);
+    expect(prompts.every((puzzle) => puzzle.clues.length === 3 && puzzle.connections.length >= 1)).toBe(true);
   });
 
   it('keeps upcoming clue facts sourced and aliases precise', () => {

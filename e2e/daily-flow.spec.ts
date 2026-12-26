@@ -1,0 +1,205 @@
+import { expect, test, type Page } from '@playwright/test';
+
+async function enterCollectorRound(page: Page, answers: [string, string, string], next: boolean) {
+  const fields = page.getByRole('textbox');
+  for (let index = 0; index < 3; index += 1) await fields.nth(index).fill(answers[index]);
+  await page.getByRole('button', { name: /submit and score/i }).click();
+  await expect(page.locator('.score-reveal')).toBeVisible();
+  if (next) { await page.clock.runFor(1900); await expect(page.getByRole('button', { name: /play the daily/i })).toHaveCount(0); }
+}
+
+async function prepare(page: Page, date = '2026-12-25T12:00:00Z') {
+  await page.clock.install({ time: new Date(date) });
+  await page.goto('/');
+  await page.evaluate(() => localStorage.clear());
+  await page.reload();
+  const dialog = page.getByRole('dialog');
+  if (await dialog.count()) await dialog.getByRole('button', { name: /got it/i }).click();
+}
+
+test('Collector starts once and automatically scores three timed rounds into a spoiler-free daily total', async ({ page }) => {
+  await prepare(page);
+  await expect(page.getByRole('button', { name: /play the daily skyward sprint/i })).toBeVisible();
+  await page.getByRole('button', { name: /play the daily skyward sprint/i }).click();
+  await expect(page.getByRole('timer')).toHaveAttribute('aria-label', '60 seconds remaining');
+  await expect(page.getByRole('button', { name: /play the daily skyward sprint/i })).toHaveCount(0);
+  await enterCollectorRound(page, ['France','Germany','Austria'], true);
+  await expect(page.getByRole('heading', { name: 'Worlds in one system' })).toBeVisible();
+  await enterCollectorRound(page, ['Mercury','Venus','Jupiter'], true);
+  await expect(page.getByRole('heading', { name: 'Across old stone roads' })).toBeVisible();
+  await enterCollectorRound(page, ['Pyramids of Giza','Colosseum','Great Wall of China'], true);
+  await page.clock.runFor(1900);
+  await expect(page.getByRole('region', { name: 'Cumulative score' })).toContainText('/ 45 points');
+  await expect(page.locator('.finish-stats')).toContainText('1 day streak');
+  await expect(page.locator('.score-preview')).not.toContainText('France');
+});
+
+test('Collector preserves a live deadline and draft across reload and scores the timeout exactly once', async ({ page }) => {
+  await prepare(page);
+  await page.getByRole('button', { name: /play the daily skyward sprint/i }).click();
+  const input = page.getByRole('textbox').first();
+  await input.fill('Atlantis');
+  const savedBefore = await page.evaluate(() => JSON.parse(localStorage.getItem('daily-puzzle-hub.collector.v3') ?? 'null'));
+  const deadline = savedBefore.days['2026-12-25']['geo-01'].deadlineAt;
+  await page.reload();
+  await expect(page.getByRole('textbox').first()).toHaveValue('Atlantis');
+  const savedAfter = await page.evaluate(() => JSON.parse(localStorage.getItem('daily-puzzle-hub.collector.v3') ?? 'null'));
+  expect(savedAfter.days['2026-12-25']['geo-01'].deadlineAt).toBe(deadline);
+  await page.clock.runFor(62_000);
+  const stored = await page.evaluate(() => JSON.parse(localStorage.getItem('daily-puzzle-hub.collector.v3') ?? 'null'));
+  expect(stored.days['2026-12-25']['geo-01'].score).toBe(0);
+  expect(stored.days['2026-12-25']['geo-01'].submitted).toBe(true);
+  expect(stored.days['2026-12-25']['sci-01']?.submitted).not.toBe(true);
+});
+
+test('Domino is a genuine last-letter chain and keeps wrong answers out of the score', async ({ page }) => {
+  await prepare(page);
+  await page.getByRole('button', { name: '02 Domino' }).click();
+  await page.getByRole('dialog', { name: 'How to play Domino' }).getByRole('button', { name: /got it/i }).click();
+  await expect(page.getByRole('heading', { name: 'Name a city beginning with R' })).toBeVisible();
+  await page.getByRole('button', { name: /play the daily letter trail/i }).click();
+  const answer = page.getByRole('textbox', { name: 'Your city' });
+  await answer.fill('Paris');
+  await answer.press('Enter');
+  await expect(answer).toHaveValue('Paris');
+  await page.getByRole('button', { name: /lock answer/i }).click();
+  await expect(page.getByRole('status')).toContainText('0 points');
+  await expect(page.getByRole('status')).toContainText('saved fallback');
+  await expect(page.getByRole('status')).toContainText('next letter is H');
+  await page.clock.runFor(1900);
+  await expect(page.getByRole('heading', { name: /beginning with H/i })).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+});
+
+test('Domino accepts a reachable chain, persists the current round and awards the completion tier only at finish', async ({ page }) => {
+  await prepare(page);
+  await page.getByRole('button', { name: '02 Domino' }).click();
+  await page.getByRole('dialog', { name: 'How to play Domino' }).getByRole('button', { name: /got it/i }).click();
+  await page.getByRole('button', { name: /play the daily letter trail/i }).click();
+  await page.getByRole('textbox', { name: 'Your city' }).fill('Rome');
+  await page.getByRole('button', { name: /lock answer/i }).click();
+  await page.clock.runFor(1900);
+  await expect(page.getByRole('heading', { name: 'Name a country beginning with E' })).toBeVisible();
+  const country = page.getByRole('textbox', { name: 'Your country' });
+  await country.fill('Ethiopia');
+  await page.reload();
+  await page.getByRole('button', { name: '02 Domino' }).click();
+  await expect(page.getByRole('textbox', { name: 'Your country' })).toHaveValue('Ethiopia');
+  await page.getByRole('button', { name: /lock answer/i }).click();
+  await page.clock.runFor(1900);
+  await expect(page.getByRole('heading', { name: 'Name a country beginning with A' })).toBeVisible();
+  await page.getByRole('textbox', { name: 'Your country' }).fill('Albania');
+  await page.getByRole('button', { name: /lock answer/i }).click();
+  await page.clock.runFor(1900);
+  await expect(page.getByRole('heading', { name: 'Daily Letter Trail complete' })).toBeVisible();
+  await expect(page.locator('.reveal-panel')).toContainText('Special');
+});
+
+test('Footnote shows one connection prompt at a time and gives no correctness signal before submit', async ({ page }) => {
+  await prepare(page, '2026-12-26T12:00:00Z');
+  await page.getByRole('button', { name: '03 Footnote' }).click();
+  await page.getByRole('dialog', { name: 'How to play Footnote' }).getByRole('button', { name: /got it/i }).click();
+  await expect(page.getByRole('heading', { name: 'In one city' })).toBeVisible();
+  await page.getByRole('button', { name: /play the daily archive quest/i }).click();
+  const input = page.getByRole('textbox', { name: 'Your connection' });
+  await input.fill('Pariss');
+  await expect(page.locator('.feedback-banner, .chain-feedback')).toHaveCount(0);
+  await expect(input).toHaveValue('Pariss');
+  await page.getByRole('button', { name: /submit connection/i }).click();
+  await expect(page.locator('.chain-feedback')).toContainText('points');
+  await page.clock.runFor(1900);
+  await expect(page.getByRole('heading', { name: 'A hidden sense' })).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+});
+
+test('Footnote scores three prompts once, preserves the active deadline and auto-locks the final timeout', async ({ page }) => {
+  await prepare(page, '2026-12-26T12:00:00Z');
+  await page.getByRole('button', { name: '03 Footnote' }).click();
+  await page.getByRole('dialog', { name: 'How to play Footnote' }).getByRole('button', { name: /got it/i }).click();
+  await page.getByRole('button', { name: /play the daily archive quest/i }).click();
+  await page.getByRole('textbox', { name: 'Your connection' }).fill('Paris');
+  await page.getByRole('button', { name: /submit connection/i }).click();
+  await expect(page.locator('.chain-feedback')).toContainText('Common');
+  await page.clock.runFor(1900);
+  await expect(page.getByRole('heading', { name: 'A hidden sense' })).toBeVisible();
+  await expect(page.getByRole('button', { name: /play the daily archive quest/i })).toHaveCount(0);
+  const secondAnswer = page.getByRole('textbox', { name: 'Your connection' });
+  await secondAnswer.fill('made up answer');
+  const flowBefore = await page.evaluate(() => JSON.parse(localStorage.getItem('daily-puzzle-hub.footnote.flow.v2') ?? 'null'));
+  await page.reload();
+  await page.getByRole('button', { name: '03 Footnote' }).click();
+  await expect(page.getByRole('textbox', { name: 'Your connection' })).toHaveValue('made up answer');
+  const flowAfter = await page.evaluate(() => JSON.parse(localStorage.getItem('daily-puzzle-hub.footnote.flow.v2') ?? 'null'));
+  expect(flowAfter['2026-12-26'].deadlineAt).toBe(flowBefore['2026-12-26'].deadlineAt);
+  await page.getByRole('button', { name: /submit connection/i }).click();
+  await expect(page.locator('.chain-feedback')).toContainText('0 points');
+  await page.clock.runFor(1900);
+  await expect(page.getByRole('heading', { name: 'A plant science surprise' })).toBeVisible();
+  await page.clock.runFor(60_000);
+  await page.clock.runFor(1900);
+  await expect(page.getByRole('heading', { name: 'Daily Archive Quest complete' })).toBeVisible();
+  await expect(page.locator('.reveal-panel')).toContainText('1 / 9 points');
+  const stored = await page.evaluate(() => JSON.parse(localStorage.getItem('daily-puzzle-hub.footnote.daily.v2') ?? 'null'));
+  expect(stored['2026-12-26'].rounds.map((round: { finished: boolean }) => round.finished)).toEqual([true, true, true]);
+  expect(stored['2026-12-26'].rounds.map((round: { score: number }) => round.score)).toEqual([1, 0, 0]);
+});
+
+test('the game scene and prompt fit iPhone 14 width without horizontal overflow', async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== 'iphone-14', 'Mobile layout is checked in the iPhone 14 project.');
+  await prepare(page);
+  await page.getByRole('button', { name: '02 Domino' }).click();
+  await page.getByRole('dialog', { name: 'How to play Domino' }).getByRole('button', { name: /got it/i }).click();
+  await page.getByRole('button', { name: /play the daily letter trail/i }).click();
+  const card = await page.locator('.question-card').boundingBox();
+  expect(card).not.toBeNull();
+  expect(card!.x).toBeGreaterThanOrEqual(0);
+  expect(card!.x + card!.width).toBeLessThanOrEqual(390);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+});
+
+test('pixel scenes visibly move behind readable prompts and Domino tiles topple in sequence', async ({ page }, testInfo) => {
+  await page.clock.install({ time: new Date('2026-12-25T12:00:00Z') });
+  await page.goto('/');
+  await page.evaluate(() => localStorage.clear());
+  await page.reload();
+  await page.getByRole('dialog', { name: 'How to play Collector' }).getByRole('button', { name: /got it/i }).click();
+  await page.getByRole('button', { name: /play the daily skyward sprint/i }).click();
+  const cloudTransform = () => page.locator('.sky-cloud').first().evaluate((element) => getComputedStyle(element).transform);
+  const altitude = () => page.locator('.sky-pilot').evaluate((element) => getComputedStyle(element).top);
+  const cloudBefore = await cloudTransform();
+  const altitudeBefore = await altitude();
+  await page.screenshot({ path: `test-results/${testInfo.project.name}-collector-before.png` });
+  await page.waitForTimeout(1200);
+  const cloudAfter = await cloudTransform();
+  expect(cloudAfter).not.toBe(cloudBefore);
+  for (const [index, answer] of ['France','Germany','Austria'].entries()) await page.getByRole('textbox').nth(index).fill(answer);
+  await page.getByRole('button', { name: /submit and score/i }).click();
+  await expect(page.locator('.score-reveal')).toBeVisible();
+  const altitudeAfter = await altitude();
+  expect(Number.parseFloat(altitudeAfter)).toBeLessThan(Number.parseFloat(altitudeBefore));
+  await page.screenshot({ path: `test-results/${testInfo.project.name}-collector-after.png` });
+
+  await page.getByRole('button', { name: '02 Domino' }).click();
+  await page.getByRole('dialog', { name: 'How to play Domino' }).getByRole('button', { name: /got it/i }).click();
+  await page.getByRole('button', { name: /play the daily letter trail/i }).click();
+  await page.getByRole('textbox', { name: 'Your city' }).fill('Rome');
+  await page.getByRole('button', { name: /lock answer/i }).click();
+  const firstTile = page.locator('.falling-dominoes i').first();
+  const tileBefore = await firstTile.evaluate((element) => getComputedStyle(element).transform);
+  await page.screenshot({ path: `test-results/${testInfo.project.name}-domino-before.png` });
+  await page.waitForTimeout(700);
+  const tileAfter = await firstTile.evaluate((element) => getComputedStyle(element).transform);
+  expect(tileAfter).not.toBe(tileBefore);
+  await page.screenshot({ path: `test-results/${testInfo.project.name}-domino-after.png` });
+
+  await page.getByRole('button', { name: '03 Footnote' }).click();
+  await page.getByRole('dialog', { name: 'How to play Footnote' }).getByRole('button', { name: /got it/i }).click();
+  await page.getByRole('button', { name: /play the daily archive quest/i }).click();
+  const pageMotion = () => page.locator('.archive-page').first().evaluate((element) => { const style = getComputedStyle(element); return `${style.transform}|${style.translate}|${style.rotate}`; });
+  const pageBefore = await pageMotion();
+  await page.screenshot({ path: `test-results/${testInfo.project.name}-footnote-before.png` });
+  await page.waitForTimeout(900);
+  const pageAfter = await pageMotion();
+  expect(pageAfter).not.toBe(pageBefore);
+  await page.screenshot({ path: `test-results/${testInfo.project.name}-footnote-after.png` });
+});

@@ -1,0 +1,26 @@
+import { describe, expect, it } from 'vitest';
+import { advanceDailyFlow, beginDailyFlow, emptyDailyFlow, lockDailyRound, migrateDailyFlow } from './daily-flow';
+
+describe('three-question daily flow', () => {
+  it('starts once, locks a round once, shows feedback, and advances with a fresh deadline', () => {
+    const started = beginDailyFlow(emptyDailyFlow(), 10_000);
+    expect(started).toEqual({ phase: 'running', roundIndex: 0, deadlineAt: 70_000 });
+    expect(beginDailyFlow(started, 50_000)).toBe(started);
+    const feedback = lockDailyRound(started, 20_000);
+    expect(feedback).toEqual({ phase: 'feedback', roundIndex: 0, transitionUntil: 21_800 });
+    expect(lockDailyRound(feedback, 20_100)).toBe(feedback);
+    expect(advanceDailyFlow(feedback, 21_799)).toBe(feedback);
+    expect(advanceDailyFlow(feedback, 21_800)).toEqual({ phase: 'running', roundIndex: 1, deadlineAt: 81_800 });
+  });
+
+  it('finishes after the third saved feedback transition', () => {
+    const third = { phase: 'feedback' as const, roundIndex: 2, transitionUntil: 5_000 };
+    expect(advanceDailyFlow(third, 5_000)).toEqual({ phase: 'complete', roundIndex: 2 });
+  });
+
+  it('migrates old submitted results and keeps an existing active deadline', () => {
+    expect(migrateDailyFlow([true, false, false], [undefined, 32_000, undefined], 20_000)).toEqual({ phase: 'running', roundIndex: 1, deadlineAt: 32_000 });
+    expect(migrateDailyFlow([true, true, true], [], 20_000)).toEqual({ phase: 'complete', roundIndex: 2 });
+    expect(migrateDailyFlow([false, false, false], [], 20_000)).toEqual({ phase: 'ready', roundIndex: 0 });
+  });
+});

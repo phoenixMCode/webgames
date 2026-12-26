@@ -1,7 +1,7 @@
 import data from '../../../content/footnote/v1/puzzles.json';
 
 export type FootnoteClue = { name: string; detail: string; fact: string; source: string };
-export type FootnoteConnection = { aliases: string[]; explanation: string; special?: boolean; sources?: string[] };
+export type FootnoteConnection = { aliases: string[]; explanation: string; special?: boolean; tier?: import('../../lib/rarity').RarityTier; sources?: string[] };
 export type FootnotePuzzle = { id: string; date: string; title: string; clues: FootnoteClue[]; connections: FootnoteConnection[]; hint: string };
 export const footnotePuzzles = data.puzzles as FootnotePuzzle[];
 
@@ -14,6 +14,12 @@ export function footnotePuzzleForDate(date: string): FootnotePuzzle {
   const target = Date.parse(`${date}T00:00:00Z`);
   const dayIndex = Math.floor((target - first) / 86_400_000);
   return footnotePuzzles[((dayIndex % footnotePuzzles.length) + footnotePuzzles.length) % footnotePuzzles.length];
+}
+
+export function footnotePromptsForDate(date: string): FootnotePuzzle[] {
+  const first = Date.parse(`${footnotePuzzles[0].date}T00:00:00Z`);
+  const dayIndex = Math.floor((Date.parse(`${date}T00:00:00Z`) - first) / 86_400_000);
+  return [0, 1, 2].map((offset) => footnotePuzzles[((dayIndex + offset) % footnotePuzzles.length + footnotePuzzles.length) % footnotePuzzles.length]);
 }
 
 export function isAcceptedConnection(guess: string, puzzle: FootnotePuzzle): boolean {

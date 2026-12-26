@@ -1,225 +1,111 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { dailyGameStreak, loadDailyGameProgress, saveDailyGameProgress } from '../../lib/daily-game-progress';
-import { dominoNode, dominoPuzzleForDate, evaluateDominoRoute, resolveDominoNode, rewardDominoRoute } from './rules';
+import { advanceDailyFlow, beginDailyFlow, loadDailyFlow, lockDailyRound, saveDailyFlow, type DailyFlow } from '../../lib/daily-flow';
+import { formatPoints, rarityMultiplier, type RarityTier } from '../../lib/rarity';
 import type { UiSound } from '../../lib/ui-sounds';
-import { Countdown, questionDeadlineAfter, useQuestionClock } from '../../lib/use-question-clock';
-import { formatPoints, tierClass, tierNames } from '../../lib/rarity';
+import { Countdown, useQuestionClock } from '../../lib/use-question-clock';
+import { chainAnswers, chainLetter, chainPool, chainPuzzleForDate, chainResolve, type ChainAnswer } from './chain';
+import { dominoNode } from './rules';
 
-type DominoDay = { attempts: number; score: number; finished: boolean; routeIds: string[]; wildcardUsed: boolean; deadlineAt?: number; drafts?: string[]; scoringVersion?: 2; baseScore?: number; bonusScore?: number; earnedTiers?: import('../../lib/rarity').RarityTier[] };
-const STORAGE_KEY = 'daily-puzzle-hub.domino.v1';
-const emptyDay = (): DominoDay => ({ attempts: 0, score: 0, finished: false, routeIds: [], wildcardUsed: false });
-const selectedSlots = (routeIds: string[]) => Array.from({ length: 4 }, (_, index) => routeIds[index] ?? '');
+type ChainRound = { answerId?: string; draft: string; fallbackAnchor?: string; scored: boolean; score: number; base: number; bonus: number; tier?: RarityTier };
+type ChainDay = { rounds: ChainRound[]; legacyScore?: number; legacyRoute?: string[] };
+const STORAGE_KEY = 'daily-puzzle-hub.domino.chain.v2';
+const FLOW_KEY = 'daily-puzzle-hub.domino.flow.v2';
+const emptyRound = (): ChainRound => ({ draft: '', scored: false, score: 0, base: 0, bonus: 0 });
+const emptyDay = (): ChainDay => ({ rounds: [emptyRound(), emptyRound(), emptyRound()] });
 
 export default function DominoGame({ date, onSound }: { date: string; onSound: (sound: UiSound) => void }) {
-  const puzzle = dominoPuzzleForDate(date);
-  const [days, setDays] = useState(() => loadDailyGameProgress<DominoDay>(STORAGE_KEY));
+  const puzzle = useMemo(() => chainPuzzleForDate(date), [date]);
+  const [days, setDays] = useState(() => {
+    const saved = loadDailyGameProgress<ChainDay>(STORAGE_KEY);
+    const legacy = loadDailyGameProgress<{ score?: number; routeIds?: string[] }>('daily-puzzle-hub.domino.v1');
+    if (legacy[date] && !saved[date]) saved[date] = { ...emptyDay(), legacyScore: legacy[date].score ?? 0, legacyRoute: legacy[date].routeIds ?? [] };
+    return saved;
+  });
   const progress = days[date] ?? emptyDay();
-  const [fieldIssues, setFieldIssues] = useState<string[]>(['', '', '', '']);
-  const drafts = progress.drafts ?? selectedSlots(progress.routeIds).map((id) => dominoNode(id)?.name ?? '');
-  const start = dominoNode(puzzle.startId)!;
-  const end = dominoNode(puzzle.endId)!;
-  const completeRoute = progress.routeIds.length === 4 && progress.routeIds.every(Boolean);
-  const evaluation = completeRoute ? evaluateDominoRoute(progress.routeIds, puzzle, progress.wildcardUsed) : undefined;
-  const activeStop = selectedSlots(progress.routeIds).findIndex((id) => !id);
-  const streak = dailyGameStreak(days, date, (entry) => entry.finished);
-  const categories = puzzle.solutions[0].map((id) => dominoNode(id)!.categoryLabel);
+  const [drafts, setDrafts] = useState<Record<string, string>>({});
+  const submissions = progress.rounds.map((round) => round.scored);
+  const flowStore = loadDailyFlow(FLOW_KEY);
+  const savedFlow = flowStore[date];
+  const [flow, setFlow] = useState<DailyFlow>(() => savedFlow ?? (submissions.some(Boolean) ? { phase: submissions.every(Boolean) ? 'complete' : 'running', roundIndex: submissions.filter(Boolean).length, deadlineAt: Date.now() + 60_000 } : { phase: 'ready', roundIndex: 0 }));
+  const index = Math.min(flow.roundIndex, 2);
+  const active = progress.rounds[index] ?? emptyRound();
+  const score = progress.rounds.reduce((sum, round) => sum + round.score, 0);
+  const streak = dailyGameStreak(days, date, (entry) => entry.rounds?.every((round) => round.scored) ?? false);
+  const anchor = index === 0 ? puzzle.startAnchor : (progress.rounds[index - 1]?.answerId ? findAnswer(progress.rounds[index - 1].answerId!)?.canonical : progress.rounds[index - 1]?.fallbackAnchor) ?? puzzle.startAnchor;
+  const requiredLetter = chainLetter(anchor);
+  const nextCategory = index < 2 ? puzzle.categories[index + 1] : undefined;
+  const candidates = chainPool(puzzle.categories[index], requiredLetter, nextCategory, progress.rounds.flatMap((round) => round.answerId ? [round.answerId] : []), index === 0 ? puzzle.categories[2] : undefined);
+  const fieldValue = drafts[`${date}:${index}`] ?? active.draft;
 
   useEffect(() => { saveDailyGameProgress(STORAGE_KEY, days); }, [days]);
+  useEffect(() => { saveDailyFlow(FLOW_KEY, { ...loadDailyFlow(FLOW_KEY), [date]: flow }); }, [date, flow]);
+  useEffect(() => {
+    if (flow.phase !== 'feedback') return;
+    const timer = window.setTimeout(() => setFlow((current) => advanceDailyFlow(current, Date.now())), Math.max(0, (flow.transitionUntil ?? Date.now()) - Date.now()));
+    return () => window.clearTimeout(timer);
+  }, [flow]);
 
-  function setDrafts(change: (current: string[]) => string[]) {
-    update({ drafts: change(progress.drafts ?? selectedSlots(progress.routeIds).map((id) => dominoNode(id)?.name ?? '')) });
+  function updateDraft(value: string) {
+    setDrafts((current) => ({ ...current, [`${date}:${index}`]: value }));
+    setDays((current) => {
+      const day = current[date] ?? emptyDay();
+      const rounds = [...day.rounds]; rounds[index] = { ...rounds[index], draft: value };
+      return { ...current, [date]: { ...day, rounds } };
+    });
   }
-
-  function update(change: Partial<DominoDay>) {
-    setDays((current) => ({ ...current, [date]: { ...(current[date] ?? emptyDay()), ...change } }));
+  function start() {
+    if (flow.phase !== 'ready') return;
+    setFlow(beginDailyFlow(flow, Date.now())); onSound('select');
   }
-
-  function setRouteSlot(index: number, id: string) {
-    const ids = selectedSlots(progress.routeIds);
-    ids[index] = id;
-    update({ routeIds: ids.some(Boolean) ? ids : [] });
+  function commit(value: string) {
+    if (!value.trim() || flow.phase !== 'running') return;
+    const result = chainResolve(value, puzzle.categories[index], requiredLetter, nextCategory, progress.rounds.flatMap((round) => round.answerId ? [round.answerId] : []), index === 0 ? puzzle.categories[2] : undefined);
+    if (result.answer) { updateDraft(result.answer.canonical); onSound(value.trim() === result.answer.canonical ? 'select' : 'select'); }
+    else { updateDraft(value); }
   }
-
-  function editSlot(index: number, value: string) {
-    setDrafts((current) => current.map((draft, i) => i === index ? value : draft));
-    setFieldIssues((current) => current.map((message, i) => i === index ? '' : message));
-    if (progress.routeIds[index]) setRouteSlot(index, '');
+  function submit() {
+    if (flow.phase !== 'running' || progress.rounds[index]?.scored) return;
+    const result = chainResolve(fieldValue, puzzle.categories[index], requiredLetter, nextCategory, progress.rounds.flatMap((round) => round.answerId ? [round.answerId] : []), index === 0 ? puzzle.categories[2] : undefined);
+    const fallback = candidates[0]?.canonical ?? (index === 0 ? 'Riga' : 'Albania');
+    const answer = result.answer;
+    const tier: RarityTier | undefined = answer ? index === 2 && progress.rounds.slice(0, 2).every((round) => round.answerId) ? 'special' : answer.tier : undefined;
+    const base = answer ? 1 : 0;
+    const multiplier = tier ? rarityMultiplier[tier] : 1;
+    const bonus = answer ? multiplier - 1 : 0;
+    const round: ChainRound = { answerId: answer?.id, draft: answer?.canonical ?? fieldValue, fallbackAnchor: answer?.canonical ?? fallback, scored: true, base, bonus, score: base + bonus, tier };
+    setDays((current) => {
+      const day = current[date] ?? emptyDay(); const rounds = [...day.rounds]; rounds[index] = round;
+      return { ...current, [date]: { ...day, rounds } };
+    });
+    setFlow((current) => lockDailyRound(current, Date.now()));
+    onSound(answer ? 'correct' : 'incorrect');
   }
+  const seconds = useQuestionClock(flow.deadlineAt, flow.phase !== 'running', () => submit());
+  const accepted = active.scored && Boolean(active.answerId);
+  const done = flow.phase === 'complete';
+  const shareText = `DOMINO · ${date}\n${formatPoints(score)}/9 points\n${progress.rounds.map((round, i) => `${i + 1}: ${formatPoints(round.score)} pts${round.tier ? ` (${round.tier})` : ''}`).join('\n')}\n${streak} day streak`;
 
-  function startRoute() {
-    if (progress.finished || progress.deadlineAt) return;
-    update({ deadlineAt: questionDeadlineAfter(), drafts: progress.drafts ?? selectedSlots(progress.routeIds).map((id) => dominoNode(id)?.name ?? '') });
-    onSound('select');
-  }
-
-  function commitSlot(index: number, value: string, lock = false) {
-    if (!value.trim()) return;
-    if (index !== activeStop) return;
-    const resolution = resolveDominoNode(value, puzzle, categories[index], selectedSlots(progress.routeIds).filter((_, i) => i !== index));
-    if (resolution.kind === 'matched') {
-      setDrafts((current) => current.map((draft, i) => i === index ? resolution.node.name : draft));
-      if (lock) {
-        const ids = selectedSlots(progress.routeIds);
-        ids[index] = resolution.node.id;
-        const nextStop = ids.findIndex((id) => !id);
-        update({ routeIds: ids, deadlineAt: nextStop >= 0 ? questionDeadlineAfter() : progress.deadlineAt });
-      }
-      setFieldIssues((current) => current.map((message, i) => i === index ? '' : message));
-      if (value !== resolution.node.name) onSound('select');
-      return;
-    }
-    setFieldIssues((current) => current.map((message, i) => i === index ? resolution.kind === 'ambiguous' ? `More than one ${categories[index]} matches. Add detail.` : `Not recognized as a ${categories[index]}; your text was kept.` : message));
-  }
-
-  function undoLast() {
-    if (progress.finished) return;
-    const ids = selectedSlots(progress.routeIds);
-    let index = -1;
-    for (let slot = ids.length - 1; slot >= 0; slot -= 1) if (ids[slot]) { index = slot; break; }
-    if (index < 0) return;
-    ids[index] = '';
-    setDrafts((current) => current.map((draft, i) => i === index ? '' : draft));
-    update({ routeIds: ids.some(Boolean) ? ids : [] });
-  }
-
-  function submitRoute(expired = false) {
-    if (progress.finished || !progress.deadlineAt) return;
-    let routeDrafts = drafts;
-    const candidateRouteIds = selectedSlots(progress.routeIds);
-    if (expired && activeStop >= 0 && drafts[activeStop]?.trim()) {
-      const resolution = resolveDominoNode(drafts[activeStop], puzzle, categories[activeStop], selectedSlots(progress.routeIds));
-      if (resolution.kind === 'matched') {
-        candidateRouteIds[activeStop] = resolution.node.id;
-        routeDrafts = drafts.map((value, index) => index === activeStop ? resolution.node.name : value);
-        update({ routeIds: candidateRouteIds, drafts: routeDrafts });
-      }
-    }
-    if (expired && !candidateRouteIds.every(Boolean)) {
-      const attempts = progress.attempts + 1;
-      update({ attempts, score: 0, finished: true, drafts: routeDrafts, scoringVersion: 2, baseScore: 0, bonusScore: 0, earnedTiers: [] });
-      onSound('incorrect');
-      return;
-    }
-    const resolutions = routeDrafts.map((value, index) => resolveDominoNode(value, puzzle, categories[index]));
-    if (resolutions.some((resolution) => resolution.kind !== 'matched')) {
-      setFieldIssues(resolutions.map((resolution, index) => resolution.kind === 'unknown' ? `Not recognized as a ${categories[index]}; your text was kept.` : resolution.kind === 'ambiguous' ? `More than one ${categories[index]} matches. Add detail.` : ''));
-      return;
-    }
-    const routeIds = resolutions.map((resolution) => resolution.kind === 'matched' ? resolution.node.id : '');
-    const duplicateIds = routeIds.filter((id, index) => routeIds.indexOf(id) !== index);
-    if (duplicateIds.length) {
-      setFieldIssues(routeIds.map((id) => duplicateIds.includes(id) ? 'This stop is already used in another field.' : ''));
-      return;
-    }
-    const routeEvaluation = evaluateDominoRoute(routeIds, puzzle, progress.wildcardUsed);
-    setDrafts(() => resolutions.map((resolution) => resolution.kind === 'matched' ? resolution.node.name : ''));
-    update({ routeIds });
-    const attempts = progress.attempts + 1;
-    const baseScore = routeEvaluation.kind === 'scored' ? routeEvaluation.score : 0;
-    const award = rewardDominoRoute(routeIds, puzzle, baseScore);
-    const score = award.total;
-    update({ attempts, score, finished: expired || score > 0 || attempts >= 3, scoringVersion: 2, baseScore: award.base, bonusScore: award.bonus, earnedTiers: award.tiers });
-    onSound(baseScore > 0 ? 'correct' : 'incorrect');
-    if (baseScore > 0 || attempts >= 3) window.setTimeout(() => onSound('complete'), 220);
-  }
-
-  const secondsLeft = useQuestionClock(progress.deadlineAt, progress.finished, () => submitRoute(true));
-
-  const done = progress.finished;
-  const result = done && completeRoute ? evaluateDominoRoute(progress.routeIds, puzzle, progress.wildcardUsed) : undefined;
-  const scoreCard = `DOMINO · ${date}\n${formatPoints(progress.score)}/15 points\n${progress.scoringVersion === 2 ? `${formatPoints(progress.baseScore ?? progress.score)} base + ${formatPoints(progress.bonusScore ?? 0)} bonus · ${tierNames(progress.earnedTiers)}` : 'Legacy score preserved'}\n${progress.attempts} route ${progress.attempts === 1 ? 'try' : 'tries'}\n${streak} day streak`;
-
-  async function share() {
-    try { await navigator.clipboard.writeText(scoreCard); } catch { /* clipboard can be unavailable */ }
-  }
-
-  const solutions = puzzle.solutions.map((route) => [start.name, ...route.map((id) => dominoNode(id)!.name), end.name]);
-  return <main id="main" className="main-layout single-game-layout">
+  return <main id="main" className="main-layout single-game-layout domino-play-shell">
+    <div className="domino-landscape" aria-hidden="true"><div className="domino-hills" /><div className={`falling-dominoes ${accepted ? 'falling-now' : ''}`}><i/><i/><i/><i/><i/></div></div>
     <section className="game-column">
-      <div className="game-heading"><div><p className="eyebrow">DAILY CHAINFALL</p><h1>Domino</h1></div><div className="daily-stats"><b>{formatPoints(progress.score)}</b> / 15 points <span className="stat-dot">·</span><b>{streak}</b> day streak</div></div>
+      <div className="game-heading"><div><p className="eyebrow">DAILY LETTER TRAIL</p><h1>Domino</h1></div><div className="daily-stats"><b>{formatPoints(score)}</b> / 9 points <span className="stat-dot">·</span><b>{streak}</b> day streak</div></div>
       <section className="question-card domino-card" aria-labelledby="domino-title">
-        <div className="question-topline"><span className="category-label">CURATED CONNECTIONS</span><span className="progress-label">{done ? `${formatPoints(progress.score)}/15 POINTS` : secondsLeft === undefined ? 'NOT STARTED' : <Countdown seconds={secondsLeft} />}</span></div>
-        <h2 id="domino-title">{puzzle.title}</h2>
-        <p className="question-prompt">Build a path with exactly four distinct stops. Every neighboring pair needs a sourced link. Fill each category hint; one wildcard can cover one missing category for one point.</p>
-
-        <div className="domino-route" aria-label="Current route">
-          <RouteNode node={start} fixed="START" />
-          {Array.from({ length: 4 }, (_, index) => {
-            const node = dominoNode(progress.routeIds[index]);
-            return <div className="route-slot" key={`slot-${index}`}>{node ? <RouteNode node={node} fixed={`STOP ${index + 1}`} /> : <div className="route-placeholder"><span>{index + 1}</span><small>{index === activeStop && progress.deadlineAt && !done ? categories[index] : 'STOP'}</small></div>}</div>;
-          })}
-          <RouteNode node={end} fixed="FINISH" />
-        </div>
-
-        <div className="domino-controls">
-          {!progress.deadlineAt && !done && <button className="start-challenge-button" onClick={startRoute}>PLAY THE DAILY CHAINFALL <span aria-hidden="true">→</span></button>}
-          {progress.deadlineAt && !done && activeStop >= 0 && <>
-            <div className="domino-choice-heading"><h3>Stop {activeStop + 1} of 4</h3><span>Connect the next stop in the route.</span></div>
-            <div className="domino-input-grid">
-              <DominoCombobox
-                key={`${date}-${activeStop}`}
-                index={activeStop}
-                category={categories[activeStop]}
-                value={drafts[activeStop]}
-                disabled={done}
-                validationMessage={fieldIssues[activeStop]}
-                onChange={(value) => editSlot(activeStop, value)}
-                onCommit={(value, lock) => commitSlot(activeStop, value, lock)}
-              />
-              <button className="quiet-button lock-stop-button" onClick={() => commitSlot(activeStop, drafts[activeStop], true)}>LOCK STOP {activeStop + 1}</button>
-            </div>
-          </>}
-          {progress.deadlineAt && !done && activeStop < 0 && <p className="result-summary">Four stops are in place. Score this route before the timer ends.</p>}
-          <div className="domino-actions">
-            <button className="quiet-button" onClick={undoLast} disabled={done || !progress.deadlineAt || !progress.routeIds.some(Boolean)}>Undo last</button>
-            <label className="wildcard-toggle"><input type="checkbox" checked={progress.wildcardUsed} disabled={done} onChange={(event) => update({ wildcardUsed: event.target.checked })} /> Spend wildcard if one category is missing</label>
-            <button className="submit-button" onClick={() => submitRoute()} disabled={done || !progress.deadlineAt || activeStop >= 0}>CHECK ROUTE <span aria-hidden="true">→</span></button>
-          </div>
-        </div>
-
-        {!done && progress.attempts > 0 && evaluation && <><p className="feedback-banner partial" role="status">{evaluation.kind === 'scored' ? 'Route accepted.' : evaluation.kind === 'broken-link' ? `The link between stops ${evaluation.brokenAt} and ${evaluation.brokenAt + 1} needs work.` : evaluation.kind === 'missing-categories' ? `Missing category: ${evaluation.missingCategories.map((category) => category.replace('-', ' ')).join(', ')}. Use the wildcard or choose another route.` : 'Each stop must be different.'} {3 - progress.attempts} tries left.</p>{'links' in evaluation && evaluation.links.length > 0 && <div className="route-facts">{evaluation.links.map((link, index) => <p key={`${link.a}-${link.b}-${index}`}><b>{dominoNode(link.a)?.name} → {dominoNode(link.b)?.name}:</b> {link.relation} <a href={link.source} target="_blank" rel="noreferrer" onClick={() => onSound('link')}>Source ↗</a></p>)}</div>}</>}
-        {done && <section className={`reveal-panel domino-reveal ${tierClass(progress.earnedTiers)}`} aria-label="Route result"><div className="result-scene domino-scene" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></div><div className="reveal-head"><span className="pixel-sparkle" aria-hidden="true">✦</span><div><p>DAILY ROUTE · {formatPoints(progress.score)}/15 PTS</p><h3>{progress.score ? 'The links line up.' : 'The route is counted.'}</h3></div></div>
-          {result?.kind === 'scored' && <div className="route-facts">{result.links.map((link, index) => <p key={`${link.a}-${link.b}-${index}`}><b>{dominoNode(link.a)?.name} → {dominoNode(link.b)?.name}:</b> {link.relation} <a href={link.source} target="_blank" rel="noreferrer" onClick={() => onSound('link')}>Source ↗</a></p>)}</div>}
-          {!progress.score && <div className="solution-list"><p>Verified routes include:</p>{solutions.map((solution) => <p key={solution.join('→')}>{solution.join(' → ')}</p>)}</div>}
-          <p className="tier-award"><b>{tierNames(progress.earnedTiers)}</b> · {progress.scoringVersion === 2 ? `${formatPoints(progress.baseScore ?? progress.score)} base + ${formatPoints(progress.bonusScore ?? 0)} bonus` : 'Legacy score preserved'}. Estimated tier reflects verified alternate routes in today’s graph.</p>
-          <p className="result-summary">{progress.score ? `${formatPoints(progress.score)} points · ${progress.attempts} ${progress.attempts === 1 ? 'try' : 'tries'} · ${streak} day streak` : `0 points · ${progress.attempts} tries used · ${streak} day streak`}</p>
-          <button className="share-button" onClick={share}>SHARE SPOILER-FREE SCORE</button>
-        </section>}
+        <div className="question-topline"><span className="category-label">ROUND {index + 1} / 3 · {puzzle.categories[index].toUpperCase()}</span><span className="progress-label">{flow.phase === 'running' && seconds !== undefined ? <Countdown seconds={seconds} /> : flow.phase === 'ready' ? 'READY' : `${formatPoints(score)} PTS`}</span></div>
+        <div className="domino-progress" aria-label={`Round ${index + 1} of 3`}>{progress.rounds.map((round, i) => <span className={round.scored ? 'done' : i === index ? 'current' : ''} key={i}>{i + 1}</span>)}</div>
+        <p className="chain-anchor-label">LAST LETTER</p><div className="required-letter" aria-live="polite">{requiredLetter || '—'}</div>
+        <h2 id="domino-title">Name {categoryArticle(puzzle.categories[index])} {puzzle.categories[index]} beginning with {requiredLetter}</h2>
+        <p className="question-prompt">Start from <b>{anchor}</b>. Your answer becomes the next anchor.</p>
+        {flow.phase === 'ready' && <button className="start-challenge-button" onClick={start}>PLAY THE DAILY LETTER TRAIL <span aria-hidden="true">→</span></button>}
+        {flow.phase === 'running' && <div className="chain-answer-row"><label htmlFor="chain-answer">Your {puzzle.categories[index]}</label><input id="chain-answer" value={fieldValue} onChange={(event) => updateDraft(event.target.value)} onBlur={(event) => commit(event.currentTarget.value)} onKeyDown={(event) => { if (event.key === 'Enter' || event.key === 'Tab') { if (event.key === 'Enter') event.preventDefault(); commit(event.currentTarget.value); } }} autoComplete="off" autoCorrect="off" spellCheck={false} placeholder={`Starts with ${requiredLetter}`} enterKeyHint="done" /><button className="submit-button" onClick={() => submit()} disabled={!fieldValue.trim()}>LOCK ANSWER</button></div>}
+        {flow.phase === 'feedback' && <div className={`chain-feedback ${accepted ? 'success' : 'miss'}`} role="status"><strong>{accepted ? `${active.tier ? tierLabel(active.tier) : ''} · ${formatPoints(active.score)} points` : '0 points · no valid answer'}</strong><p>{accepted ? `${active.base} base + ${formatPoints(active.bonus)} bonus. ${active.draft} ends with ${chainLetter(active.draft)}.` : `The saved fallback is ${active.fallbackAnchor}; the next letter is ${chainLetter(active.fallbackAnchor ?? '')}.`}</p>{accepted && active.answerId && <a href={findAnswer(active.answerId)?.source} target="_blank" rel="noreferrer" onClick={() => onSound('link')}>Entity source ↗</a>}<small>Next round is starting…</small></div>}
+        {done && <section className="reveal-panel domino-reveal" aria-label="Daily chain result"><h3>Daily Letter Trail complete</h3><p className="result-summary">{formatPoints(score)} / 9 points · {streak} day streak</p>{progress.rounds.map((round, i) => <p className="chain-round-result" key={i}>Round {i + 1}: {round.answerId ? findAnswer(round.answerId)?.canonical : 'No accepted answer'} · {formatPoints(round.score)} points {round.tier ? `· ${tierLabel(round.tier)}` : ''}</p>)}<button className="share-button" onClick={() => void navigator.clipboard?.writeText(shareText)}>SHARE SPOILER-FREE SCORE</button></section>}
+        {progress.legacyScore !== undefined && <div className="legacy-note"><p>Previous route result preserved: {progress.legacyScore}/15.</p>{progress.legacyRoute?.length ? <p>{progress.legacyRoute.map((id) => dominoNode(id)?.name ?? id).join(' → ')}</p> : <p>No route stops were recorded.</p>}</div>}
       </section>
     </section>
   </main>;
 }
 
-function DominoCombobox({ index, category, value, disabled, validationMessage, onChange, onCommit }: {
-  index: number; category: string; value: string; disabled: boolean; validationMessage?: string;
-  onChange: (value: string) => void; onCommit: (value: string, lock: boolean) => void;
-}) {
-  const helpId = `domino-stop-${index + 1}-help`;
-
-  return <div className="domino-answer-field">
-    <label htmlFor={`domino-stop-${index + 1}`}>Stop {index + 1} <span>{category}</span></label>
-    <input
-      id={`domino-stop-${index + 1}`}
-      className="domino-stop-input"
-      aria-label={`Domino stop ${index + 1}, ${category}`}
-      aria-invalid={Boolean(validationMessage)}
-      aria-describedby={validationMessage ? helpId : undefined}
-      autoComplete="off"
-      autoCorrect="off"
-      spellCheck={false}
-      value={value}
-      disabled={disabled}
-      placeholder={`Type a ${category}`}
-      onChange={(event) => onChange(event.target.value)}
-      onBlur={(event) => onCommit(event.currentTarget.value, false)}
-      onKeyDown={(event) => {
-        if (event.key === 'Enter' && !event.nativeEvent.isComposing) { event.preventDefault(); onCommit(event.currentTarget.value, true); }
-      }}
-    />
-    {validationMessage && <small id={helpId} className="answer-explanation" aria-live="polite">{validationMessage}</small>}
-  </div>;
-}
-
-function RouteNode({ node, fixed }: { node: NonNullable<ReturnType<typeof dominoNode>>; fixed: string }) {
-  return <div className="route-node"><small>{fixed}</small><b>{node.name}</b><span>{node.categoryLabel}</span></div>;
-}
+function findAnswer(id: string): ChainAnswer | undefined { return Object.values(chainAnswers).flat().find((answer) => answer.id === id); }
+function tierLabel(tier: RarityTier): string { return tier === 'deep-cut' ? 'Deep Cut' : tier[0].toUpperCase() + tier.slice(1); }
+function categoryArticle(category: string): 'a' | 'an' { return /^[aeiou]/i.test(category) ? 'an' : 'a'; }

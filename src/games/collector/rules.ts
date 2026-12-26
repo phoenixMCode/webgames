@@ -149,6 +149,21 @@ export function scoreCollectorResult(result: Extract<ReturnType<typeof assessAns
   return awardTieredUnits(tiers);
 }
 
+export function collectorAnswerAwards(answerIds: string[], matchedTraitIds: string[], topic: Topic, round: Round): Array<{ answer: Answer; award: TieredAward }> {
+  const answers = answerIds.map((id) => topic.answers.find((answer) => answer.id === id)).filter((answer): answer is Answer => Boolean(answer));
+  const indexes = questionAnswerIndex(topic, round);
+  const exceptional = answers.find((answer) => round.requiredTraitIds.filter((traitId) => Boolean(answer.facts[traitId])).length >= 4);
+  return answers.map((answer) => {
+    const tiers = matchedTraitIds.flatMap((traitId) => {
+      const contributors = answers.filter((candidate) => Boolean(candidate.facts[traitId]));
+      const credited = exceptional && contributors.some((candidate) => candidate.id === exceptional.id) ? exceptional : contributors[0];
+      if (credited?.id !== answer.id) return [];
+      return [exceptional?.id === answer.id && contributors.includes(exceptional) ? 'special' as const : rarityForOptionCount(indexes.get(traitId)?.length ?? 0)];
+    });
+    return { answer, award: awardTieredUnits(tiers) };
+  });
+}
+
 export function displayUtcDate(date: string, options: Intl.DateTimeFormatOptions = { month: 'long', day: 'numeric', year: 'numeric' }): string {
   return new Intl.DateTimeFormat('en-CA', { ...options, timeZone: 'UTC' }).format(new Date(`${date}T00:00:00.000Z`));
 }
