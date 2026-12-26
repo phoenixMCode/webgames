@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { assessAnswers, days, resolveAnswer, resolveAnswerInput, topicById } from './rules';
+import { assessAnswers, days, ensureTopicDataLoaded, resolveAnswer, resolveAnswerInput, topicById } from './rules';
 
 describe('Collector answer lookup and scoring', () => {
   const science = topicById.get('planets')!;
@@ -75,6 +75,16 @@ describe('Collector answer lookup and scoring', () => {
     expect(resolveAnswer('Nemo', topicById.get('animated-films')!)?.id).toBe('finding-nemo');
     expect(resolveAnswer('the Great Wall', topicById.get('heritage')!)?.id).toBe('great-wall');
     expect(resolveAnswer('koala', topicById.get('wildlife')!)?.id).toBe('koala');
+  });
+
+  it('indexes the complete USDA FNDDS bank and recognizes international foods', async () => {
+    await ensureTopicDataLoaded('foods');
+    const foods = topicById.get('foods')!;
+    expect(foods.answers.length).toBeGreaterThanOrEqual(5_400);
+    for (const name of ['Samosa', 'Kimchi', 'Falafel', 'Injera, Ethiopian bread', 'Bibimbap, Korean', 'Pierogi']) {
+      expect(resolveAnswer(name, foods), name).toBeDefined();
+    }
+    expect(resolveAnswer('Atlantis', foods)).toBeUndefined();
   });
 
   it('validates distinct topics, broad banks and a neutral answer in every scheduled round', () => {

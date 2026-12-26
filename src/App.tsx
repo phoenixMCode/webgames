@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import EntityCombobox from './games/collector/EntityCombobox';
 import DominoGame from './games/domino/DominoGame';
 import FootnoteGame from './games/footnote/FootnoteGame';
-import { assessAnswers, days, displayUtcDate, resolveAnswerInput, topicById } from './games/collector/rules';
+import { assessAnswers, days, displayUtcDate, ensureTopicDataLoaded, isTopicDataLoaded, resolveAnswerInput, topicById } from './games/collector/rules';
 import { consecutiveSolvedDays, getRoundProgress, loadProgress, saveProgress, updateRoundProgress, utcDateToday } from './lib/progress';
 import { useUiSounds } from './lib/ui-sounds';
 import type { RoundProgress } from './types';
@@ -44,6 +44,7 @@ function App() {
     return firstOpen < 0 ? 2 : firstOpen;
   });
   const [inputs, setInputs] = useState(['', '', '']);
+  const [readyTopicId, setReadyTopicId] = useState('');
   const [fieldIssues, setFieldIssues] = useState(['', '', '']);
   const [notice, setNotice] = useState('');
   const [copied, setCopied] = useState(false);
@@ -52,6 +53,12 @@ function App() {
   const { enabled: soundEnabled, toggle: toggleSound, play } = useUiSounds();
   const activeRound = day.rounds[activeIndex];
   const topic = topicById.get(activeRound.topicId)!;
+  const topicReady = isTopicDataLoaded(activeRound.topicId) || readyTopicId === activeRound.topicId;
+  useEffect(() => {
+    let current = true;
+    if (activeRound.topicId === 'foods') void ensureTopicDataLoaded(activeRound.topicId).then(() => { if (current) setReadyTopicId('foods'); });
+    return () => { current = false; };
+  }, [activeRound.topicId]);
   const progress = getRoundProgress(saved, day.date, activeRound.id);
   const allProgress = day.rounds.map((round) => getRoundProgress(saved, day.date, round.id));
   const submittedCount = allProgress.filter((item) => item.submitted).length;
@@ -205,11 +212,12 @@ function App() {
           </div>
 
           <form className="guess-form" onSubmit={(event) => { event.preventDefault(); submitGuess(); }}>
-            <fieldset disabled={progress.submitted}>
+            <fieldset disabled={progress.submitted || !topicReady}>
               <legend>YOUR THREE ANSWERS</legend>
               {inputs.map((value, index) => <EntityCombobox key={`${activeRound.id}-${index}`} index={index} value={value} topic={topic} disabled={progress.submitted} validationMessage={fieldIssues[index]} onChange={(next) => changeInput(index, next)} onSelect={() => play('select')} />)}
             </fieldset>
-            <button className="submit-button" type="submit" disabled={progress.submitted}> {progress.submitted ? 'SCORE LOCKED' : 'SUBMIT AND SCORE'} <span aria-hidden="true">→</span></button>
+            {!topicReady && <p role="status" className="answer-explanation">Loading the verified local food bank…</p>}
+            <button className="submit-button" type="submit" disabled={progress.submitted || !topicReady}> {progress.submitted ? 'SCORE LOCKED' : 'SUBMIT AND SCORE'} <span aria-hidden="true">→</span></button>
           </form>
 
           {notice && <p className={`feedback-banner ${progress.submitted ? progress.score === 5 ? 'success' : 'partial' : ''}`} role="status" aria-live="polite">{notice}</p>}

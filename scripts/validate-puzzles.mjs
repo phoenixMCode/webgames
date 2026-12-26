@@ -2,10 +2,17 @@ import { readFile } from 'node:fs/promises';
 
 const load = (path) => readFile(new URL(path, import.meta.url), 'utf8').then(JSON.parse);
 const topicFiles = ['countries', 'planets', 'heritage', 'nature', 'sports', 'films', 'world-geography', 'foods', 'animals-general', 'everyday-objects', 'sports-general'];
-const [days, ...topics] = await Promise.all([
+const loadedData = await Promise.all([
   load('../content/collector/v2/days.json'),
   ...topicFiles.map((topic) => load(`../content/collector/v2/topics/${topic}.json`)),
+  load('../content/collector/v2/foods-fndds-open.json'),
 ]);
+const [days, ...topicAndFood] = loadedData;
+const expandedFoodBank = topicAndFood.pop();
+const loadedTopics = topicAndFood;
+const topics = loadedTopics.map((topic) => topic.id === 'foods'
+  ? { ...topic, answers: [...topic.answers, ...expandedFoodBank.answers] }
+  : topic);
 const [domino, footnote] = await Promise.all([
   load('../content/domino/v1/puzzles.json'),
   load('../content/footnote/v1/puzzles.json'),
@@ -17,6 +24,27 @@ const totalAnswers = new Set();
 
 function normalize(value) {
   return value.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase().replace(/[^\p{Letter}\p{Number}]+/gu, ' ').trim().replace(/\s+/g, ' ');
+}
+
+function countWinningTrios(answers, requiredTraitIds) {
+  // Five required traits produce only 32 possible coverage masks. Aggregate
+  // answers by mask so large searchable banks remain linear to index.
+  const counts = Array(1 << requiredTraitIds.length).fill(0);
+  for (const answer of answers) {
+    let mask = 0;
+    requiredTraitIds.forEach((traitId, bit) => { if (answer.facts[traitId]) mask |= 1 << bit; });
+    counts[mask] += 1;
+  }
+  let solutions = 0;
+  const fullMask = (1 << requiredTraitIds.length) - 1;
+  for (let a = 0; a < counts.length; a += 1) for (let b = a; b < counts.length; b += 1) for (let c = b; c < counts.length; c += 1) {
+    if (((a | b | c) & fullMask) !== fullMask) continue;
+    if (a === c) solutions += counts[a] * (counts[a] - 1) * (counts[a] - 2) / 6;
+    else if (a === b) solutions += counts[a] * (counts[a] - 1) / 2 * counts[c];
+    else if (b === c) solutions += counts[b] * (counts[b] - 1) / 2 * counts[a];
+    else solutions += counts[a] * counts[b] * counts[c];
+  }
+  return solutions;
 }
 
 if (days.length !== 15) errors.push(`expected 15 playtest days (Dec 25 through Jan 8 UTC), found ${days.length}`);
@@ -70,19 +98,12 @@ for (const day of days) {
       if (!topic.traits.some((trait) => trait.id === traitId)) errors.push(`${round.id} references unknown trait ${traitId}`);
     }
 
-    let solutions = 0;
+    const solutions = countWinningTrios(topic.answers, round.requiredTraitIds);
+    const perTrait = Object.fromEntries(round.requiredTraitIds.map((traitId) => [traitId, topic.answers.filter((answer) => Boolean(answer.facts[traitId])).length]));
+    const qualifyingEntities = topic.answers.filter((answer) => round.requiredTraitIds.some((traitId) => answer.facts[traitId])).length;
     const neutralAnswers = topic.answers.filter((answer) => !round.requiredTraitIds.some((traitId) => answer.facts[traitId]));
     if (neutralAnswers.length < 1) errors.push(`${round.id} needs at least one answer that matches none of its five traits`);
-    for (let first = 0; first < topic.answers.length; first += 1) {
-      for (let second = first + 1; second < topic.answers.length; second += 1) {
-        for (let third = second + 1; third < topic.answers.length; third += 1) {
-          const trio = [topic.answers[first], topic.answers[second], topic.answers[third]];
-          const covered = new Set(trio.flatMap((answer) => Object.keys(answer.facts)));
-          if (round.requiredTraitIds.every((traitId) => covered.has(traitId))) solutions += 1;
-        }
-      }
-    }
-    roundSolutionCounts.push({ date: day.date, round: round.id, solutions });
+    roundSolutionCounts.push({ date: day.date, round: round.id, solutions, qualifyingEntities, perTrait });
     if (solutions < 12) errors.push(`${round.id} has only ${solutions} winning trios; target is at least 12`);
   }
 }
@@ -99,6 +120,17 @@ for (const puzzle of domino.puzzles) {
   dominoDates.add(puzzle.date);
   if (!dominoNodeIds.has(puzzle.startId) || !dominoNodeIds.has(puzzle.endId)) errors.push(`Domino ${puzzle.id} has an unknown endpoint`);
   if (!puzzle.solutions?.length) errors.push(`Domino ${puzzle.id} needs a verified route`);
+  const viableByStep = Array.from({ length: 4 }, (_, step) => new Set((puzzle.solutions ?? []).map((route) => route[step]).filter(Boolean)).size);
+  const prefixChoices = Array.from({ length: 4 }, (_, prefixLength) => {
+    const counts = new Map();
+    for (const route of puzzle.solutions ?? []) {
+      const prefix = route.slice(0, prefixLength).join('|');
+      const next = counts.get(prefix) ?? new Set();
+      if (route[prefixLength]) next.add(route[prefixLength]);
+      counts.set(prefix, next);
+    }
+    return Math.min(...[...counts.values()].map((next) => next.size));
+  });
   for (const route of puzzle.solutions ?? []) {
     const fullRoute = [puzzle.startId, ...route, puzzle.endId];
     if (route.length !== 4 || new Set(fullRoute).size !== fullRoute.length) errors.push(`Domino ${puzzle.id} needs four distinct stops`);
@@ -108,6 +140,9 @@ for (const puzzle of domino.puzzles) {
     const routeCategories = new Set(route.map((id) => domino.nodes.find((node) => node.id === id)?.category));
     if (!(puzzle.requiredCategories ?? []).every((category) => routeCategories.has(category))) errors.push(`Domino ${puzzle.id} route misses a required category`);
   }
+  console.log(`Domino ${puzzle.date} ${puzzle.id}: ${puzzle.solutions?.length ?? 0} complete routes; viable stops by position ${viableByStep.join('/')}; minimum next choices by prefix ${prefixChoices.join('/')}`);
+  if (!puzzle.solutions?.length || viableByStep.some((count) => count < 1)) errors.push(`Domino ${puzzle.id} has a prompt with no viable stop`);
+  if ((puzzle.solutions?.length ?? 0) < 4 || viableByStep.some((count) => count < 4)) console.warn(`Coverage target missed: Domino ${puzzle.id} offers fewer than 4 complete paths or fewer than 4 viable stops at a position.`);
 }
 
 const footnoteDates = new Set();
@@ -129,6 +164,9 @@ for (const puzzle of footnote.puzzles) {
       aliasOwners.set(normalized, connection.explanation);
     }
   }
+  const distinctConnections = new Set((puzzle.connections ?? []).map((connection) => normalize(connection.explanation))).size;
+  console.log(`Footnote ${puzzle.date} ${puzzle.id}: ${distinctConnections} distinct verified connections; ${new Set((puzzle.connections ?? []).flatMap((connection) => connection.aliases.map(normalize))).size} unique accepted phrasings`);
+  if (distinctConnections < 2) console.warn(`Coverage target missed: Footnote ${puzzle.id} has fewer than 2 distinct verified connections (aliases do not count).`);
 }
 
 if (roundSolutionCounts.length > 0) {
@@ -143,7 +181,11 @@ if (roundSolutionCounts.length > 0) {
   const min = Math.min(...values);
   const max = Math.max(...values);
   if (values.length > 0 && max / min > 3.5) errors.push(`difficulty spread is too wide: ${min} to ${max} valid trios`);
-  for (const result of roundSolutionCounts) console.log(`${result.date} ${result.round}: ${result.solutions} winning trios`);
+  for (const result of roundSolutionCounts) {
+    console.log(`Collector ${result.date} ${result.round}: ${result.qualifyingEntities} unique scoring entities; trait coverage ${Object.entries(result.perTrait).map(([trait, count]) => `${trait}=${count}`).join(', ')}; ${result.solutions} valid three-answer combinations`);
+    if (result.qualifyingEntities < 20) console.warn(`Coverage target missed: Collector ${result.round} has fewer than 20 unique scoring entities.`);
+    for (const [trait, count] of Object.entries(result.perTrait)) if (count < 4) console.warn(`Coverage target missed: Collector ${result.round} has only ${count} candidates for required trait ${trait}.`);
+  }
 }
 
 if (errors.length) {

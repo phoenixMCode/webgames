@@ -13,8 +13,25 @@ import sportsGeneralData from '../../../content/collector/v2/topics/sports-gener
 import type { Answer, Day, Round, Topic } from '../../types';
 
 export const days = daysData as Day[];
-export const topics = [countriesData, filmsData, heritageData, natureData, planetsData, sportsData, worldGeographyData, foodsData, animalsGeneralData, everydayObjectsData, sportsGeneralData] as unknown as Topic[];
+const manualFoods = foodsData as unknown as Topic;
+const expandedFoods: Topic = { ...manualFoods, answers: [...manualFoods.answers] };
+export const topics = [countriesData, filmsData, heritageData, natureData, planetsData, sportsData, worldGeographyData, expandedFoods, animalsGeneralData, everydayObjectsData, sportsGeneralData] as unknown as Topic[];
 export const topicById = new Map(topics.map((topic) => [topic.id, topic]));
+
+let foodBankPromise: Promise<void> | undefined;
+let foodBankLoaded = false;
+export function isTopicDataLoaded(topicId: string): boolean { return topicId !== 'foods' || foodBankLoaded; }
+export function ensureTopicDataLoaded(topicId: string): Promise<void> {
+  if (topicId !== 'foods' || foodBankPromise) return foodBankPromise ?? Promise.resolve();
+  foodBankPromise = import('../../../content/collector/v2/foods-fndds-open.json').then((module) => {
+    const known = new Set(expandedFoods.answers.map((answer) => answer.id));
+    expandedFoods.answers.push(...(module.default as { answers: Answer[] }).answers.filter((answer) => !known.has(answer.id)));
+    foodBankLoaded = true;
+    topicIndexCache.delete(expandedFoods);
+    for (const key of [...roundIndexCache.keys()]) if (key.startsWith('foods:')) roundIndexCache.delete(key);
+  });
+  return foodBankPromise;
+}
 
 export function normalizeAnswer(value: string): string {
   return value.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLocaleLowerCase().replace(/&/g, ' and ').replace(/[^\p{Letter}\p{Number}]+/gu, ' ').trim().replace(/\s+/g, ' ');
@@ -41,6 +58,46 @@ function editDistanceAtMostOne(a: string, b: string): boolean {
 
 function answerNames(answer: Answer): string[] { return [answer.canonical, ...(answer.aliases ?? [])]; }
 
+type TopicAnswerIndex = { exact: Map<string, Answer[]>; deletionKeys: Map<string, Answer[]> };
+const topicIndexCache = new WeakMap<Topic, TopicAnswerIndex>();
+const roundIndexCache = new Map<string, Map<string, Answer[]>>();
+
+function deletionSignatures(value: string): string[] {
+  const signatures = [value];
+  for (let index = 0; index < value.length; index += 1) signatures.push(value.slice(0, index) + value.slice(index + 1));
+  return signatures;
+}
+
+function topicAnswerIndex(topic: Topic): TopicAnswerIndex {
+  const cached = topicIndexCache.get(topic);
+  if (cached) return cached;
+  const index: TopicAnswerIndex = { exact: new Map(), deletionKeys: new Map() };
+  for (const answer of topic.answers) for (const name of answerNames(answer)) {
+    const normalized = normalizeAnswer(name);
+    if (!normalized) continue;
+    const exactMatches = index.exact.get(normalized) ?? [];
+    if (!exactMatches.some((match) => match.id === answer.id)) exactMatches.push(answer);
+    index.exact.set(normalized, exactMatches);
+    if (normalized.length < 4) continue;
+    for (const signature of deletionSignatures(normalized)) {
+      const matches = index.deletionKeys.get(signature) ?? [];
+      if (!matches.some((match) => match.id === answer.id)) matches.push(answer);
+      index.deletionKeys.set(signature, matches);
+    }
+  }
+  topicIndexCache.set(topic, index);
+  return index;
+}
+
+export function questionAnswerIndex(topic: Topic, round: Round): Map<string, Answer[]> {
+  const key = `${topic.id}:${round.id}`;
+  const cached = roundIndexCache.get(key);
+  if (cached) return cached;
+  const index = new Map(round.requiredTraitIds.map((traitId) => [traitId, topic.answers.filter((answer) => Boolean(answer.facts[traitId]))]));
+  roundIndexCache.set(key, index);
+  return index;
+}
+
 export function resolveAnswer(input: string, topic: Topic): Answer | undefined {
   const resolution = resolveAnswerInput(input, topic);
   return resolution.kind === 'matched' ? resolution.answer : undefined;
@@ -51,11 +108,14 @@ export type AnswerResolution = { kind: 'matched'; answer: Answer } | { kind: 'un
 export function resolveAnswerInput(input: string, topic: Topic): AnswerResolution {
   const normalized = normalizeAnswer(input);
   if (!normalized) return { kind: 'unknown' };
-  const exact = topic.answers.filter((answer) => answerNames(answer).some((name) => normalizeAnswer(name) === normalized));
+  const index = topicAnswerIndex(topic);
+  const exact = index.exact.get(normalized) ?? [];
   if (exact.length === 1) return { kind: 'matched', answer: exact[0] };
   if (exact.length > 1) return { kind: 'ambiguous' };
   if (normalized.length < 4) return { kind: 'unknown' };
-  const fuzzy = topic.answers.filter((answer) => answerNames(answer).some((name) => {
+  const candidates = new Set<Answer>();
+  for (const signature of deletionSignatures(normalized)) for (const answer of index.deletionKeys.get(signature) ?? []) candidates.add(answer);
+  const fuzzy = [...candidates].filter((answer) => answerNames(answer).some((name) => {
     const candidate = normalizeAnswer(name);
     return candidate.length >= 4 && editDistanceAtMostOne(candidate, normalized);
   }));
@@ -69,7 +129,9 @@ export function assessAnswers(inputs: string[], topic: Topic, round: Round) {
   if (resolved.some((answer) => !answer)) return { kind: 'invalid' as const };
   const answers = resolved as Answer[];
   if (new Set(answers.map((answer) => answer.id)).size !== 3) return { kind: 'duplicate' as const };
-  const matched = round.requiredTraitIds.filter((traitId) => answers.some((answer) => answer.facts[traitId]));
+  const selectedIds = new Set(answers.map((answer) => answer.id));
+  const factsByTrait = questionAnswerIndex(topic, round);
+  const matched = round.requiredTraitIds.filter((traitId) => factsByTrait.get(traitId)?.some((answer) => selectedIds.has(answer.id)));
   const missing = round.requiredTraitIds.filter((traitId) => !matched.includes(traitId));
   return { kind: 'result' as const, answers, matched, missing, score: matched.length };
 }

@@ -80,6 +80,21 @@ test('scores the reported Jamaica, United States, Japan trio as four of five', a
   await expect(page.locator('.result-summary')).toContainText('Landlocked');
 });
 
+test('loads the large food bank locally only when a food question opens', async ({ page }) => {
+  await page.clock.install({ time: new Date('2026-12-26T12:00:00Z') });
+  await page.goto('/');
+  await page.evaluate(() => localStorage.clear());
+  await page.reload();
+  await page.getByRole('dialog', { name: 'How to play Collector' }).getByRole('button', { name: /got it/i }).click();
+  const initialFoodChunk = await page.evaluate(() => performance.getEntriesByType('resource').some((entry) => entry.name.includes('foods-fndds-open')));
+  expect(initialFoodChunk).toBe(false);
+  await page.getByRole('navigation', { name: 'Daily rounds' }).getByRole('button').nth(1).click();
+  const input = page.getByRole('textbox', { name: 'food answer 1' });
+  await input.fill('Injerra, Ethiopian bread');
+  await input.press('Enter');
+  await expect(input).toHaveValue('Injera, Ethiopian bread');
+});
+
 test('unknown Collector answers remain unchanged and do not consume a score', async ({ page }) => {
   const first = page.getByRole('textbox', { name: 'country answer 1' });
   await first.fill('Atlantis');
