@@ -271,7 +271,7 @@ test('Footnote future rotation keeps natural phrasing private until submit and s
   await prepare(page, '2026-12-27T12:00:00Z');
   await page.getByRole('button', { name: '03 Footnote' }).click();
   await page.getByRole('dialog', { name: 'How to play Footnote' }).getByRole('button', { name: /got it/i }).click();
-  await expect(page.getByRole('heading', { name: 'Three ways to move a ball' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Different games, shared field' })).toBeVisible();
   await startWithCountdown(page, /play the daily archive quest/i, 'daily-puzzle-hub.footnote.flow.v2', '2026-12-27');
   const input = page.getByRole('textbox', { name: 'Your connection' });
   await input.fill('all three are ball sports');

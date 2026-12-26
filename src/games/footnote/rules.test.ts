@@ -26,7 +26,7 @@ describe('Footnote verified connection rules', () => {
   it('counts the historical metro fact separately and marks its verified surprise Special', () => {
     const puzzle = footnotePuzzleForDate('2027-01-01');
     expect(puzzle.id).toBe('city-metros');
-    expect(puzzle.connections).toHaveLength(2);
+    expect(puzzle.connections).toHaveLength(5);
     const answer = connectionForGuess('all had metro railways by 1904', puzzle);
     expect(answer?.special).toBe(true);
     expect(answer?.sources).toHaveLength(3);
@@ -43,8 +43,8 @@ describe('Footnote verified connection rules', () => {
   it('provides three genuinely different supported connections on the expanded upcoming prompts', () => {
     for (const date of ['2026-12-27','2026-12-29','2027-01-04']) {
       const puzzle = footnotePuzzleForDate(date);
-      expect(puzzle.connections, date).toHaveLength(3);
-      expect(new Set(puzzle.connections.map((connection) => normalizeConnection(connection.explanation))).size).toBe(3);
+      expect(puzzle.connections.length, date).toBeGreaterThanOrEqual(3);
+      expect(new Set(puzzle.connections.map((connection) => normalizeConnection(connection.explanation))).size).toBe(puzzle.connections.length);
       expect(puzzle.connections.every((connection) => (connection.sources?.length ?? 0) >= 3)).toBe(true);
     }
     expect(connectionForGuess('mammals', footnotePuzzleForDate('2026-12-27'))).toBeDefined();
@@ -104,6 +104,7 @@ describe('Footnote verified connection rules', () => {
   });
 
   it('preserves historical prompt order and gives seven future days fresh, non-overlapping triples', () => {
+    expect(footnotePromptsForDate('2026-12-24').map((prompt) => prompt.id)).toEqual(['net-sports', 'reverse-spin', 'paris-landmarks']);
     expect(footnotePromptsForDate('2026-12-25').map((prompt) => prompt.id)).toEqual(['reverse-spin', 'paris-landmarks', 'echo-location']);
     expect(footnotePromptsForDate('2026-12-26').map((prompt) => prompt.id)).toEqual(['paris-landmarks', 'echo-location', 'botanical-fruit']);
     const historic = new Set(['reverse-spin', 'paris-landmarks', 'echo-location', 'botanical-fruit']);
@@ -120,6 +121,38 @@ describe('Footnote verified connection rules', () => {
       expect(days[day].some((prompt) => days[day - 1].some((previous) => previous.id === prompt.id))).toBe(false);
     }
     expect(new Set(days.flat().map((prompt) => prompt.id)).size).toBe(21);
+  });
+
+  it('keeps tomorrow’s three puzzles at five distinct sourced connections', () => {
+    const tomorrow = footnotePromptsForDate('2026-12-27');
+    expect(tomorrow.map((puzzle) => puzzle.id)).toEqual(['team-ball-sports', 'world-heritage', 'plant-drinks']);
+    for (const puzzle of tomorrow) {
+      expect(puzzle.connections, puzzle.id).toHaveLength(5);
+      expect(new Set(puzzle.connections.map((connection) => normalizeConnection(connection.explanation))).size).toBe(5);
+      expect(puzzle.connections.every((connection) => (connection.sources?.length ?? 0) >= 3)).toBe(true);
+      expect(puzzle.connections.every((connection, index) => Boolean(tierForConnection(connection, index, puzzle)))).toBe(true);
+    }
+  });
+
+  it('reports broad factual coverage across the seven future triples without padding aliases as facts', () => {
+    const dates = Array.from({ length: 7 }, (_, offset) => new Date(Date.parse('2026-12-27T00:00:00Z') + offset * 86_400_000).toISOString().slice(0, 10));
+    const counts = dates.map((date) => footnotePromptsForDate(date).map((puzzle) => puzzle.connections.length));
+    expect(counts).toEqual([[5,5,5],[5,3,4],[5,5,5],[5,4,3],[5,5,5],[5,5,5],[5,5,5]]);
+    for (const date of dates) for (const puzzle of footnotePromptsForDate(date)) {
+      expect(new Set(puzzle.connections.map((connection) => normalizeConnection(connection.explanation))).size).toBe(puzzle.connections.length);
+      expect(puzzle.connections.every((connection) => (connection.sources?.length ?? 0) >= 3)).toBe(true);
+    }
+  });
+
+  it('accepts source-backed everyday phrasings for tomorrow and rejects negated or clue-only versions', () => {
+    const [sports, heritage, drinks] = footnotePromptsForDate('2026-12-27');
+    expect(connectionForGuess('all three are ball sports', sports)).toBeDefined();
+    expect(connectionForGuess('they all have international federations', sports)).toBeDefined();
+    expect(connectionForGuess('they are all sites in three countries', heritage)).toBeDefined();
+    expect(connectionForGuess('all three have distinct serving traditions', drinks)).toBeDefined();
+    for (const guess of ['not ball sports', 'they are not all historic sites', 'without caffeine', 'Basketball']) {
+      expect(connectionForGuess(guess, guess === 'Basketball' ? sports : guess.includes('historic') ? heritage : guess.includes('caffeine') ? drinks : sports)).toBeUndefined();
+    }
   });
 
   it('gives new broad prompts five sourced distinct facts and an editorial Special tier', () => {

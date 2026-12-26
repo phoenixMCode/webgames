@@ -18,14 +18,16 @@ export function footnotePuzzleForDate(date: string): FootnotePuzzle {
 }
 
 export function footnotePromptsForDate(date: string): FootnotePuzzle[] {
-  // These two dates already have saved rounds. Keep their original prompt order
-  // even as the future schedule is rebuilt to avoid the sliding-window repeats.
-  const historicIds: Record<string, string[]> = {
-    '2026-12-25': ['reverse-spin', 'paris-landmarks', 'echo-location'],
-    '2026-12-26': ['paris-landmarks', 'echo-location', 'botanical-fruit'],
-  };
-  const historic = historicIds[date];
-  if (historic) return historic.map((id) => footnotePuzzles.find((puzzle) => puzzle.id === id)!);
+  // Keep the original sliding window for every historical date, including
+  // dates before launch. The new non-overlapping rotation begins Dec 27.
+  if (date <= '2026-12-26') {
+    const first = Date.parse(`${footnotePuzzles[0].date}T00:00:00Z`);
+    const dayIndex = Math.floor((Date.parse(`${date}T00:00:00Z`) - first) / 86_400_000);
+    return [0, 1, 2].map((offset) => {
+      const index = ((dayIndex + offset) % legacyPuzzleBankSize + legacyPuzzleBankSize) % legacyPuzzleBankSize;
+      return footnotePuzzles[index];
+    });
+  }
 
   const futureIds = [
     'team-ball-sports', 'world-heritage', 'plant-drinks',
