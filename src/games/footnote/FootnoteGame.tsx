@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useState } from 'react';
 import { dailyGameStreak, loadDailyGameProgress, saveDailyGameProgress } from '../../lib/daily-game-progress';
 import { advanceDailyFlow, beginDailyFlow, loadDailyFlow, lockDailyRound, saveDailyFlow, type DailyFlow } from '../../lib/daily-flow';
-import { formatPoints, rarityMultiplier, type RarityTier } from '../../lib/rarity';
+import { formatPoints, rarityMultiplier, tierClass, type RarityTier } from '../../lib/rarity';
+import { cueTierReveal, useAnimatedScore, useFeedbackWindow } from '../../lib/daily-feedback';
 import type { UiSound } from '../../lib/ui-sounds';
 import { Countdown, useQuestionClock } from '../../lib/use-question-clock';
 import { connectionForGuess, footnotePromptsForDate, footnotePuzzleForDate, type FootnoteConnection, type FootnotePuzzle } from './rules';
@@ -44,15 +45,17 @@ export default function FootnoteGame({ date, onSound }: { date: string; onSound:
   const flowStore = loadDailyFlow(FLOW_KEY);
   const savedFlow = flowStore[date];
   const [flow, setFlow] = useState<DailyFlow>(() => savedFlow ?? (run.rounds.some((round) => round.attempted) ? { phase: run.rounds.every((round) => round.finished) ? 'complete' : 'running', roundIndex: run.rounds.filter((round) => round.finished).length, deadlineAt: Date.now() + 60_000 } : { phase: 'ready', roundIndex: 0 }));
+  const feedback = useFeedbackWindow(flow);
   const index = Math.min(flow.roundIndex, 2);
   const puzzle = prompts[index];
   const progress = run.rounds[index] ?? emptyRound();
   const [drafts, setDrafts] = useState<Record<string, string>>({});
   const draft = drafts[`${date}:${index}`] ?? progress.guess;
   const score = run.rounds.reduce((sum, item) => sum + item.score, 0);
+  const displayScore = useAnimatedScore(flow.phase === 'feedback' && !feedback.visible ? score - progress.score : score);
   const streak = dailyGameStreak(runs, date, (entry) => entry.rounds?.every((round) => round.finished) ?? false);
   const matched = progress.connectionIndex === undefined ? undefined : puzzle.connections[progress.connectionIndex];
-  const seconds = useQuestionClock(flow.deadlineAt, flow.phase !== 'running', () => submit(true));
+  const seconds = useQuestionClock(flow.deadlineAt, flow.phase !== 'running', () => submit());
 
   useEffect(() => { saveDailyGameProgress(STORAGE_KEY, runs); }, [runs]);
   useEffect(() => { saveDailyFlow(FLOW_KEY, { ...loadDailyFlow(FLOW_KEY), [date]: flow }); }, [date, flow]);
@@ -72,7 +75,7 @@ export default function FootnoteGame({ date, onSound }: { date: string; onSound:
     setRuns((current) => { const currentRun = current[date] ?? emptyRun(); const rounds = [...currentRun.rounds]; rounds[index] = { ...rounds[index], hintUsed: true }; return { ...current, [date]: { ...currentRun, rounds } }; });
     onSound('select');
   }
-  function scoreGuess(value: string, expired = false) {
+  function scoreGuess(value: string) {
     if (flow.phase !== 'running' || progress.attempted) return;
     const connection = value.trim() ? connectionForGuess(value, puzzle) : undefined;
     const connectionIndex = connection ? puzzle.connections.indexOf(connection) : undefined;
@@ -82,26 +85,30 @@ export default function FootnoteGame({ date, onSound }: { date: string; onSound:
     const round: FootnoteRound = { guess: value.trim(), attempted: true, finished: true, hintUsed: progress.hintUsed, base, score, bonus: score - base, tier, connectionIndex };
     setRuns((current) => { const currentRun = current[date] ?? emptyRun(); const rounds = [...currentRun.rounds]; rounds[index] = round; return { ...current, [date]: { ...currentRun, rounds } }; });
     setFlow((current) => lockDailyRound(current, Date.now()));
-    onSound(connection ? 'correct' : 'incorrect');
-    if (expired && connection) onSound('complete');
+    onSound('select');
+    if (tier) cueTierReveal(onSound, tier);
+    else window.setTimeout(() => onSound('incorrect'), 350);
+    if (index === 2) window.setTimeout(() => onSound('complete'), 2050);
   }
-  function submit(expired = false) { scoreGuess(draft, expired); }
+  function submit() { scoreGuess(draft); }
   const accepted = Boolean(matched);
+  const alternatives = flow.phase === 'complete' ? prompts.flatMap((prompt, promptIndex) => prompt.connections.filter((_, connectionIndex) => connectionIndex !== run.rounds[promptIndex]?.connectionIndex).slice(0, 1).map((connection) => ({ prompt, connection }))) : [];
   const shareText = `FOOTNOTE · ${date}\n${formatPoints(score)}/9 points\n${run.rounds.map((round, i) => `${i + 1}: ${formatPoints(round.score)} pts${round.tier ? ` (${round.tier})` : ''}`).join('\n')}\n${streak} day streak`;
 
   return <main id="main" className="main-layout single-game-layout footnote-play-shell">
     <div className="archive-atmosphere" aria-hidden="true"><span className="archive-arch"/><span className="archive-page page-a"/><span className="archive-page page-b"/><span className="archive-dust"/></div>
     <section className="game-column">
-      <div className="game-heading"><div><p className="eyebrow">DAILY ARCHIVE QUEST</p><h1>Footnote</h1></div><div className="daily-stats"><b>{formatPoints(score)}</b> / 9 points <span className="stat-dot">·</span><b>{streak}</b> day streak</div></div>
+      <div className="game-heading"><div><p className="eyebrow">DAILY ARCHIVE QUEST</p><h1>Footnote</h1></div><div className="daily-stats"><b>{formatPoints(displayScore)}</b> / 9 points <span className="stat-dot">·</span><b>{streak}</b> day streak</div></div>
       <section className="question-card footnote-card" aria-labelledby="footnote-title">
-        <div className="question-topline"><span className="category-label">QUESTION {index + 1} / 3 · THREE CLUES</span><span className="progress-label">{flow.phase === 'running' && seconds !== undefined ? <Countdown seconds={seconds} /> : flow.phase === 'ready' ? 'READY' : `${formatPoints(score)} PTS`}</span></div>
-        <div className="domino-progress" aria-label={`Question ${index + 1} of 3`}>{run.rounds.map((round, i) => <span className={round.finished ? 'done' : i === index ? 'current' : ''} key={i}>{i + 1}</span>)}</div>
+        <div className="question-topline"><span className="category-label">QUESTION {index + 1} / 3 · THREE CLUES</span><span className="progress-label">{flow.phase === 'running' && seconds !== undefined ? <Countdown seconds={seconds} /> : flow.phase === 'ready' ? 'READY' : flow.phase === 'feedback' && !feedback.visible ? 'SCORE LOCKED' : `${formatPoints(score)} PTS`}</span></div>
+        <div className="domino-progress" aria-label={`Question ${index + 1} of 3`}>{run.rounds.map((round, i) => <span className={round.finished && (i !== index || feedback.visible) ? 'done' : i === index ? 'current' : ''} key={i}>{i + 1}</span>)}</div>
         <h2 id="footnote-title">{puzzle.title}</h2><p className="question-prompt">Find one true connection shared by all three clues.</p>
         <div className="footnote-clues">{puzzle.clues.map((clue, clueIndex) => <article className="footnote-clue" key={`${puzzle.id}:${clue.name}`} style={{ animationDelay: `${clueIndex * 90}ms` }}><span className="clue-number">0{clueIndex + 1}</span><div><h3>{clue.name}</h3><p>{clue.detail}</p></div><span className="clue-mark" aria-hidden="true">✦</span></article>)}</div>
         {flow.phase === 'ready' && <button className="start-challenge-button" onClick={start}>PLAY THE DAILY ARCHIVE QUEST <span aria-hidden="true">→</span></button>}
         {flow.phase === 'running' && <><form className="footnote-form" onSubmit={(event) => { event.preventDefault(); submit(); }}><label htmlFor="connection-answer">Your connection</label><input id="connection-answer" value={draft} onChange={(event) => updateDraft(event.target.value)} maxLength={100} placeholder="What connects all three?" autoComplete="off" autoCorrect="off" autoCapitalize="off" enterKeyHint="done" /><button className="submit-button" type="submit" disabled={!draft.trim()}>SUBMIT CONNECTION</button></form><button className="hint-action" onClick={showHint} disabled={Boolean(progress.hintUsed)}>GET A HINT · NO TIER BONUS</button>{progress.hintUsed && <p className="hint-card" role="note">{puzzle.hint}</p>}</>}
-        {flow.phase === 'feedback' && <div className={`chain-feedback ${accepted ? 'success' : 'miss'}`} role="status"><strong>{accepted ? `${matched?.special ? 'Special' : progress.tier ? tierLabel(progress.tier) : ''} · ${formatPoints(progress.score)} points` : '0 points · connection not found'}</strong><p>{accepted ? `${progress.base} base + ${formatPoints(progress.bonus)} bonus. ${matched?.explanation}` : 'Your entry did not match a verified connection.'}</p><small>Next question is starting…</small></div>}
-        {flow.phase === 'complete' && <section className="reveal-panel footnote-reveal" aria-label="Daily archive result"><h3>Daily Archive Quest complete</h3><p className="result-summary">{formatPoints(score)} / 9 points · {streak} day streak</p>{run.rounds.map((round, i) => { const answer = round.connectionIndex === undefined ? undefined : prompts[i].connections[round.connectionIndex]; return <p className="chain-round-result" key={i}>Question {i + 1}: {answer ? answer.explanation : 'No verified connection'} · {formatPoints(round.score)} points {round.tier ? `· ${round.tier}` : ''}</p>; })}<button className="share-button" onClick={() => void navigator.clipboard?.writeText(shareText)}>SHARE SPOILER-FREE SCORE</button></section>}
+        {flow.phase === 'feedback' && !feedback.visible && <div className="scoring-anticipation" role="status">Answer locked · checking the connection…</div>}
+        {flow.phase === 'feedback' && feedback.visible && <div className={`chain-feedback ${accepted ? 'success' : 'miss'} ${tierClass(progress.tier ? [progress.tier] : [])}`} role="status"><div className="result-scene footnote-scene" aria-hidden="true"><span>✦</span><span>✧</span><span>◆</span></div><strong>{accepted ? `${matched?.special ? 'Special' : progress.tier ? tierLabel(progress.tier) : ''} · ${formatPoints(progress.score)} points` : '0 points · connection not found'}</strong><p>{accepted ? `${progress.base} base + ${formatPoints(progress.bonus)} bonus. ${matched?.explanation}` : 'Your entry did not match a verified connection.'}</p><small>Next question in {feedback.secondsUntilAdvance} seconds.</small></div>}
+        {flow.phase === 'complete' && <section className="reveal-panel footnote-reveal" aria-label="Daily archive result"><h3>Daily Archive Quest complete</h3><p className="result-summary">Milestone: 3/3 questions · {formatPoints(score)} / 9 points · {streak} day streak</p><p className="tier-trail">Tier trail: {run.rounds.map((round) => round.tier ? tierLabel(round.tier) : 'No bonus').join(' → ')}</p>{run.rounds.map((round, i) => { const answer = round.connectionIndex === undefined ? undefined : prompts[i].connections[round.connectionIndex]; return <p className="chain-round-result" key={i}>Question {i + 1}: {answer ? answer.explanation : 'No verified connection'} · {formatPoints(round.score)} points {round.tier ? `· ${tierLabel(round.tier)}` : ''}</p>; })}{alternatives.length > 0 && <section className="postgame-discoveries" aria-label="Other verified connections"><h4>More verified connections</h4>{alternatives.map(({ prompt, connection }) => <p key={`${prompt.id}:${connection.explanation}`}><b>{prompt.title}:</b> {connection.explanation}{connection.sources?.[0] && <> <a href={connection.sources[0]} target="_blank" rel="noreferrer" onClick={() => onSound('link')}>Source ↗</a></>}</p>)}</section>}<button className="share-button" onClick={() => void navigator.clipboard?.writeText(shareText)}>SHARE SPOILER-FREE SCORE</button></section>}
         {run.legacyScore !== undefined && <div className="legacy-note"><p>Previous result preserved: {run.legacyScore}/9{run.legacyFinished ? ' · finished' : ''}.</p>{run.legacyGuess && <p>Your saved answer: {run.legacyGuess}. {connectionForGuess(run.legacyGuess, footnotePuzzleForDate(date))?.explanation}</p>}</div>}
       </section>
     </section>

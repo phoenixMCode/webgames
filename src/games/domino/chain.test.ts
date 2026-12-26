@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { chainAnswers, chainCoverageForDate, chainLetter, chainPool, chainPuzzleForDate, chainResolve, chainStarts } from './chain';
+import { chainAlternativeRoutes, chainAnswers, chainCoverageForDate, chainLetter, chainPool, chainPuzzleForDate, chainResolve, chainStarts } from './chain';
 
 describe('Domino letter chain', () => {
   it('uses the required last letter: Eiffel Tower -> R accepts Rome and rejects Paris', () => {
@@ -37,6 +37,14 @@ describe('Domino letter chain', () => {
     const categories = ['2026-12-25','2026-12-26','2026-12-27','2026-12-28','2026-12-29','2026-12-30'].map((date) => chainPuzzleForDate(date).categories.join('/'));
     expect(new Set(categories).size).toBe(6);
     expect(categories).toEqual(['city/country/country','country/animal/object','country/country/animal','country/object/animal','city/country/animal','country/animal/film']);
+  });
+
+  it('offers distinct source-backed alternative chains only after a run can reveal them', () => {
+    const puzzle = chainPuzzleForDate('2026-12-25');
+    const alternatives = chainAlternativeRoutes(puzzle, ['city-17','eth','alb']);
+    expect(alternatives).toHaveLength(3);
+    expect(alternatives.every((route) => route.length === 3 && new Set(route.map((answer) => answer.id)).size === 3)).toBe(true);
+    expect(alternatives.flat().every((answer) => answer.source.startsWith('https://'))).toBe(true);
   });
 
   it('exposes broad, distinct banks rather than counting aliases as choices', () => {

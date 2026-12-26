@@ -5,12 +5,14 @@ export type DailyFlow = {
   phase: DailyFlowPhase;
   roundIndex: number;
   deadlineAt?: number;
+  revealAt?: number;
   transitionUntil?: number;
 };
 export type DailyFlowStore = Record<string, DailyFlow>;
 
 export const emptyDailyFlow = (): DailyFlow => ({ phase: 'ready', roundIndex: 0 });
-const transitionMs = 1800;
+const anticipationMs = 350;
+const feedbackMs = 2050;
 const questionMs = 60_000;
 
 export function loadDailyFlow(key: string): DailyFlowStore {
@@ -43,7 +45,7 @@ export function beginDailyFlow(flow: DailyFlow, now: number): DailyFlow {
 }
 
 export function lockDailyRound(flow: DailyFlow, now: number): DailyFlow {
-  return flow.phase === 'running' ? { phase: 'feedback', roundIndex: flow.roundIndex, transitionUntil: now + transitionMs } : flow;
+  return flow.phase === 'running' ? { phase: 'feedback', roundIndex: flow.roundIndex, revealAt: now + anticipationMs, transitionUntil: now + feedbackMs } : flow;
 }
 
 export function advanceDailyFlow(flow: DailyFlow, now: number): DailyFlow {

@@ -78,6 +78,25 @@ export function chainCoverageForDate(date: string): ChainCoverage {
   return { categories: puzzle.categories, firstChoices: first.length, minSecondChoices: min(secondCounts), maxSecondChoices: max(secondCounts), minThirdChoices: min(thirdCounts), maxThirdChoices: max(thirdCounts), completePaths: paths };
 }
 
+export function chainAlternativeRoutes(puzzle: ChainPuzzle, excludedIds: string[] = [], limit = 3): ChainAnswer[][] {
+  const excluded = new Set(excludedIds);
+  const routes: ChainAnswer[][] = [];
+  const first = chainPool(puzzle.categories[0], chainLetter(puzzle.startAnchor), puzzle.categories[1], [], puzzle.categories[2]);
+  for (const firstAnswer of first) {
+    if (excluded.has(firstAnswer.id)) continue;
+    const second = chainPool(puzzle.categories[1], chainLetter(firstAnswer.canonical), puzzle.categories[2], [firstAnswer.id]);
+    for (const secondAnswer of second) {
+      if (excluded.has(secondAnswer.id)) continue;
+      const third = chainPool(puzzle.categories[2], chainLetter(secondAnswer.canonical), undefined, [firstAnswer.id, secondAnswer.id]);
+      const lastAnswer = third.find((answer) => !excluded.has(answer.id));
+      if (!lastAnswer) continue;
+      routes.push([firstAnswer, secondAnswer, lastAnswer]);
+      if (routes.length >= limit) return routes;
+    }
+  }
+  return routes;
+}
+
 export function chainPuzzleForDate(date: string): ChainPuzzle {
   const day = Math.floor((Date.parse(`${date}T00:00:00Z`) - Date.parse('2026-12-25T00:00:00Z')) / 86_400_000);
   const patterns: [ChainCategory, ChainCategory, ChainCategory][] = [

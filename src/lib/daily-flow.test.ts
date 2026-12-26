@@ -7,10 +7,10 @@ describe('three-question daily flow', () => {
     expect(started).toEqual({ phase: 'running', roundIndex: 0, deadlineAt: 70_000 });
     expect(beginDailyFlow(started, 50_000)).toBe(started);
     const feedback = lockDailyRound(started, 20_000);
-    expect(feedback).toEqual({ phase: 'feedback', roundIndex: 0, transitionUntil: 21_800 });
+    expect(feedback).toEqual({ phase: 'feedback', roundIndex: 0, revealAt: 20_350, transitionUntil: 22_050 });
     expect(lockDailyRound(feedback, 20_100)).toBe(feedback);
-    expect(advanceDailyFlow(feedback, 21_799)).toBe(feedback);
-    expect(advanceDailyFlow(feedback, 21_800)).toEqual({ phase: 'running', roundIndex: 1, deadlineAt: 81_800 });
+    expect(advanceDailyFlow(feedback, 22_049)).toBe(feedback);
+    expect(advanceDailyFlow(feedback, 22_050)).toEqual({ phase: 'running', roundIndex: 1, deadlineAt: 82_050 });
   });
 
   it('finishes after the third saved feedback transition', () => {

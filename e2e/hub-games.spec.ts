@@ -59,3 +59,16 @@ test('game color systems switch, sound stays muted across reload, and the scene 
   await expect(page.getByRole('button', { name: 'Turn sound on' })).toHaveAttribute('aria-pressed', 'false');
   if (testInfo.project.name === 'iphone-14') expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });
+
+test('reduced-motion users still receive the earned score without decorative result motion', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.getByRole('dialog', { name: 'How to play Collector' }).getByRole('button', { name: /got it/i }).click();
+  await page.getByRole('button', { name: /play the daily skyward sprint/i }).click();
+  for (const [index, answer] of ['France','Germany','Austria'].entries()) await page.getByRole('textbox').nth(index).fill(answer);
+  await page.getByRole('button', { name: /submit and score/i }).click();
+  await page.clock.runFor(400);
+  await expect(page.locator('.score-reveal')).toBeVisible();
+  expect(await page.locator('.score-reveal .result-scene span').first().evaluate((element) => getComputedStyle(element).animationName)).toBe('none');
+  await page.clock.runFor(600);
+  await expect(page.locator('.daily-stats b').first()).not.toHaveText('0');
+});

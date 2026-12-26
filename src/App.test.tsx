@@ -15,7 +15,8 @@ function enterAnswers(type: string, answers: string[]) {
 }
 function submit() { fireEvent.click(screen.getByRole('button', { name: /submit and score/i })); }
 function start() { fireEvent.click(screen.getByRole('button', { name: /play the daily skyward sprint/i })); }
-function transition() { act(() => { vi.advanceTimersByTime(1800); }); }
+function reveal() { act(() => { vi.advanceTimersByTime(350); }); }
+function transition() { act(() => { vi.advanceTimersByTime(2050); }); }
 function beginScienceRound() {
   start();
   enterAnswers('country', ['France', 'Germany', 'Austria']);
@@ -34,6 +35,9 @@ describe('Collector three-question daily flow', () => {
     expect(document.querySelector('.progress-label')?.textContent).toContain('60');
     enterAnswers('country', ['France', 'Germany', 'Austria']);
     submit();
+    expect(document.querySelector('.scoring-anticipation')).toBeTruthy();
+    expect(document.querySelector('.score-reveal')).toBeNull();
+    reveal();
     expect(document.querySelector('.score-reveal')?.textContent).toContain('ROUND 1 RESULT');
     expect(screen.queryByRole('button', { name: /play the daily skyward sprint/i })).toBeNull();
     expect(screen.queryByRole('button', { name: /next question/i })).toBeNull();
@@ -65,6 +69,8 @@ describe('Collector three-question daily flow', () => {
     beginScienceRound();
     enterAnswers('solar system object', ['Mercury', 'Venus', 'Earth']);
     submit();
+    expect(document.querySelector('.scoring-anticipation')).toBeTruthy();
+    reveal();
     expect(screen.getAllByRole('status')[0].textContent).toContain('3 base +');
     expect(document.querySelectorAll('.answer-awards p')).toHaveLength(3);
     expect(document.querySelector('.answer-awards')?.textContent).toContain('Mercury');
@@ -82,12 +88,14 @@ describe('Collector three-question daily flow', () => {
     beginScienceRound();
     enterAnswers('solar system object', ['Mercury', 'Venus', 'Jupiter']);
     submit();
+    reveal();
     expect(document.querySelector('.score-reveal')?.textContent).toContain('ROUND 2 RESULT');
     const saved = JSON.parse(localStorage.getItem('daily-puzzle-hub.collector.v3') ?? 'null');
     expect(saved.days['2026-12-25']['sci-01']).toMatchObject({ scoringVersion: 2, baseScore: 5, bonusScore: expect.any(Number), earnedTiers: expect.any(Array) });
     view.unmount();
 
     render(<App />);
+    reveal();
     expect(document.querySelector('.score-reveal')?.textContent).toContain('ROUND 2 RESULT');
     transition();
     expect(document.querySelector('.category-label')?.textContent).toContain('History');

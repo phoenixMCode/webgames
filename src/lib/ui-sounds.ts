@@ -1,6 +1,6 @@
 import { useCallback, useRef, useState } from 'react';
 
-export type UiSound = 'select' | 'link' | 'correct' | 'incorrect' | 'complete';
+export type UiSound = 'select' | 'link' | 'correct' | 'incorrect' | 'complete' | 'tier-common' | 'tier-uncommon' | 'tier-rare' | 'tier-deep-cut' | 'tier-special';
 const STORAGE_KEY = 'daily-puzzle-hub.sound.v1';
 
 export function readSoundPreference(): boolean {
@@ -9,19 +9,21 @@ export function readSoundPreference(): boolean {
 
 export function useUiSounds() {
   const [enabled, setEnabled] = useState(readSoundPreference);
+  const enabledRef = useRef(enabled);
   const context = useRef<AudioContext | null>(null);
   const lastPlayedAt = useRef(0);
 
   const toggle = useCallback(() => {
     setEnabled((current) => {
       const next = !current;
+      enabledRef.current = next;
       try { localStorage.setItem(STORAGE_KEY, next ? 'on' : 'off'); } catch { /* audio still works for this session */ }
       return next;
     });
   }, []);
 
   const play = useCallback((sound: UiSound) => {
-    if (!enabled || typeof window === 'undefined') return;
+    if (!enabledRef.current || typeof window === 'undefined') return;
     const now = performance.now();
     if (now - lastPlayedAt.current < 40) return;
     lastPlayedAt.current = now;
@@ -39,6 +41,11 @@ export function useUiSounds() {
         correct: { duration: 0.105, filter: 'highpass', frequency: 1150, volume: 0.055 },
         incorrect: { duration: 0.09, filter: 'lowpass', frequency: 310, volume: 0.045 },
         complete: { duration: 0.16, filter: 'highpass', frequency: 2050, volume: 0.05 },
+        'tier-common': { duration: 0.045, filter: 'highpass', frequency: 680, volume: 0.025 },
+        'tier-uncommon': { duration: 0.055, filter: 'highpass', frequency: 910, volume: 0.028 },
+        'tier-rare': { duration: 0.065, filter: 'bandpass', frequency: 1220, volume: 0.032 },
+        'tier-deep-cut': { duration: 0.075, filter: 'bandpass', frequency: 1570, volume: 0.036 },
+        'tier-special': { duration: 0.105, filter: 'highpass', frequency: 1940, volume: 0.04 },
       };
       const { duration, filter, frequency, volume } = recipe[sound];
       const length = Math.max(1, Math.floor(audio.sampleRate * duration));
@@ -62,7 +69,7 @@ export function useUiSounds() {
       source.start();
       source.stop(audio.currentTime + duration + 0.01);
     } catch { /* audio can be unavailable or blocked; gameplay continues silently */ }
-  }, [enabled]);
+  }, []);
 
   return { enabled, toggle, play };
 }

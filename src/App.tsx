@@ -2,13 +2,14 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import EntityCombobox from './games/collector/EntityCombobox';
 import DominoGame from './games/domino/DominoGame';
 import FootnoteGame from './games/footnote/FootnoteGame';
-import { assessAnswers, collectorAnswerAwards, days, displayUtcDate, ensureTopicDataLoaded, isTopicDataLoaded, resolveAnswerInput, scoreCollectorResult, topicById } from './games/collector/rules';
+import { assessAnswers, collectorAnswerAwards, days, displayUtcDate, ensureTopicDataLoaded, isTopicDataLoaded, questionAnswerIndex, resolveAnswerInput, scoreCollectorResult, topicById } from './games/collector/rules';
 import { consecutiveSolvedDays, getRoundProgress, loadProgress, saveProgress, updateRoundProgress, utcDateToday } from './lib/progress';
 import { useUiSounds } from './lib/ui-sounds';
 import type { RoundProgress } from './types';
 import { Countdown, useQuestionClock } from './lib/use-question-clock';
-import { formatPoints, tierClass, tierNames } from './lib/rarity';
+import { formatPoints, strongestTier, tierClass, tierNames } from './lib/rarity';
 import { useDailyFlow } from './lib/daily-flow';
+import { cueTierReveal, useAnimatedScore, useFeedbackWindow } from './lib/daily-feedback';
 import './hub.css';
 
 type GameId = 'collector' | 'domino' | 'footnote';
@@ -52,6 +53,7 @@ function App() {
   const initialDaily = day.rounds.map((round) => getRoundProgress(saved, day.date, round.id));
   const dailyFlow = useDailyFlow('daily-puzzle-hub.collector.flow.v1', day.date, initialDaily.map((item) => item.submitted), initialDaily.map((item) => item.deadlineAt));
   const flow = dailyFlow.flow;
+  const feedback = useFeedbackWindow(flow);
   const activeIndex = Math.min(flow.roundIndex, 2);
   const activeRound = day.rounds[activeIndex];
   const topic = topicById.get(activeRound.topicId)!;
@@ -72,15 +74,31 @@ function App() {
   const allProgress = day.rounds.map((round) => getRoundProgress(saved, day.date, round.id));
   const submittedCount = allProgress.filter((item) => item.submitted).length;
   const totalScore = allProgress.reduce((total, item) => total + item.score, 0);
+  const visibleScoreTarget = flow.phase === 'feedback' && !feedback.visible ? totalScore - progress.score : totalScore;
+  const displayScore = useAnimatedScore(visibleScoreTarget);
   const streak = consecutiveSolvedDays(saved, today);
   const traits = activeRound.requiredTraitIds.map((id) => topic.traits.find((trait) => trait.id === id)!);
   const answerAwards = progress.submitted ? collectorAnswerAwards(progress.answerIds, progress.matchedTraitIds, topic, activeRound) : [];
-  const cabinetItems = useMemo(() => day.rounds.flatMap((round) => {
+  const cabinetItems = useMemo(() => day.rounds.flatMap((round, index) => {
     const item = getRoundProgress(saved, day.date, round.id);
     const sourceTopic = topicById.get(round.topicId)!;
-    return item.submitted ? item.answerIds.map((id) => sourceTopic.answers.find((answer) => answer.id === id)!).filter(Boolean) : [];
-  }), [day, saved]);
-  const complete = flow.phase === 'complete' || submittedCount === 3;
+    const resultReady = index !== activeIndex || flow.phase !== 'feedback' || feedback.visible;
+    return item.submitted && resultReady ? item.answerIds.map((id) => sourceTopic.answers.find((answer) => answer.id === id)!).filter(Boolean) : [];
+  }), [activeIndex, day, feedback.visible, flow.phase, saved]);
+  const complete = flow.phase === 'complete';
+  const alternativeFacts = useMemo(() => {
+    if (!complete) return [];
+    return day.rounds.flatMap((round) => {
+      const item = getRoundProgress(saved, day.date, round.id);
+      const sourceTopic = topicById.get(round.topicId)!;
+      const selected = new Set(item.answerIds);
+      const indexes = questionAnswerIndex(sourceTopic, round);
+      return sourceTopic.answers.flatMap((answer) => round.requiredTraitIds.flatMap((traitId) => {
+        const fact = answer.facts[traitId];
+        return !selected.has(answer.id) && fact?.text && /^https:\/\//i.test(fact.source) ? [{ answer, traitId, fact, options: indexes.get(traitId)?.length ?? 999 }] : [];
+      })).sort((left, right) => left.options - right.options || left.answer.canonical.localeCompare(right.answer.canonical)).slice(0, 1);
+    });
+  }, [complete, day, saved]);
   const dailyScoreMax = 45;
   const scoreText = `COLLECTOR · ${displayUtcDate(day.date)}\n${formatPoints(totalScore)}/${dailyScoreMax} points\n${day.rounds.map((round, index) => { const item = getRoundProgress(saved, day.date, round.id); return `${index + 1}: ${item.submitted ? `${formatPoints(item.score)} pts (${formatPoints(item.baseScore ?? item.score)} base + ${formatPoints(item.bonusScore ?? 0)} bonus; ${tierNames(item.earnedTiers)})` : '—'}`; }).join('\n')}\n🔥 ${streak} day streak`;
 
@@ -129,8 +147,9 @@ function App() {
       setSaved((current) => updateRoundProgress(current, day.date, activeRound.id, missed));
       dailyFlow.lock();
       setNotice('Time is up. No valid three-answer set was ready, so this round scores 0/5.');
-      play('incorrect');
-      if (submittedCount === 2) window.setTimeout(() => play('complete'), 220);
+      play('select');
+      window.setTimeout(() => play('incorrect'), 350);
+      if (submittedCount === 2) window.setTimeout(() => play('complete'), 2050);
       return;
     }
     if (result.kind === 'incomplete') {
@@ -175,8 +194,10 @@ function App() {
     setSaved((current) => updateRoundProgress(current, day.date, activeRound.id, next));
     dailyFlow.lock();
     setNotice(`${expired ? 'Time is up. ' : ''}Round score: ${formatPoints(award.total)} points (${award.base} base + ${formatPoints(award.bonus)} bonus). ${result.matched.length} traits matched; ${result.missing.length} missed.`);
-    play(award.base > 0 ? 'correct' : 'incorrect');
-    if (submittedCount === 2) window.setTimeout(() => play('complete'), 220);
+    play('select');
+    if (award.tiers.length) cueTierReveal(play, strongestTier(award.tiers));
+    else window.setTimeout(() => play('incorrect'), 350);
+    if (submittedCount === 2) window.setTimeout(() => play('complete'), 2050);
   }
 
   const secondsLeft = useQuestionClock(flow.deadlineAt, flow.phase !== 'running', () => submitGuess(true));
@@ -209,29 +230,30 @@ function App() {
     {helpOpen && <HowToPlayDialog game={activeGame} onClose={dismissHelp} />}
 
     {activeGame === 'collector' && <main id="main" className="main-layout collector-play-shell">
-      <div className="collector-sky" aria-hidden="true" style={{ '--altitude': `${Math.min(82, totalScore * 2)}px` } as React.CSSProperties}><span className="sky-cloud cloud-one"/><span className="sky-cloud cloud-two"/><span className="sky-cloud cloud-three"/><span className="sky-pilot">✦</span><span className="sky-altitude">ALT {Math.round(totalScore * 2)} m</span></div>
+      <div className="collector-sky" aria-hidden="true" style={{ '--altitude': `${Math.min(82, displayScore * 2)}px` } as React.CSSProperties}><span className="sky-cloud cloud-one"/><span className="sky-cloud cloud-two"/><span className="sky-cloud cloud-three"/><span className="sky-pilot">✦</span><span className="sky-altitude">ALT {Math.round(displayScore * 2)} m</span></div>
       <section className="game-column" aria-label="Daily Collector game">
         <div className="game-heading">
           <div><p className="eyebrow">TODAY’S COLLECTION</p><h1>Three clues. Three finds.</h1></div>
-          <div className="daily-stats"><span><b>{formatPoints(totalScore)}</b> / {dailyScoreMax} points</span><span className="stat-dot">·</span><span><b>{streak}</b> day streak</span></div>
+          <div className="daily-stats"><span><b>{formatPoints(displayScore)}</b> / {dailyScoreMax} points</span><span className="stat-dot">·</span><span><b>{streak}</b> day streak</span></div>
         </div>
 
         <ol className="round-nav" aria-label="Daily rounds">
           {day.rounds.map((round, index) => {
             const item = getRoundProgress(saved, day.date, round.id);
-            return <li key={round.id} className={`round-tab ${activeIndex === index ? 'active' : ''} ${item.submitted ? 'done' : ''}`} aria-current={activeIndex === index ? 'step' : undefined}>
-              <span className="round-number">{item.submitted ? `${formatPoints(item.score)} pts` : `${index + 1}/3`}</span><span className="round-topic">{topicById.get(round.topicId)!.category}</span>
+            const scoreReady = item.submitted && (index !== activeIndex || feedback.visible);
+            return <li key={round.id} className={`round-tab ${activeIndex === index ? 'active' : ''} ${scoreReady ? 'done' : ''}`} aria-current={activeIndex === index ? 'step' : undefined}>
+              <span className="round-number">{scoreReady ? `${formatPoints(item.score)} pts` : `${index + 1}/3`}</span><span className="round-topic">{topicById.get(round.topicId)!.category}</span>
             </li>;
           })}
         </ol>
 
         <section className="question-card" aria-labelledby="question-title">
-          <div className="question-topline"><span className="category-label">{topic.category} · {pluralAnswerType(topic.answerType)}</span><span className="progress-label">ROUND {activeIndex + 1} / 3 · {flow.phase === 'ready' ? 'READY' : flow.phase === 'complete' ? 'DAILY COMPLETE' : flow.phase === 'feedback' ? `${formatPoints(progress.score)} POINTS` : <Countdown seconds={secondsLeft ?? 60} />}</span></div>
+          <div className="question-topline"><span className="category-label">{topic.category} · {pluralAnswerType(topic.answerType)}</span><span className="progress-label">ROUND {activeIndex + 1} / 3 · {flow.phase === 'ready' ? 'READY' : flow.phase === 'complete' ? 'DAILY COMPLETE' : flow.phase === 'feedback' ? feedback.visible ? `${formatPoints(progress.score)} POINTS` : 'SCORE LOCKED' : <Countdown seconds={secondsLeft ?? 60} />}</span></div>
           <h2 id="question-title">{activeRound.title}</h2><p className="question-prompt">{activeRound.prompt}</p>
-          <div className="trait-box"><div className="trait-heading"><span>FIVE SCORING TRAITS</span>{progress.submitted && <strong className="round-score">{formatPoints(progress.score)}/15 POINTS</strong>}</div>
+          <div className="trait-box"><div className="trait-heading"><span>FIVE SCORING TRAITS</span>{progress.submitted && feedback.visible && <strong className="round-score">{formatPoints(progress.score)}/15 POINTS</strong>}</div>
             <ul className="trait-list">{traits.map((trait, index) => {
-              const matched = progress.submitted && progress.matchedTraitIds.includes(trait.id);
-              const missed = progress.submitted && progress.missingTraitIds.includes(trait.id);
+              const matched = progress.submitted && feedback.visible && progress.matchedTraitIds.includes(trait.id);
+              const missed = progress.submitted && feedback.visible && progress.missingTraitIds.includes(trait.id);
               return <li key={trait.id} className={`${matched ? 'trait-matched' : ''} ${missed ? 'trait-missing' : ''}`}><span>{matched ? '✓' : missed ? '×' : String(index + 1).padStart(2, '0')}</span>{trait.label}</li>;
             })}</ul>
           </div>
@@ -246,8 +268,9 @@ function App() {
             <button className="submit-button" type="submit" disabled={flow.phase !== 'running' || !topicReady}> {flow.phase === 'feedback' || progress.submitted ? 'SCORE LOCKED' : 'SUBMIT AND SCORE'} <span aria-hidden="true">→</span></button>
           </form>
 
-          {notice && <p className={`feedback-banner ${progress.submitted ? progress.score === 5 ? 'success' : 'partial' : ''}`} role="status" aria-live="polite">{notice}</p>}
-          {progress.submitted && <section className={`reveal-panel score-reveal ${tierClass(progress.earnedTiers)}`} aria-labelledby="reveal-heading"><div className="result-scene collector-scene" aria-hidden="true"><span>✦</span><span>◆</span><span>✧</span></div><div className="reveal-head"><span className="pixel-sparkle" aria-hidden="true">✦</span><div><p>ROUND {activeIndex + 1} RESULT · {formatPoints(progress.score)}/15 PTS</p><h3 id="reveal-heading">{progress.matchedTraitIds.length === 5 ? 'Every trait collected.' : 'Your collection is counted.'}</h3></div></div>
+          {flow.phase === 'feedback' && !feedback.visible && <div className="scoring-anticipation" role="status">Round locked · revealing the verified score…</div>}
+          {notice && (!progress.submitted || feedback.visible) && <p className={`feedback-banner ${progress.submitted ? progress.score === 5 ? 'success' : 'partial' : ''}`} role="status" aria-live="polite">{notice}</p>}
+          {progress.submitted && feedback.visible && <section className={`reveal-panel score-reveal ${tierClass(progress.earnedTiers)}`} aria-labelledby="reveal-heading"><div className="result-scene collector-scene" aria-hidden="true"><span>✦</span><span>◆</span><span>✧</span></div><div className="reveal-head"><span className="pixel-sparkle" aria-hidden="true">✦</span><div><p>ROUND {activeIndex + 1} RESULT · {formatPoints(progress.score)}/15 PTS</p><h3 id="reveal-heading">{progress.matchedTraitIds.length === 5 ? 'Every trait collected.' : 'Your collection is counted.'}</h3></div></div>
             <div className="answer-awards" aria-label="Answer points by tier">{answerAwards.map(({ answer, award }) => <p key={answer.id}><b>{answer.canonical}</b><span>{tierNames(award.tiers)} · {formatPoints(award.total)} pts ({formatPoints(award.base)} base + {formatPoints(award.bonus)} bonus)</span></p>)}</div>
             <p className="tier-award"><b>{tierNames(progress.earnedTiers)}</b> · {progress.scoringVersion === 2 ? `${formatPoints(progress.baseScore ?? progress.score)} base + ${formatPoints(progress.bonusScore ?? 0)} bonus` : 'Legacy score preserved'}. Editorial rarity is estimated from verified choices available for this question.</p>
             <p className="result-summary"><strong>Matched:</strong> {progress.matchedTraitIds.length ? traits.filter((trait) => progress.matchedTraitIds.includes(trait.id)).map((trait) => trait.label).join(', ') : 'none this round'}<br /><strong>Missed:</strong> {progress.missingTraitIds.length ? traits.filter((trait) => progress.missingTraitIds.includes(trait.id)).map((trait) => trait.label).join(', ') : 'none'}</p>
@@ -256,8 +279,8 @@ function App() {
               if (!answer) return null;
               return <p className="matched-fact" key={trait.id}><b>{trait.label}:</b> {answer.facts[trait.id].text} <a href={answer.facts[trait.id].source} target="_blank" rel="noreferrer" onClick={() => play('link')}>Source ↗</a></p>;
             })}</div>
-            {flow.phase === 'feedback' && activeIndex < 2 && <p className="all-done" role="status">Next question loading…</p>}
-            {complete && <p className="all-done">That’s all three. Today’s score is {formatPoints(totalScore)}/45.</p>}
+            {flow.phase === 'feedback' && activeIndex < 2 && <p className="all-done" role="status">Next round in {feedback.secondsUntilAdvance} seconds.</p>}
+            {complete && <><p className="all-done">Milestone reached: 3/3 rounds. Today’s score is {formatPoints(totalScore)}/45.</p>{alternativeFacts.length > 0 && <section className="postgame-discoveries" aria-label="Other verified answers"><h4>A few other verified finds</h4>{alternativeFacts.map(({ answer, traitId, fact }) => <p key={`${answer.id}:${traitId}`}><b>{answer.canonical}</b> · {fact.text} <a href={fact.source} target="_blank" rel="noreferrer" onClick={() => play('link')}>Source ↗</a></p>)}</section>}</>}
           </section>}
         </section>
       </section>
@@ -269,7 +292,7 @@ function App() {
           return <div className="cabinet-shelf" key={shelf}>{items.length ? items.map((answer, index) => <div className="cabinet-item" key={`${answer.id}-${shelf}`} style={{ animationDelay: `${index * 90}ms` }}><img src="/assets/collector/symbols/gem.png" alt="" /><span>{answer.canonical}</span></div>) : <div className="cabinet-empty"><span>✧</span><small>{shelf === 0 ? 'Your first finds go here' : 'A shelf waiting to be filled'}</small></div>}</div>;
         })}<div className="cabinet-base"><span>{submittedCount} / 3 ROUNDS SCORED</span></div></div>
         <section className={`score-panel ${complete ? 'score-complete' : ''}`} aria-label="Cumulative score">
-          <div><span className="score-icon">✦</span><span><b>{formatPoints(totalScore)} / {dailyScoreMax} points</b><small>{submittedCount} of 3 rounds scored</small></span></div>
+          <div><span className="score-icon">✦</span><span><b>{formatPoints(displayScore)} / {dailyScoreMax} points</b><small>{submittedCount} of 3 rounds scored</small></span></div>
           {complete && <div className="finish-stats"><span>{streak} day streak</span><button onClick={shareScore}>{copied ? 'COPIED!' : 'SHARE SPOILER-FREE SCORE'}</button></div>}
         </section>
         {complete && <pre className="score-preview" aria-label="Spoiler-free scorecard">{scoreText}</pre>}
