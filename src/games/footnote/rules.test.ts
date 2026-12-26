@@ -75,6 +75,46 @@ describe('Footnote verified connection rules', () => {
     expect(connectionForGuess('citrus fruits', citrus)).toBeDefined();
   });
 
+  it('resolves all six authored “without” aliases before the negation guard', () => {
+    const navigation = footnotePuzzles.find((puzzle) => puzzle.id === 'maps-and-navigation')!;
+    const oldPlanets = footnotePuzzles.find((puzzle) => puzzle.id === 'solar-neighbors')!;
+    const innerPlanets = footnotePuzzles.find((puzzle) => puzzle.id === 'inner-planets')!;
+    const cases = [
+      [navigation, 'they work without electricity'],
+      [navigation, 'they work without electrical power'],
+      [oldPlanets, 'can be seen without a telescope'],
+      [oldPlanets, 'visible without a telescope'],
+      [innerPlanets, 'seen without a telescope'],
+      [innerPlanets, 'visible from earth without a telescope'],
+    ] as const;
+    for (const [puzzle, alias] of cases) {
+      const expected = puzzle.connections.find((connection) => connection.aliases.includes(alias));
+      expect(expected, `${puzzle.id}: authored alias exists`).toBeDefined();
+      expect(connectionForGuess(alias, puzzle), `${puzzle.id}: ${alias}`).toBe(expected);
+    }
+    expect(connectionForGuess('they work without batteries', navigation)).toBeUndefined();
+    expect(connectionForGuess('visible without binoculars', oldPlanets)).toBeUndefined();
+  });
+
+  it('resolves every authored alias exactly and rejects exact aliases authored for multiple facts', () => {
+    for (const puzzle of footnotePuzzles) {
+      const owners = new Map<string, Set<FootnotePuzzle['connections'][number]>>();
+      for (const connection of puzzle.connections) for (const alias of connection.aliases) {
+        const normalized = normalizeConnection(alias);
+        expect(normalized, `${puzzle.id}: authored alias is nonempty after normalization`).not.toBe('');
+        const matches = owners.get(normalized) ?? new Set();
+        matches.add(connection);
+        owners.set(normalized, matches);
+      }
+      for (const [alias, matches] of owners) {
+        const guess = puzzle.connections.flatMap((connection) => connection.aliases).find((candidate) => normalizeConnection(candidate) === alias)!;
+        const actual = connectionForGuess(guess, puzzle);
+        if (matches.size === 1) expect(actual, `${puzzle.id}: ${guess}`).toBe([...matches][0]);
+        else expect(actual, `${puzzle.id}: ambiguous ${guess}`).toBeUndefined();
+      }
+    }
+  });
+
   it('does not match negation, arbitrary substring, clue-only claims or ambiguous fuzzy spellings', () => {
     const paris = footnotePuzzleForDate('2026-12-26');
     for (const guess of ['not Paris', 'they are not all in Paris', 'without Paris', 'no connection to Paris', 'isn’t in Paris', 'Parisian-ish', 'the Eiffel Tower']) {
@@ -86,6 +126,11 @@ describe('Footnote verified connection rules', () => {
     ] };
     expect(connectionForGuess('Paris', synthetic)?.explanation).toBe('First exact answer');
     expect(connectionForGuess('Parib', synthetic)).toBeUndefined();
+    const ambiguousNegatedExact: FootnotePuzzle = { ...paris, connections: [
+      { aliases: ['without electricity'], explanation: 'First fact' },
+      { aliases: ['WITHOUT electricity'], explanation: 'Second fact' },
+    ] };
+    expect(connectionForGuess('without electricity', ambiguousNegatedExact)).toBeUndefined();
   });
 
   it('rotates the sourced sample puzzle bank daily', () => {

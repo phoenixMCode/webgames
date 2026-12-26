@@ -283,6 +283,33 @@ test('Footnote future rotation keeps natural phrasing private until submit and s
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });
 
+test('iPhone 14 accepts an authored without-phrase in a future UTC Footnote round', async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== 'iphone-14', 'The authored “without” answer is exercised on iPhone 14.');
+  const date = '2027-01-01';
+  const flowKey = 'daily-puzzle-hub.footnote.flow.v2';
+  await prepare(page, `${date}T12:00:00Z`);
+  await page.getByRole('button', { name: '03 Footnote' }).click();
+  await page.getByRole('dialog', { name: 'How to play Footnote' }).getByRole('button', { name: /got it/i }).click();
+  await startWithCountdown(page, /play the daily archive quest/i, flowKey, date);
+
+  for (let round = 0; round < 2; round += 1) {
+    await page.getByRole('textbox', { name: 'Your connection' }).fill('unlisted connection');
+    await page.getByRole('button', { name: /submit connection/i }).click();
+    await waitForEarnedReveal(page, flowKey, date, '.compact-result.chain-feedback');
+    await advanceThroughCountdown(page);
+  }
+
+  const input = page.getByRole('textbox', { name: 'Your connection' });
+  await input.fill('seen without a telescope');
+  await page.getByRole('button', { name: /submit connection/i }).click();
+  await waitForEarnedReveal(page, flowKey, date, '.compact-result.chain-feedback');
+  await expect(page.locator('.compact-result.chain-feedback')).toContainText('points');
+  const saved = await page.evaluate(([key, day]) => JSON.parse(localStorage.getItem(key) ?? '{}')[day], ['daily-puzzle-hub.footnote.daily.v2', date]);
+  expect(saved.rounds[2].guess).toBe('seen without a telescope');
+  expect(saved.rounds[2].score).toBeGreaterThan(0);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+});
+
 test('Footnote scores three prompts once, preserves the active deadline and auto-locks the final timeout', async ({ page }) => {
   test.setTimeout(60_000);
   await prepare(page, '2026-12-26T12:00:00Z');

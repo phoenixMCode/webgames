@@ -97,11 +97,14 @@ function safelyMatchesAlias(guess: string, alias: string): boolean {
 
 export function connectionForGuess(guess: string, puzzle: FootnotePuzzle): FootnoteConnection | undefined {
   const normalized = normalizeConnection(guess);
-  if (!normalized || hasExplicitNegation(normalized)) return undefined;
+  if (!normalized) return undefined;
 
   const aliases = puzzle.connections.map((connection) => ({ connection, values: connection.aliases.map(normalizeConnection) }));
   const exact = aliases.filter(({ values }) => values.includes(normalized)).map(({ connection }) => connection);
   if (exact.length) return exact.length === 1 ? exact[0] : undefined;
+  // Authored exact phrases are authoritative, including factual negatives such
+  // as “without a telescope”. Keep the guard ahead of all broader matching.
+  if (hasExplicitNegation(normalized)) return undefined;
 
   const candidates = new Set([normalized]);
   const wrappers = /^(?:all three are|they are all|they all are|all of them are|all three were|they were all|they all were|each of them is|each one is|each is|they are each|all three have|they all have|all of them have|each has|they each have)\s+/;
