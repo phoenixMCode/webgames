@@ -1,6 +1,6 @@
 import { connectionForGuess, footnotePuzzleForDate } from './rules';
 
-export type FootnoteDay = { hintUsed: boolean; attempted: boolean; finished: boolean; score: 0 | 1 | 2 | 3; guess: string; reviewSaved: boolean };
+export type FootnoteDay = { hintUsed: boolean; attempted: boolean; finished: boolean; score: 0 | 1 | 2 | 3; guess: string; reviewSaved: boolean; deadlineAt?: number };
 export type FootnoteProgress = Record<string, FootnoteDay>;
 
 export const emptyFootnoteDay = (): FootnoteDay => ({ hintUsed: false, attempted: false, finished: false, score: 0, guess: '', reviewSaved: false });

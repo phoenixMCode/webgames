@@ -25,6 +25,7 @@ test('first-visit instructions are per game, dismissible, and reopen from help',
   expect(await page.evaluate(() => localStorage.getItem('daily-puzzle-hub.help.collector.v1'))).toBe('seen');
 
   await page.getByRole('button', { name: /Domino/ }).click();
+  await expect(page.getByRole('button', { name: /play the daily chainfall/i })).toBeVisible();
   const dominoHelp = page.getByRole('dialog', { name: 'How to play Domino' });
   await expect(dominoHelp).toBeVisible();
   await expect(dominoHelp).toContainText('wildcard');
@@ -32,6 +33,7 @@ test('first-visit instructions are per game, dismissible, and reopen from help',
   expect(await page.evaluate(() => localStorage.getItem('daily-puzzle-hub.help.domino.v1'))).toBe('seen');
 
   await page.getByRole('button', { name: /Footnote/ }).click();
+  await expect(page.getByRole('button', { name: /play the daily fact flight/i })).toBeVisible();
   const footnoteHelp = page.getByRole('dialog', { name: 'How to play Footnote' });
   await expect(footnoteHelp).toBeVisible();
   if (testInfo.project.name === 'iphone-14') expect(await footnoteHelp.boundingBox()).not.toBeNull();
@@ -81,6 +83,7 @@ test('game themes switch cleanly and sound stays gesture-driven and muted across
   await expect(page.getByRole('button', { name: 'Turn sound on' })).toHaveAttribute('aria-pressed', 'false');
   expect(await page.evaluate(() => localStorage.getItem('daily-puzzle-hub.sound.v1'))).toBe('off');
   await page.getByRole('button', { name: /Domino/ }).click();
+  await page.getByRole('button', { name: /play the daily chainfall/i }).click();
   expect(await page.locator('.app-shell').getAttribute('data-theme')).toBe('domino');
   accents.push(await accent());
   surfaces.push(await panelSurface());
@@ -122,6 +125,7 @@ test('game themes switch cleanly and sound stays gesture-driven and muted across
 
 test('Domino builds and scores a four-stop sourced route', async ({ page }, testInfo) => {
   await page.getByRole('button', { name: /Domino/ }).click();
+  await page.getByRole('button', { name: /play the daily chainfall/i }).click();
   const first = page.getByRole('textbox', { name: 'Domino stop 1, planet group' });
   await first.fill('inner planets');
   await expect(first).toHaveValue('inner planets');
@@ -130,15 +134,15 @@ test('Domino builds and scores a four-stop sourced route', async ({ page }, test
   await expect(page.locator('.domino-card-grid')).toHaveCount(0);
   await expect(page.locator('.route-facts')).toHaveCount(0);
   await first.press('Enter');
-  await expect(first).toHaveValue('Inner planets');
   await expect(page.locator('.domino-route')).toContainText('Inner planets');
+  await expect(page.getByRole('textbox', { name: 'Domino stop 2, planet' })).toBeVisible();
   const savedBeforeSubmit = await page.evaluate(() => JSON.parse(localStorage.getItem('daily-puzzle-hub.domino.v1') ?? '{}')['2026-12-25']);
   expect(savedBeforeSubmit).toMatchObject({ attempts: 0, score: 0, routeIds: ['inner-planets', '', '', ''] });
   for (const [index, name] of ['Venus', 'Solar System', 'The Sun'].entries()) {
     const input = page.getByRole('textbox', { name: `Domino stop ${index + 2}, ${['planet', 'system', 'star'][index]}` });
     await input.fill(name);
     await input.press('Enter');
-    await expect(input).toHaveValue(name);
+    await expect(page.locator('.domino-route')).toContainText(name);
   }
   const submit = page.getByRole('button', { name: /check route/i });
   if (testInfo.project.name === 'iphone-14') await submit.click({ force: true });
@@ -155,7 +159,7 @@ test('Domino restores an existing saved route result', async ({ page }) => {
   await page.reload();
   await page.getByRole('button', { name: /Domino/ }).click();
   await expect(page.getByRole('region', { name: 'Route result' })).toContainText('5/5');
-  await expect(page.getByRole('textbox', { name: 'Domino stop 1, planet group' })).toHaveValue('Inner planets');
+  await expect(page.locator('.domino-route')).toContainText('Inner planets');
 });
 
 test('Collector scores a general-knowledge round from the next UTC day', async ({ page }, testInfo) => {
@@ -164,6 +168,7 @@ test('Collector scores a general-knowledge round from the next UTC day', async (
   await expect(page.getByRole('heading', { name: 'A map across familiar places' })).toBeVisible();
   await expect(page.locator('.category-label')).toContainText('Geography');
   await expect(page.locator('.trait-list')).toContainText('North America');
+  await page.getByRole('button', { name: /play the daily skyward sprint/i }).click();
   for (const [index, answer] of ['Mexico', 'Japan', 'Nepal'].entries()) {
     await page.getByRole('textbox', { name: `country answer ${index + 1}` }).fill(answer);
   }
@@ -178,6 +183,7 @@ test('Domino presents a familiar landmark route on the next UTC day', async ({ p
   await page.clock.setFixedTime(new Date('2026-12-26T00:05:00Z'));
   await page.reload();
   await page.getByRole('button', { name: /Domino/ }).click();
+  await page.getByRole('button', { name: /play the daily chainfall/i }).click();
   await expect(page.getByRole('heading', { name: 'A landmark to the Moon' })).toBeVisible();
   await expect(page.locator('.domino-route')).toContainText('Eiffel Tower');
   const first = page.getByRole('textbox', { name: 'Domino stop 1, city' });
@@ -185,7 +191,7 @@ test('Domino presents a familiar landmark route on the next UTC day', async ({ p
   await expect(first).toHaveValue('Pari');
   await expect(page.getByRole('listbox')).toHaveCount(0);
   await first.press('Enter');
-  await expect(first).toHaveValue('Paris');
+  await expect(page.locator('.domino-route')).toContainText('Paris');
   const categoryHints = ['country', 'continent', 'planet'];
   for (const [index, name] of ['France', 'Europe', 'Earth'].entries()) {
     const input = page.getByRole('textbox', { name: `Domino stop ${index + 2}, ${categoryHints[index]}` });
@@ -203,6 +209,7 @@ test('Domino accepts category hints out of order and applies wildcard scoring to
   await page.clock.setFixedTime(new Date('2027-01-09T00:05:00Z'));
   await page.reload();
   await page.getByRole('button', { name: /Domino/ }).click();
+  await page.getByRole('button', { name: /play the daily chainfall/i }).click();
   await expect(page.getByRole('heading', { name: 'A gas giant detour' })).toBeVisible();
   const route = ['The Sun', 'Solar System', 'Saturn', 'Jupiter'];
   const hints = ['planet group', 'planet', 'system', 'star'];
@@ -210,7 +217,7 @@ test('Domino accepts category hints out of order and applies wildcard scoring to
     const input = page.getByRole('textbox', { name: `Domino stop ${index + 1}, ${hints[index]}` });
     await input.fill(name);
     await input.press('Enter');
-    await expect(input).toHaveValue(name);
+    await expect(page.locator('.domino-route')).toContainText(name);
   }
   await page.getByRole('checkbox', { name: /spend wildcard/i }).check();
   const submit = page.getByRole('button', { name: /check route/i });
@@ -221,6 +228,7 @@ test('Domino accepts category hints out of order and applies wildcard scoring to
 
 test('Footnote accepts a verified connection and reveals sourced explanations', async ({ page }) => {
   await page.getByRole('button', { name: /Footnote/ }).click();
+  await page.getByRole('button', { name: /play the daily fact flight/i }).click();
   await page.getByRole('textbox', { name: 'Your connection' }).fill('retrograde rotation');
   await page.getByRole('button', { name: /submit connection/i }).click();
   await expect(page.getByRole('region', { name: 'Connection result' })).toContainText('3/3');
@@ -230,6 +238,7 @@ test('Footnote accepts a verified connection and reveals sourced explanations', 
 
 test('Footnote keeps an unrecognized idea local and does not award a score', async ({ page }) => {
   await page.getByRole('button', { name: /Footnote/ }).click();
+  await page.getByRole('button', { name: /play the daily fact flight/i }).click();
   await page.getByRole('textbox', { name: 'Your connection' }).fill('a made up connection');
   await page.getByRole('button', { name: /submit connection/i }).click();
   await page.getByRole('button', { name: /save this idea/i }).click();
@@ -245,6 +254,7 @@ test('Footnote accepts a common phrasing for a familiar next-day connection', as
   await page.clock.setFixedTime(new Date('2026-12-26T00:05:00Z'));
   await page.reload();
   await page.getByRole('button', { name: /Footnote/ }).click();
+  await page.getByRole('button', { name: /play the daily fact flight/i }).click();
   await expect(page.getByRole('heading', { name: 'In one city' })).toBeVisible();
   await page.getByRole('textbox', { name: 'Your connection' }).fill('located in Paris');
   await page.getByRole('button', { name: /submit connection/i }).click();
@@ -271,6 +281,7 @@ test('Footnote keeps a valid typo unchanged until explicit scoring submission', 
   await page.clock.setFixedTime(new Date('2026-12-26T00:05:00Z'));
   await page.reload();
   await page.getByRole('button', { name: /Footnote/ }).click();
+  await page.getByRole('button', { name: /play the daily fact flight/i }).click();
   const answer = page.getByRole('textbox', { name: 'Your connection' });
   await answer.fill('Pariss');
   await expect(answer).toHaveValue('Pariss');
@@ -290,6 +301,7 @@ test('Footnote shows no correctness hint for a wrong guess before submission', a
   await page.clock.setFixedTime(new Date('2026-12-26T00:05:00Z'));
   await page.reload();
   await page.getByRole('button', { name: /Footnote/ }).click();
+  await page.getByRole('button', { name: /play the daily fact flight/i }).click();
   const answer = page.getByRole('textbox', { name: 'Your connection' });
   await answer.fill('London');
   await page.getByRole('button', { name: /get a hint/i }).focus();

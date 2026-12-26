@@ -6,6 +6,7 @@ import { assessAnswers, days, displayUtcDate, ensureTopicDataLoaded, isTopicData
 import { consecutiveSolvedDays, getRoundProgress, loadProgress, saveProgress, updateRoundProgress, utcDateToday } from './lib/progress';
 import { useUiSounds } from './lib/ui-sounds';
 import type { RoundProgress } from './types';
+import { Countdown, questionDeadlineAfter, useQuestionClock } from './lib/use-question-clock';
 import './hub.css';
 
 type GameId = 'collector' | 'domino' | 'footnote';
@@ -17,18 +18,18 @@ function hasSeenHelp(game: GameId) {
 const helpContent: Record<GameId, { title: string; steps: string[]; example: string }> = {
   collector: {
     title: 'How to play Collector',
-    steps: ['Type three different answers. No answer list is shown.', 'Press Enter, Tab, or leave a field to standardize a recognized name.', 'Submit once. Each unique trait matched is worth one point.'],
-    example: 'If two answers share a trait, that trait still counts once.',
+    steps: ['Start the Skyward Sprint to begin the 60-second clock.', 'Enter three different answers that cover as many traits as you can.', 'Submit once: each trait you match is one point, up to five.'],
+    example: 'A trait shared by two answers still earns just one point.',
   },
   domino: {
     title: 'How to play Domino',
-    steps: ['The start and finish are fixed. Type four stops in order; no answer list is shown.', 'Press Enter, Tab, or leave a field to standardize a recognized stop.', 'Check your route. The wildcard can cover one missing category for one point.'],
-    example: 'A city and its country can be neighbors when a source confirms the link.',
+    steps: ['Start Chainfall to begin the first 60-second stop.', 'Connect the fixed start to the finish with four different linked stops, one at a time.', 'Check the route for up to five points. A wildcard can cover one missing category for one point.'],
+    example: 'For example, a landmark can link to its city, then its country.',
   },
   footnote: {
     title: 'How to play Footnote',
-    steps: ['Read all three clues.', 'Type one fact that connects them. Your text stays unchanged until you submit; no answer list is shown.', 'A hint lowers a correct score to two. Submit once, or reveal for one point before guessing.'],
-    example: 'Your connection must apply to all three clues.',
+    steps: ['Start Fact Flight to begin the 60-second clock.', 'Read the three clues and enter one verified fact that connects all three.', 'A correct answer earns three points, or two after a hint. Revealing the connection earns one point.'],
+    example: 'Your connection must be true for every clue.',
   },
 };
 
@@ -43,7 +44,15 @@ function App() {
     const firstOpen = day.rounds.findIndex((round) => !getRoundProgress(initial, day.date, round.id).submitted);
     return firstOpen < 0 ? 2 : firstOpen;
   });
-  const [inputs, setInputs] = useState(['', '', '']);
+  const [inputs, setInputs] = useState(() => {
+    const initial = loadProgress();
+    const firstOpen = day.rounds.findIndex((round) => !getRoundProgress(initial, day.date, round.id).submitted);
+    const round = day.rounds[firstOpen < 0 ? 2 : firstOpen];
+    const item = getRoundProgress(initial, day.date, round.id);
+    return item.draftInputs ?? (item.submitted
+      ? item.answerIds.map((id) => topicById.get(round.topicId)?.answers.find((answer) => answer.id === id)?.canonical ?? '')
+      : ['', '', '']);
+  });
   const [readyTopicId, setReadyTopicId] = useState('');
   const [fieldIssues, setFieldIssues] = useState(['', '', '']);
   const [notice, setNotice] = useState('');
@@ -71,7 +80,9 @@ function App() {
     return item.submitted ? item.answerIds.map((id) => sourceTopic.answers.find((answer) => answer.id === id)!).filter(Boolean) : [];
   }), [day, saved]);
   const complete = submittedCount === 3;
-  const scoreText = `COLLECTOR · ${displayUtcDate(day.date)}\n${totalScore}/15 points\n${day.rounds.map((round, index) => `${index + 1}: ${getRoundProgress(saved, day.date, round.id).submitted ? `${getRoundProgress(saved, day.date, round.id).score}/5` : '—/5'}`).join('\n')}\n🔥 ${streak} day streak`;
+  const firstOpenIndex = day.rounds.findIndex((round) => !getRoundProgress(saved, day.date, round.id).submitted);
+  const dailyScoreMax = 15;
+  const scoreText = `COLLECTOR · ${displayUtcDate(day.date)}\n${totalScore}/${dailyScoreMax} points\n${day.rounds.map((round, index) => `${index + 1}: ${getRoundProgress(saved, day.date, round.id).submitted ? `${getRoundProgress(saved, day.date, round.id).score}/5` : '—/5'}`).join('\n')}\n🔥 ${streak} day streak`;
 
   useEffect(() => { saveProgress(saved); }, [saved]);
   useEffect(() => {
@@ -100,25 +111,42 @@ function App() {
   }
 
   function selectRound(index: number) {
+    if (firstOpenIndex >= 0 && index > firstOpenIndex) return;
     if (index !== activeIndex) play('select');
     const round = day.rounds[index];
     const roundTopic = topicById.get(round.topicId)!;
     const item = getRoundProgress(saved, day.date, round.id);
     setActiveIndex(index);
-    setInputs(item.submitted ? item.answerIds.map((id) => roundTopic.answers.find((answer) => answer.id === id)?.canonical ?? '') : ['', '', '']);
+    setInputs(item.draftInputs ?? (item.submitted ? item.answerIds.map((id) => roundTopic.answers.find((answer) => answer.id === id)?.canonical ?? '') : ['', '', '']));
     setFieldIssues(['', '', '']);
     setNotice('');
   }
 
   function changeInput(index: number, value: string) {
-    setInputs((current) => current.map((item, slot) => slot === index ? value : item));
+    const next = inputs.map((item, slot) => slot === index ? value : item);
+    setInputs(next);
+    setSaved((current) => updateRoundProgress(current, day.date, activeRound.id, { ...getRoundProgress(current, day.date, activeRound.id), draftInputs: next }));
     setFieldIssues((current) => current.map((item, slot) => slot === index ? '' : item));
     if (notice) setNotice('');
   }
 
-  function submitGuess() {
+  function startQuestion() {
+    if (progress.submitted || progress.deadlineAt) return;
+    setSaved((current) => updateRoundProgress(current, day.date, activeRound.id, { ...getRoundProgress(current, day.date, activeRound.id), deadlineAt: questionDeadlineAfter(), draftInputs: inputs }));
+    play('select');
+  }
+
+  function submitGuess(expired = false) {
     if (progress.submitted) return;
     const result = assessAnswers(inputs, topic, activeRound);
+    if (expired && result.kind !== 'result') {
+      const missed: RoundProgress = { ...progress, submitted: true, score: 0, answerIds: [], matchedTraitIds: [], missingTraitIds: activeRound.requiredTraitIds, draftInputs: inputs };
+      setSaved((current) => updateRoundProgress(current, day.date, activeRound.id, missed));
+      setNotice('Time is up. No valid three-answer set was ready, so this round scores 0/5.');
+      play('incorrect');
+      if (submittedCount === 2) window.setTimeout(() => play('complete'), 220);
+      return;
+    }
     if (result.kind === 'incomplete') {
       setFieldIssues(inputs.map((input) => input.trim() ? '' : 'Enter an answer for this field.'));
       setNotice('Fill all three answer fields before scoring this round.');
@@ -145,17 +173,21 @@ function App() {
     setInputs(result.answers.map((answer) => answer.canonical));
     setFieldIssues(['', '', '']);
     const next: RoundProgress = {
+      ...progress,
       submitted: true,
       score: result.score,
       answerIds: result.answers.map((answer) => answer.id),
       matchedTraitIds: result.matched,
       missingTraitIds: result.missing,
+      draftInputs: result.answers.map((answer) => answer.canonical),
     };
     setSaved((current) => updateRoundProgress(current, day.date, activeRound.id, next));
-    setNotice(`Round score: ${result.score}/5. ${result.matched.length} traits matched; ${result.missing.length} missed.`);
+    setNotice(`${expired ? 'Time is up. ' : ''}Round score: ${result.score}/5. ${result.matched.length} traits matched; ${result.missing.length} missed.`);
     play(result.score > 0 ? 'correct' : 'incorrect');
     if (submittedCount === 2) window.setTimeout(() => play('complete'), 220);
   }
+
+  const secondsLeft = useQuestionClock(progress.deadlineAt, progress.submitted, () => submitGuess(true));
 
   async function shareScore() {
     try {
@@ -188,20 +220,20 @@ function App() {
       <section className="game-column" aria-label="Daily Collector game">
         <div className="game-heading">
           <div><p className="eyebrow">TODAY’S COLLECTION</p><h1>Three clues. Three finds.</h1></div>
-          <div className="daily-stats"><span><b>{totalScore}</b> / 15 points</span><span className="stat-dot">·</span><span><b>{streak}</b> day streak</span></div>
+          <div className="daily-stats"><span><b>{totalScore}</b> / {dailyScoreMax} points</span><span className="stat-dot">·</span><span><b>{streak}</b> day streak</span></div>
         </div>
 
         <nav className="round-nav" aria-label="Daily rounds">
           {day.rounds.map((round, index) => {
             const item = getRoundProgress(saved, day.date, round.id);
-            return <button key={round.id} className={`round-tab ${activeIndex === index ? 'active' : ''} ${item.submitted ? 'done' : ''}`} onClick={() => selectRound(index)} aria-current={activeIndex === index ? 'step' : undefined}>
+            return <button key={round.id} className={`round-tab ${activeIndex === index ? 'active' : ''} ${item.submitted ? 'done' : ''}`} onClick={() => selectRound(index)} disabled={firstOpenIndex >= 0 && index > firstOpenIndex} aria-current={activeIndex === index ? 'step' : undefined}>
               <span className="round-number">{item.submitted ? `${item.score}/5` : `${index + 1}/3`}</span><span className="round-topic">{topicById.get(round.topicId)!.category}</span>
             </button>;
           })}
         </nav>
 
         <section className="question-card" aria-labelledby="question-title">
-          <div className="question-topline"><span className="category-label">{topic.category} · {pluralAnswerType(topic.answerType)}</span><span className="progress-label">ROUND {activeIndex + 1} / 3 · {totalScore}/15</span></div>
+          <div className="question-topline"><span className="category-label">{topic.category} · {pluralAnswerType(topic.answerType)}</span><span className="progress-label">ROUND {activeIndex + 1} / 3 · {secondsLeft === undefined ? 'NOT STARTED' : progress.submitted ? `${progress.score}/5 POINTS` : <Countdown seconds={secondsLeft} />}</span></div>
           <h2 id="question-title">{activeRound.title}</h2><p className="question-prompt">{activeRound.prompt}</p>
           <div className="trait-box"><div className="trait-heading"><span>FIVE SCORING TRAITS</span>{progress.submitted && <strong className="round-score">{progress.score}/5 POINTS</strong>}</div>
             <ul className="trait-list">{traits.map((trait, index) => {
@@ -211,17 +243,18 @@ function App() {
             })}</ul>
           </div>
 
+          {!progress.deadlineAt && !progress.submitted && <button className="start-challenge-button" onClick={startQuestion}>PLAY THE DAILY SKYWARD SPRINT <span aria-hidden="true">→</span></button>}
           <form className="guess-form" onSubmit={(event) => { event.preventDefault(); submitGuess(); }}>
-            <fieldset disabled={progress.submitted || !topicReady}>
+            <fieldset disabled={progress.submitted || !topicReady || !progress.deadlineAt}>
               <legend>YOUR THREE ANSWERS</legend>
               {inputs.map((value, index) => <EntityCombobox key={`${activeRound.id}-${index}`} index={index} value={value} topic={topic} disabled={progress.submitted} validationMessage={fieldIssues[index]} onChange={(next) => changeInput(index, next)} onSelect={() => play('select')} />)}
             </fieldset>
             {!topicReady && <p role="status" className="answer-explanation">Loading the verified local food bank…</p>}
-            <button className="submit-button" type="submit" disabled={progress.submitted || !topicReady}> {progress.submitted ? 'SCORE LOCKED' : 'SUBMIT AND SCORE'} <span aria-hidden="true">→</span></button>
+            <button className="submit-button" type="submit" disabled={progress.submitted || !topicReady || !progress.deadlineAt}> {progress.submitted ? 'SCORE LOCKED' : 'SUBMIT AND SCORE'} <span aria-hidden="true">→</span></button>
           </form>
 
           {notice && <p className={`feedback-banner ${progress.submitted ? progress.score === 5 ? 'success' : 'partial' : ''}`} role="status" aria-live="polite">{notice}</p>}
-          {progress.submitted && <section className="reveal-panel score-reveal" aria-labelledby="reveal-heading"><div className="reveal-head"><span className="pixel-sparkle" aria-hidden="true">✦</span><div><p>ROUND {activeIndex + 1} RESULT · {progress.score}/5</p><h3 id="reveal-heading">{progress.score === 5 ? 'Every trait collected.' : 'Your collection is counted.'}</h3></div></div>
+          {progress.submitted && <section className="reveal-panel score-reveal" aria-labelledby="reveal-heading"><div className="result-scene collector-scene" aria-hidden="true"><span>✦</span><span>◆</span><span>✧</span></div><div className="reveal-head"><span className="pixel-sparkle" aria-hidden="true">✦</span><div><p>ROUND {activeIndex + 1} RESULT · {progress.score}/5</p><h3 id="reveal-heading">{progress.score === 5 ? 'Every trait collected.' : 'Your collection is counted.'}</h3></div></div>
             <p className="result-summary"><strong>Matched:</strong> {progress.matchedTraitIds.length ? traits.filter((trait) => progress.matchedTraitIds.includes(trait.id)).map((trait) => trait.label).join(', ') : 'none this round'}<br /><strong>Missed:</strong> {progress.missingTraitIds.length ? traits.filter((trait) => progress.missingTraitIds.includes(trait.id)).map((trait) => trait.label).join(', ') : 'none'}</p>
             <div className="fact-list">{traits.filter((trait) => progress.matchedTraitIds.includes(trait.id)).map((trait) => {
               const answer = topic.answers.find((candidate) => progress.answerIds.includes(candidate.id) && candidate.facts[trait.id]);
@@ -240,7 +273,7 @@ function App() {
           return <div className="cabinet-shelf" key={shelf}>{items.length ? items.map((answer, index) => <div className="cabinet-item" key={`${answer.id}-${shelf}`} style={{ animationDelay: `${index * 90}ms` }}><img src="/assets/collector/symbols/gem.png" alt="" /><span>{answer.canonical}</span></div>) : <div className="cabinet-empty"><span>✧</span><small>{shelf === 0 ? 'Your first finds go here' : 'A shelf waiting to be filled'}</small></div>}</div>;
         })}<div className="cabinet-base"><span>{submittedCount} / 3 ROUNDS SCORED</span></div></div>
         <section className={`score-panel ${complete ? 'score-complete' : ''}`} aria-label="Cumulative score">
-          <div><span className="score-icon">✦</span><span><b>{totalScore} / 15 points</b><small>{submittedCount} of 3 rounds scored</small></span></div>
+          <div><span className="score-icon">✦</span><span><b>{totalScore} / {dailyScoreMax} points</b><small>{submittedCount} of 3 rounds scored</small></span></div>
           {complete && <div className="finish-stats"><span>{streak} day streak</span><button onClick={shareScore}>{copied ? 'COPIED!' : 'SHARE SPOILER-FREE SCORE'}</button></div>}
         </section>
         {complete && <pre className="score-preview" aria-label="Spoiler-free scorecard">{scoreText}</pre>}

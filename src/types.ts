@@ -10,5 +10,7 @@ export type RoundProgress = {
   answerIds: string[];
   matchedTraitIds: string[];
   missingTraitIds: string[];
+  deadlineAt?: number;
+  draftInputs?: string[];
 };
 export type DailyProgress = { version: 3; days: Record<string, Record<string, RoundProgress>> };

@@ -3,6 +3,7 @@ import { expect, test, type Page } from '@playwright/test';
 async function completeRound(page: Page, roundIndex: number, answers: [string, string, string], useTab = false) {
   const nav = page.getByRole('navigation', { name: 'Daily rounds' });
   await nav.getByRole('button').nth(roundIndex).click();
+  await page.getByRole('button', { name: /play the daily skyward sprint/i }).click();
   const labels = roundIndex === 0 ? ['country answer 1', 'country answer 2', 'country answer 3']
     : roundIndex === 1 ? ['solar system object answer 1', 'solar system object answer 2', 'solar system object answer 3']
       : ['heritage site answer 1', 'heritage site answer 2', 'heritage site answer 3'];
@@ -59,6 +60,7 @@ test('scores the reported Jamaica, United States, Japan trio as four of five', a
   await page.clock.setFixedTime(new Date('2026-12-26T00:05:00Z'));
   await page.reload();
   await expect(page.getByRole('heading', { name: 'A map across familiar places' })).toBeVisible();
+  await page.getByRole('button', { name: /play the daily skyward sprint/i }).click();
   const first = page.getByRole('textbox', { name: 'country answer 1' });
   await first.fill('Jamaica');
   await expect(first).toHaveValue('Jamaica');
@@ -88,7 +90,11 @@ test('loads the large food bank locally only when a food question opens', async 
   await page.getByRole('dialog', { name: 'How to play Collector' }).getByRole('button', { name: /got it/i }).click();
   const initialFoodChunk = await page.evaluate(() => performance.getEntriesByType('resource').some((entry) => entry.name.includes('foods-fndds-open')));
   expect(initialFoodChunk).toBe(false);
+  await page.getByRole('button', { name: /play the daily skyward sprint/i }).click();
+  for (const [index, answer] of ['Jamaica', 'United States', 'Japan'].entries()) await page.getByRole('textbox', { name: `country answer ${index + 1}` }).fill(answer);
+  await page.getByRole('button', { name: /submit and score/i }).click();
   await page.getByRole('navigation', { name: 'Daily rounds' }).getByRole('button').nth(1).click();
+  await page.getByRole('button', { name: /play the daily skyward sprint/i }).click();
   const input = page.getByRole('textbox', { name: 'food answer 1' });
   await input.fill('Injerra, Ethiopian bread');
   await input.press('Enter');
@@ -101,7 +107,15 @@ test('scores the expanded December 26 animal prompt from distinct familiar anima
   await page.evaluate(() => localStorage.clear());
   await page.reload();
   await page.getByRole('dialog', { name: 'How to play Collector' }).getByRole('button', { name: /got it/i }).click();
+  await page.getByRole('button', { name: /play the daily skyward sprint/i }).click();
+  for (const [index, answer] of ['Jamaica', 'United States', 'Japan'].entries()) await page.getByRole('textbox', { name: `country answer ${index + 1}` }).fill(answer);
+  await page.getByRole('button', { name: /submit and score/i }).click();
+  await page.getByRole('navigation', { name: 'Daily rounds' }).getByRole('button').nth(1).click();
+  await page.getByRole('button', { name: /play the daily skyward sprint/i }).click();
+  for (const [index, answer] of ['Apple', 'Bread', 'Tea'].entries()) await page.getByRole('textbox', { name: `food answer ${index + 1}` }).fill(answer);
+  await page.getByRole('button', { name: /submit and score/i }).click();
   await page.getByRole('navigation', { name: 'Daily rounds' }).getByRole('button').nth(2).click();
+  await page.getByRole('button', { name: /play the daily skyward sprint/i }).click();
   for (const [index, answer] of ['Penguin', 'Frog', 'Butterfly'].entries()) {
     await page.getByRole('textbox', { name: `animal answer ${index + 1}` }).fill(answer);
   }
@@ -115,7 +129,11 @@ test('accepts the expanded December 27 sports bank in a perfect distinct-answer 
   await page.evaluate(() => localStorage.clear());
   await page.reload();
   await page.getByRole('dialog', { name: 'How to play Collector' }).getByRole('button', { name: /got it/i }).click();
+  await page.getByRole('button', { name: /play the daily skyward sprint/i }).click();
+  for (const [index, answer] of ['Pencil', 'Clock', 'Computer'].entries()) await page.getByRole('textbox', { name: `object answer ${index + 1}` }).fill(answer);
+  await page.getByRole('button', { name: /submit and score/i }).click();
   await page.getByRole('navigation', { name: 'Daily rounds' }).getByRole('button').nth(1).click();
+  await page.getByRole('button', { name: /play the daily skyward sprint/i }).click();
   for (const [index, answer] of ['Basketball', 'Lacrosse', 'Surfing'].entries()) {
     await page.getByRole('textbox', { name: `sport answer ${index + 1}` }).fill(answer);
   }
@@ -124,6 +142,7 @@ test('accepts the expanded December 27 sports bank in a perfect distinct-answer 
 });
 
 test('unknown Collector answers remain unchanged and do not consume a score', async ({ page }) => {
+  await page.getByRole('button', { name: /play the daily skyward sprint/i }).click();
   const first = page.getByRole('textbox', { name: 'country answer 1' });
   await first.fill('Atlantis');
   await first.press('Enter');
@@ -134,4 +153,23 @@ test('unknown Collector answers remain unchanged and do not consume a score', as
   await page.getByRole('button', { name: /submit and score/i }).click();
   await expect(page.getByRole('status')).toContainText('Check the highlighted answer fields');
   await expect(page.locator('.daily-stats')).toContainText('0 / 15 points');
+});
+
+test('Skyward Sprint starts on click, preserves its deadline and draft, then scores once at zero', async ({ page }) => {
+  await expect(page.locator('.progress-label')).toContainText('NOT STARTED');
+  await page.getByRole('button', { name: /play the daily skyward sprint/i }).click();
+  await expect(page.getByRole('timer')).toHaveAttribute('aria-label', '60 seconds remaining');
+  const first = page.getByRole('textbox', { name: 'country answer 1' });
+  await first.fill('France');
+  const savedBeforeReload = await page.evaluate(() => JSON.parse(localStorage.getItem('daily-puzzle-hub.collector.v3') ?? 'null'));
+  const deadline = savedBeforeReload.days['2026-12-25']['geo-01'].deadlineAt;
+  await page.reload();
+  await expect(page.getByRole('textbox', { name: 'country answer 1' })).toHaveValue('France');
+  const savedAfterReload = await page.evaluate(() => JSON.parse(localStorage.getItem('daily-puzzle-hub.collector.v3') ?? 'null'));
+  expect(savedAfterReload.days['2026-12-25']['geo-01'].deadlineAt).toBe(deadline);
+  await page.clock.runFor(60_000);
+  await expect(page.locator('.score-reveal')).toContainText('0/5');
+  const submitted = await page.evaluate(() => JSON.parse(localStorage.getItem('daily-puzzle-hub.collector.v3') ?? 'null'));
+  expect(submitted.days['2026-12-25']['geo-01'].submitted).toBe(true);
+  expect(submitted.days['2026-12-25']['geo-01'].score).toBe(0);
 });

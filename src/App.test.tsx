@@ -19,21 +19,35 @@ function enterAnswers(type: string, answers: string[]) {
 }
 
 function submit() { fireEvent.click(screen.getByRole('button', { name: /submit and score/i })); }
+function start() { fireEvent.click(screen.getByRole('button', { name: /play the daily skyward sprint/i })); }
+function unlockScience() {
+  start();
+  enterAnswers('country', ['France', 'Germany', 'Austria']);
+  submit();
+  selectRound(1);
+  start();
+}
 
 describe('Collector one-shot rounds', () => {
   it('shows three topic rounds and switches one question at a time', () => {
     render(<App />);
     expect(document.querySelector('.progress-label')?.textContent).toContain('ROUND 1 / 3');
     expect(screen.getAllByRole('textbox')).toHaveLength(3);
+    expect((screen.getByRole('textbox', { name: 'country answer 1' }).closest('fieldset') as HTMLFieldSetElement).disabled).toBe(true);
+    expect(screen.getByRole('button', { name: /play the daily skyward sprint/i })).toBeTruthy();
+    start();
+    expect(screen.getAllByRole('textbox')).toHaveLength(3);
+    enterAnswers('country', ['France', 'Germany', 'Austria']);
+    submit();
     selectRound(1);
+    start();
     expect(document.querySelector('.category-label')?.textContent).toContain('Science');
-    selectRound(2);
-    expect(document.querySelector('.category-label')?.textContent).toContain('History');
+    expect((within(screen.getByRole('navigation', { name: 'Daily rounds' })).getAllByRole('button')[2] as HTMLButtonElement).disabled).toBe(true);
   });
 
   it('validates empty, unknown and duplicate names without scoring', () => {
     render(<App />);
-    selectRound(1);
+    unlockScience();
     enterAnswers('solar system object', ['Mercury', '', 'Jupiter']);
     submit();
     expect(screen.getByRole('status').textContent).toContain('Fill all three');
@@ -43,19 +57,19 @@ describe('Collector one-shot rounds', () => {
     enterAnswers('solar system object', ['Mercury', 'Mercury', 'Jupiter']);
     submit();
     expect(screen.getByRole('status').textContent).toContain('must be different');
-    expect(document.querySelector('.daily-stats')?.textContent).toContain('0 / 15 points');
+    expect(document.querySelector('.daily-stats')?.textContent).toContain('5 / 15 points');
     expect(screen.getByRole('button', { name: /submit and score/i }).hasAttribute('disabled')).toBe(false);
   });
 
   it('scores overlapping facts once, locks a partial result and permits advancing', () => {
     render(<App />);
-    selectRound(1);
+    unlockScience();
     enterAnswers('solar system object', ['Mercury', 'Venus', 'Earth']);
     submit();
     expect(screen.getByRole('status').textContent).toContain('Round score: 3/5');
     expect(document.querySelector('.result-summary')?.textContent).toContain('Matched: Terrestrial planet, Has no natural moon, Has natural moons');
     expect(document.querySelector('.result-summary')?.textContent).toContain('Missed: Gas giant, Has a ring system');
-    expect(document.querySelector('.daily-stats')?.textContent).toContain('3 / 15 points');
+    expect(document.querySelector('.daily-stats')?.textContent).toContain('8 / 15 points');
     expect(screen.getByRole('textbox', { name: 'solar system object answer 1' }).hasAttribute('disabled')).toBe(true);
     expect(document.querySelector('.submit-button')?.hasAttribute('disabled')).toBe(true);
     fireEvent.click(screen.getByRole('button', { name: /next question/i }));
@@ -64,11 +78,11 @@ describe('Collector one-shot rounds', () => {
 
   it('awards five points for a perfect trio and restores a submitted score after refresh', () => {
     const view = render(<App />);
-    selectRound(1);
+    unlockScience();
     enterAnswers('solar system object', ['Mercury', 'Venus', 'Jupiter']);
     submit();
     expect(document.querySelector('.score-reveal')?.textContent).toContain('ROUND 2 RESULT');
-    expect(document.querySelector('.daily-stats')?.textContent).toContain('5 / 15 points');
+    expect(document.querySelector('.daily-stats')?.textContent).toContain('10 / 15 points');
     view.unmount();
 
     render(<App />);
@@ -81,14 +95,15 @@ describe('Collector one-shot rounds', () => {
   it('resets the visible daily score at midnight UTC', () => {
     vi.setSystemTime(new Date('2026-12-25T23:59:59.000Z'));
     render(<App />);
-    selectRound(1);
+    unlockScience();
     enterAnswers('solar system object', ['Mercury', 'Venus', 'Earth']);
     submit();
-    expect(document.querySelector('.daily-stats')?.textContent).toContain('3 / 15 points');
+    expect(document.querySelector('.daily-stats')?.textContent).toContain('8 / 15 points');
     act(() => { vi.advanceTimersByTime(1100); });
     expect(document.querySelector('.progress-label')?.textContent).toContain('ROUND 1 / 3');
     expect(document.querySelector('.category-label')?.textContent).toContain('Geography');
     expect(document.querySelector('.daily-stats')?.textContent).toContain('0 / 15 points');
-    expect(screen.getAllByRole('textbox').every((input) => !(input as HTMLInputElement).disabled)).toBe(true);
+    expect(screen.getAllByRole('textbox')).toHaveLength(3);
+    expect((screen.getByRole('textbox', { name: 'country answer 1' }).closest('fieldset') as HTMLFieldSetElement).disabled).toBe(true);
   });
 });
