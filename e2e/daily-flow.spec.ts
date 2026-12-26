@@ -9,18 +9,76 @@ async function waitForEarnedReveal(page: Page, flowKey: string, date: string, re
   const revealAt = state!.revealAt;
   const transitionUntil = state!.transitionUntil;
   expect(transitionUntil - revealAt).toBe(1700);
-  await page.clock.runFor(400);
+  await page.clock.pauseAt(new Date(revealAt));
   await expect(page.locator(resultSelector)).toBeVisible();
+  if (page.viewportSize()?.width === 390) {
+    const result = await page.locator(resultSelector).boundingBox();
+    const viewportHeight = await page.evaluate(() => innerHeight);
+    expect(result).not.toBeNull();
+    expect(result!.y).toBeGreaterThanOrEqual(0);
+    expect(result!.y + result!.height).toBeLessThanOrEqual(viewportHeight);
+  }
+}
+
+async function startWithCountdown(page: Page, name: RegExp, flowKey: string, date = '2026-12-25') {
+  await page.clock.pauseAt(new Date(await page.evaluate(() => Date.now() + 10_000)));
+  await page.getByRole('button', { name }).click();
+  const before = await page.evaluate(([key, day]) => JSON.parse(localStorage.getItem(key) ?? '{}')[day], [flowKey, date]);
+  expect(before).toMatchObject({ phase: 'countdown', countdownUntil: expect.any(Number) });
+  expect(before.deadlineAt).toBeUndefined();
+  await page.clock.pauseAt(new Date(before.countdownUntil - 1000));
+  await expect(page.locator('.launch-countdown')).toBeVisible();
+  await expect(page.locator('.launch-countdown')).toHaveAttribute('aria-label', /Prompt begins in 1 seconds/);
+  await expect(page.locator('.question-card h2')).toBeHidden();
+  await page.clock.pauseAt(new Date(before.countdownUntil));
+  await expect(page.locator('.launch-countdown')).toHaveCount(0);
+  await expect(page.getByRole('timer')).toHaveAttribute('aria-label', '60 seconds remaining');
+  await expect(page.locator('.question-card input').first()).toBeVisible();
+  if (page.viewportSize()?.width === 390) {
+    const controls = await page.locator('.question-card input:visible, .question-card .submit-button:visible').evaluateAll((elements) => elements.map((element) => { const rect = element.getBoundingClientRect(); return { top: rect.top, bottom: rect.bottom }; }));
+    const viewportHeight = await page.evaluate(() => innerHeight);
+    expect(controls.length).toBeGreaterThan(1);
+    expect(controls.every((rect) => rect.top >= 0 && rect.bottom <= viewportHeight), 'phone prompt input and submit should be in the viewport').toBe(true);
+  }
+}
+
+async function advanceThroughCountdown(page: Page) {
+  const saved = await page.evaluate(() => {
+    for (const key of ['daily-puzzle-hub.collector.flow.v1','daily-puzzle-hub.domino.flow.v2','daily-puzzle-hub.footnote.flow.v2']) {
+      const store = JSON.parse(localStorage.getItem(key) ?? '{}') as Record<string, { phase?: string; transitionUntil?: number }>;
+      const flow = Object.values(store).find((candidate) => candidate.phase === 'feedback');
+      if (flow) return flow;
+    }
+    return {};
+  });
+  await page.clock.pauseAt(new Date(saved.transitionUntil + 1));
+  await expect(page.locator('.launch-countdown')).toBeVisible();
+  await expect(page.locator('.question-card h2')).toBeHidden();
+  const countdown = await page.evaluate(() => {
+    for (const key of ['daily-puzzle-hub.collector.flow.v1','daily-puzzle-hub.domino.flow.v2','daily-puzzle-hub.footnote.flow.v2']) {
+      const store = JSON.parse(localStorage.getItem(key) ?? '{}') as Record<string, { phase?: string; countdownUntil?: number }>;
+      const flow = Object.values(store).find((candidate) => candidate.phase === 'countdown');
+      if (flow) return flow;
+    }
+    return {};
+  });
+  await page.clock.pauseAt(new Date(countdown.countdownUntil));
+  await expect(page.getByRole('timer')).toHaveAttribute('aria-label', '60 seconds remaining');
+}
+
+async function finishLastTransition(page: Page, flowKey: string, date: string) {
+  const flow = await page.evaluate(([key, day]) => JSON.parse(localStorage.getItem(key) ?? '{}')[day], [flowKey, date]);
+  await page.clock.pauseAt(new Date(flow.transitionUntil + 1));
 }
 
 async function enterCollectorRound(page: Page, answers: [string, string, string], next: boolean) {
   const fields = page.getByRole('textbox');
   for (let index = 0; index < 3; index += 1) await fields.nth(index).fill(answers[index]);
   await page.getByRole('button', { name: /submit and score/i }).click();
-  await waitForEarnedReveal(page, 'daily-puzzle-hub.collector.flow.v1', '2026-12-25', '.score-reveal');
+  await waitForEarnedReveal(page, 'daily-puzzle-hub.collector.flow.v1', '2026-12-25', '.compact-result');
   await page.clock.runFor(560);
   await expect(page.locator('.daily-stats b').first()).not.toHaveText('0');
-  if (next) { await page.clock.runFor(2100); await expect(page.getByRole('button', { name: /play the daily/i })).toHaveCount(0); }
+  if (next) { await advanceThroughCountdown(page); await expect(page.getByRole('button', { name: /play the daily/i })).toHaveCount(0); }
 }
 
 async function prepare(page: Page, date = '2026-12-25T12:00:00Z') {
@@ -33,18 +91,20 @@ async function prepare(page: Page, date = '2026-12-25T12:00:00Z') {
 }
 
 test('Collector starts once and automatically scores three timed rounds into a spoiler-free daily total', async ({ page }) => {
+  test.setTimeout(60_000);
   await prepare(page);
   await expect(page.getByRole('button', { name: /play the daily skyward sprint/i })).toBeVisible();
-  await page.getByRole('button', { name: /play the daily skyward sprint/i }).click();
+  await startWithCountdown(page, /play the daily skyward sprint/i, 'daily-puzzle-hub.collector.flow.v1');
   await expect(page.getByRole('timer')).toHaveAttribute('aria-label', '60 seconds remaining');
   await expect(page.getByRole('button', { name: /play the daily skyward sprint/i })).toHaveCount(0);
   await enterCollectorRound(page, ['France','Germany','Austria'], true);
   await expect(page.getByRole('heading', { name: 'Worlds in one system' })).toBeVisible();
   await enterCollectorRound(page, ['Mercury','Venus','Jupiter'], true);
   await expect(page.getByRole('heading', { name: 'Across old stone roads' })).toBeVisible();
-  await enterCollectorRound(page, ['Pyramids of Giza','Colosseum','Great Wall of China'], true);
-  await page.clock.runFor(2100);
+  await enterCollectorRound(page, ['Pyramids of Giza','Colosseum','Great Wall of China'], false);
+  await finishLastTransition(page, 'daily-puzzle-hub.collector.flow.v1', '2026-12-25');
   await expect(page.getByRole('region', { name: 'Cumulative score' })).toContainText('/ 45 points');
+  await expect(page.getByRole('region', { name: 'Cumulative score' })).toContainText('3 of 3 rounds scored');
   await expect(page.locator('.postgame-discoveries')).toBeVisible();
   await expect(page.locator('.finish-stats')).toContainText('1 day streak');
   await expect(page.locator('.score-preview')).not.toContainText('France');
@@ -52,7 +112,7 @@ test('Collector starts once and automatically scores three timed rounds into a s
 
 test('Collector preserves a live deadline and draft across reload and scores the timeout exactly once', async ({ page }) => {
   await prepare(page);
-  await page.getByRole('button', { name: /play the daily skyward sprint/i }).click();
+  await startWithCountdown(page, /play the daily skyward sprint/i, 'daily-puzzle-hub.collector.flow.v1');
   const input = page.getByRole('textbox').first();
   await input.fill('Atlantis');
   const savedBefore = await page.evaluate(() => JSON.parse(localStorage.getItem('daily-puzzle-hub.collector.v3') ?? 'null'));
@@ -68,12 +128,32 @@ test('Collector preserves a live deadline and draft across reload and scores the
   expect(stored.days['2026-12-25']['sci-01']?.submitted).not.toBe(true);
 });
 
+test('a countdown survives reload and starts its 60-second deadline only when the prompt appears', async ({ page }) => {
+  await prepare(page);
+  await page.clock.pauseAt(new Date(await page.evaluate(() => Date.now() + 10_000)));
+  await page.getByRole('button', { name: /play the daily skyward sprint/i }).click();
+  const before = await page.evaluate(() => JSON.parse(localStorage.getItem('daily-puzzle-hub.collector.flow.v1') ?? '{}')['2026-12-25']);
+  expect(before).toMatchObject({ phase: 'countdown', countdownUntil: expect.any(Number) });
+  expect(before.deadlineAt).toBeUndefined();
+  await page.clock.pauseAt(new Date(before.countdownUntil - 1000));
+  await page.reload();
+  const restored = await page.evaluate(() => JSON.parse(localStorage.getItem('daily-puzzle-hub.collector.flow.v1') ?? '{}')['2026-12-25']);
+  expect(restored.countdownUntil).toBe(before.countdownUntil);
+  await expect(page.locator('.question-card h2')).toBeHidden();
+  await expect(page.locator('.launch-countdown')).toBeVisible();
+  await page.clock.pauseAt(new Date(before.countdownUntil));
+  await expect(page.getByRole('timer')).toHaveAttribute('aria-label', '60 seconds remaining');
+  const running = await page.evaluate(() => JSON.parse(localStorage.getItem('daily-puzzle-hub.collector.flow.v1') ?? '{}')['2026-12-25']);
+  expect(running.phase).toBe('running');
+  expect(running.deadlineAt).toBe(before.countdownUntil + 60_000);
+});
+
 test('Domino is a genuine last-letter chain and keeps wrong answers out of the score', async ({ page }) => {
   await prepare(page);
   await page.getByRole('button', { name: '02 Domino' }).click();
   await page.getByRole('dialog', { name: 'How to play Domino' }).getByRole('button', { name: /got it/i }).click();
   await expect(page.getByRole('heading', { name: 'Name a city beginning with R' })).toBeVisible();
-  await page.getByRole('button', { name: /play the daily letter trail/i }).click();
+  await startWithCountdown(page, /play the daily letter trail/i, 'daily-puzzle-hub.domino.flow.v2');
   const answer = page.getByRole('textbox', { name: 'Your city' });
   await answer.fill('Paris');
   await answer.press('Enter');
@@ -84,20 +164,21 @@ test('Domino is a genuine last-letter chain and keeps wrong answers out of the s
   expect(stored['2026-12-25'].rounds[0]).toMatchObject({ draft: 'Paris', scored: true, score: 0 });
   expect(stored['2026-12-25'].rounds[0].fallbackAnchor).toBeTruthy();
   expect(stored['2026-12-25'].rounds[0].fallbackAnchor).not.toBe('Paris');
-  await page.clock.runFor(2100);
+  await advanceThroughCountdown(page);
   await expect(page.getByRole('heading', { name: /beginning with H/i })).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });
 
 test('Domino accepts a reachable chain, persists the current round and awards the completion tier only at finish', async ({ page }) => {
+  test.setTimeout(60_000);
   await prepare(page);
   await page.getByRole('button', { name: '02 Domino' }).click();
   await page.getByRole('dialog', { name: 'How to play Domino' }).getByRole('button', { name: /got it/i }).click();
-  await page.getByRole('button', { name: /play the daily letter trail/i }).click();
+  await startWithCountdown(page, /play the daily letter trail/i, 'daily-puzzle-hub.domino.flow.v2');
   await page.getByRole('textbox', { name: 'Your city' }).fill('Rome');
   await page.getByRole('button', { name: /lock answer/i }).click();
-  await waitForEarnedReveal(page, 'daily-puzzle-hub.domino.flow.v2', '2026-12-25', '.chain-feedback');
-  await page.clock.runFor(2100);
+  await waitForEarnedReveal(page, 'daily-puzzle-hub.domino.flow.v2', '2026-12-25', '.compact-result.chain-feedback');
+  await advanceThroughCountdown(page);
   await expect(page.getByRole('heading', { name: 'Name a country beginning with E' })).toBeVisible();
   const country = page.getByRole('textbox', { name: 'Your country' });
   await country.fill('Ethiopia');
@@ -105,13 +186,13 @@ test('Domino accepts a reachable chain, persists the current round and awards th
   await page.getByRole('button', { name: '02 Domino' }).click();
   await expect(page.getByRole('textbox', { name: 'Your country' })).toHaveValue('Ethiopia');
   await page.getByRole('button', { name: /lock answer/i }).click();
-  await waitForEarnedReveal(page, 'daily-puzzle-hub.domino.flow.v2', '2026-12-25', '.chain-feedback');
-  await page.clock.runFor(2100);
+  await waitForEarnedReveal(page, 'daily-puzzle-hub.domino.flow.v2', '2026-12-25', '.compact-result.chain-feedback');
+  await advanceThroughCountdown(page);
   await expect(page.getByRole('heading', { name: 'Name a country beginning with A' })).toBeVisible();
   await page.getByRole('textbox', { name: 'Your country' }).fill('Albania');
   await page.getByRole('button', { name: /lock answer/i }).click();
-  await waitForEarnedReveal(page, 'daily-puzzle-hub.domino.flow.v2', '2026-12-25', '.chain-feedback');
-  await page.clock.runFor(2100);
+  await waitForEarnedReveal(page, 'daily-puzzle-hub.domino.flow.v2', '2026-12-25', '.compact-result.chain-feedback');
+  await finishLastTransition(page, 'daily-puzzle-hub.domino.flow.v2', '2026-12-25');
   await expect(page.getByRole('heading', { name: 'Daily Letter Trail complete' })).toBeVisible();
   await expect(page.locator('.reveal-panel')).toContainText('Special');
   await expect(page.locator('.postgame-discoveries')).toBeVisible();
@@ -122,29 +203,30 @@ test('Footnote shows one connection prompt at a time and gives no correctness si
   await page.getByRole('button', { name: '03 Footnote' }).click();
   await page.getByRole('dialog', { name: 'How to play Footnote' }).getByRole('button', { name: /got it/i }).click();
   await expect(page.getByRole('heading', { name: 'In one city' })).toBeVisible();
-  await page.getByRole('button', { name: /play the daily archive quest/i }).click();
+  await startWithCountdown(page, /play the daily archive quest/i, 'daily-puzzle-hub.footnote.flow.v2', '2026-12-26');
   const input = page.getByRole('textbox', { name: 'Your connection' });
   await input.fill('Pariss');
   await expect(page.locator('.feedback-banner, .chain-feedback')).toHaveCount(0);
   await expect(input).toHaveValue('Pariss');
   await page.getByRole('button', { name: /submit connection/i }).click();
-  await waitForEarnedReveal(page, 'daily-puzzle-hub.footnote.flow.v2', '2026-12-26', '.chain-feedback');
-  await expect(page.locator('.chain-feedback')).toContainText('points');
-  await page.clock.runFor(2100);
+  await waitForEarnedReveal(page, 'daily-puzzle-hub.footnote.flow.v2', '2026-12-26', '.compact-result.chain-feedback');
+  await expect(page.locator('.compact-result.chain-feedback')).toContainText('points');
+  await advanceThroughCountdown(page);
   await expect(page.getByRole('heading', { name: 'A hidden sense' })).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });
 
 test('Footnote scores three prompts once, preserves the active deadline and auto-locks the final timeout', async ({ page }) => {
+  test.setTimeout(60_000);
   await prepare(page, '2026-12-26T12:00:00Z');
   await page.getByRole('button', { name: '03 Footnote' }).click();
   await page.getByRole('dialog', { name: 'How to play Footnote' }).getByRole('button', { name: /got it/i }).click();
-  await page.getByRole('button', { name: /play the daily archive quest/i }).click();
+  await startWithCountdown(page, /play the daily archive quest/i, 'daily-puzzle-hub.footnote.flow.v2', '2026-12-26');
   await page.getByRole('textbox', { name: 'Your connection' }).fill('Paris');
   await page.getByRole('button', { name: /submit connection/i }).click();
-  await waitForEarnedReveal(page, 'daily-puzzle-hub.footnote.flow.v2', '2026-12-26', '.chain-feedback');
-  await expect(page.locator('.chain-feedback')).toContainText('Common');
-  await page.clock.runFor(2100);
+  await waitForEarnedReveal(page, 'daily-puzzle-hub.footnote.flow.v2', '2026-12-26', '.compact-result.chain-feedback');
+  await expect(page.locator('.compact-result.chain-feedback')).toContainText('Common');
+  await advanceThroughCountdown(page);
   await expect(page.getByRole('heading', { name: 'A hidden sense' })).toBeVisible();
   await expect(page.getByRole('button', { name: /play the daily archive quest/i })).toHaveCount(0);
   const secondAnswer = page.getByRole('textbox', { name: 'Your connection' });
@@ -156,9 +238,9 @@ test('Footnote scores three prompts once, preserves the active deadline and auto
   const flowAfter = await page.evaluate(() => JSON.parse(localStorage.getItem('daily-puzzle-hub.footnote.flow.v2') ?? 'null'));
   expect(flowAfter['2026-12-26'].deadlineAt).toBe(flowBefore['2026-12-26'].deadlineAt);
   await page.getByRole('button', { name: /submit connection/i }).click();
-  await waitForEarnedReveal(page, 'daily-puzzle-hub.footnote.flow.v2', '2026-12-26', '.chain-feedback');
-  await expect(page.locator('.chain-feedback')).toContainText('0 points');
-  await page.clock.runFor(2100);
+  await waitForEarnedReveal(page, 'daily-puzzle-hub.footnote.flow.v2', '2026-12-26', '.compact-result.chain-feedback');
+  await expect(page.locator('.compact-result.chain-feedback')).toContainText('0 points');
+  await advanceThroughCountdown(page);
   await expect(page.getByRole('heading', { name: 'A plant science surprise' })).toBeVisible();
   await page.clock.runFor(60_000);
   await page.clock.runFor(2100);
@@ -175,7 +257,7 @@ test('the game scene and prompt fit iPhone 14 width without horizontal overflow'
   await prepare(page);
   await page.getByRole('button', { name: '02 Domino' }).click();
   await page.getByRole('dialog', { name: 'How to play Domino' }).getByRole('button', { name: /got it/i }).click();
-  await page.getByRole('button', { name: /play the daily letter trail/i }).click();
+  await startWithCountdown(page, /play the daily letter trail/i, 'daily-puzzle-hub.domino.flow.v2');
   const card = await page.locator('.question-card').boundingBox();
   expect(card).not.toBeNull();
   expect(card!.x).toBeGreaterThanOrEqual(0);
@@ -189,9 +271,10 @@ test('pixel scenes visibly move behind readable prompts and Domino tiles topple 
   await page.evaluate(() => localStorage.clear());
   await page.reload();
   await page.getByRole('dialog', { name: 'How to play Collector' }).getByRole('button', { name: /got it/i }).click();
-  await page.getByRole('button', { name: /play the daily skyward sprint/i }).click();
+  await startWithCountdown(page, /play the daily skyward sprint/i, 'daily-puzzle-hub.collector.flow.v1');
+  await page.clock.pauseAt(new Date(await page.evaluate(() => Date.now() + 100)));
   const cloudTransform = () => page.locator('.sky-cloud').first().evaluate((element) => getComputedStyle(element).transform);
-  const altitude = () => page.locator('.sky-pilot').evaluate((element) => getComputedStyle(element).top);
+  const altitude = () => page.locator('.collector-scene-window .sky-pilot').evaluate((element) => getComputedStyle(element).top);
   const cloudBefore = await cloudTransform();
   const altitudeBefore = await altitude();
   await page.screenshot({ path: `test-results/${testInfo.project.name}-collector-before.png` });
@@ -200,18 +283,21 @@ test('pixel scenes visibly move behind readable prompts and Domino tiles topple 
   expect(cloudAfter).not.toBe(cloudBefore);
   for (const [index, answer] of ['France','Germany','Austria'].entries()) await page.getByRole('textbox').nth(index).fill(answer);
   await page.getByRole('button', { name: /submit and score/i }).click();
-  await waitForEarnedReveal(page, 'daily-puzzle-hub.collector.flow.v1', '2026-12-25', '.score-reveal');
+  await waitForEarnedReveal(page, 'daily-puzzle-hub.collector.flow.v1', '2026-12-25', '.compact-result');
+  await page.clock.runFor(600);
   const altitudeAfter = await altitude();
   expect(Number.parseFloat(altitudeAfter)).toBeLessThan(Number.parseFloat(altitudeBefore));
   await page.screenshot({ path: `test-results/${testInfo.project.name}-collector-after.png` });
 
   await page.getByRole('button', { name: '02 Domino' }).click();
   await page.getByRole('dialog', { name: 'How to play Domino' }).getByRole('button', { name: /got it/i }).click();
-  await page.getByRole('button', { name: /play the daily letter trail/i }).click();
+  await startWithCountdown(page, /play the daily letter trail/i, 'daily-puzzle-hub.domino.flow.v2');
+  await page.clock.pauseAt(new Date(await page.evaluate(() => Date.now() + 100)));
+  await page.screenshot({ path: `test-results/${testInfo.project.name}-domino-active.png` });
   await page.getByRole('textbox', { name: 'Your city' }).fill('Rome');
   await page.getByRole('button', { name: /lock answer/i }).click();
-  await waitForEarnedReveal(page, 'daily-puzzle-hub.domino.flow.v2', '2026-12-25', '.chain-feedback');
-  const firstTile = page.locator('.falling-dominoes i').first();
+  await waitForEarnedReveal(page, 'daily-puzzle-hub.domino.flow.v2', '2026-12-25', '.compact-result.chain-feedback');
+  const firstTile = page.locator('.domino-scene-window i').first();
   const tileBefore = await firstTile.evaluate((element) => getComputedStyle(element).transform);
   await page.screenshot({ path: `test-results/${testInfo.project.name}-domino-before.png` });
   await page.clock.runFor(700);
@@ -221,7 +307,8 @@ test('pixel scenes visibly move behind readable prompts and Domino tiles topple 
 
   await page.getByRole('button', { name: '03 Footnote' }).click();
   await page.getByRole('dialog', { name: 'How to play Footnote' }).getByRole('button', { name: /got it/i }).click();
-  await page.getByRole('button', { name: /play the daily archive quest/i }).click();
+  await startWithCountdown(page, /play the daily archive quest/i, 'daily-puzzle-hub.footnote.flow.v2', '2026-12-25');
+  await page.clock.pauseAt(new Date(await page.evaluate(() => Date.now() + 100)));
   const pageMotion = () => page.locator('.archive-page').first().evaluate((element) => { const style = getComputedStyle(element); return `${style.transform}|${style.translate}|${style.rotate}`; });
   const pageBefore = await pageMotion();
   await page.screenshot({ path: `test-results/${testInfo.project.name}-footnote-before.png` });
@@ -229,4 +316,9 @@ test('pixel scenes visibly move behind readable prompts and Domino tiles topple 
   const pageAfter = await pageMotion();
   expect(pageAfter).not.toBe(pageBefore);
   await page.screenshot({ path: `test-results/${testInfo.project.name}-footnote-after.png` });
+  await page.getByRole('textbox', { name: 'Your connection' }).fill('retrograde rotation');
+  await page.getByRole('button', { name: /submit connection/i }).click();
+  await waitForEarnedReveal(page, 'daily-puzzle-hub.footnote.flow.v2', '2026-12-25', '.compact-result.chain-feedback');
+  await expect(page.locator('.compact-result.chain-feedback')).toContainText('Special');
+  await page.screenshot({ path: `test-results/${testInfo.project.name}-footnote-reveal.png` });
 });

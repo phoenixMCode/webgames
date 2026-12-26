@@ -118,7 +118,9 @@
             "the Seine in Paris"
           ],
           "explanation": "UNESCO describes the Eiffel Tower, the Louvre, and Notre-Dame among the architectural masterpieces along the banks of the Seine in Paris.",
-          "sources": ["https://whc.unesco.org/en/list/600"]
+          "sources": [
+            "https://whc.unesco.org/en/list/600"
+          ]
         },
         {
           "tier": "rare",
@@ -130,7 +132,9 @@
             "UNESCO listed Paris monuments"
           ],
           "explanation": "UNESCO names all three as masterpieces within the World Heritage property Paris, Banks of the Seine.",
-          "sources": ["https://whc.unesco.org/en/list/600"]
+          "sources": [
+            "https://whc.unesco.org/en/list/600"
+          ]
         }
       ],
       "hint": "Look for one simple fact that applies to all three clues."
@@ -191,6 +195,24 @@
             "https://www.si.edu/spotlight/bats/batfacts",
             "https://www.fisheries.noaa.gov/feature-story/it-dolphin-or-porpoise",
             "https://www.fisheries.noaa.gov/whales"
+          ]
+        },
+        {
+          "tier": "rare",
+          "aliases": [
+            "they breathe air",
+            "all breathe air",
+            "air breathing mammals",
+            "mammals that breathe air",
+            "they are air breathing mammals",
+            "each breathes air",
+            "all three are air breathing mammals"
+          ],
+          "explanation": "Bats, dolphins, and toothed whales are mammals that breathe air. Dolphins and whales surface to inhale, while bats breathe in air on land.",
+          "sources": [
+            "https://www.si.edu/spotlight/bats/batfacts",
+            "https://oceanservice.noaa.gov/facts/dolphin.html",
+            "https://repository.library.noaa.gov/view/noaa/35695/noaa_35695_DS1.pdf"
           ]
         }
       ],
@@ -307,6 +329,23 @@
             "every one is a team sport"
           ],
           "sources": [
+            "https://www.olympics.com/en/sports/basketball/",
+            "https://www.theifab.com/laws/latest/the-players/",
+            "https://www.fivb.com/volleyball/the-game/"
+          ]
+        },
+        {
+          "tier": "rare",
+          "aliases": [
+            "all are Olympic sports",
+            "Olympic sports",
+            "they are played at the Summer Olympics",
+            "each is in the Olympic programme",
+            "basketball soccer and volleyball are Olympic sports"
+          ],
+          "explanation": "Basketball, association football (soccer), and volleyball have all appeared on the Olympic sports programme.",
+          "sources": [
+            "https://www.olympics.com/ioc/news/ioc-session-approves-25-core-sports-for-2020-games",
             "https://www.olympics.com/en/sports/basketball/",
             "https://www.theifab.com/laws/latest/the-players/",
             "https://www.fivb.com/volleyball/the-game/"
@@ -669,6 +708,23 @@
           ],
           "explanation": "Tennis, badminton, and volleyball are each played on a marked court, though the court and equipment differ.",
           "sources": [
+            "https://www.itftennis.com/en/about-us/organisation/rules-and-regulations/",
+            "https://corporate.bwfbadminton.com/statutes/",
+            "https://www.fivb.com/volleyball/the-game/"
+          ]
+        },
+        {
+          "tier": "deep-cut",
+          "aliases": [
+            "all are Olympic sports",
+            "Olympic racket and net sports",
+            "each appears at the Olympic Games",
+            "they have been Olympic sports",
+            "tennis badminton and volleyball are Olympic sports"
+          ],
+          "explanation": "Tennis, badminton, and volleyball have each appeared on an Olympic sports programme.",
+          "sources": [
+            "https://stillmed.olympics.com/media/Document%20Library/OlympicOrg/Games/Summer-Games/Games-Tokyo-2020-Olympic-Games/Programme-Tokyo-2020-EN.pdf",
             "https://www.itftennis.com/en/about-us/organisation/rules-and-regulations/",
             "https://corporate.bwfbadminton.com/statutes/",
             "https://www.fivb.com/volleyball/the-game/"

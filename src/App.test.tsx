@@ -14,9 +14,14 @@ function enterAnswers(type: string, answers: string[]) {
   answers.forEach((answer, index) => fireEvent.change(screen.getByRole('textbox', { name: `${type} answer ${index + 1}` }), { target: { value: answer } }));
 }
 function submit() { fireEvent.click(screen.getByRole('button', { name: /submit and score/i })); }
-function start() { fireEvent.click(screen.getByRole('button', { name: /play the daily skyward sprint/i })); }
+function start() { fireEvent.click(screen.getByRole('button', { name: /play the daily skyward sprint/i })); act(() => { vi.advanceTimersByTime(3000); }); }
 function reveal() { act(() => { vi.advanceTimersByTime(350); }); }
-function transition() { act(() => { vi.advanceTimersByTime(2050); }); }
+function transition() {
+  const stored = JSON.parse(localStorage.getItem('daily-puzzle-hub.collector.flow.v1') ?? '{}')['2026-12-25'];
+  act(() => { vi.advanceTimersByTime(Math.max(0, (stored.transitionUntil ?? Date.now()) - Date.now())); });
+  const advanced = JSON.parse(localStorage.getItem('daily-puzzle-hub.collector.flow.v1') ?? '{}')['2026-12-25'];
+  act(() => { vi.advanceTimersByTime(Math.max(0, (advanced.countdownUntil ?? Date.now()) - Date.now())); });
+}
 function beginScienceRound() {
   start();
   enterAnswers('country', ['France', 'Germany', 'Austria']);
@@ -36,9 +41,9 @@ describe('Collector three-question daily flow', () => {
     enterAnswers('country', ['France', 'Germany', 'Austria']);
     submit();
     expect(document.querySelector('.scoring-anticipation')).toBeTruthy();
-    expect(document.querySelector('.score-reveal')).toBeNull();
+    expect(document.querySelector('.compact-result')).toBeNull();
     reveal();
-    expect(document.querySelector('.score-reveal')?.textContent).toContain('ROUND 1 RESULT');
+    expect(document.querySelector('.compact-result')?.textContent).toContain('14 / 15 points');
     expect(screen.queryByRole('button', { name: /play the daily skyward sprint/i })).toBeNull();
     expect(screen.queryByRole('button', { name: /next question/i })).toBeNull();
     transition();
@@ -71,8 +76,8 @@ describe('Collector three-question daily flow', () => {
     submit();
     expect(document.querySelector('.scoring-anticipation')).toBeTruthy();
     reveal();
-    expect(screen.getAllByRole('status')[0].textContent).toContain('3 base +');
-    expect(document.querySelectorAll('.answer-awards p')).toHaveLength(3);
+    expect(document.querySelector('.compact-result')?.textContent).toContain('3 base +');
+    expect(document.querySelectorAll('.compact-result .answer-awards p')).toHaveLength(3);
     expect(document.querySelector('.answer-awards')?.textContent).toContain('Mercury');
     expect(document.querySelector('.result-summary')?.textContent).toContain('Matched: Terrestrial planet, Has no natural moon, Has natural moons');
     expect(document.querySelector('.result-summary')?.textContent).toContain('Missed: Gas giant, Has a ring system');
@@ -89,14 +94,14 @@ describe('Collector three-question daily flow', () => {
     enterAnswers('solar system object', ['Mercury', 'Venus', 'Jupiter']);
     submit();
     reveal();
-    expect(document.querySelector('.score-reveal')?.textContent).toContain('ROUND 2 RESULT');
+    expect(document.querySelector('.compact-result')?.textContent).toContain('ROUND 2 RESULT');
     const saved = JSON.parse(localStorage.getItem('daily-puzzle-hub.collector.v3') ?? 'null');
     expect(saved.days['2026-12-25']['sci-01']).toMatchObject({ scoringVersion: 2, baseScore: 5, bonusScore: expect.any(Number), earnedTiers: expect.any(Array) });
     view.unmount();
 
     render(<App />);
     reveal();
-    expect(document.querySelector('.score-reveal')?.textContent).toContain('ROUND 2 RESULT');
+    expect(document.querySelector('.compact-result')?.textContent).toContain('ROUND 2 RESULT');
     transition();
     expect(document.querySelector('.category-label')?.textContent).toContain('History');
     const after = JSON.parse(localStorage.getItem('daily-puzzle-hub.collector.v3') ?? 'null');
@@ -104,7 +109,7 @@ describe('Collector three-question daily flow', () => {
   });
 
   it('resets the visible round at midnight UTC while retaining the previous date result', () => {
-    vi.setSystemTime(new Date('2026-12-25T23:59:59.000Z'));
+    vi.setSystemTime(new Date('2026-12-25T23:59:56.000Z'));
     render(<App />);
     start();
     enterAnswers('country', ['France', 'Germany', 'Austria']);

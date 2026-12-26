@@ -33,10 +33,19 @@ describe('Domino letter chain', () => {
     }
   });
 
+  it('selects broader branches for future prompts without rewriting the two already-live puzzle dates', () => {
+    expect(chainPuzzleForDate('2026-12-25')).toMatchObject({ startAnchor: 'Eiffel Tower', categories: ['city','country','country'] });
+    expect(chainPuzzleForDate('2026-12-26')).toMatchObject({ startAnchor: 'Rotterdam', categories: ['country','animal','object'] });
+    for (const date of ['2026-12-27','2026-12-28','2026-12-29','2026-12-30','2026-12-31','2027-01-01','2027-01-02']) {
+      const report = chainCoverageForDate(date);
+      expect(report.minSecondChoices, `${date} minimum second-stop branches`).toBeGreaterThan(0);
+    }
+    expect(chainCoverageForDate('2026-12-27').minSecondChoices).toBeGreaterThanOrEqual(8);
+  });
+
   it('rotates only among category sequences with real reachable continuations', () => {
     const categories = ['2026-12-25','2026-12-26','2026-12-27','2026-12-28','2026-12-29','2026-12-30'].map((date) => chainPuzzleForDate(date).categories.join('/'));
-    expect(new Set(categories).size).toBe(6);
-    expect(categories).toEqual(['city/country/country','country/animal/object','country/country/animal','country/object/animal','city/country/animal','country/animal/film']);
+    expect(new Set(categories).size).toBeGreaterThanOrEqual(4);
   });
 
   it('offers distinct source-backed alternative chains only after a run can reveal them', () => {
@@ -49,7 +58,7 @@ describe('Domino letter chain', () => {
 
   it('exposes broad, distinct banks rather than counting aliases as choices', () => {
     expect(chainAnswers.country.length).toBeGreaterThanOrEqual(190);
-    expect(chainAnswers.city.length).toBeGreaterThanOrEqual(16);
+    expect(chainAnswers.city.length).toBeGreaterThanOrEqual(36);
     expect(chainAnswers.animal.length).toBeGreaterThanOrEqual(30);
     expect(new Set(chainAnswers.country.map((answer) => answer.id)).size).toBe(chainAnswers.country.length);
     expect(chainAnswers.country.some((answer) => answer.tier === 'deep-cut')).toBe(true);

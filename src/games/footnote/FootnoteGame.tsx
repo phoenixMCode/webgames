@@ -1,8 +1,8 @@
 import { useEffect, useMemo, useState } from 'react';
-import { dailyGameStreak, loadDailyGameProgress, saveDailyGameProgress } from '../../lib/daily-game-progress';
-import { advanceDailyFlow, beginDailyFlow, loadDailyFlow, lockDailyRound, saveDailyFlow, type DailyFlow } from '../../lib/daily-flow';
+        import { dailyGameStreak, loadDailyGameProgress, saveDailyGameProgress } from '../../lib/daily-game-progress';
+import { advanceDailyFlow, beginDailyFlow, loadDailyFlow, lockDailyRound, saveDailyFlow, showDailyPrompt, type DailyFlow } from '../../lib/daily-flow';
 import { formatPoints, rarityMultiplier, tierClass, type RarityTier } from '../../lib/rarity';
-import { cueTierReveal, useAnimatedScore, useFeedbackWindow } from '../../lib/daily-feedback';
+import { cueTierReveal, StartCountdown, useAnimatedScore, useFeedbackWindow } from '../../lib/daily-feedback';
 import type { UiSound } from '../../lib/ui-sounds';
 import { Countdown, useQuestionClock } from '../../lib/use-question-clock';
 import { connectionForGuess, footnotePromptsForDate, footnotePuzzleForDate, type FootnoteConnection, type FootnotePuzzle } from './rules';
@@ -60,8 +60,9 @@ export default function FootnoteGame({ date, onSound }: { date: string; onSound:
   useEffect(() => { saveDailyGameProgress(STORAGE_KEY, runs); }, [runs]);
   useEffect(() => { saveDailyFlow(FLOW_KEY, { ...loadDailyFlow(FLOW_KEY), [date]: flow }); }, [date, flow]);
   useEffect(() => {
-    if (flow.phase !== 'feedback') return;
-    const timer = window.setTimeout(() => setFlow((current) => advanceDailyFlow(current, Date.now())), Math.max(0, (flow.transitionUntil ?? Date.now()) - Date.now()));
+    if (flow.phase !== 'feedback' && flow.phase !== 'countdown') return;
+    const until = flow.phase === 'feedback' ? flow.transitionUntil : flow.countdownUntil;
+    const timer = window.setTimeout(() => setFlow((current) => current.phase === 'feedback' ? advanceDailyFlow(current, Date.now()) : showDailyPrompt(current, Date.now())), Math.max(0, (until ?? Date.now()) - Date.now()));
     return () => window.clearTimeout(timer);
   }, [flow]);
 
@@ -77,6 +78,7 @@ export default function FootnoteGame({ date, onSound }: { date: string; onSound:
   }
   function scoreGuess(value: string) {
     if (flow.phase !== 'running' || progress.attempted) return;
+    if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
     const connection = value.trim() ? connectionForGuess(value, puzzle) : undefined;
     const connectionIndex = connection ? puzzle.connections.indexOf(connection) : undefined;
     const tier = connection && !progress.hintUsed ? tierForConnection(connection, connectionIndex ?? 0, puzzle) : undefined;
@@ -95,12 +97,17 @@ export default function FootnoteGame({ date, onSound }: { date: string; onSound:
   const alternatives = flow.phase === 'complete' ? prompts.flatMap((prompt, promptIndex) => prompt.connections.filter((_, connectionIndex) => connectionIndex !== run.rounds[promptIndex]?.connectionIndex).slice(0, 1).map((connection) => ({ prompt, connection }))) : [];
   const shareText = `FOOTNOTE · ${date}\n${formatPoints(score)}/9 points\n${run.rounds.map((round, i) => `${i + 1}: ${formatPoints(round.score)} pts${round.tier ? ` (${round.tier})` : ''}`).join('\n')}\n${streak} day streak`;
 
-  return <main id="main" className="main-layout single-game-layout footnote-play-shell">
+  return <main id="main" className={`main-layout single-game-layout footnote-play-shell ${flow.phase !== 'ready' ? 'active-flow' : ''}`}>
     <div className="archive-atmosphere" aria-hidden="true"><span className="archive-arch"/><span className="archive-page page-a"/><span className="archive-page page-b"/><span className="archive-dust"/></div>
     <section className="game-column">
       <div className="game-heading"><div><p className="eyebrow">DAILY ARCHIVE QUEST</p><h1>Footnote</h1></div><div className="daily-stats"><b>{formatPoints(displayScore)}</b> / 9 points <span className="stat-dot">·</span><b>{streak}</b> day streak</div></div>
-      <section className="question-card footnote-card" aria-labelledby="footnote-title">
-        <div className="question-topline"><span className="category-label">QUESTION {index + 1} / 3 · THREE CLUES</span><span className="progress-label">{flow.phase === 'running' && seconds !== undefined ? <Countdown seconds={seconds} /> : flow.phase === 'ready' ? 'READY' : flow.phase === 'feedback' && !feedback.visible ? 'SCORE LOCKED' : `${formatPoints(score)} PTS`}</span></div>
+      <div className="scene-window archive-scene-window" aria-hidden="true" />
+      <section className={`question-card footnote-card ${flow.phase === 'countdown' ? 'countdown-state' : flow.phase === 'feedback' ? 'feedback-state' : ''}`} aria-labelledby="footnote-title">
+        <div className="question-topline"><span className="category-label">QUESTION {index + 1} / 3 · THREE CLUES</span><span className="progress-label">{flow.phase === 'countdown' ? 'GET READY' : flow.phase === 'running' && seconds !== undefined ? <Countdown seconds={seconds} /> : flow.phase === 'ready' ? 'READY' : flow.phase === 'feedback' && !feedback.visible ? 'SCORE LOCKED' : `${formatPoints(score)} PTS`}</span></div>
+        {flow.phase === 'countdown' && <StartCountdown seconds={feedback.secondsUntilPrompt} />}
+        {flow.phase === 'feedback' && !feedback.visible && <div className="scoring-anticipation" role="status">Answer locked · checking the verified connection…</div>}
+        {flow.phase === 'feedback' && feedback.visible && <div className={`compact-result chain-feedback ${accepted ? 'success' : 'miss'} ${tierClass(progress.tier ? [progress.tier] : [])}`} role="status"><div className="result-scene footnote-scene" aria-hidden="true"><span>✦</span><span>✧</span><span>◆</span></div><strong>{accepted ? `${progress.tier ? tierLabel(progress.tier) : 'Common'} · ${formatPoints(progress.score)} points` : '0 points · no verified connection'}</strong><p>{accepted ? `${progress.base} base + ${formatPoints(progress.bonus)} bonus. ${matched?.explanation}` : 'Your entry did not match a verified connection.'}</p>{index < 2 && <small>Next question in {feedback.secondsUntilAdvance} seconds.</small>}</div>}
+
         <div className="domino-progress" aria-label={`Question ${index + 1} of 3`}>{run.rounds.map((round, i) => <span className={round.finished && (i !== index || feedback.visible) ? 'done' : i === index ? 'current' : ''} key={i}>{i + 1}</span>)}</div>
         <h2 id="footnote-title">{puzzle.title}</h2><p className="question-prompt">Find one true connection shared by all three clues.</p>
         <div className="footnote-clues">{puzzle.clues.map((clue, clueIndex) => <article className="footnote-clue" key={`${puzzle.id}:${clue.name}`} style={{ animationDelay: `${clueIndex * 90}ms` }}><span className="clue-number">0{clueIndex + 1}</span><div><h3>{clue.name}</h3><p>{clue.detail}</p></div><span className="clue-mark" aria-hidden="true">✦</span></article>)}</div>

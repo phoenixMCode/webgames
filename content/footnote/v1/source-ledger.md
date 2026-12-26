@@ -17,3 +17,7 @@ The city-metros puzzle has a second distinct connection: London had an undergrou
 ## Future prompt connection breadth — 2026-12-26
 
 Each future puzzle from Dec 27 onward now has at least two distinct accepted factual connections with three source links each. Added facts remain about the exact three clue entities: sport type/ball use; different historic civilizations; hot preparation of plant drinks; flight of the named pollinators; vertebrate classification; river outflows; songs in the Disney film soundtracks; wheeled and land transport; and non-powered physical navigation tools. Jan 9 was revised to spoon/fork/knife so the second shared fact (handle plus working end) is factual and distinct from their being meal cutlery. The already-played Dec 26 Paris puzzle is unchanged and is the sole remaining one-connection warning.
+
+## Three-connection future prompts — 2026-12-26
+
+Three upcoming clue sets now have a third distinct fact, each supported for all three named clues: bats, dolphins, and toothed whales are mammals (Smithsonian and NOAA species references); basketball, association football, and volleyball are Olympic sports (IOC and governing bodies); tennis, badminton, and volleyball have appeared on an Olympic programme (IOC programme and governing bodies). These count as factual connections, not alias variants.

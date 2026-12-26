@@ -1,9 +1,10 @@
 import { useEffect, useState } from 'react';
 
-export type DailyFlowPhase = 'ready' | 'running' | 'feedback' | 'complete';
+export type DailyFlowPhase = 'ready' | 'countdown' | 'running' | 'feedback' | 'complete';
 export type DailyFlow = {
   phase: DailyFlowPhase;
   roundIndex: number;
+  countdownUntil?: number;
   deadlineAt?: number;
   revealAt?: number;
   transitionUntil?: number;
@@ -14,6 +15,7 @@ export const emptyDailyFlow = (): DailyFlow => ({ phase: 'ready', roundIndex: 0 
 const anticipationMs = 350;
 const feedbackMs = 2050;
 const questionMs = 60_000;
+export const startCountdownMs = 3000;
 
 export function loadDailyFlow(key: string): DailyFlowStore {
   try {
@@ -41,7 +43,13 @@ export function migrateDailyFlow(submitted: boolean[], deadlines: (number | unde
 }
 
 export function beginDailyFlow(flow: DailyFlow, now: number): DailyFlow {
-  return flow.phase === 'ready' ? { phase: 'running', roundIndex: 0, deadlineAt: now + questionMs } : flow;
+  return flow.phase === 'ready' ? { phase: 'countdown', roundIndex: 0, countdownUntil: now + startCountdownMs } : flow;
+}
+
+export function showDailyPrompt(flow: DailyFlow, now: number): DailyFlow {
+  return flow.phase === 'countdown' && (flow.countdownUntil ?? Infinity) <= now
+    ? { phase: 'running', roundIndex: flow.roundIndex, deadlineAt: now + questionMs }
+    : flow;
 }
 
 export function lockDailyRound(flow: DailyFlow, now: number): DailyFlow {
@@ -51,7 +59,7 @@ export function lockDailyRound(flow: DailyFlow, now: number): DailyFlow {
 export function advanceDailyFlow(flow: DailyFlow, now: number): DailyFlow {
   if (flow.phase !== 'feedback' || (flow.transitionUntil ?? Infinity) > now) return flow;
   if (flow.roundIndex >= 2) return { phase: 'complete', roundIndex: 2 };
-  return { phase: 'running', roundIndex: flow.roundIndex + 1, deadlineAt: now + questionMs };
+  return { phase: 'countdown', roundIndex: flow.roundIndex + 1, countdownUntil: now + startCountdownMs };
 }
 
 export function saveDailyFlow(key: string, store: DailyFlowStore): void {
@@ -72,10 +80,15 @@ export function useDailyFlow(key: string, date: string, submitted: boolean[], de
   }, [key, store]);
 
   useEffect(() => {
-    if (flow.phase !== 'feedback') return;
+    if (flow.phase !== 'feedback' && flow.phase !== 'countdown') return;
+    const until = flow.phase === 'feedback' ? flow.transitionUntil : flow.countdownUntil;
     const timer = window.setTimeout(() => {
-      setStore((current) => ({ ...current, [date]: advanceDailyFlow(current[date] ?? flow, Date.now()) }));
-    }, Math.max(0, (flow.transitionUntil ?? Date.now()) - Date.now()));
+      setStore((current) => {
+        const existing = current[date] ?? flow;
+        const next = existing.phase === 'feedback' ? advanceDailyFlow(existing, Date.now()) : showDailyPrompt(existing, Date.now());
+        return { ...current, [date]: next };
+      });
+    }, Math.max(0, (until ?? Date.now()) - Date.now()));
     return () => window.clearTimeout(timer);
   }, [date, flow]);
 

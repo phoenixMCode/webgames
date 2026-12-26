@@ -40,6 +40,18 @@ describe('Footnote verified connection rules', () => {
     }
   });
 
+  it('provides three genuinely different supported connections on the expanded upcoming prompts', () => {
+    for (const date of ['2026-12-27','2026-12-29','2027-01-04']) {
+      const puzzle = footnotePuzzleForDate(date);
+      expect(puzzle.connections, date).toHaveLength(3);
+      expect(new Set(puzzle.connections.map((connection) => normalizeConnection(connection.explanation))).size).toBe(3);
+      expect(puzzle.connections.every((connection) => (connection.sources?.length ?? 0) >= 3)).toBe(true);
+    }
+    expect(connectionForGuess('mammals', footnotePuzzleForDate('2026-12-27'))).toBeDefined();
+    expect(connectionForGuess('each is in the Olympic programme', footnotePuzzleForDate('2026-12-29'))).toBeDefined();
+    expect(connectionForGuess('each appears at the Olympic Games', footnotePuzzleForDate('2027-01-04'))).toBeDefined();
+  });
+
   it('accepts a small spelling error but rejects negated and clue-only guesses', () => {
     const puzzle = footnotePuzzleForDate('2026-12-26');
     expect(isAcceptedConnection('Pariss', puzzle)).toBe(true);

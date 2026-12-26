@@ -67,8 +67,8 @@ test('reduced-motion users still receive the earned score without decorative res
   for (const [index, answer] of ['France','Germany','Austria'].entries()) await page.getByRole('textbox').nth(index).fill(answer);
   await page.getByRole('button', { name: /submit and score/i }).click();
   await page.clock.runFor(400);
-  await expect(page.locator('.score-reveal')).toBeVisible();
-  expect(await page.locator('.score-reveal .result-scene span').first().evaluate((element) => getComputedStyle(element).animationName)).toBe('none');
+  await expect(page.locator('.compact-result')).toBeVisible();
+  expect(await page.locator('.compact-result .result-scene span').first().evaluate((element) => getComputedStyle(element).animationName)).toBe('none');
   await page.clock.runFor(600);
   await expect(page.locator('.daily-stats b').first()).not.toHaveText('0');
 });

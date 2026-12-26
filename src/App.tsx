@@ -9,7 +9,7 @@ import type { RoundProgress } from './types';
 import { Countdown, useQuestionClock } from './lib/use-question-clock';
 import { formatPoints, strongestTier, tierClass, tierNames } from './lib/rarity';
 import { useDailyFlow } from './lib/daily-flow';
-import { cueTierReveal, useAnimatedScore, useFeedbackWindow } from './lib/daily-feedback';
+import { cueTierReveal, StartCountdown, useAnimatedScore, useFeedbackWindow } from './lib/daily-feedback';
 import './hub.css';
 
 type GameId = 'collector' | 'domino' | 'footnote';
@@ -143,6 +143,7 @@ function App() {
     if (progress.submitted || flow.phase !== 'running') return;
     const result = assessAnswers(inputs, topic, activeRound);
     if (expired && result.kind !== 'result') {
+      if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
       const missed: RoundProgress = { ...progress, submitted: true, score: 0, scoringVersion: 2, baseScore: 0, bonusScore: 0, earnedTiers: [], answerIds: [], matchedTraitIds: [], missingTraitIds: activeRound.requiredTraitIds, draftInputs: inputs };
       setSaved((current) => updateRoundProgress(current, day.date, activeRound.id, missed));
       dailyFlow.lock();
@@ -175,6 +176,7 @@ function App() {
       setNotice('Each of your three answers must be different.');
       return;
     }
+    if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
     setInputs(result.answers.map((answer) => answer.canonical));
     setFieldIssues(['', '', '']);
     const award = scoreCollectorResult(result, topic, activeRound);
@@ -213,7 +215,8 @@ function App() {
   return <div className="app-shell" data-theme={activeGame}>
     <header className="topbar">
       <a className="brand-lockup" href="#main" aria-label="Daily Puzzle Hub home" onClick={() => selectGame('collector')}>
-        <img className="brand-mark" src="/assets/collector/branding/wordmark.png" alt="Collector" />
+        <img className={`brand-mark brand-mark-${activeGame}`} src={activeGame === 'collector' ? '/assets/collector/symbols/gem.png' : activeGame === 'domino' ? '/assets/collector/symbols/link.png' : '/assets/collector/symbols/quill.png'} alt="" />
+        <span className="brand-game-name">{activeGame === 'collector' ? 'COLLECTOR' : activeGame === 'domino' ? 'DOMINO' : 'FOOTNOTE'}</span>
         <span className="brand-divider" />
         <span className="brand-caption">DAILY PUZZLE HUB</span>
       </a>
@@ -229,14 +232,15 @@ function App() {
     </nav>
     {helpOpen && <HowToPlayDialog game={activeGame} onClose={dismissHelp} />}
 
-    {activeGame === 'collector' && <main id="main" className="main-layout collector-play-shell">
-      <div className="collector-sky" aria-hidden="true" style={{ '--altitude': `${Math.min(82, displayScore * 2)}px` } as React.CSSProperties}><span className="sky-cloud cloud-one"/><span className="sky-cloud cloud-two"/><span className="sky-cloud cloud-three"/><span className="sky-pilot">✦</span><span className="sky-altitude">ALT {Math.round(displayScore * 2)} m</span></div>
+    {activeGame === 'collector' && <main id="main" className={`main-layout collector-play-shell ${flow.phase !== 'ready' ? 'active-flow' : ''}`}>
+      <div className="collector-sky" aria-hidden="true" style={{ '--altitude': `${Math.min(82, displayScore * 2)}px` } as React.CSSProperties}><span className="sky-cloud cloud-one"/><span className="sky-cloud cloud-two"/><span className="sky-cloud cloud-three"/><span className="sky-pilot"><img className="pilot-sprite" src="/assets/collector/symbols/person.png" alt=""/><b aria-hidden="true">✦</b></span><span className="sky-altitude">ALT {Math.round(displayScore * 2)} m</span></div>
       <section className="game-column" aria-label="Daily Collector game">
         <div className="game-heading">
           <div><p className="eyebrow">TODAY’S COLLECTION</p><h1>Three clues. Three finds.</h1></div>
           <div className="daily-stats"><span><b>{formatPoints(displayScore)}</b> / {dailyScoreMax} points</span><span className="stat-dot">·</span><span><b>{streak}</b> day streak</span></div>
         </div>
 
+        <div className="scene-window collector-scene-window" aria-hidden="true" style={{ '--altitude': `${Math.min(68, displayScore * 2)}px` } as React.CSSProperties}><span className="sky-cloud cloud-one"/><span className="sky-cloud cloud-two"/><span className="sky-pilot"><img className="pilot-sprite" src="/assets/collector/symbols/person.png" alt=""/><b aria-hidden="true">✦</b></span><span className="sky-altitude">SKYWARD</span></div>
         <ol className="round-nav" aria-label="Daily rounds">
           {day.rounds.map((round, index) => {
             const item = getRoundProgress(saved, day.date, round.id);
@@ -247,8 +251,18 @@ function App() {
           })}
         </ol>
 
-        <section className="question-card" aria-labelledby="question-title">
-          <div className="question-topline"><span className="category-label">{topic.category} · {pluralAnswerType(topic.answerType)}</span><span className="progress-label">ROUND {activeIndex + 1} / 3 · {flow.phase === 'ready' ? 'READY' : flow.phase === 'complete' ? 'DAILY COMPLETE' : flow.phase === 'feedback' ? feedback.visible ? `${formatPoints(progress.score)} POINTS` : 'SCORE LOCKED' : <Countdown seconds={secondsLeft ?? 60} />}</span></div>
+        <section className={`question-card ${flow.phase === 'countdown' ? 'countdown-state' : flow.phase === 'feedback' ? 'feedback-state' : ''}`} aria-labelledby="question-title">
+          <div className="question-topline"><span className="category-label">{topic.category} · {pluralAnswerType(topic.answerType)}</span><span className="progress-label">ROUND {activeIndex + 1} / 3 · {flow.phase === 'ready' ? 'READY' : flow.phase === 'countdown' ? 'GET READY' : flow.phase === 'complete' ? 'DAILY COMPLETE' : flow.phase === 'feedback' ? feedback.visible ? `${formatPoints(progress.score)} POINTS` : 'SCORE LOCKED' : <Countdown seconds={secondsLeft ?? 60} />}</span></div>
+          {flow.phase === 'countdown' && <StartCountdown seconds={feedback.secondsUntilPrompt} />}
+          {flow.phase === 'feedback' && !feedback.visible && <div className="scoring-anticipation" role="status">Round locked · reveal in a moment</div>}
+          {flow.phase === 'feedback' && feedback.visible && <section className={`compact-result ${tierClass(progress.earnedTiers)}`} aria-label={`Round ${activeIndex + 1} score result`}>
+            <div className="result-scene collector-scene" aria-hidden="true"><span>✦</span><span>◆</span><span>✧</span></div><h3>ROUND {activeIndex + 1} RESULT · {formatPoints(progress.score)} / 15 points</h3><p className="tier-award">{tierNames(progress.earnedTiers)} · {formatPoints(progress.baseScore ?? progress.score)} base + {formatPoints(progress.bonusScore ?? 0)} bonus</p>
+            <div className="answer-awards">{answerAwards.map(({answer, award}) => <p key={answer.id}><b>{answer.canonical}</b><span>{tierNames(award.tiers)} · {formatPoints(award.total)} pts</span></p>)}</div>
+            <p className="result-summary"><strong>Matched:</strong> {progress.matchedTraitIds.length ? traits.filter((trait) => progress.matchedTraitIds.includes(trait.id)).map((trait) => trait.label).join(', ') : 'none'}<br/><strong>Missed:</strong> {progress.missingTraitIds.length ? traits.filter((trait) => progress.missingTraitIds.includes(trait.id)).map((trait) => trait.label).join(', ') : 'none'}</p>
+            <details className="result-facts"><summary>Verified facts</summary>{traits.filter((trait) => progress.matchedTraitIds.includes(trait.id)).map((trait) => {const answer=topic.answers.find((candidate)=>progress.answerIds.includes(candidate.id)&&candidate.facts[trait.id]);return answer?<p className="matched-fact" key={trait.id}><b>{trait.label}:</b> {answer.facts[trait.id].text}</p>:null;})}</details>
+            {activeIndex < 2 && <p className="all-done" role="status">Next round in {feedback.secondsUntilAdvance} seconds.</p>}
+          </section>}
+
           <h2 id="question-title">{activeRound.title}</h2><p className="question-prompt">{activeRound.prompt}</p>
           <div className="trait-box"><div className="trait-heading"><span>FIVE SCORING TRAITS</span>{progress.submitted && feedback.visible && <strong className="round-score">{formatPoints(progress.score)}/15 POINTS</strong>}</div>
             <ul className="trait-list">{traits.map((trait, index) => {

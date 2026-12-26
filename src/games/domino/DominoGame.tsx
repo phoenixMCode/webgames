@@ -1,8 +1,8 @@
 import { useEffect, useMemo, useState } from 'react';
-import { dailyGameStreak, loadDailyGameProgress, saveDailyGameProgress } from '../../lib/daily-game-progress';
-import { advanceDailyFlow, beginDailyFlow, loadDailyFlow, lockDailyRound, saveDailyFlow, type DailyFlow } from '../../lib/daily-flow';
+        import { dailyGameStreak, loadDailyGameProgress, saveDailyGameProgress } from '../../lib/daily-game-progress';
+import { advanceDailyFlow, beginDailyFlow, loadDailyFlow, lockDailyRound, saveDailyFlow, showDailyPrompt, type DailyFlow } from '../../lib/daily-flow';
 import { formatPoints, rarityMultiplier, tierClass, type RarityTier } from '../../lib/rarity';
-import { cueTierReveal, useAnimatedScore, useFeedbackWindow } from '../../lib/daily-feedback';
+import { cueTierReveal, StartCountdown, useAnimatedScore, useFeedbackWindow } from '../../lib/daily-feedback';
 import type { UiSound } from '../../lib/ui-sounds';
 import { Countdown, useQuestionClock } from '../../lib/use-question-clock';
 import { chainAlternativeRoutes, chainAnswers, chainLetter, chainPool, chainPuzzleForDate, chainResolve, chainStarts, type ChainAnswer } from './chain';
@@ -44,8 +44,9 @@ export default function DominoGame({ date, onSound }: { date: string; onSound: (
   useEffect(() => { saveDailyGameProgress(STORAGE_KEY, days); }, [days]);
   useEffect(() => { saveDailyFlow(FLOW_KEY, { ...loadDailyFlow(FLOW_KEY), [date]: flow }); }, [date, flow]);
   useEffect(() => {
-    if (flow.phase !== 'feedback') return;
-    const timer = window.setTimeout(() => setFlow((current) => advanceDailyFlow(current, Date.now())), Math.max(0, (flow.transitionUntil ?? Date.now()) - Date.now()));
+    if (flow.phase !== 'feedback' && flow.phase !== 'countdown') return;
+    const until = flow.phase === 'feedback' ? flow.transitionUntil : flow.countdownUntil;
+    const timer = window.setTimeout(() => setFlow((current) => current.phase === 'feedback' ? advanceDailyFlow(current, Date.now()) : showDailyPrompt(current, Date.now())), Math.max(0, (until ?? Date.now()) - Date.now()));
     return () => window.clearTimeout(timer);
   }, [flow]);
 
@@ -69,6 +70,7 @@ export default function DominoGame({ date, onSound }: { date: string; onSound: (
   }
   function submit() {
     if (flow.phase !== 'running' || progress.rounds[index]?.scored) return;
+    if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
     const result = chainResolve(fieldValue, puzzle.categories[index], requiredLetter, nextCategory, progress.rounds.flatMap((round) => round.answerId ? [round.answerId] : []), index === 0 ? puzzle.categories[2] : undefined);
     const fallback = candidates[0]?.canonical ?? (index === 0 ? 'Riga' : 'Albania');
     const answer = result.answer;
@@ -93,12 +95,17 @@ export default function DominoGame({ date, onSound }: { date: string; onSound: (
   const alternatives = done ? chainAlternativeRoutes(puzzle, progress.rounds.flatMap((round) => round.answerId ? [round.answerId] : []), 3) : [];
   const shareText = `DOMINO · ${date}\n${formatPoints(score)}/9 points\n${progress.rounds.map((round, i) => `${i + 1}: ${formatPoints(round.score)} pts${round.tier ? ` (${round.tier})` : ''}`).join('\n')}\n${streak} day streak`;
 
-  return <main id="main" className="main-layout single-game-layout domino-play-shell">
-    <div className="domino-landscape" aria-hidden="true"><div className="domino-hills" /><div className={`falling-dominoes ${accepted && (flow.phase !== 'feedback' || feedback.visible) ? 'falling-now' : ''}`}><i/><i/><i/><i/><i/></div></div>
+  return <main id="main" className={`main-layout single-game-layout domino-play-shell ${flow.phase !== 'ready' ? 'active-flow' : ''}`}>
+    <div className="domino-landscape" aria-hidden="true"><div className="domino-hills" /></div>
     <section className="game-column">
       <div className="game-heading"><div><p className="eyebrow">DAILY LETTER TRAIL</p><h1>Domino</h1></div><div className="daily-stats"><b>{formatPoints(displayScore)}</b> / 9 points <span className="stat-dot">·</span><b>{streak}</b> day streak</div></div>
-      <section className="question-card domino-card" aria-labelledby="domino-title">
-        <div className="question-topline"><span className="category-label">ROUND {index + 1} / 3 · {puzzle.categories[index].toUpperCase()}</span><span className="progress-label">{flow.phase === 'running' && seconds !== undefined ? <Countdown seconds={seconds} /> : flow.phase === 'ready' ? 'READY' : flow.phase === 'feedback' && !feedback.visible ? 'SCORE LOCKED' : `${formatPoints(score)} PTS`}</span></div>
+      <div className={`scene-window domino-scene-window ${accepted && (flow.phase !== 'feedback' || feedback.visible) ? 'falling-now' : ''}`} aria-hidden="true"><i/><i/><i/><i/><i/></div>
+      <section className={`question-card domino-card ${flow.phase === 'countdown' ? 'countdown-state' : flow.phase === 'feedback' ? 'feedback-state' : ''}`} aria-labelledby="domino-title">
+        <div className="question-topline"><span className="category-label">ROUND {index + 1} / 3 · {puzzle.categories[index].toUpperCase()}</span><span className="progress-label">{flow.phase === 'countdown' ? 'GET READY' : flow.phase === 'running' && seconds !== undefined ? <Countdown seconds={seconds} /> : flow.phase === 'ready' ? 'READY' : flow.phase === 'feedback' && !feedback.visible ? 'SCORE LOCKED' : `${formatPoints(score)} PTS`}</span></div>
+        {flow.phase === 'countdown' && <StartCountdown seconds={feedback.secondsUntilPrompt} />}
+        {flow.phase === 'feedback' && !feedback.visible && <div className="scoring-anticipation" role="status">Answer locked · revealing the trail score…</div>}
+        {flow.phase === 'feedback' && feedback.visible && <div className={`compact-result chain-feedback ${accepted ? 'success' : 'miss'} ${tierClass(active.tier ? [active.tier] : [])}`} role="status"><div className="result-scene domino-scene" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></div><strong>{accepted ? `${active.tier ? tierLabel(active.tier) : 'Common'} · ${formatPoints(active.score)} points` : '0 points · no accepted answer'}</strong><p>{accepted ? `${active.base} base + ${formatPoints(active.bonus)} bonus. ${findAnswer(active.answerId!)?.canonical} becomes the next letter anchor.` : `No valid ${puzzle.categories[index]} answer was scored. The saved fallback anchor is ${active.fallbackAnchor}.`}</p>{index < 2 && <small>Next prompt in {feedback.secondsUntilAdvance} seconds.</small>}</div>}
+
         <div className="domino-progress" aria-label={`Round ${index + 1} of 3`}>{progress.rounds.map((round, i) => <span className={round.scored && (i !== index || feedback.visible) ? 'done' : i === index ? 'current' : ''} key={i}>{i + 1}</span>)}</div>
         <p className="chain-anchor-label">LAST LETTER</p><div className="required-letter" aria-live="polite">{requiredLetter || '—'}</div>
         <h2 id="domino-title">Name {categoryArticle(puzzle.categories[index])} {puzzle.categories[index]} beginning with {requiredLetter}</h2>
