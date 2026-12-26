@@ -27,7 +27,7 @@ const helpContent: Record<GameId, { title: string; steps: string[]; example: str
   },
   footnote: {
     title: 'How to play Footnote',
-    steps: ['Read all three clues.', 'Type one fact that connects them. No answer list is shown; a hint lowers a correct score to two.', 'Submit once, or reveal for one point before guessing.'],
+    steps: ['Read all three clues.', 'Type one fact that connects them. Your text stays unchanged until you submit; no answer list is shown.', 'A hint lowers a correct score to two. Submit once, or reveal for one point before guessing.'],
     example: 'Your connection must apply to all three clues.',
   },
 };

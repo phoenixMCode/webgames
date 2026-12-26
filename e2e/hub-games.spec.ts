@@ -199,6 +199,26 @@ test('Domino presents a familiar landmark route on the next UTC day', async ({ p
   await expect(page.locator('.route-facts')).toContainText('Paris is the capital of France');
 });
 
+test('Domino accepts category hints out of order and applies wildcard scoring to a sourced route', async ({ page }, testInfo) => {
+  await page.clock.setFixedTime(new Date('2027-01-09T00:05:00Z'));
+  await page.reload();
+  await page.getByRole('button', { name: /Domino/ }).click();
+  await expect(page.getByRole('heading', { name: 'A gas giant detour' })).toBeVisible();
+  const route = ['The Sun', 'Solar System', 'Saturn', 'Jupiter'];
+  const hints = ['planet group', 'planet', 'system', 'star'];
+  for (const [index, name] of route.entries()) {
+    const input = page.getByRole('textbox', { name: `Domino stop ${index + 1}, ${hints[index]}` });
+    await input.fill(name);
+    await input.press('Enter');
+    await expect(input).toHaveValue(name);
+  }
+  await page.getByRole('checkbox', { name: /spend wildcard/i }).check();
+  const submit = page.getByRole('button', { name: /check route/i });
+  if (testInfo.project.name === 'iphone-14') await submit.click({ force: true });
+  else await submit.click();
+  await expect(page.getByRole('region', { name: 'Route result' })).toContainText('4/5');
+});
+
 test('Footnote accepts a verified connection and reveals sourced explanations', async ({ page }) => {
   await page.getByRole('button', { name: /Footnote/ }).click();
   await page.getByRole('textbox', { name: 'Your connection' }).fill('retrograde rotation');
@@ -247,7 +267,7 @@ test('Footnote restores a previously rejected Paris guess without replaying the 
   expect(saved['2026-12-25']).toMatchObject({ score: 0, guess: 'not retrograde rotation' });
 });
 
-test('Footnote keeps raw text until Enter, corrects a clear typo, and never suggests answers', async ({ page }) => {
+test('Footnote keeps a valid typo unchanged until explicit scoring submission', async ({ page }) => {
   await page.clock.setFixedTime(new Date('2026-12-26T00:05:00Z'));
   await page.reload();
   await page.getByRole('button', { name: /Footnote/ }).click();
@@ -255,9 +275,29 @@ test('Footnote keeps raw text until Enter, corrects a clear typo, and never sugg
   await answer.fill('Pariss');
   await expect(answer).toHaveValue('Pariss');
   await expect(page.getByRole('listbox')).toHaveCount(0);
-  await answer.press('Enter');
-  await expect(answer).toHaveValue('Paris');
+  await page.getByRole('button', { name: /get a hint/i }).focus();
+  await expect(answer).toHaveValue('Pariss');
+  await expect(answer).not.toHaveAttribute('aria-invalid', 'true');
   await expect(page.locator('.daily-stats')).toContainText('0 / 3 points');
+  await expect(page.getByText(/no verified connection matches yet/i)).toHaveCount(0);
   await page.getByRole('button', { name: /submit connection/i }).click();
   await expect(page.getByRole('region', { name: 'Connection result' })).toContainText('3/3');
+  const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('daily-puzzle-hub.footnote.v1') ?? '{}'));
+  expect(saved['2026-12-26']).toMatchObject({ guess: 'Pariss', score: 3 });
+});
+
+test('Footnote shows no correctness hint for a wrong guess before submission', async ({ page }) => {
+  await page.clock.setFixedTime(new Date('2026-12-26T00:05:00Z'));
+  await page.reload();
+  await page.getByRole('button', { name: /Footnote/ }).click();
+  const answer = page.getByRole('textbox', { name: 'Your connection' });
+  await answer.fill('London');
+  await page.getByRole('button', { name: /get a hint/i }).focus();
+  await expect(answer).toHaveValue('London');
+  await expect(answer).not.toHaveAttribute('aria-invalid', 'true');
+  await expect(page.getByText(/no verified connection matches yet/i)).toHaveCount(0);
+  await expect(page.locator('.daily-stats')).toContainText('0 / 3 points');
+  await page.getByRole('button', { name: /submit connection/i }).click();
+  await expect(page.getByRole('status')).toContainText('not in today');
+  await expect(page.locator('.daily-stats')).toContainText('0 / 3 points');
 });

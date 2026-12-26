@@ -307,6 +307,15 @@
       "name": "South America",
       "category": "continent",
       "categoryLabel": "continent"
+    },
+    {
+      "id": "saturn",
+      "name": "Saturn",
+      "aliases": [
+        "Saturn planet"
+      ],
+      "category": "planet",
+      "categoryLabel": "planet"
     }
   ],
   "links": [
@@ -645,6 +654,24 @@
       "b": "earth",
       "relation": "South America is a continent on Earth.",
       "source": "https://science.nasa.gov/earth/facts/"
+    },
+    {
+      "a": "saturn",
+      "b": "solar-system",
+      "relation": "Saturn is a planet in our Solar System.",
+      "source": "https://science.nasa.gov/saturn/facts/"
+    },
+    {
+      "a": "saturn",
+      "b": "jupiter",
+      "relation": "Saturn and Jupiter are gas giant planets.",
+      "source": "https://science.nasa.gov/solar-system/planets/"
+    },
+    {
+      "a": "jupiter",
+      "b": "earth",
+      "relation": "Jupiter and Earth are planets in the Solar System.",
+      "source": "https://science.nasa.gov/solar-system/planets/"
     }
   ],
   "puzzles": [
@@ -681,6 +708,12 @@
           "solar-system",
           "venus",
           "inner-planets"
+        ],
+        [
+          "inner-planets",
+          "mars",
+          "solar-system",
+          "sun"
         ]
       ]
     },
@@ -1129,6 +1162,49 @@
           "china",
           "asia",
           "earth"
+        ]
+      ]
+    },
+    {
+      "id": "saturn-route-16",
+      "date": "2027-01-09",
+      "title": "A gas giant detour",
+      "startId": "mercury",
+      "endId": "earth",
+      "poolIds": [
+        "sun",
+        "solar-system",
+        "inner-planets",
+        "venus",
+        "mars",
+        "jupiter",
+        "moon",
+        "voyager-2",
+        "saturn"
+      ],
+      "requiredCategories": [
+        "star",
+        "system",
+        "planet-group"
+      ],
+      "solutions": [
+        [
+          "inner-planets",
+          "venus",
+          "solar-system",
+          "sun"
+        ],
+        [
+          "sun",
+          "solar-system",
+          "venus",
+          "inner-planets"
+        ],
+        [
+          "inner-planets",
+          "mars",
+          "solar-system",
+          "sun"
         ]
       ]
     }

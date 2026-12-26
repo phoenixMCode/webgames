@@ -39,22 +39,25 @@ function editDistanceAtMostOne(left: string, right: string): boolean {
 
 export type DominoNodeResolution = { kind: 'matched'; node: DominoNode } | { kind: 'unknown' } | { kind: 'ambiguous' };
 
-export function resolveDominoNode(input: string, puzzle: DominoPuzzle, categoryLabel: string, excludedIds: string[] = []): DominoNodeResolution {
+export function resolveDominoNode(input: string, puzzle: DominoPuzzle, categoryLabel?: string, excludedIds: string[] = []): DominoNodeResolution {
   const normalized = normalizeAnswer(input);
   if (!normalized) return { kind: 'unknown' };
   const candidates = puzzle.poolIds.flatMap((id) => {
     const node = dominoNode(id);
-    if (!node || node.categoryLabel !== categoryLabel || excludedIds.includes(id)) return [];
+    if (!node || excludedIds.includes(id)) return [];
     return [node];
   });
   const namesFor = (node: DominoNode) => [node.name, ...(node.aliases ?? [])].map(normalizeAnswer);
+  const choose = (matches: DominoNode[]): DominoNodeResolution => {
+    if (matches.length === 1) return { kind: 'matched', node: matches[0] };
+    const hinted = categoryLabel ? matches.filter((node) => node.categoryLabel === categoryLabel) : [];
+    return hinted.length === 1 ? { kind: 'matched', node: hinted[0] } : matches.length ? { kind: 'ambiguous' } : { kind: 'unknown' };
+  };
   const exact = candidates.filter((node) => namesFor(node).includes(normalized));
-  if (exact.length === 1) return { kind: 'matched', node: exact[0] };
-  if (exact.length > 1) return { kind: 'ambiguous' };
+  if (exact.length) return choose(exact);
   if (normalized.length < 4) return { kind: 'unknown' };
   const fuzzy = candidates.filter((node) => namesFor(node).some((name) => name.length >= 4 && editDistanceAtMostOne(name, normalized)));
-  if (fuzzy.length === 1) return { kind: 'matched', node: fuzzy[0] };
-  return fuzzy.length > 1 ? { kind: 'ambiguous' } : { kind: 'unknown' };
+  return choose(fuzzy);
 }
 
 export function dominoLink(a: string, b: string, puzzle: DominoPuzzle): DominoLink | undefined {

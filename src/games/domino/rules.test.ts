@@ -16,6 +16,18 @@ describe('Domino sourced route rules', () => {
     expect(evaluateDominoRoute(route, puzzle, true)).toMatchObject({ kind: 'scored', score: 4, missingCategories: ['system'] });
   });
 
+  it('recognizes valid routes in any category order and preserves wildcard scoring', () => {
+    const today = dominoPuzzleForDate('2026-12-25');
+    const alternate = ['inner-planets', 'mars', 'solar-system', 'sun'];
+    expect(resolveDominoNode('Mars', today, 'system')).toMatchObject({ kind: 'matched', node: { id: 'mars' } });
+    expect(evaluateDominoRoute(alternate, today, false)).toMatchObject({ kind: 'scored', score: 5 });
+
+    const future = dominoPuzzleForDate('2027-01-09');
+    const wildcardRoute = ['sun', 'solar-system', 'saturn', 'jupiter'];
+    expect(evaluateDominoRoute(wildcardRoute, future, false)).toMatchObject({ kind: 'missing-categories', missingCategories: ['planet-group'] });
+    expect(evaluateDominoRoute(wildcardRoute, future, true)).toMatchObject({ kind: 'scored', score: 4, missingCategories: ['planet-group'] });
+  });
+
   it('requires four unique stops and a sourced link between every neighbor', () => {
     const puzzle = dominoPuzzleForDate('2026-12-25');
     expect(evaluateDominoRoute(['inner-planets'], puzzle, false).kind).toBe('incomplete');
@@ -25,12 +37,11 @@ describe('Domino sourced route rules', () => {
 
   it('rotates the curated puzzle bank by UTC day', () => {
     expect(dominoPuzzleForDate('2026-12-25').id).not.toBe(dominoPuzzleForDate('2026-12-26').id);
-    expect(dominoPuzzleForDate('2027-01-09').id).toBe(dominoPuzzleForDate('2026-12-25').id);
+    expect(dominoPuzzleForDate('2027-01-09').id).toBe('saturn-route-16');
   });
 
   it('keeps every upcoming general-knowledge route sourced and solvable', () => {
     for (const puzzle of dominoPuzzles.slice(1)) {
-      expect(puzzle.title).toMatch(/landmark/i);
       for (const solution of puzzle.solutions) {
         expect(evaluateDominoRoute(solution, puzzle, false)).toMatchObject({ kind: 'scored', score: 5 });
       }
