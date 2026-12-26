@@ -82,7 +82,7 @@
           "amphibian",
           "aquatic",
           "lays-eggs",
-          "wild"
+          "can-fly"
         ]
       }
     ]
@@ -186,9 +186,9 @@
         "requiredTraitIds": [
           "bird",
           "insect",
-          "lays-eggs",
-          "can-fly",
-          "wild"
+          "aquatic",
+          "domesticated",
+          "can-fly"
         ]
       },
       {
@@ -285,9 +285,9 @@
         "title": "Air, water, and land",
         "prompt": "Name three distinct familiar answers that collectively match these five traits.",
         "requiredTraitIds": [
+          "mammal",
+          "bird",
           "amphibian",
-          "aquatic",
-          "lays-eggs",
           "can-fly",
           "wild"
         ]
@@ -387,9 +387,9 @@
         "prompt": "Name three distinct familiar answers that collectively match these five traits.",
         "requiredTraitIds": [
           "bird",
-          "amphibian",
-          "aquatic",
-          "lays-eggs",
+        "insect",
+        "domesticated",
+        "can-fly",
           "wild"
         ]
       }
@@ -461,11 +461,11 @@
         "title": "Animals with different homes",
         "prompt": "Name three distinct familiar answers that collectively match these five traits.",
         "requiredTraitIds": [
-          "amphibian",
+          "bird",
+          "insect",
           "aquatic",
-          "lays-eggs",
-          "can-fly",
-          "wild"
+          "domesticated",
+          "lays-eggs"
         ]
       },
       {
@@ -580,11 +580,11 @@
         "title": "Wildlife and pets",
         "prompt": "Name three distinct familiar answers that collectively match these five traits.",
         "requiredTraitIds": [
+          "mammal",
           "bird",
           "amphibian",
-          "aquatic",
-          "lays-eggs",
-          "wild"
+        "aquatic",
+        "wild"
         ]
       },
       {

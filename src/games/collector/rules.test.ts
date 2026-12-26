@@ -87,6 +87,16 @@ describe('Collector answer lookup and scoring', () => {
     expect(resolveAnswer('Atlantis', foods)).toBeUndefined();
   });
 
+  it('recognizes additional source-backed familiar wildlife in the broad animal bank', () => {
+    const animals = topicById.get('animals-general')!;
+    expect(animals.answers.length).toBeGreaterThanOrEqual(20);
+    for (const name of ['platypus', 'echidna', 'koala', 'emperor penguin', 'green sea turtle', 'giant panda', 'humpback whale']) {
+      expect(resolveAnswer(name, animals), name).toBeDefined();
+    }
+    const round = days.find((day) => day.date === '2026-12-26')!.rounds.find((candidate) => candidate.topicId === 'animals-general')!;
+    expect(assessAnswers(['Penguin', 'Frog', 'Butterfly'], animals, round)).toMatchObject({ kind: 'result', score: 5 });
+  });
+
   it('validates distinct topics, broad banks and a neutral answer in every scheduled round', () => {
     for (const day of days) {
       expect(day.rounds).toHaveLength(3);

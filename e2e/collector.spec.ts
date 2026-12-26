@@ -95,6 +95,20 @@ test('loads the large food bank locally only when a food question opens', async 
   await expect(input).toHaveValue('Injera, Ethiopian bread');
 });
 
+test('scores the expanded December 26 animal prompt from distinct familiar animals', async ({ page }) => {
+  await page.clock.install({ time: new Date('2026-12-26T12:00:00Z') });
+  await page.goto('/');
+  await page.evaluate(() => localStorage.clear());
+  await page.reload();
+  await page.getByRole('dialog', { name: 'How to play Collector' }).getByRole('button', { name: /got it/i }).click();
+  await page.getByRole('navigation', { name: 'Daily rounds' }).getByRole('button').nth(2).click();
+  for (const [index, answer] of ['Penguin', 'Frog', 'Butterfly'].entries()) {
+    await page.getByRole('textbox', { name: `animal answer ${index + 1}` }).fill(answer);
+  }
+  await page.getByRole('button', { name: /submit and score/i }).click();
+  await expect(page.locator('.score-reveal')).toContainText('5/5');
+});
+
 test('unknown Collector answers remain unchanged and do not consume a score', async ({ page }) => {
   const first = page.getByRole('textbox', { name: 'country answer 1' });
   await first.fill('Atlantis');

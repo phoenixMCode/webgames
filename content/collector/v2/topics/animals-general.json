@@ -280,6 +280,163 @@
           "source": "https://www.britannica.com/animal/honeybee"
         }
       }
+    },
+    {
+      "id": "wildlife-platypus",
+      "canonical": "Platypus",
+      "aliases": [
+        "Duck-billed platypus",
+        "Ornithorhynchus anatinus"
+      ],
+      "facts": {
+        "mammal": {
+          "text": "The platypus is a mammal in the egg-laying monotreme group.",
+          "source": "https://australian.museum/learn/animals/mammals/platypus/"
+        },
+        "lays-eggs": {
+          "text": "Female platypuses lay eggs in a nesting burrow.",
+          "source": "https://australian.museum/learn/animals/mammals/platypus/"
+        },
+        "aquatic": {
+          "text": "The platypus is a semi-aquatic mammal that feeds in freshwater.",
+          "source": "https://australian.museum/learn/animals/mammals/platypus/"
+        }
+      }
+    },
+    {
+      "id": "wildlife-echidna",
+      "canonical": "Short-beaked echidna",
+      "aliases": [
+        "Echidna",
+        "Spiny anteater",
+        "Tachyglossus aculeatus"
+      ],
+      "facts": {
+        "mammal": {
+          "text": "The short-beaked echidna is an egg-laying mammal called a monotreme.",
+          "source": "https://australian.museum/learn/animals/mammals/short-beaked-echidna/"
+        },
+        "lays-eggs": {
+          "text": "A female echidna lays a single egg into her pouch.",
+          "source": "https://australian.museum/learn/animals/mammals/short-beaked-echidna/"
+        }
+      }
+    },
+    {
+      "id": "wildlife-koala",
+      "canonical": "Koala",
+      "aliases": [
+        "Phascolarctos cinereus"
+      ],
+      "facts": {
+        "mammal": {
+          "text": "The koala is a tree-dwelling marsupial mammal.",
+          "source": "https://www.nationalgeographic.com/animals/mammals/facts/koala"
+        }
+      }
+    },
+    {
+      "id": "wildlife-kangaroo",
+      "canonical": "Red kangaroo",
+      "aliases": [
+        "Kangaroo",
+        "Osphranter rufus",
+        "Macropus rufus"
+      ],
+      "facts": {
+        "mammal": {
+          "text": "The red kangaroo is a mammal in the marsupial family Macropodidae.",
+          "source": "https://australian.museum/learn/animals/mammals/red-kangaroo/"
+        }
+      }
+    },
+    {
+      "id": "wildlife-emperor-penguin",
+      "canonical": "Emperor penguin",
+      "aliases": [
+        "Aptenodytes forsteri"
+      ],
+      "facts": {
+        "lays-eggs": {
+          "text": "Emperor penguins reproduce by laying eggs.",
+          "source": "https://www.bas.ac.uk/about/antarctica/wildlife/penguins/emperor-penguins/"
+        },
+        "aquatic": {
+          "text": "Emperor penguins are strong swimmers that forage at sea.",
+          "source": "https://www.bas.ac.uk/about/antarctica/wildlife/penguins/emperor-penguins/"
+        },
+        "bird": {
+          "text": "Penguin wings are adapted as flippers, so penguins cannot fly.",
+          "source": "https://www.worldwildlife.org/species/penguin/"
+        }
+      }
+    },
+    {
+      "id": "wildlife-green-turtle",
+      "canonical": "Green sea turtle",
+      "aliases": [
+        "Green turtle",
+        "Chelonia mydas"
+      ],
+      "facts": {
+        "lays-eggs": {
+          "text": "Female green sea turtles lay eggs in nests on beaches.",
+          "source": "https://www.fisheries.noaa.gov/species/green-turtle"
+        },
+        "aquatic": {
+          "text": "Green sea turtles spend most of their lives in the ocean.",
+          "source": "https://www.fisheries.noaa.gov/species/green-turtle"
+        }
+      }
+    },
+    {
+      "id": "wildlife-honey-bee",
+      "canonical": "Western honey bee",
+      "aliases": [
+        "European honey bee",
+        "Apis mellifera"
+      ],
+      "facts": {
+        "lays-eggs": {
+          "text": "A queen honey bee lays eggs in the colony’s brood cells.",
+          "source": "https://www.fs.usda.gov/wildflowers/pollinators/animals/bees.shtml"
+        },
+        "insect": {
+          "text": "Honey bees transfer pollen as they visit flowers for nectar and pollen.",
+          "source": "https://www.fs.usda.gov/wildflowers/pollinators/animals/bees.shtml"
+        }
+      }
+    },
+    {
+      "id": "wildlife-giant-panda",
+      "canonical": "Giant panda",
+      "aliases": [
+        "Panda",
+        "Ailuropoda melanoleuca"
+      ],
+      "facts": {
+        "mammal": {
+          "text": "The giant panda is a mammal in the bear family.",
+          "source": "https://www.worldwildlife.org/species/giant-panda"
+        }
+      }
+    },
+    {
+      "id": "wildlife-humpback-whale",
+      "canonical": "Humpback whale",
+      "aliases": [
+        "humpbacks"
+      ],
+      "facts": {
+        "mammal": {
+          "text": "Humpback whales are marine mammals.",
+          "source": "https://www.fisheries.noaa.gov/species/humpback-whale"
+        },
+        "aquatic": {
+          "text": "Humpback whales live in oceans.",
+          "source": "https://www.fisheries.noaa.gov/species/humpback-whale"
+        }
+      }
     }
   ]
 }
