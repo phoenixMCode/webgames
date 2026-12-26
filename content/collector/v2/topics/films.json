@@ -325,6 +325,288 @@
           "source": "https://www.pixar.com/ratatouille/"
         }
       }
+    },
+    {
+      "id": "little-mermaid",
+      "canonical": "The Little Mermaid",
+      "aliases": [
+        "Little Mermaid",
+        "The Little Mermaid (1989)"
+      ],
+      "facts": {
+        "animated": {
+          "text": "The Little Mermaid is an animated feature film.",
+          "source": "https://movies.disney.com/the-little-mermaid"
+        },
+        "disney-animation": {
+          "text": "The Little Mermaid was produced by Walt Disney Feature Animation.",
+          "source": "https://movies.disney.com/the-little-mermaid"
+        },
+        "musical": {
+          "text": "The film includes songs including Under the Sea.",
+          "source": "https://movies.disney.com/the-little-mermaid"
+        },
+        "before-2000": {
+          "text": "The animated film was released in 1989.",
+          "source": "https://movies.disney.com/the-little-mermaid"
+        },
+        "ocean-story": {
+          "text": "A mermaid leaves her undersea home to live on land.",
+          "source": "https://movies.disney.com/the-little-mermaid"
+        }
+      }
+    },
+    {
+      "id": "aladdin",
+      "canonical": "Aladdin",
+      "aliases": [
+        "Disney Aladdin",
+        "Aladdin (1992)"
+      ],
+      "facts": {
+        "animated": {
+          "text": "Aladdin is a Walt Disney animated feature.",
+          "source": "https://movies.disney.com/aladdin"
+        },
+        "disney-animation": {
+          "text": "Aladdin was produced by Walt Disney Feature Animation.",
+          "source": "https://movies.disney.com/aladdin"
+        },
+        "musical": {
+          "text": "The film features original songs.",
+          "source": "https://movies.disney.com/aladdin"
+        },
+        "before-2000": {
+          "text": "The animated film was released in 1992.",
+          "source": "https://movies.disney.com/aladdin"
+        }
+      }
+    },
+    {
+      "id": "cinderella",
+      "canonical": "Cinderella",
+      "aliases": [
+        "Disney Cinderella",
+        "Cinderella (1950)"
+      ],
+      "facts": {
+        "animated": {
+          "text": "Cinderella is an animated Walt Disney feature.",
+          "source": "https://movies.disney.com/cinderella-1950"
+        },
+        "disney-animation": {
+          "text": "Cinderella was produced by Walt Disney Productions.",
+          "source": "https://movies.disney.com/cinderella-1950"
+        },
+        "musical": {
+          "text": "The animated feature includes songs.",
+          "source": "https://movies.disney.com/cinderella-1950"
+        },
+        "before-2000": {
+          "text": "The animated film was released in 1950.",
+          "source": "https://movies.disney.com/cinderella-1950"
+        }
+      }
+    },
+    {
+      "id": "mulan",
+      "canonical": "Mulan",
+      "aliases": [
+        "Disney Mulan",
+        "Mulan (1998)"
+      ],
+      "facts": {
+        "animated": {
+          "text": "Mulan is an animated Walt Disney feature.",
+          "source": "https://www.disneyanimation.com/films/mulan/"
+        },
+        "disney-animation": {
+          "text": "Mulan was produced by Walt Disney Feature Animation.",
+          "source": "https://www.disneyanimation.com/films/mulan/"
+        },
+        "musical": {
+          "text": "The film features original songs.",
+          "source": "https://www.disneyanimation.com/films/mulan/"
+        },
+        "before-2000": {
+          "text": "The animated film was released in 1998.",
+          "source": "https://www.disneyanimation.com/films/mulan/"
+        }
+      }
+    },
+    {
+      "id": "tangled",
+      "canonical": "Tangled",
+      "aliases": [
+        "Rapunzel Tangled"
+      ],
+      "facts": {
+        "animated": {
+          "text": "Tangled is a Walt Disney animated feature.",
+          "source": "https://movies.disney.com/tangled"
+        },
+        "disney-animation": {
+          "text": "Tangled was produced by Walt Disney Animation Studios.",
+          "source": "https://movies.disney.com/tangled"
+        },
+        "musical": {
+          "text": "The film features original songs.",
+          "source": "https://movies.disney.com/tangled"
+        },
+        "after-2000": {
+          "text": "Tangled was released in 2010.",
+          "source": "https://movies.disney.com/tangled"
+        }
+      }
+    },
+    {
+      "id": "zootopia",
+      "canonical": "Zootopia",
+      "aliases": [
+        "Zootropolis"
+      ],
+      "facts": {
+        "animated": {
+          "text": "Zootopia is an animated feature film.",
+          "source": "https://movies.disney.com/zootopia"
+        },
+        "disney-animation": {
+          "text": "Zootopia is a Walt Disney Animation Studios feature.",
+          "source": "https://movies.disney.com/zootopia"
+        },
+        "academy-award": {
+          "text": "Zootopia won the Academy Award for Animated Feature Film.",
+          "source": "https://www.oscars.org/oscars/ceremonies/2017"
+        },
+        "after-2000": {
+          "text": "Zootopia was released in 2016.",
+          "source": "https://movies.disney.com/zootopia"
+        }
+      }
+    },
+    {
+      "id": "frozen-2",
+      "canonical": "Frozen II",
+      "aliases": [
+        "Frozen 2",
+        "Frozen Two"
+      ],
+      "facts": {
+        "animated": {
+          "text": "Frozen II is an animated feature from Walt Disney Animation Studios.",
+          "source": "https://movies.disney.com/frozen-2"
+        },
+        "disney-animation": {
+          "text": "Frozen II was produced by Walt Disney Animation Studios.",
+          "source": "https://movies.disney.com/frozen-2"
+        },
+        "musical": {
+          "text": "Frozen II features original songs.",
+          "source": "https://movies.disney.com/frozen-2"
+        },
+        "after-2000": {
+          "text": "Frozen II was released in 2019.",
+          "source": "https://movies.disney.com/frozen-2"
+        }
+      }
+    },
+    {
+      "id": "wall-e",
+      "canonical": "WALL-E",
+      "aliases": [
+        "Wall E",
+        "WALL E"
+      ],
+      "facts": {
+        "animated": {
+          "text": "WALL-E is an animated Pixar feature film.",
+          "source": "https://www.pixar.com/wall-e/"
+        },
+        "pixar": {
+          "text": "WALL-E was produced by Pixar Animation Studios.",
+          "source": "https://www.pixar.com/wall-e/"
+        },
+        "academy-award": {
+          "text": "WALL-E won the Academy Award for Animated Feature Film.",
+          "source": "https://www.oscars.org/oscars/ceremonies/2009"
+        },
+        "after-2000": {
+          "text": "WALL-E was released in 2008.",
+          "source": "https://www.pixar.com/wall-e/"
+        }
+      }
+    },
+    {
+      "id": "up",
+      "canonical": "Up",
+      "aliases": [
+        "Disney Pixar Up"
+      ],
+      "facts": {
+        "animated": {
+          "text": "Up is an animated Pixar feature film.",
+          "source": "https://www.pixar.com/up/"
+        },
+        "pixar": {
+          "text": "Up was produced by Pixar Animation Studios.",
+          "source": "https://www.pixar.com/up/"
+        },
+        "academy-award": {
+          "text": "Up won the Academy Award for Animated Feature Film.",
+          "source": "https://www.oscars.org/oscars/ceremonies/2010"
+        },
+        "after-2000": {
+          "text": "Up was released in 2009.",
+          "source": "https://www.pixar.com/up/"
+        }
+      }
+    },
+    {
+      "id": "luca",
+      "canonical": "Luca",
+      "aliases": [
+        "Pixar Luca"
+      ],
+      "facts": {
+        "animated": {
+          "text": "Luca is an animated Pixar feature film.",
+          "source": "https://www.pixar.com/luca/"
+        },
+        "pixar": {
+          "text": "Luca was produced by Pixar Animation Studios.",
+          "source": "https://www.pixar.com/luca/"
+        },
+        "after-2000": {
+          "text": "Luca was released in 2021.",
+          "source": "https://www.pixar.com/luca/"
+        },
+        "ocean-story": {
+          "text": "The story follows two sea monsters who explore a seaside town.",
+          "source": "https://www.pixar.com/luca/"
+        }
+      }
+    },
+    {
+      "id": "ponyo",
+      "canonical": "Ponyo",
+      "aliases": [
+        "Ponyo on the Cliff by the Sea",
+        "Ponyo on a Cliff by the Sea"
+      ],
+      "facts": {
+        "animated": {
+          "text": "Ponyo is an animated feature film by Studio Ghibli.",
+          "source": "https://www.ghibli.jp/works/ponyo/"
+        },
+        "after-2000": {
+          "text": "Ponyo was released in 2008.",
+          "source": "https://www.ghibli.jp/works/ponyo/"
+        },
+        "ocean-story": {
+          "text": "The story follows a goldfish princess and a boy by the sea.",
+          "source": "https://www.ghibli.jp/works/ponyo/"
+        }
+      }
     }
   ]
 }

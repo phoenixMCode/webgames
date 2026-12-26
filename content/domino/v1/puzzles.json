@@ -316,6 +316,320 @@
       ],
       "category": "planet",
       "categoryLabel": "planet"
+    },
+    {
+      "id": "cambodia",
+      "name": "Cambodia",
+      "category": "country",
+      "categoryLabel": "country"
+    },
+    {
+      "id": "siem-reap",
+      "name": "Siem Reap",
+      "category": "city",
+      "categoryLabel": "city"
+    },
+    {
+      "id": "angkor-wat",
+      "name": "Angkor Wat",
+      "category": "landmark",
+      "categoryLabel": "landmark"
+    },
+    {
+      "id": "turkey",
+      "name": "T?rkiye",
+      "aliases": [
+        "Turkey"
+      ],
+      "category": "country",
+      "categoryLabel": "country"
+    },
+    {
+      "id": "istanbul",
+      "name": "Istanbul",
+      "category": "city",
+      "categoryLabel": "city"
+    },
+    {
+      "id": "hagia-sophia",
+      "name": "Hagia Sophia",
+      "aliases": [
+        "Ayasofya"
+      ],
+      "category": "landmark",
+      "categoryLabel": "landmark"
+    },
+    {
+      "id": "nepal",
+      "name": "Nepal",
+      "category": "country",
+      "categoryLabel": "country"
+    },
+    {
+      "id": "kathmandu",
+      "name": "Kathmandu",
+      "category": "city",
+      "categoryLabel": "city"
+    },
+    {
+      "id": "swayambhunath",
+      "name": "Swayambhunath",
+      "aliases": [
+        "Swayambhu",
+        "Monkey Temple"
+      ],
+      "category": "landmark",
+      "categoryLabel": "landmark"
+    },
+    {
+      "id": "tunisia",
+      "name": "Tunisia",
+      "category": "country",
+      "categoryLabel": "country"
+    },
+    {
+      "id": "tunis",
+      "name": "Tunis",
+      "category": "city",
+      "categoryLabel": "city"
+    },
+    {
+      "id": "medina-tunis",
+      "name": "Medina of Tunis",
+      "aliases": [
+        "Tunis Medina"
+      ],
+      "category": "landmark",
+      "categoryLabel": "landmark"
+    },
+    {
+      "id": "morocco",
+      "name": "Morocco",
+      "category": "country",
+      "categoryLabel": "country"
+    },
+    {
+      "id": "rabat",
+      "name": "Rabat",
+      "category": "city",
+      "categoryLabel": "city"
+    },
+    {
+      "id": "hassan-tower",
+      "name": "Hassan Tower",
+      "category": "landmark",
+      "categoryLabel": "landmark"
+    },
+    {
+      "id": "south-africa",
+      "name": "South Africa",
+      "category": "country",
+      "categoryLabel": "country"
+    },
+    {
+      "id": "cape-town",
+      "name": "Cape Town",
+      "category": "city",
+      "categoryLabel": "city"
+    },
+    {
+      "id": "table-mountain",
+      "name": "Table Mountain",
+      "category": "landmark",
+      "categoryLabel": "landmark"
+    },
+    {
+      "id": "cuba",
+      "name": "Cuba",
+      "category": "country",
+      "categoryLabel": "country"
+    },
+    {
+      "id": "havana",
+      "name": "Havana",
+      "category": "city",
+      "categoryLabel": "city"
+    },
+    {
+      "id": "old-havana",
+      "name": "Old Havana",
+      "aliases": [
+        "Old Havana and its Fortification System"
+      ],
+      "category": "landmark",
+      "categoryLabel": "landmark"
+    },
+    {
+      "id": "mexico",
+      "name": "Mexico",
+      "category": "country",
+      "categoryLabel": "country"
+    },
+    {
+      "id": "mexico-city",
+      "name": "Mexico City",
+      "category": "city",
+      "categoryLabel": "city"
+    },
+    {
+      "id": "palace-fine-arts",
+      "name": "Palace of Fine Arts",
+      "aliases": [
+        "Palacio de Bellas Artes"
+      ],
+      "category": "landmark",
+      "categoryLabel": "landmark"
+    },
+    {
+      "id": "canada",
+      "name": "Canada",
+      "category": "country",
+      "categoryLabel": "country"
+    },
+    {
+      "id": "ottawa",
+      "name": "Ottawa",
+      "category": "city",
+      "categoryLabel": "city"
+    },
+    {
+      "id": "parliament-hill",
+      "name": "Parliament Hill",
+      "category": "landmark",
+      "categoryLabel": "landmark"
+    },
+    {
+      "id": "lima",
+      "name": "Lima",
+      "category": "city",
+      "categoryLabel": "city"
+    },
+    {
+      "id": "historic-centre-lima",
+      "name": "Historic Centre of Lima",
+      "aliases": [
+        "Historic Center of Lima"
+      ],
+      "category": "landmark",
+      "categoryLabel": "landmark"
+    },
+    {
+      "id": "brazil",
+      "name": "Brazil",
+      "category": "country",
+      "categoryLabel": "country"
+    },
+    {
+      "id": "rio-de-janeiro",
+      "name": "Rio de Janeiro",
+      "category": "city",
+      "categoryLabel": "city"
+    },
+    {
+      "id": "christ-redeemer",
+      "name": "Christ the Redeemer",
+      "aliases": [
+        "Cristo Redentor"
+      ],
+      "category": "landmark",
+      "categoryLabel": "landmark"
+    },
+    {
+      "id": "argentina",
+      "name": "Argentina",
+      "category": "country",
+      "categoryLabel": "country"
+    },
+    {
+      "id": "buenos-aires",
+      "name": "Buenos Aires",
+      "category": "city",
+      "categoryLabel": "city"
+    },
+    {
+      "id": "obelisk",
+      "name": "Obelisk of Buenos Aires",
+      "aliases": [
+        "Buenos Aires Obelisk",
+        "El Obelisco"
+      ],
+      "category": "landmark",
+      "categoryLabel": "landmark"
+    },
+    {
+      "id": "chile",
+      "name": "Chile",
+      "category": "country",
+      "categoryLabel": "country"
+    },
+    {
+      "id": "santiago",
+      "name": "Santiago",
+      "category": "city",
+      "categoryLabel": "city"
+    },
+    {
+      "id": "la-moneda",
+      "name": "La Moneda Palace",
+      "aliases": [
+        "Palacio de La Moneda"
+      ],
+      "category": "landmark",
+      "categoryLabel": "landmark"
+    },
+    {
+      "id": "new-zealand",
+      "name": "New Zealand",
+      "category": "country",
+      "categoryLabel": "country"
+    },
+    {
+      "id": "wellington",
+      "name": "Wellington",
+      "category": "city",
+      "categoryLabel": "city"
+    },
+    {
+      "id": "beehive",
+      "name": "The Beehive",
+      "aliases": [
+        "Executive Wing"
+      ],
+      "category": "landmark",
+      "categoryLabel": "landmark"
+    },
+    {
+      "id": "fiji",
+      "name": "Fiji",
+      "category": "country",
+      "categoryLabel": "country"
+    },
+    {
+      "id": "suva",
+      "name": "Suva",
+      "category": "city",
+      "categoryLabel": "city"
+    },
+    {
+      "id": "fiji-museum",
+      "name": "Fiji Museum",
+      "category": "landmark",
+      "categoryLabel": "landmark"
+    },
+    {
+      "id": "canberra",
+      "name": "Canberra",
+      "category": "city",
+      "categoryLabel": "city"
+    },
+    {
+      "id": "parliament-house-australia",
+      "name": "Australian Parliament House",
+      "aliases": [
+        "Parliament House Canberra"
+      ],
+      "category": "landmark",
+      "categoryLabel": "landmark"
     }
   ],
   "links": [
@@ -672,6 +986,438 @@
       "b": "earth",
       "relation": "Jupiter and Earth are planets in the Solar System.",
       "source": "https://science.nasa.gov/solar-system/planets/"
+    },
+    {
+      "a": "eiffel-tower",
+      "b": "earth",
+      "relation": "Eiffel Tower is a place on planet Earth.",
+      "source": "https://whc.unesco.org/en/urban-heritage-atlas/Paris"
+    },
+    {
+      "a": "louvre",
+      "b": "earth",
+      "relation": "Louvre Museum is a place on planet Earth.",
+      "source": "https://whc.unesco.org/en/urban-heritage-atlas/Paris"
+    },
+    {
+      "a": "colosseum",
+      "b": "earth",
+      "relation": "Colosseum is a place on planet Earth.",
+      "source": "https://www.britannica.com/place/Rome"
+    },
+    {
+      "a": "sagrada-familia",
+      "b": "earth",
+      "relation": "Sagrada Familia is a place on planet Earth.",
+      "source": "https://whc.unesco.org/en/list/320/"
+    },
+    {
+      "a": "acropolis",
+      "b": "earth",
+      "relation": "Acropolis of Athens is a place on planet Earth.",
+      "source": "https://whc.unesco.org/en/list/404"
+    },
+    {
+      "a": "taj-mahal",
+      "b": "earth",
+      "relation": "Taj Mahal is a place on planet Earth.",
+      "source": "https://whc.unesco.org/en/list/252/"
+    },
+    {
+      "a": "great-wall",
+      "b": "earth",
+      "relation": "Great Wall of China is a place on planet Earth.",
+      "source": "https://whc.unesco.org/en/list/438/"
+    },
+    {
+      "a": "asia",
+      "b": "cambodia",
+      "relation": "Cambodia is listed in the United Nations M49 Asia grouping.",
+      "source": "https://unstats.un.org/unsd/methodology/m49/overview/"
+    },
+    {
+      "a": "cambodia",
+      "b": "siem-reap",
+      "relation": "Siem Reap is a city in Cambodia.",
+      "source": "https://whc.unesco.org/en/list/668/"
+    },
+    {
+      "a": "siem-reap",
+      "b": "angkor-wat",
+      "relation": "Angkor Wat is located in or directly associated with Siem Reap.",
+      "source": "https://whc.unesco.org/en/list/668/"
+    },
+    {
+      "a": "angkor-wat",
+      "b": "earth",
+      "relation": "Angkor Wat is a place on planet Earth.",
+      "source": "https://whc.unesco.org/en/list/668/"
+    },
+    {
+      "a": "asia",
+      "b": "turkey",
+      "relation": "T?rkiye is listed in the United Nations M49 Asia grouping.",
+      "source": "https://unstats.un.org/unsd/methodology/m49/overview/"
+    },
+    {
+      "a": "turkey",
+      "b": "istanbul",
+      "relation": "Istanbul is a city in T?rkiye.",
+      "source": "https://whc.unesco.org/en/list/356/"
+    },
+    {
+      "a": "istanbul",
+      "b": "hagia-sophia",
+      "relation": "Hagia Sophia is located in or directly associated with Istanbul.",
+      "source": "https://whc.unesco.org/en/list/356/"
+    },
+    {
+      "a": "hagia-sophia",
+      "b": "earth",
+      "relation": "Hagia Sophia is a place on planet Earth.",
+      "source": "https://whc.unesco.org/en/list/356/"
+    },
+    {
+      "a": "asia",
+      "b": "nepal",
+      "relation": "Nepal is listed in the United Nations M49 Asia grouping.",
+      "source": "https://unstats.un.org/unsd/methodology/m49/overview/"
+    },
+    {
+      "a": "nepal",
+      "b": "kathmandu",
+      "relation": "Kathmandu is a city in Nepal.",
+      "source": "https://ntb.gov.np/en/swayambhunath"
+    },
+    {
+      "a": "kathmandu",
+      "b": "swayambhunath",
+      "relation": "Swayambhunath is located in or directly associated with Kathmandu.",
+      "source": "https://ntb.gov.np/en/swayambhunath"
+    },
+    {
+      "a": "swayambhunath",
+      "b": "earth",
+      "relation": "Swayambhunath is a place on planet Earth.",
+      "source": "https://ntb.gov.np/en/swayambhunath"
+    },
+    {
+      "a": "pyramids-giza",
+      "b": "earth",
+      "relation": "Pyramids of Giza is a place on planet Earth.",
+      "source": "https://whc.unesco.org/en/list/86/"
+    },
+    {
+      "a": "africa",
+      "b": "tunisia",
+      "relation": "Tunisia is listed in the United Nations M49 Africa grouping.",
+      "source": "https://unstats.un.org/unsd/methodology/m49/overview/"
+    },
+    {
+      "a": "tunisia",
+      "b": "tunis",
+      "relation": "Tunis is a city in Tunisia.",
+      "source": "https://whc.unesco.org/en/list/36"
+    },
+    {
+      "a": "tunis",
+      "b": "medina-tunis",
+      "relation": "Medina of Tunis is located in or directly associated with Tunis.",
+      "source": "https://whc.unesco.org/en/list/36"
+    },
+    {
+      "a": "medina-tunis",
+      "b": "earth",
+      "relation": "Medina of Tunis is a place on planet Earth.",
+      "source": "https://whc.unesco.org/en/list/36"
+    },
+    {
+      "a": "africa",
+      "b": "morocco",
+      "relation": "Morocco is listed in the United Nations M49 Africa grouping.",
+      "source": "https://unstats.un.org/unsd/methodology/m49/overview/"
+    },
+    {
+      "a": "morocco",
+      "b": "rabat",
+      "relation": "Rabat is a city in Morocco.",
+      "source": "https://www.visitrabat.com/en/lieux/the-hassan-tower/"
+    },
+    {
+      "a": "rabat",
+      "b": "hassan-tower",
+      "relation": "Hassan Tower is located in or directly associated with Rabat.",
+      "source": "https://www.visitrabat.com/en/lieux/the-hassan-tower/"
+    },
+    {
+      "a": "hassan-tower",
+      "b": "earth",
+      "relation": "Hassan Tower is a place on planet Earth.",
+      "source": "https://www.visitrabat.com/en/lieux/the-hassan-tower/"
+    },
+    {
+      "a": "africa",
+      "b": "south-africa",
+      "relation": "South Africa is listed in the United Nations M49 Africa grouping.",
+      "source": "https://unstats.un.org/unsd/methodology/m49/overview/"
+    },
+    {
+      "a": "south-africa",
+      "b": "cape-town",
+      "relation": "Cape Town is a city in South Africa.",
+      "source": "https://www.sanparks.org/parks/table%20mountain"
+    },
+    {
+      "a": "cape-town",
+      "b": "table-mountain",
+      "relation": "Table Mountain is located in or directly associated with Cape Town.",
+      "source": "https://www.sanparks.org/parks/table%20mountain"
+    },
+    {
+      "a": "table-mountain",
+      "b": "earth",
+      "relation": "Table Mountain is a place on planet Earth.",
+      "source": "https://www.sanparks.org/parks/table%20mountain"
+    },
+    {
+      "a": "statue-liberty",
+      "b": "earth",
+      "relation": "Statue of Liberty is a place on planet Earth.",
+      "source": "https://www.nps.gov/stli/learn/historyculture/index.htm"
+    },
+    {
+      "a": "north-america",
+      "b": "cuba",
+      "relation": "Cuba is listed in the United Nations M49 Northern America grouping.",
+      "source": "https://unstats.un.org/unsd/methodology/m49/overview/"
+    },
+    {
+      "a": "cuba",
+      "b": "havana",
+      "relation": "Havana is a city in Cuba.",
+      "source": "https://whc.unesco.org/en/list/204"
+    },
+    {
+      "a": "havana",
+      "b": "old-havana",
+      "relation": "Old Havana is located in or directly associated with Havana.",
+      "source": "https://whc.unesco.org/en/list/204"
+    },
+    {
+      "a": "old-havana",
+      "b": "earth",
+      "relation": "Old Havana is a place on planet Earth.",
+      "source": "https://whc.unesco.org/en/list/204"
+    },
+    {
+      "a": "north-america",
+      "b": "mexico",
+      "relation": "Mexico is listed in the United Nations M49 Northern America grouping.",
+      "source": "https://unstats.un.org/unsd/methodology/m49/overview/"
+    },
+    {
+      "a": "mexico",
+      "b": "mexico-city",
+      "relation": "Mexico City is a city in Mexico.",
+      "source": "https://inba.gob.mx/recinto/1"
+    },
+    {
+      "a": "mexico-city",
+      "b": "palace-fine-arts",
+      "relation": "Palace of Fine Arts is located in or directly associated with Mexico City.",
+      "source": "https://inba.gob.mx/recinto/1"
+    },
+    {
+      "a": "palace-fine-arts",
+      "b": "earth",
+      "relation": "Palace of Fine Arts is a place on planet Earth.",
+      "source": "https://inba.gob.mx/recinto/1"
+    },
+    {
+      "a": "north-america",
+      "b": "canada",
+      "relation": "Canada is listed in the United Nations M49 Northern America grouping.",
+      "source": "https://unstats.un.org/unsd/methodology/m49/overview/"
+    },
+    {
+      "a": "canada",
+      "b": "ottawa",
+      "relation": "Ottawa is a city in Canada.",
+      "source": "https://www.canada.ca/en/services/culture/events-celebrations-commemorations/experience-canada-capital/parliament-hill.html"
+    },
+    {
+      "a": "ottawa",
+      "b": "parliament-hill",
+      "relation": "Parliament Hill is located in or directly associated with Ottawa.",
+      "source": "https://www.canada.ca/en/services/culture/events-celebrations-commemorations/experience-canada-capital/parliament-hill.html"
+    },
+    {
+      "a": "parliament-hill",
+      "b": "earth",
+      "relation": "Parliament Hill is a place on planet Earth.",
+      "source": "https://www.canada.ca/en/services/culture/events-celebrations-commemorations/experience-canada-capital/parliament-hill.html"
+    },
+    {
+      "a": "peru",
+      "b": "lima",
+      "relation": "Lima is a city in Peru.",
+      "source": "https://whc.unesco.org/en/list/500/"
+    },
+    {
+      "a": "lima",
+      "b": "historic-centre-lima",
+      "relation": "Historic Centre of Lima is located in or directly associated with Lima.",
+      "source": "https://whc.unesco.org/en/list/500/"
+    },
+    {
+      "a": "historic-centre-lima",
+      "b": "earth",
+      "relation": "Historic Centre of Lima is a place on planet Earth.",
+      "source": "https://whc.unesco.org/en/list/500/"
+    },
+    {
+      "a": "south-america",
+      "b": "brazil",
+      "relation": "Brazil is listed in the United Nations M49 South America grouping.",
+      "source": "https://unstats.un.org/unsd/methodology/m49/overview/"
+    },
+    {
+      "a": "brazil",
+      "b": "rio-de-janeiro",
+      "relation": "Rio de Janeiro is a city in Brazil.",
+      "source": "https://whc.unesco.org/en/list/1100/"
+    },
+    {
+      "a": "rio-de-janeiro",
+      "b": "christ-redeemer",
+      "relation": "Christ the Redeemer is located in or directly associated with Rio de Janeiro.",
+      "source": "https://whc.unesco.org/en/list/1100/"
+    },
+    {
+      "a": "christ-redeemer",
+      "b": "earth",
+      "relation": "Christ the Redeemer is a place on planet Earth.",
+      "source": "https://whc.unesco.org/en/list/1100/"
+    },
+    {
+      "a": "south-america",
+      "b": "argentina",
+      "relation": "Argentina is listed in the United Nations M49 South America grouping.",
+      "source": "https://unstats.un.org/unsd/methodology/m49/overview/"
+    },
+    {
+      "a": "argentina",
+      "b": "buenos-aires",
+      "relation": "Buenos Aires is a city in Argentina.",
+      "source": "https://turismo.buenosaires.gob.ar/en/otros-establecimientos/obelisk"
+    },
+    {
+      "a": "buenos-aires",
+      "b": "obelisk",
+      "relation": "Obelisk of Buenos Aires is located in or directly associated with Buenos Aires.",
+      "source": "https://turismo.buenosaires.gob.ar/en/otros-establecimientos/obelisk"
+    },
+    {
+      "a": "obelisk",
+      "b": "earth",
+      "relation": "Obelisk of Buenos Aires is a place on planet Earth.",
+      "source": "https://turismo.buenosaires.gob.ar/en/otros-establecimientos/obelisk"
+    },
+    {
+      "a": "south-america",
+      "b": "chile",
+      "relation": "Chile is listed in the United Nations M49 South America grouping.",
+      "source": "https://unstats.un.org/unsd/methodology/m49/overview/"
+    },
+    {
+      "a": "chile",
+      "b": "santiago",
+      "relation": "Santiago is a city in Chile.",
+      "source": "https://www.santiagoturismo.cl/en/palacio-de-la-moneda-2/"
+    },
+    {
+      "a": "santiago",
+      "b": "la-moneda",
+      "relation": "La Moneda Palace is located in or directly associated with Santiago.",
+      "source": "https://www.santiagoturismo.cl/en/palacio-de-la-moneda-2/"
+    },
+    {
+      "a": "la-moneda",
+      "b": "earth",
+      "relation": "La Moneda Palace is a place on planet Earth.",
+      "source": "https://www.santiagoturismo.cl/en/palacio-de-la-moneda-2/"
+    },
+    {
+      "a": "sydney-opera",
+      "b": "earth",
+      "relation": "Sydney Opera House is a place on planet Earth.",
+      "source": "https://www.sydneyoperahouse.com/about-us/our-story"
+    },
+    {
+      "a": "australia",
+      "b": "canberra",
+      "relation": "Canberra is a city in Australia.",
+      "source": "https://www.aph.gov.au/Visit_Parliament/Art_and_Heritage/Building_and_Gardens/Parliament_House"
+    },
+    {
+      "a": "canberra",
+      "b": "parliament-house-australia",
+      "relation": "Australian Parliament House is located in or directly associated with Canberra.",
+      "source": "https://www.aph.gov.au/Visit_Parliament/Art_and_Heritage/Building_and_Gardens/Parliament_House"
+    },
+    {
+      "a": "parliament-house-australia",
+      "b": "earth",
+      "relation": "Australian Parliament House is a place on planet Earth.",
+      "source": "https://www.aph.gov.au/Visit_Parliament/Art_and_Heritage/Building_and_Gardens/Parliament_House"
+    },
+    {
+      "a": "oceania",
+      "b": "new-zealand",
+      "relation": "New Zealand is listed in the United Nations M49 Oceania grouping.",
+      "source": "https://unstats.un.org/unsd/methodology/m49/overview/"
+    },
+    {
+      "a": "new-zealand",
+      "b": "wellington",
+      "relation": "Wellington is a city in New Zealand.",
+      "source": "https://www.parliament.nz/en/visit-and-learn/history-and-buildings/buildings-and-grounds/"
+    },
+    {
+      "a": "wellington",
+      "b": "beehive",
+      "relation": "The Beehive is located in or directly associated with Wellington.",
+      "source": "https://www.parliament.nz/en/visit-and-learn/history-and-buildings/buildings-and-grounds/"
+    },
+    {
+      "a": "beehive",
+      "b": "earth",
+      "relation": "The Beehive is a place on planet Earth.",
+      "source": "https://www.parliament.nz/en/visit-and-learn/history-and-buildings/buildings-and-grounds/"
+    },
+    {
+      "a": "oceania",
+      "b": "fiji",
+      "relation": "Fiji is listed in the United Nations M49 Oceania grouping.",
+      "source": "https://unstats.un.org/unsd/methodology/m49/overview/"
+    },
+    {
+      "a": "fiji",
+      "b": "suva",
+      "relation": "Suva is a city in Fiji.",
+      "source": "https://fijimuseum.org.fj/?lang=en"
+    },
+    {
+      "a": "suva",
+      "b": "fiji-museum",
+      "relation": "Fiji Museum is located in or directly associated with Suva.",
+      "source": "https://fijimuseum.org.fj/?lang=en"
+    },
+    {
+      "a": "fiji-museum",
+      "b": "earth",
+      "relation": "Fiji Museum is a place on planet Earth.",
+      "source": "https://fijimuseum.org.fj/?lang=en"
     }
   ],
   "puzzles": [
@@ -752,31 +1498,60 @@
     {
       "id": "world-route-02",
       "date": "2026-12-27",
-      "title": "A landmark to the Moon",
-      "startId": "statue-liberty",
+      "title": "Europe to the Moon",
+      "startId": "europe",
       "endId": "moon",
       "poolIds": [
-        "new-york",
-        "united-states",
-        "north-america",
-        "earth",
-        "sydney",
+        "france",
+        "paris",
+        "eiffel-tower",
+        "louvre",
         "italy",
-        "asia",
         "rome",
-        "france"
+        "colosseum",
+        "spain",
+        "barcelona",
+        "sagrada-familia",
+        "greece",
+        "athens",
+        "acropolis",
+        "earth"
       ],
       "requiredCategories": [
-        "city",
         "country",
-        "continent",
+        "city",
+        "landmark",
         "planet"
       ],
       "solutions": [
         [
-          "new-york",
-          "united-states",
-          "north-america",
+          "france",
+          "paris",
+          "eiffel-tower",
+          "earth"
+        ],
+        [
+          "france",
+          "paris",
+          "louvre",
+          "earth"
+        ],
+        [
+          "italy",
+          "rome",
+          "colosseum",
+          "earth"
+        ],
+        [
+          "spain",
+          "barcelona",
+          "sagrada-familia",
+          "earth"
+        ],
+        [
+          "greece",
+          "athens",
+          "acropolis",
           "earth"
         ]
       ]
@@ -784,31 +1559,62 @@
     {
       "id": "world-route-03",
       "date": "2026-12-28",
-      "title": "A landmark to the Moon",
-      "startId": "taj-mahal",
+      "title": "Asia to the Moon",
+      "startId": "asia",
       "endId": "moon",
       "poolIds": [
-        "agra",
         "india",
-        "asia",
-        "earth",
-        "sydney",
-        "italy",
-        "rome",
-        "france",
-        "africa"
+        "agra",
+        "taj-mahal",
+        "china",
+        "beijing",
+        "great-wall",
+        "cambodia",
+        "siem-reap",
+        "angkor-wat",
+        "turkey",
+        "istanbul",
+        "hagia-sophia",
+        "nepal",
+        "kathmandu",
+        "swayambhunath",
+        "earth"
       ],
       "requiredCategories": [
-        "city",
         "country",
-        "continent",
+        "city",
+        "landmark",
         "planet"
       ],
       "solutions": [
         [
-          "agra",
           "india",
-          "asia",
+          "agra",
+          "taj-mahal",
+          "earth"
+        ],
+        [
+          "china",
+          "beijing",
+          "great-wall",
+          "earth"
+        ],
+        [
+          "cambodia",
+          "siem-reap",
+          "angkor-wat",
+          "earth"
+        ],
+        [
+          "turkey",
+          "istanbul",
+          "hagia-sophia",
+          "earth"
+        ],
+        [
+          "nepal",
+          "kathmandu",
+          "swayambhunath",
           "earth"
         ]
       ]
@@ -816,31 +1622,53 @@
     {
       "id": "world-route-04",
       "date": "2026-12-29",
-      "title": "A landmark to the Moon",
-      "startId": "colosseum",
+      "title": "Africa to the Moon",
+      "startId": "africa",
       "endId": "moon",
       "poolIds": [
-        "rome",
-        "italy",
-        "europe",
-        "earth",
-        "sydney",
-        "asia",
-        "france",
-        "africa",
-        "cusco"
+        "egypt",
+        "giza",
+        "pyramids-giza",
+        "tunisia",
+        "tunis",
+        "medina-tunis",
+        "morocco",
+        "rabat",
+        "hassan-tower",
+        "south-africa",
+        "cape-town",
+        "table-mountain",
+        "earth"
       ],
       "requiredCategories": [
-        "city",
         "country",
-        "continent",
+        "city",
+        "landmark",
         "planet"
       ],
       "solutions": [
         [
-          "rome",
-          "italy",
-          "europe",
+          "egypt",
+          "giza",
+          "pyramids-giza",
+          "earth"
+        ],
+        [
+          "tunisia",
+          "tunis",
+          "medina-tunis",
+          "earth"
+        ],
+        [
+          "morocco",
+          "rabat",
+          "hassan-tower",
+          "earth"
+        ],
+        [
+          "south-africa",
+          "cape-town",
+          "table-mountain",
           "earth"
         ]
       ]
@@ -848,31 +1676,53 @@
     {
       "id": "world-route-05",
       "date": "2026-12-30",
-      "title": "A landmark to the Moon",
-      "startId": "sydney-opera",
+      "title": "North America to the Moon",
+      "startId": "north-america",
       "endId": "moon",
       "poolIds": [
-        "sydney",
-        "australia",
-        "oceania",
-        "earth",
-        "italy",
-        "asia",
-        "rome",
-        "france",
-        "africa"
+        "united-states",
+        "new-york",
+        "statue-liberty",
+        "cuba",
+        "havana",
+        "old-havana",
+        "mexico",
+        "mexico-city",
+        "palace-fine-arts",
+        "canada",
+        "ottawa",
+        "parliament-hill",
+        "earth"
       ],
       "requiredCategories": [
-        "city",
         "country",
-        "continent",
+        "city",
+        "landmark",
         "planet"
       ],
       "solutions": [
         [
-          "sydney",
-          "australia",
-          "oceania",
+          "united-states",
+          "new-york",
+          "statue-liberty",
+          "earth"
+        ],
+        [
+          "cuba",
+          "havana",
+          "old-havana",
+          "earth"
+        ],
+        [
+          "mexico",
+          "mexico-city",
+          "palace-fine-arts",
+          "earth"
+        ],
+        [
+          "canada",
+          "ottawa",
+          "parliament-hill",
           "earth"
         ]
       ]
@@ -880,31 +1730,53 @@
     {
       "id": "world-route-06",
       "date": "2026-12-31",
-      "title": "A landmark to the Moon",
-      "startId": "great-wall",
+      "title": "South America to the Moon",
+      "startId": "south-america",
       "endId": "moon",
       "poolIds": [
-        "beijing",
-        "china",
-        "asia",
-        "earth",
-        "sydney",
-        "italy",
-        "rome",
-        "france",
-        "africa"
+        "peru",
+        "lima",
+        "historic-centre-lima",
+        "brazil",
+        "rio-de-janeiro",
+        "christ-redeemer",
+        "argentina",
+        "buenos-aires",
+        "obelisk",
+        "chile",
+        "santiago",
+        "la-moneda",
+        "earth"
       ],
       "requiredCategories": [
-        "city",
         "country",
-        "continent",
+        "city",
+        "landmark",
         "planet"
       ],
       "solutions": [
         [
-          "beijing",
-          "china",
-          "asia",
+          "peru",
+          "lima",
+          "historic-centre-lima",
+          "earth"
+        ],
+        [
+          "brazil",
+          "rio-de-janeiro",
+          "christ-redeemer",
+          "earth"
+        ],
+        [
+          "argentina",
+          "buenos-aires",
+          "obelisk",
+          "earth"
+        ],
+        [
+          "chile",
+          "santiago",
+          "la-moneda",
           "earth"
         ]
       ]
@@ -912,31 +1784,52 @@
     {
       "id": "world-route-07",
       "date": "2027-01-01",
-      "title": "A landmark to the Moon",
-      "startId": "pyramids-giza",
+      "title": "Oceania to the Moon",
+      "startId": "oceania",
       "endId": "moon",
       "poolIds": [
-        "giza",
-        "egypt",
-        "africa",
-        "earth",
+        "australia",
         "sydney",
-        "italy",
-        "asia",
-        "rome",
-        "france"
+        "sydney-opera",
+        "canberra",
+        "parliament-house-australia",
+        "new-zealand",
+        "wellington",
+        "beehive",
+        "fiji",
+        "suva",
+        "fiji-museum",
+        "earth"
       ],
       "requiredCategories": [
-        "city",
         "country",
-        "continent",
+        "city",
+        "landmark",
         "planet"
       ],
       "solutions": [
         [
-          "giza",
-          "egypt",
-          "africa",
+          "australia",
+          "sydney",
+          "sydney-opera",
+          "earth"
+        ],
+        [
+          "australia",
+          "canberra",
+          "parliament-house-australia",
+          "earth"
+        ],
+        [
+          "new-zealand",
+          "wellington",
+          "beehive",
+          "earth"
+        ],
+        [
+          "fiji",
+          "suva",
+          "fiji-museum",
           "earth"
         ]
       ]
@@ -944,31 +1837,60 @@
     {
       "id": "world-route-08",
       "date": "2027-01-02",
-      "title": "A landmark to the Moon",
-      "startId": "sagrada-familia",
+      "title": "Europe to the Moon",
+      "startId": "europe",
       "endId": "moon",
       "poolIds": [
-        "barcelona",
-        "spain",
-        "europe",
-        "earth",
-        "sydney",
+        "france",
+        "paris",
+        "eiffel-tower",
+        "louvre",
         "italy",
-        "asia",
         "rome",
-        "france"
+        "colosseum",
+        "spain",
+        "barcelona",
+        "sagrada-familia",
+        "greece",
+        "athens",
+        "acropolis",
+        "earth"
       ],
       "requiredCategories": [
-        "city",
         "country",
-        "continent",
+        "city",
+        "landmark",
         "planet"
       ],
       "solutions": [
         [
-          "barcelona",
+          "france",
+          "paris",
+          "eiffel-tower",
+          "earth"
+        ],
+        [
+          "france",
+          "paris",
+          "louvre",
+          "earth"
+        ],
+        [
+          "italy",
+          "rome",
+          "colosseum",
+          "earth"
+        ],
+        [
           "spain",
-          "europe",
+          "barcelona",
+          "sagrada-familia",
+          "earth"
+        ],
+        [
+          "greece",
+          "athens",
+          "acropolis",
           "earth"
         ]
       ]
@@ -976,31 +1898,62 @@
     {
       "id": "world-route-09",
       "date": "2027-01-03",
-      "title": "A landmark to the Moon",
-      "startId": "acropolis",
+      "title": "Asia to the Moon",
+      "startId": "asia",
       "endId": "moon",
       "poolIds": [
-        "athens",
-        "greece",
-        "europe",
-        "earth",
-        "sydney",
-        "italy",
-        "asia",
-        "rome",
-        "france"
+        "india",
+        "agra",
+        "taj-mahal",
+        "china",
+        "beijing",
+        "great-wall",
+        "cambodia",
+        "siem-reap",
+        "angkor-wat",
+        "turkey",
+        "istanbul",
+        "hagia-sophia",
+        "nepal",
+        "kathmandu",
+        "swayambhunath",
+        "earth"
       ],
       "requiredCategories": [
-        "city",
         "country",
-        "continent",
+        "city",
+        "landmark",
         "planet"
       ],
       "solutions": [
         [
-          "athens",
-          "greece",
-          "europe",
+          "india",
+          "agra",
+          "taj-mahal",
+          "earth"
+        ],
+        [
+          "china",
+          "beijing",
+          "great-wall",
+          "earth"
+        ],
+        [
+          "cambodia",
+          "siem-reap",
+          "angkor-wat",
+          "earth"
+        ],
+        [
+          "turkey",
+          "istanbul",
+          "hagia-sophia",
+          "earth"
+        ],
+        [
+          "nepal",
+          "kathmandu",
+          "swayambhunath",
           "earth"
         ]
       ]
@@ -1008,31 +1961,53 @@
     {
       "id": "world-route-10",
       "date": "2027-01-04",
-      "title": "A landmark to the Moon",
-      "startId": "louvre",
+      "title": "Africa to the Moon",
+      "startId": "africa",
       "endId": "moon",
       "poolIds": [
-        "paris",
-        "france",
-        "europe",
-        "earth",
-        "sydney",
-        "italy",
-        "asia",
-        "rome",
-        "africa"
+        "egypt",
+        "giza",
+        "pyramids-giza",
+        "tunisia",
+        "tunis",
+        "medina-tunis",
+        "morocco",
+        "rabat",
+        "hassan-tower",
+        "south-africa",
+        "cape-town",
+        "table-mountain",
+        "earth"
       ],
       "requiredCategories": [
-        "city",
         "country",
-        "continent",
+        "city",
+        "landmark",
         "planet"
       ],
       "solutions": [
         [
-          "paris",
-          "france",
-          "europe",
+          "egypt",
+          "giza",
+          "pyramids-giza",
+          "earth"
+        ],
+        [
+          "tunisia",
+          "tunis",
+          "medina-tunis",
+          "earth"
+        ],
+        [
+          "morocco",
+          "rabat",
+          "hassan-tower",
+          "earth"
+        ],
+        [
+          "south-africa",
+          "cape-town",
+          "table-mountain",
           "earth"
         ]
       ]
@@ -1040,31 +2015,53 @@
     {
       "id": "world-route-11",
       "date": "2027-01-05",
-      "title": "A landmark to the Moon",
-      "startId": "machu-picchu",
+      "title": "North America to the Moon",
+      "startId": "north-america",
       "endId": "moon",
       "poolIds": [
-        "cusco",
-        "peru",
-        "south-america",
-        "earth",
-        "sydney",
-        "italy",
-        "asia",
-        "rome",
-        "france"
+        "united-states",
+        "new-york",
+        "statue-liberty",
+        "cuba",
+        "havana",
+        "old-havana",
+        "mexico",
+        "mexico-city",
+        "palace-fine-arts",
+        "canada",
+        "ottawa",
+        "parliament-hill",
+        "earth"
       ],
       "requiredCategories": [
-        "city",
         "country",
-        "continent",
+        "city",
+        "landmark",
         "planet"
       ],
       "solutions": [
         [
-          "cusco",
-          "peru",
-          "south-america",
+          "united-states",
+          "new-york",
+          "statue-liberty",
+          "earth"
+        ],
+        [
+          "cuba",
+          "havana",
+          "old-havana",
+          "earth"
+        ],
+        [
+          "mexico",
+          "mexico-city",
+          "palace-fine-arts",
+          "earth"
+        ],
+        [
+          "canada",
+          "ottawa",
+          "parliament-hill",
           "earth"
         ]
       ]
@@ -1072,31 +2069,53 @@
     {
       "id": "world-route-12",
       "date": "2027-01-06",
-      "title": "A landmark to the Moon",
-      "startId": "eiffel-tower",
+      "title": "South America to the Moon",
+      "startId": "south-america",
       "endId": "moon",
       "poolIds": [
-        "paris",
-        "france",
-        "europe",
-        "earth",
-        "sydney",
-        "italy",
-        "asia",
-        "rome",
-        "africa"
+        "peru",
+        "lima",
+        "historic-centre-lima",
+        "brazil",
+        "rio-de-janeiro",
+        "christ-redeemer",
+        "argentina",
+        "buenos-aires",
+        "obelisk",
+        "chile",
+        "santiago",
+        "la-moneda",
+        "earth"
       ],
       "requiredCategories": [
-        "city",
         "country",
-        "continent",
+        "city",
+        "landmark",
         "planet"
       ],
       "solutions": [
         [
-          "paris",
-          "france",
-          "europe",
+          "peru",
+          "lima",
+          "historic-centre-lima",
+          "earth"
+        ],
+        [
+          "brazil",
+          "rio-de-janeiro",
+          "christ-redeemer",
+          "earth"
+        ],
+        [
+          "argentina",
+          "buenos-aires",
+          "obelisk",
+          "earth"
+        ],
+        [
+          "chile",
+          "santiago",
+          "la-moneda",
           "earth"
         ]
       ]
@@ -1104,31 +2123,52 @@
     {
       "id": "world-route-13",
       "date": "2027-01-07",
-      "title": "A landmark to the Moon",
-      "startId": "statue-liberty",
+      "title": "Oceania to the Moon",
+      "startId": "oceania",
       "endId": "moon",
       "poolIds": [
-        "new-york",
-        "united-states",
-        "north-america",
-        "earth",
+        "australia",
         "sydney",
-        "italy",
-        "asia",
-        "rome",
-        "france"
+        "sydney-opera",
+        "canberra",
+        "parliament-house-australia",
+        "new-zealand",
+        "wellington",
+        "beehive",
+        "fiji",
+        "suva",
+        "fiji-museum",
+        "earth"
       ],
       "requiredCategories": [
-        "city",
         "country",
-        "continent",
+        "city",
+        "landmark",
         "planet"
       ],
       "solutions": [
         [
-          "new-york",
-          "united-states",
-          "north-america",
+          "australia",
+          "sydney",
+          "sydney-opera",
+          "earth"
+        ],
+        [
+          "australia",
+          "canberra",
+          "parliament-house-australia",
+          "earth"
+        ],
+        [
+          "new-zealand",
+          "wellington",
+          "beehive",
+          "earth"
+        ],
+        [
+          "fiji",
+          "suva",
+          "fiji-museum",
           "earth"
         ]
       ]
@@ -1136,31 +2176,60 @@
     {
       "id": "world-route-14",
       "date": "2027-01-08",
-      "title": "A landmark to the Moon",
-      "startId": "great-wall",
+      "title": "Europe to the Moon",
+      "startId": "europe",
       "endId": "moon",
       "poolIds": [
-        "beijing",
-        "china",
-        "asia",
-        "earth",
-        "sydney",
+        "france",
+        "paris",
+        "eiffel-tower",
+        "louvre",
         "italy",
         "rome",
-        "france",
-        "africa"
+        "colosseum",
+        "spain",
+        "barcelona",
+        "sagrada-familia",
+        "greece",
+        "athens",
+        "acropolis",
+        "earth"
       ],
       "requiredCategories": [
-        "city",
         "country",
-        "continent",
+        "city",
+        "landmark",
         "planet"
       ],
       "solutions": [
         [
-          "beijing",
-          "china",
-          "asia",
+          "france",
+          "paris",
+          "eiffel-tower",
+          "earth"
+        ],
+        [
+          "france",
+          "paris",
+          "louvre",
+          "earth"
+        ],
+        [
+          "italy",
+          "rome",
+          "colosseum",
+          "earth"
+        ],
+        [
+          "spain",
+          "barcelona",
+          "sagrada-familia",
+          "earth"
+        ],
+        [
+          "greece",
+          "athens",
+          "acropolis",
           "earth"
         ]
       ]

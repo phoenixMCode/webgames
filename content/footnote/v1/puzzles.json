@@ -37,8 +37,8 @@
             "opposite direction of rotation",
             "spinning east to west"
           ],
-          "explanation": "Venus, Uranus, and Pluto rotate in a direction opposite most planets. Pluto is a dwarf planet, while Venus and Uranus are planets."
-          ,"special": true,
+          "explanation": "Venus, Uranus, and Pluto rotate in a direction opposite most planets. Pluto is a dwarf planet, while Venus and Uranus are planets.",
+          "special": true,
           "sources": [
             "https://science.nasa.gov/venus/venus-facts/",
             "https://science.nasa.gov/uranus/facts/",
@@ -46,7 +46,12 @@
           ]
         },
         {
-          "aliases": ["solar system bodies", "worlds in our solar system", "objects in the solar system", "members of the solar system"],
+          "aliases": [
+            "solar system bodies",
+            "worlds in our solar system",
+            "objects in the solar system",
+            "members of the solar system"
+          ],
           "explanation": "Venus, Uranus, and Pluto are all bodies in our Solar System, though Pluto is classified as a dwarf planet.",
           "sources": [
             "https://science.nasa.gov/venus/venus-facts/",
@@ -140,10 +145,20 @@
             "find prey using sound",
             "navigate with echoes"
           ],
-          "explanation": "These animals use reflected sound to locate objects or prey."
+          "explanation": "These animals use reflected sound to locate objects or prey.",
+          "sources": [
+            "https://www.si.edu/spotlight/bats",
+            "https://sanctuaries.noaa.gov/education/teachers/dolphins/background.html",
+            "https://sanctuaries.noaa.gov/media/docs/20200826-olympic-coast-whale-acoustics.pdf"
+          ]
         },
         {
-          "aliases": ["all are mammals", "they are mammals", "mammals", "mammalian animals"],
+          "aliases": [
+            "all are mammals",
+            "they are mammals",
+            "mammals",
+            "mammalian animals"
+          ],
           "explanation": "Bats and toothed whales, including dolphins, are mammals; these clues span land-flying and marine mammals.",
           "sources": [
             "https://www.si.edu/spotlight/bats/batfacts",
@@ -199,7 +214,12 @@
           ]
         },
         {
-          "aliases": ["cooking vegetables", "culinary vegetables", "called vegetables in cooking", "used as vegetables in cooking"],
+          "aliases": [
+            "cooking vegetables",
+            "culinary vegetables",
+            "called vegetables in cooking",
+            "used as vegetables in cooking"
+          ],
           "explanation": "Tomatoes, cucumbers, and pumpkins are commonly treated as vegetables in cooking even though botanically they are fruits.",
           "sources": [
             "https://www.britannica.com/plant/tomato",
@@ -236,17 +256,34 @@
       ],
       "connections": [
         {
+          "explanation": "Basketball, soccer, and volleyball each use a ball in play.",
           "aliases": [
-            "team ball sports",
-            "team sports that use a ball",
-            "ball games played by teams",
-            "team sports played with a ball",
-            "team sports with a ball",
-            "team ball games",
-            "sports played with a ball by teams",
-            "ball sports played by teams"
+            "they use balls",
+            "played with a ball",
+            "all involve a ball",
+            "ball sports",
+            "each game uses a ball",
+            "the ball is used in each sport"
           ],
-          "explanation": "All three are team sports played with a ball."
+          "sources": [
+            "https://www.olympics.com/en/sports/basketball/",
+            "https://www.theifab.com/laws/latest/the-players/",
+            "https://www.fivb.com/volleyball/the-game/"
+          ]
+        },
+        {
+          "explanation": "Each of these is a team sport.",
+          "aliases": [
+            "they are all team sports",
+            "each sport is played by teams",
+            "teams compete in each one",
+            "every one is a team sport"
+          ],
+          "sources": [
+            "https://www.olympics.com/en/sports/basketball/",
+            "https://www.theifab.com/laws/latest/the-players/",
+            "https://www.fivb.com/volleyball/the-game/"
+          ]
         }
       ],
       "hint": "Look for one simple fact that applies to all three clues."
@@ -287,7 +324,26 @@
             "places on the UNESCO list",
             "UNESCO World Heritage places"
           ],
-          "explanation": "Each place is formally inscribed on UNESCO?s World Heritage List."
+          "explanation": "Each place is formally inscribed on UNESCO?s World Heritage List.",
+          "sources": [
+            "https://whc.unesco.org/en/list/252/",
+            "https://whc.unesco.org/en/list/438/",
+            "https://whc.unesco.org/en/list/274/"
+          ]
+        },
+        {
+          "explanation": "The Taj Mahal represents Mughal architecture, the Great Wall successive Chinese dynasties, and Machu Picchu the Inca civilization.",
+          "aliases": [
+            "built by different civilizations",
+            "mughal chinese and inca works",
+            "monuments from mughal china and inca societies",
+            "each reflects a different historic civilization"
+          ],
+          "sources": [
+            "https://whc.unesco.org/en/list/252/",
+            "https://whc.unesco.org/en/list/438/",
+            "https://whc.unesco.org/en/list/274/"
+          ]
         }
       ],
       "hint": "Look for one simple fact that applies to all three clues."
@@ -328,7 +384,27 @@
             "come from plant ingredients",
             "made using parts of plants"
           ],
-          "explanation": "Tea leaves, coffee seeds, and cacao seeds all come from plants."
+          "explanation": "Tea leaves, coffee seeds, and cacao seeds all come from plants.",
+          "sources": [
+            "https://www.britannica.com/topic/tea-beverage",
+            "https://www.britannica.com/topic/coffee",
+            "https://www.britannica.com/topic/chocolate"
+          ]
+        },
+        {
+          "explanation": "Tea, coffee, and chocolate can each be served as a hot drink.",
+          "aliases": [
+            "they can all be hot drinks",
+            "each is served hot",
+            "hot beverages",
+            "all three can be prepared hot"
+          ],
+          "sources": [
+            "https://www.britannica.com/topic/tea-beverage",
+            "https://www.britannica.com/topic/coffee",
+            "https://www.britannica.com/topic/chocolate",
+            "https://dictionary.cambridge.org/dictionary/english/hot-chocolate"
+          ]
         }
       ],
       "hint": "Look for one simple fact that applies to all three clues."
@@ -369,7 +445,12 @@
             "metro and subway systems",
             "urban rail transit systems"
           ],
-          "explanation": "Each city has a rail transit network commonly known as a metro, subway, or underground."
+          "explanation": "Each city has a rail transit network commonly known as a metro, subway, or underground.",
+          "sources": [
+            "https://new.mta.info/agency/new-york-city-transit/subway-bus",
+            "https://tfl.gov.uk/corporate/about-tfl/what-we-do/london-underground",
+            "https://www.ratp.fr/en/decouvrir/coulisses/au-quotidien/histoire-metro"
+          ]
         },
         {
           "aliases": [
@@ -425,7 +506,26 @@
             "animals that move pollen",
             "pollinating animals"
           ],
-          "explanation": "Each can move pollen while feeding, helping plants reproduce."
+          "explanation": "Each can move pollen while feeding, helping plants reproduce.",
+          "sources": [
+            "https://www.fs.usda.gov/wildflowers/pollinators/animals/bees.shtml",
+            "https://www.fws.gov/species/monarch-danaus-plexippus",
+            "https://www.fs.usda.gov/wildflowers/pollinators/animals/birds.shtml"
+          ]
+        },
+        {
+          "explanation": "Each of the three named pollinators can fly under its own power.",
+          "aliases": [
+            "all three can fly",
+            "each one is capable of flight",
+            "they are flying animals",
+            "all are able to fly"
+          ],
+          "sources": [
+            "https://www.fs.usda.gov/wildflowers/pollinators/animals/bees.shtml",
+            "https://www.fws.gov/species/monarch-danaus-plexippus",
+            "https://www.fs.usda.gov/wildflowers/pollinators/animals/birds.shtml"
+          ]
         }
       ],
       "hint": "Look for one simple fact that applies to all three clues."
@@ -466,7 +566,26 @@
             "all lay eggs",
             "egg-laying animals"
           ],
-          "explanation": "Birds, reptiles, and amphibians in these clues all lay eggs."
+          "explanation": "Birds, reptiles, and amphibians in these clues all lay eggs.",
+          "sources": [
+            "https://www.britannica.com/animal/chicken",
+            "https://www.fisheries.noaa.gov/species/green-turtle",
+            "https://www.britannica.com/animal/frog"
+          ]
+        },
+        {
+          "explanation": "Chicken, green sea turtle, and frog are all vertebrates.",
+          "aliases": [
+            "they are all vertebrates",
+            "each is a vertebrate",
+            "vertebrate animals",
+            "all three are vertebrates"
+          ],
+          "sources": [
+            "https://www.britannica.com/animal/chicken",
+            "https://www.fisheries.noaa.gov/species/green-turtle",
+            "https://www.britannica.com/animal/frog"
+          ]
         }
       ],
       "hint": "Look for one simple fact that applies to all three clues."
@@ -507,10 +626,20 @@
             "sports using a net",
             "games played across a net"
           ],
-          "explanation": "Players send a ball or shuttlecock over a net in each sport."
+          "explanation": "Players send a ball or shuttlecock over a net in each sport.",
+          "sources": [
+            "https://www.itftennis.com/en/about-us/organisation/rules-and-regulations/",
+            "https://corporate.bwfbadminton.com/statutes/",
+            "https://www.fivb.com/volleyball/the-game/"
+          ]
         },
         {
-          "aliases": ["played on courts", "court sports", "sports played on a court", "all are court games"],
+          "aliases": [
+            "played on courts",
+            "court sports",
+            "sports played on a court",
+            "all are court games"
+          ],
           "explanation": "Tennis, badminton, and volleyball are each played on a marked court, though the court and equipment differ.",
           "sources": [
             "https://www.itftennis.com/en/about-us/organisation/rules-and-regulations/",
@@ -557,7 +686,26 @@
             "large rivers around the world",
             "well-known rivers"
           ],
-          "explanation": "Each clue names a major river known by its geographic region."
+          "explanation": "Each clue names a major river known by its geographic region.",
+          "sources": [
+            "https://www.britannica.com/place/Nile-River",
+            "https://www.britannica.com/place/Amazon-River",
+            "https://www.britannica.com/place/Yangtze-River"
+          ]
+        },
+        {
+          "explanation": "The Nile reaches the Mediterranean, the Amazon the Atlantic, and the Yangtze the East China Sea.",
+          "aliases": [
+            "they all flow to a sea",
+            "each river reaches a sea",
+            "they empty into different seas",
+            "all three drain to the sea"
+          ],
+          "sources": [
+            "https://www.britannica.com/place/Nile-River",
+            "https://www.britannica.com/place/Amazon-River",
+            "https://www.britannica.com/place/Yangtze-River"
+          ]
         }
       ],
       "hint": "Look for one simple fact that applies to all three clues."
@@ -598,7 +746,26 @@
             "Disney Animation films",
             "films from Disney Animation Studios"
           ],
-          "explanation": "All three are animated features from Walt Disney Animation Studios."
+          "explanation": "All three are animated features from Walt Disney Animation Studios.",
+          "sources": [
+            "https://movies.disney.com/the-lion-king",
+            "https://movies.disney.com/frozen",
+            "https://movies.disney.com/moana"
+          ]
+        },
+        {
+          "explanation": "Each of these Disney animated features includes songs as part of its soundtrack.",
+          "aliases": [
+            "all three have songs",
+            "songs are part of each film",
+            "each film has a soundtrack with songs",
+            "they are animated films with songs"
+          ],
+          "sources": [
+            "https://movies.disney.com/the-lion-king",
+            "https://movies.disney.com/frozen",
+            "https://movies.disney.com/moana"
+          ]
         }
       ],
       "hint": "Look for one simple fact that applies to all three clues."
@@ -632,14 +799,31 @@
           "aliases": [
             "wheeled vehicles",
             "vehicles with wheels",
-            "road transportation",
-            "ways to travel on wheels",
             "they all have wheels",
             "vehicles that roll on wheels",
-            "wheeled transport",
-            "forms of wheeled transportation"
+            "forms of wheeled transportation",
+            "each has wheels"
           ],
-          "explanation": "Each is a vehicle used to transport people on wheels."
+          "explanation": "Bicycles, cars, and buses each have wheels.",
+          "sources": [
+            "https://www.britannica.com/technology/bicycle",
+            "https://www.britannica.com/technology/automotive-industry",
+            "https://www.britannica.com/technology/bus-vehicle"
+          ]
+        },
+        {
+          "explanation": "Bicycles, cars, and buses are all forms of land transportation.",
+          "aliases": [
+            "they are all land transport",
+            "each travels on land",
+            "forms of ground transportation",
+            "all are used for land travel"
+          ],
+          "sources": [
+            "https://www.britannica.com/technology/bicycle",
+            "https://www.britannica.com/technology/automotive-industry",
+            "https://www.britannica.com/technology/bus-vehicle"
+          ]
         }
       ],
       "hint": "Look for one simple fact that applies to all three clues."
@@ -656,9 +840,9 @@
           "source": "https://oceanservice.noaa.gov/facts/compass.html"
         },
         {
-          "name": "Map",
+          "name": "Paper map",
           "detail": "A picture of a place",
-          "fact": "A map represents geographic features or locations.",
+          "fact": "A paper map represents geographic features or locations.",
           "source": "https://education.nationalgeographic.org/resource/map/"
         },
         {
@@ -680,7 +864,26 @@
             "ways to find direction and location",
             "tools that represent places"
           ],
-          "explanation": "These are familiar tools or representations people use to understand direction and location."
+          "explanation": "These are familiar tools or representations people use to understand direction and location.",
+          "sources": [
+            "https://oceanservice.noaa.gov/facts/compass.html",
+            "https://education.nationalgeographic.org/resource/map/",
+            "https://www.britannica.com/technology/globe"
+          ]
+        },
+        {
+          "explanation": "A magnetic compass, paper map, and globe can each be used without electrical power or an internet connection.",
+          "aliases": [
+            "they work without electricity",
+            "can be used offline",
+            "none needs an internet connection",
+            "they work without electrical power"
+          ],
+          "sources": [
+            "https://oceanservice.noaa.gov/facts/compass.html",
+            "https://education.nationalgeographic.org/resource/map/",
+            "https://www.britannica.com/technology/globe"
+          ]
         }
       ],
       "hint": "Look for one simple fact that applies to all three clues."
@@ -688,40 +891,56 @@
     {
       "id": "eating-utensils",
       "date": "2027-01-09",
-      "title": "At the table",
+      "title": "Handy tools at the table",
       "clues": [
         {
           "name": "Spoon",
-          "detail": "A rounded eating utensil",
-          "fact": "A spoon is a utensil used for eating or serving food.",
+          "detail": "A familiar food utensil",
+          "fact": "A spoon has a handle and a bowl-shaped end used to eat or serve food.",
           "source": "https://www.britannica.com/dictionary/spoon"
         },
         {
           "name": "Fork",
-          "detail": "A pronged utensil",
-          "fact": "A fork is an eating utensil with prongs.",
+          "detail": "A pronged food utensil",
+          "fact": "A fork has a handle and prongs for picking up food.",
           "source": "https://www.britannica.com/dictionary/fork"
         },
         {
-          "name": "Chopsticks",
-          "detail": "A pair of eating sticks",
-          "fact": "Chopsticks are paired utensils used for eating in many cuisines.",
-          "source": "https://www.britannica.com/topic/chopsticks"
+          "name": "Knife",
+          "detail": "A cutting utensil",
+          "fact": "A table knife has a handle and a blade used at meals.",
+          "source": "https://www.britannica.com/dictionary/knife"
         }
       ],
       "connections": [
         {
+          "explanation": "A spoon, fork, and table knife are all familiar pieces of cutlery used at meals.",
           "aliases": [
-            "eating utensils",
-            "utensils for eating",
-            "tableware",
-            "tools used to eat",
-            "eating tools",
-            "dining utensils",
-            "utensils used at meals",
-            "tools for eating food"
+            "they are cutlery",
+            "eating cutlery",
+            "table cutlery",
+            "common eating utensils",
+            "silverware at a meal"
           ],
-          "explanation": "Each clue names a common utensil used to handle food at a meal."
+          "sources": [
+            "https://www.britannica.com/dictionary/spoon",
+            "https://www.britannica.com/dictionary/fork",
+            "https://www.britannica.com/dictionary/knife"
+          ]
+        },
+        {
+          "explanation": "Each has a handle and a working end that interacts with food.",
+          "aliases": [
+            "they have a handle and working end",
+            "each has a handle and food end",
+            "handles with functional ends",
+            "a handle plus a working end"
+          ],
+          "sources": [
+            "https://www.britannica.com/dictionary/spoon",
+            "https://www.britannica.com/dictionary/fork",
+            "https://www.britannica.com/dictionary/knife"
+          ]
         }
       ],
       "hint": "Look for one simple fact that applies to all three clues."

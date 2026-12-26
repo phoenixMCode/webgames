@@ -205,6 +205,28 @@ test('Domino presents a familiar landmark route on the next UTC day', async ({ p
   await expect(page.locator('.route-facts')).toContainText('Paris is the capital of France');
 });
 
+test('future Domino continent route offers sourced regional alternatives and accepts a complete route', async ({ page }, testInfo) => {
+  await page.clock.setFixedTime(new Date('2026-12-27T00:05:00Z'));
+  await page.reload();
+  await page.getByRole('button', { name: /Domino/ }).click();
+  await page.getByRole('button', { name: /play the daily chainfall/i }).click();
+  await expect(page.getByRole('heading', { name: 'Europe to the Moon' })).toBeVisible();
+  await expect(page.locator('.domino-route')).toContainText('Europe');
+  await expect(page.locator('.domino-route')).toContainText('The Moon');
+  const route = ['Italy', 'Rome', 'Colosseum', 'Earth'];
+  const categories = ['country', 'city', 'landmark', 'planet'];
+  for (const [index, answer] of route.entries()) {
+    const input = page.getByRole('textbox', { name: `Domino stop ${index + 1}, ${categories[index]}` });
+    await input.fill(answer);
+    await input.press('Enter');
+  }
+  const submit = page.getByRole('button', { name: /check route/i });
+  if (testInfo.project.name === 'iphone-14') await submit.click({ force: true });
+  else await submit.click();
+  await expect(page.getByRole('region', { name: 'Route result' })).toContainText('/15 PTS');
+  await expect(page.locator('.route-facts')).toContainText('Rome');
+});
+
 test('Domino accepts category hints out of order and applies wildcard scoring to a sourced route', async ({ page }, testInfo) => {
   await page.clock.setFixedTime(new Date('2027-01-09T00:05:00Z'));
   await page.reload();

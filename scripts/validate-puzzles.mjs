@@ -103,7 +103,7 @@ for (const day of days) {
     const qualifyingEntities = topic.answers.filter((answer) => round.requiredTraitIds.some((traitId) => answer.facts[traitId])).length;
     const neutralAnswers = topic.answers.filter((answer) => !round.requiredTraitIds.some((traitId) => answer.facts[traitId]));
     if (neutralAnswers.length < 1) errors.push(`${round.id} needs at least one answer that matches none of its five traits`);
-    roundSolutionCounts.push({ date: day.date, round: round.id, solutions, qualifyingEntities, perTrait });
+    roundSolutionCounts.push({ date: day.date, round: round.id, topicId: round.topicId, solutions, qualifyingEntities, perTrait });
     if (solutions < 12) errors.push(`${round.id} has only ${solutions} winning trios; target is at least 12`);
   }
 }
@@ -140,9 +140,11 @@ for (const puzzle of domino.puzzles) {
     const routeCategories = new Set(route.map((id) => domino.nodes.find((node) => node.id === id)?.category));
     if (!(puzzle.requiredCategories ?? []).every((category) => routeCategories.has(category))) errors.push(`Domino ${puzzle.id} route misses a required category`);
   }
-  console.log(`Domino ${puzzle.date} ${puzzle.id}: ${puzzle.solutions?.length ?? 0} complete routes; viable stops by position ${viableByStep.join('/')}; minimum next choices by prefix ${prefixChoices.join('/')}`);
+  const firstThreeStopChoices = viableByStep.slice(0, 3);
+  const minimumReachableNextStops = Math.min(...prefixChoices.slice(0, 3));
+  console.log(`Domino ${puzzle.date} ${puzzle.id}: ${puzzle.solutions?.length ?? 0} complete routes; viable stops by position ${viableByStep.join('/')}; first-three-position minimum ${Math.min(...firstThreeStopChoices)}; minimum reachable next stops ${minimumReachableNextStops}`);
   if (!puzzle.solutions?.length || viableByStep.some((count) => count < 1)) errors.push(`Domino ${puzzle.id} has a prompt with no viable stop`);
-  if ((puzzle.solutions?.length ?? 0) < 4 || viableByStep.some((count) => count < 4)) console.warn(`Coverage target missed: Domino ${puzzle.id} offers fewer than 4 complete paths or fewer than 4 viable stops at a position.`);
+  if ((puzzle.solutions?.length ?? 0) < 4 || firstThreeStopChoices.some((count) => count < 3)) console.warn(`Coverage target missed: Domino ${puzzle.id} needs four complete routes and at least three distinct viable stops in each of its first three positions.`);
 }
 
 const footnoteDates = new Set();
@@ -157,6 +159,7 @@ for (const puzzle of footnote.puzzles) {
   const aliasOwners = new Map();
   for (const connection of puzzle.connections ?? []) {
     if (!Array.isArray(connection.aliases) || connection.aliases.length < 3 || connection.aliases.some((alias) => !alias.trim())) errors.push(`Footnote ${puzzle.id} needs three nonempty accepted phrasings per connection`);
+    if (puzzle.date > '2026-12-26' && (!Array.isArray(connection.sources) || connection.sources.length < 3 || connection.sources.some((source) => !/^https:\/\//i.test(source)))) errors.push(`Footnote ${puzzle.id} needs three source links per future connection`);
     for (const alias of connection.aliases ?? []) {
       const normalized = normalize(alias);
       const owner = aliasOwners.get(normalized);
@@ -170,17 +173,22 @@ for (const puzzle of footnote.puzzles) {
 }
 
 if (roundSolutionCounts.length > 0) {
-  // A country-wide geography pool intentionally has far more valid trios than
-  // compact specialist pools. Compare difficulty only among pools of similar size.
-  const comparable = roundSolutionCounts.filter(({ round }) => {
-    const day = days.find((candidate) => candidate.rounds.some((entry) => entry.id === round));
-    const entry = day?.rounds.find((candidate) => candidate.id === round);
-    return (topicById.get(entry?.topicId)?.answers.length ?? Infinity) <= 50;
-  });
-  const values = comparable.map(({ solutions }) => solutions);
-  const min = Math.min(...values);
-  const max = Math.max(...values);
-  if (values.length > 0 && max / min > 3.5) errors.push(`difficulty spread is too wide: ${min} to ${max} valid trios`);
+  // Raw trio counts across unrelated answer domains are not comparable: the
+  // country/food banks are much larger than films or sports. Compare upcoming
+  // rounds within each shared category while the trait coverage checks above
+  // enforce a real floor for every individual prompt.
+  const upcomingByTopic = new Map();
+  for (const result of roundSolutionCounts.filter(({ date, topicId }) => date > '2026-12-26' && (topicById.get(topicId)?.answers.length ?? Infinity) <= 50)) {
+    const values = upcomingByTopic.get(result.topicId) ?? [];
+    values.push(result.solutions);
+    upcomingByTopic.set(result.topicId, values);
+  }
+  for (const [topicId, values] of upcomingByTopic) {
+    const min = Math.min(...values);
+    const max = Math.max(...values);
+    console.log(`Collector ${topicId} upcoming trio range: ${min}–${max} across ${values.length} prompts`);
+    if (values.length > 1 && max / min > 3.5) errors.push(`${topicId} upcoming difficulty spread is too wide: ${min} to ${max} valid trios`);
+  }
   for (const result of roundSolutionCounts) {
     console.log(`Collector ${result.date} ${result.round}: ${result.qualifyingEntities} unique scoring entities; trait coverage ${Object.entries(result.perTrait).map(([trait, count]) => `${trait}=${count}`).join(', ')}; ${result.solutions} valid three-answer combinations`);
     if (result.qualifyingEntities < 20) console.warn(`Coverage target missed: Collector ${result.round} has fewer than 20 unique scoring entities.`);

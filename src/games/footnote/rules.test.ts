@@ -26,6 +26,14 @@ describe('Footnote verified connection rules', () => {
     expect(answer?.sources).toHaveLength(3);
   });
 
+  it('gives every future Footnote prompt distinct sourced connections', () => {
+    for (const puzzle of footnotePuzzles.filter((candidate) => candidate.date > '2026-12-26')) {
+      expect(new Set(puzzle.connections.map((connection) => normalizeConnection(connection.explanation))).size).toBeGreaterThanOrEqual(2);
+      expect(puzzle.connections.every((connection) => (connection.sources?.length ?? 0) >= 3)).toBe(true);
+      expect(puzzle.connections.every((connection) => connection.sources?.every((source) => source.startsWith('https://')))).toBe(true);
+    }
+  });
+
   it('accepts a small spelling error but rejects negated and clue-only guesses', () => {
     const puzzle = footnotePuzzleForDate('2026-12-26');
     expect(isAcceptedConnection('Pariss', puzzle)).toBe(true);

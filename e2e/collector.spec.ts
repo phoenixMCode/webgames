@@ -134,7 +134,7 @@ test('accepts the expanded December 27 sports bank in a perfect distinct-answer 
   await page.getByRole('button', { name: /submit and score/i }).click();
   await page.getByRole('navigation', { name: 'Daily rounds' }).getByRole('button').nth(1).click();
   await page.getByRole('button', { name: /play the daily skyward sprint/i }).click();
-  for (const [index, answer] of ['Basketball', 'Lacrosse', 'Surfing'].entries()) {
+  for (const [index, answer] of ['Soccer', 'Volleyball', 'Surfing'].entries()) {
     await page.getByRole('textbox', { name: `sport answer ${index + 1}` }).fill(answer);
   }
   await page.getByRole('button', { name: /submit and score/i }).click();

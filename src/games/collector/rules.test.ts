@@ -121,6 +121,26 @@ describe('Collector answer lookup and scoring', () => {
     expect(sports.answers.find((answer) => answer.id === 'general-rugby-sevens')?.facts['debut-2016']).toBeUndefined();
   });
 
+  it('keeps upcoming narrow-category prompts broad with sourced distinct entities', () => {
+    expect(topicById.get('animals-general')!.answers.length).toBeGreaterThanOrEqual(33);
+    expect(topicById.get('heritage')!.answers.length).toBeGreaterThanOrEqual(20);
+    expect(topicById.get('animated-films')!.answers.length).toBeGreaterThanOrEqual(22);
+    for (const name of ['Domestic duck', 'Axolotl', 'Great Zimbabwe', 'Angkor Wat', 'Tikal', 'Himeji Castle', 'The Little Mermaid', 'Ponyo']) {
+      const topic = name === 'Domestic duck' || name === 'Axolotl' ? topicById.get('animals-general')!
+        : ['Great Zimbabwe', 'Angkor Wat', 'Tikal', 'Himeji Castle'].includes(name) ? topicById.get('heritage')!
+          : topicById.get('animated-films')!;
+      expect(resolveAnswer(name, topic), name).toBeDefined();
+    }
+
+    for (const day of days.filter((candidate) => candidate.date > '2026-12-26')) for (const round of day.rounds) {
+      if (!['animals-general', 'heritage', 'sports-general', 'animated-films'].includes(round.topicId)) continue;
+      const topic = topicById.get(round.topicId)!;
+      expect(round.requiredTraitIds.every((id) => topic.answers.filter((answer) => answer.facts[id]).length >= 4), `${day.date} ${round.id} trait pool`).toBe(true);
+      expect(topic.answers.filter((answer) => round.requiredTraitIds.some((id) => answer.facts[id])).length, `${day.date} ${round.id} qualifying entities`).toBeGreaterThanOrEqual(20);
+      expect(topic.answers.some((answer) => !round.requiredTraitIds.some((id) => answer.facts[id])), `${day.date} ${round.id} neutral`).toBe(true);
+    }
+  });
+
   it('validates distinct topics, broad banks and a neutral answer in every scheduled round', () => {
     for (const day of days) {
       expect(day.rounds).toHaveLength(3);

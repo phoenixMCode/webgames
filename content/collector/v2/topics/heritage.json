@@ -85,7 +85,7 @@
       ],
       "facts": {
         "unesco": {
-          "text": "The Colosseum is part of UNESCO’s Historic Centre of Rome World Heritage property.",
+          "text": "The Colosseum is part of UNESCOâ€™s Historic Centre of Rome World Heritage property.",
           "source": "https://whc.unesco.org/en/list/91/"
         },
         "europe": {
@@ -252,7 +252,7 @@
       "id": "chichen-itza",
       "canonical": "Chichen Itza",
       "aliases": [
-        "Chichén Itzá",
+        "ChichÃ©n ItzÃ¡",
         "Chichen-Itza",
         "Pre-Hispanic City of Chichen Itza"
       ],
@@ -284,13 +284,260 @@
       "canonical": "Ise Grand Shrine",
       "aliases": [
         "Ise Jingu",
-        "Ise Jingū",
+        "Ise JingÅ«",
         "Ise Shrine"
       ],
       "facts": {
         "timber-built": {
           "text": "Ise Grand Shrine is rebuilt in timber using traditional shrine-building techniques.",
           "source": "https://www.isejingu.or.jp/en/"
+        }
+      }
+    },
+    {
+      "id": "angkor",
+      "canonical": "Angkor Wat",
+      "aliases": [
+        "Angkor",
+        "Temple of Angkor Wat"
+      ],
+      "facts": {
+        "unesco": {
+          "text": "Angkor is a UNESCO World Heritage property in Cambodia.",
+          "source": "https://whc.unesco.org/en/list/668/"
+        },
+        "asia": {
+          "text": "Angkor is in Cambodia in Southeast Asia.",
+          "source": "https://whc.unesco.org/en/list/668/"
+        },
+        "stonework": {
+          "text": "The Khmer temples at Angkor are monumental stone architecture.",
+          "source": "https://whc.unesco.org/en/list/668/"
+        },
+        "ceremonial": {
+          "text": "Angkor Wat began as a Hindu temple and later became a Buddhist place of worship.",
+          "source": "https://whc.unesco.org/en/list/668/"
+        }
+      }
+    },
+    {
+      "id": "forbidden-city",
+      "canonical": "Forbidden City",
+      "aliases": [
+        "Palace Museum",
+        "Imperial Palace of Beijing"
+      ],
+      "facts": {
+        "unesco": {
+          "text": "The Forbidden City is part of UNESCO's Imperial Palaces of the Ming and Qing Dynasties property.",
+          "source": "https://whc.unesco.org/en/list/439/"
+        },
+        "asia": {
+          "text": "The Forbidden City is in Beijing, China.",
+          "source": "https://whc.unesco.org/en/list/439/"
+        },
+        "stonework": {
+          "text": "The palace complex includes monumental stone terraces and carved marble structures.",
+          "source": "https://whc.unesco.org/en/list/439/"
+        },
+        "ceremonial": {
+          "text": "The palace halls hosted imperial ceremonies and state functions.",
+          "source": "https://whc.unesco.org/en/list/439/"
+        },
+        "fortification": {
+          "text": "The palace is enclosed by a defensive wall and moat.",
+          "source": "https://whc.unesco.org/en/list/439/"
+        }
+      }
+    },
+    {
+      "id": "himeji-castle",
+      "canonical": "Himeji Castle",
+      "aliases": [
+        "White Heron Castle",
+        "Himeji-jo"
+      ],
+      "facts": {
+        "unesco": {
+          "text": "Himeji Castle is a UNESCO World Heritage property in Japan.",
+          "source": "https://whc.unesco.org/en/list/661/"
+        },
+        "asia": {
+          "text": "Himeji Castle is in Hyogo Prefecture, Japan.",
+          "source": "https://whc.unesco.org/en/list/661/"
+        },
+        "stonework": {
+          "text": "Its complex includes stone walls and foundations beneath the timber buildings.",
+          "source": "https://whc.unesco.org/en/list/661/"
+        },
+        "fortification": {
+          "text": "Himeji Castle is a highly developed example of Japanese castle architecture and defence.",
+          "source": "https://whc.unesco.org/en/list/661/"
+        }
+      }
+    },
+    {
+      "id": "tikal",
+      "canonical": "Tikal",
+      "aliases": [
+        "Tikal National Park",
+        "Maya city of Tikal"
+      ],
+      "facts": {
+        "unesco": {
+          "text": "Tikal National Park is listed as a UNESCO World Heritage property.",
+          "source": "https://whc.unesco.org/en/list/64/"
+        },
+        "americas": {
+          "text": "Tikal is in Guatemala, in Central America.",
+          "source": "https://whc.unesco.org/en/list/64/"
+        },
+        "precolumbian": {
+          "text": "Tikal was a major Maya city before European arrival in the Americas.",
+          "source": "https://whc.unesco.org/en/list/64/"
+        },
+        "stonework": {
+          "text": "The site contains monumental Maya stone temples and palaces.",
+          "source": "https://whc.unesco.org/en/list/64/"
+        },
+        "ceremonial": {
+          "text": "Its temples and plazas formed part of Maya political and ceremonial life.",
+          "source": "https://whc.unesco.org/en/list/64/"
+        }
+      }
+    },
+    {
+      "id": "teotihuacan",
+      "canonical": "Teotihuacan",
+      "aliases": [
+        "TeotihuacÃ¡n",
+        "City of Teotihuacan"
+      ],
+      "facts": {
+        "unesco": {
+          "text": "The pre-Hispanic city of Teotihuacan is a UNESCO World Heritage property.",
+          "source": "https://whc.unesco.org/en/list/414/"
+        },
+        "americas": {
+          "text": "Teotihuacan is in central Mexico.",
+          "source": "https://whc.unesco.org/en/list/414/"
+        },
+        "precolumbian": {
+          "text": "Teotihuacan flourished before the Spanish conquest of the Americas.",
+          "source": "https://whc.unesco.org/en/list/414/"
+        },
+        "stonework": {
+          "text": "The site contains monumental stone pyramids and ceremonial buildings.",
+          "source": "https://whc.unesco.org/en/list/414/"
+        },
+        "ceremonial": {
+          "text": "The Avenue of the Dead and pyramids formed a major ceremonial centre.",
+          "source": "https://whc.unesco.org/en/list/414/"
+        }
+      }
+    },
+    {
+      "id": "rapa-nui",
+      "canonical": "Rapa Nui National Park",
+      "aliases": [
+        "Easter Island",
+        "Rapa Nui",
+        "Moai of Easter Island"
+      ],
+      "facts": {
+        "unesco": {
+          "text": "Rapa Nui National Park is a UNESCO World Heritage property.",
+          "source": "https://whc.unesco.org/en/list/715/"
+        },
+        "stonework": {
+          "text": "The island is renowned for its monumental moai stone statues.",
+          "source": "https://whc.unesco.org/en/list/715/"
+        },
+        "ceremonial": {
+          "text": "The moai and ceremonial platforms are linked to the island's ancestral society.",
+          "source": "https://whc.unesco.org/en/list/715/"
+        }
+      }
+    },
+    {
+      "id": "lalibela",
+      "canonical": "Rock-Hewn Churches of Lalibela",
+      "aliases": [
+        "Lalibela",
+        "Lalibela churches"
+      ],
+      "facts": {
+        "unesco": {
+          "text": "The Rock-Hewn Churches of Lalibela are a UNESCO World Heritage property.",
+          "source": "https://whc.unesco.org/en/list/18/"
+        },
+        "africa": {
+          "text": "Lalibela is in Ethiopia, in Africa.",
+          "source": "https://whc.unesco.org/en/list/18/"
+        },
+        "stonework": {
+          "text": "The churches were carved directly into volcanic rock.",
+          "source": "https://whc.unesco.org/en/list/18/"
+        },
+        "ceremonial": {
+          "text": "Lalibela remains an important place of pilgrimage and worship for Ethiopian Christians.",
+          "source": "https://whc.unesco.org/en/list/18/"
+        }
+      }
+    },
+    {
+      "id": "great-zimbabwe",
+      "canonical": "Great Zimbabwe",
+      "aliases": [
+        "Great Zimbabwe National Monument",
+        "Zimbabwe ruins"
+      ],
+      "facts": {
+        "unesco": {
+          "text": "Great Zimbabwe is a UNESCO World Heritage property.",
+          "source": "https://whc.unesco.org/en/list/364/"
+        },
+        "africa": {
+          "text": "Great Zimbabwe is in the modern country of Zimbabwe, in southern Africa.",
+          "source": "https://whc.unesco.org/en/list/364/"
+        },
+        "stonework": {
+          "text": "The site is known for monumental dry-stone walls built without mortar.",
+          "source": "https://whc.unesco.org/en/list/364/"
+        },
+        "ceremonial": {
+          "text": "The Hill Complex includes areas associated with ritual and ceremony.",
+          "source": "https://whc.unesco.org/en/list/364/"
+        },
+        "fortification": {
+          "text": "The Great Enclosure is a massive walled structure of dry-stone masonry.",
+          "source": "https://whc.unesco.org/en/list/364/"
+        }
+      }
+    },
+    {
+      "id": "kilwa-kisiwani",
+      "canonical": "Kilwa Kisiwani",
+      "aliases": [
+        "Kilwa Kisiwani ruins",
+        "Kilwa Island"
+      ],
+      "facts": {
+        "unesco": {
+          "text": "The Ruins of Kilwa Kisiwani and Songo Mnara are a UNESCO World Heritage property.",
+          "source": "https://whc.unesco.org/en/list/144/"
+        },
+        "africa": {
+          "text": "Kilwa Kisiwani lies off the coast of Tanzania in East Africa.",
+          "source": "https://whc.unesco.org/en/list/144/"
+        },
+        "stonework": {
+          "text": "The island preserves stone-built Swahili urban and religious structures.",
+          "source": "https://whc.unesco.org/en/list/144/"
+        },
+        "ceremonial": {
+          "text": "The remains include a major mosque and other religious structures.",
+          "source": "https://whc.unesco.org/en/list/144/"
         }
       }
     },
@@ -314,6 +561,66 @@
           "source": "https://whc.unesco.org/en/list/252/"
         }
       }
+    },
+    {
+      "aliases": [
+        "Alhambra Palace",
+        "Alhambra and Generalife"
+      ],
+      "facts": {
+        "unesco": {
+          "text": "The Alhambra, Generalife and Albayzin are a UNESCO World Heritage property.",
+          "source": "https://whc.unesco.org/en/list/314/"
+        },
+        "stonework": {
+          "text": "The palace and fortress complex has monumental masonry and carved architectural decoration.",
+          "source": "https://whc.unesco.org/en/list/314/"
+        },
+        "ceremonial": {
+          "text": "The Nasrid palaces contain formal courts and halls used by the royal court.",
+          "source": "https://whc.unesco.org/en/list/314/"
+        },
+        "europe": {
+          "text": "The Alhambra is in Granada, Spain.",
+          "source": "https://whc.unesco.org/en/list/314/"
+        },
+        "fortification": {
+          "text": "The Alhambra includes a fortified citadel and defensive walls.",
+          "source": "https://whc.unesco.org/en/list/314/"
+        }
+      },
+      "id": "alhambra",
+      "canonical": "Alhambra"
+    },
+    {
+      "aliases": [
+        "Mont Saint Michel",
+        "Mont St Michel"
+      ],
+      "facts": {
+        "unesco": {
+          "text": "Mont-Saint-Michel and its Bay are a UNESCO World Heritage property.",
+          "source": "https://whc.unesco.org/en/list/80/"
+        },
+        "stonework": {
+          "text": "The island town and abbey are built from stone.",
+          "source": "https://whc.unesco.org/en/list/80/"
+        },
+        "ceremonial": {
+          "text": "The abbey was an important medieval pilgrimage destination.",
+          "source": "https://whc.unesco.org/en/list/80/"
+        },
+        "europe": {
+          "text": "Mont-Saint-Michel is in Normandy, France.",
+          "source": "https://whc.unesco.org/en/list/80/"
+        },
+        "fortification": {
+          "text": "The island settlement includes defensive walls and fortifications.",
+          "source": "https://whc.unesco.org/en/list/80/"
+        }
+      },
+      "id": "mont-saint-michel",
+      "canonical": "Mont-Saint-Michel"
     }
   ]
 }

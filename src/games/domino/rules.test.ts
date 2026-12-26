@@ -57,6 +57,16 @@ describe('Domino sourced route rules', () => {
     expect(evaluateDominoRoute(['moon', 'voyager-2', 'jupiter', 'inner-planets'], puzzle, false).kind).toBe('broken-link');
   });
 
+  it('gives future continent prompts several distinct valid routes and broad stop choices', () => {
+    for (const puzzle of dominoPuzzles.filter((candidate) => candidate.date >= '2026-12-27' && candidate.date <= '2027-01-08')) {
+      expect(puzzle.solutions.length).toBeGreaterThanOrEqual(4);
+      expect(countValidDominoRoutes(puzzle)).toBeGreaterThanOrEqual(4);
+      for (let stop = 0; stop < 3; stop += 1) {
+        expect(new Set(puzzle.solutions.map((route) => route[stop])).size).toBeGreaterThanOrEqual(3);
+      }
+    }
+  });
+
   it('rotates the curated puzzle bank by UTC day', () => {
     expect(dominoPuzzleForDate('2026-12-25').id).not.toBe(dominoPuzzleForDate('2026-12-26').id);
     expect(dominoPuzzleForDate('2027-01-09').id).toBe('saturn-route-16');
@@ -74,7 +84,7 @@ describe('Domino sourced route rules', () => {
     const puzzle = dominoPuzzleForDate('2026-12-26');
     expect(resolveDominoNode('Pari', puzzle, 'city')).toMatchObject({ kind: 'matched', node: { id: 'paris' } });
     expect(resolveDominoNode('Frnce', puzzle, 'country')).toMatchObject({ kind: 'matched', node: { id: 'france' } });
-    const usRoute = dominoPuzzleForDate('2026-12-27');
+    const usRoute = dominoPuzzleForDate('2026-12-30');
     for (const alias of ['USA', 'US', 'U.S.', 'U.S.A.', 'United States of America']) {
       expect(resolveDominoNode(alias, usRoute, 'country')).toMatchObject({ kind: 'matched', node: { id: 'united-states' } });
     }

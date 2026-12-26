@@ -109,11 +109,11 @@
         "title": "Sports we know",
         "prompt": "Name three distinct familiar answers that collectively match these five traits.",
         "requiredTraitIds": [
+          "team-sport",
           "uses-ball",
-          "court-sport",
-          "stick",
-          "water-sport",
-          "board-sport"
+          "field-sport",
+          "net",
+          "water-sport"
         ]
       },
       {
@@ -123,8 +123,8 @@
         "prompt": "Name three distinct familiar answers that collectively match these five traits.",
         "requiredTraitIds": [
           "animated",
-          "disney-animation",
           "pixar",
+          "academy-award",
           "before-2000",
           "ocean-story"
         ]
@@ -144,7 +144,7 @@
           "europe",
           "asia",
           "stonework",
-          "classical"
+          "ceremonial"
         ]
       },
       {
@@ -198,10 +198,10 @@
         "prompt": "Name three distinct familiar answers that collectively match these five traits.",
         "requiredTraitIds": [
           "team-sport",
+          "uses-ball",
           "court-sport",
-          "water-sport",
-          "stick",
-          "board-sport"
+          "field-sport",
+          "water-sport"
         ]
       },
       {
@@ -288,7 +288,7 @@
           "mammal",
           "bird",
           "amphibian",
-          "can-fly",
+          "aquatic",
           "wild"
         ]
       },
@@ -299,10 +299,10 @@
         "prompt": "Name three distinct familiar answers that collectively match these five traits.",
         "requiredTraitIds": [
           "team-sport",
+          "field-sport",
           "net",
-          "water-sport",
-          "stick",
-          "board-sport"
+          "individual-sport",
+          "water-sport"
         ]
       }
     ]
@@ -330,10 +330,10 @@
         "prompt": "Name three distinct familiar answers that collectively match these five traits.",
         "requiredTraitIds": [
           "unesco",
-          "europe",
           "asia",
           "americas",
-          "stonework"
+          "precolumbian",
+          "fortification"
         ]
       },
       {
@@ -342,9 +342,9 @@
         "title": "Animated adventures",
         "prompt": "Name three distinct familiar answers that collectively match these five traits.",
         "requiredTraitIds": [
-          "animated",
           "disney-animation",
           "pixar",
+          "academy-award",
           "before-2000",
           "ocean-story"
         ]
@@ -417,11 +417,11 @@
         "title": "A few popular sports",
         "prompt": "Name three distinct familiar answers that collectively match these five traits.",
         "requiredTraitIds": [
-          "court-sport",
+          "team-sport",
+          "uses-ball",
+          "field-sport",
           "net",
-          "water-sport",
-          "stick",
-          "board-sport"
+          "water-sport"
         ]
       },
       {
@@ -434,7 +434,7 @@
           "europe",
           "asia",
           "stonework",
-          "classical"
+          "ceremonial"
         ]
       }
     ]
@@ -448,9 +448,9 @@
         "title": "Films for all ages",
         "prompt": "Name three distinct familiar answers that collectively match these five traits.",
         "requiredTraitIds": [
-          "animated",
           "disney-animation",
           "pixar",
+          "musical",
           "before-2000",
           "ocean-story"
         ]
@@ -519,10 +519,10 @@
         "prompt": "Name three distinct familiar answers that collectively match these five traits.",
         "requiredTraitIds": [
           "unesco",
-          "europe",
           "africa",
+          "asia",
           "stonework",
-          "classical"
+          "ceremonial"
         ]
       }
     ]
@@ -537,10 +537,10 @@
         "prompt": "Name three distinct familiar answers that collectively match these five traits.",
         "requiredTraitIds": [
           "team-sport",
+          "field-sport",
           "net",
-          "stick",
-          "water-sport",
-          "board-sport"
+          "individual-sport",
+          "water-sport"
         ]
       },
       {
@@ -563,8 +563,8 @@
         "prompt": "Name three distinct familiar answers that collectively match these five traits.",
         "requiredTraitIds": [
           "animated",
-          "disney-animation",
           "pixar",
+          "musical",
           "before-2000",
           "ocean-story"
         ]
@@ -582,8 +582,8 @@
         "requiredTraitIds": [
           "mammal",
           "bird",
-          "amphibian",
-          "aquatic",
+          "insect",
+          "domesticated",
           "wild"
         ]
       },
@@ -594,10 +594,10 @@
         "prompt": "Name three distinct familiar answers that collectively match these five traits.",
         "requiredTraitIds": [
           "unesco",
-          "europe",
           "asia",
           "americas",
-          "stonework"
+          "precolumbian",
+          "fortification"
         ]
       },
       {
@@ -639,9 +639,9 @@
         "requiredTraitIds": [
           "team-sport",
           "field-sport",
-          "racket",
-          "water-sport",
-          "board-sport"
+          "net",
+          "individual-sport",
+          "water-sport"
         ]
       },
       {

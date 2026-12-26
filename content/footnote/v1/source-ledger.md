@@ -1,4 +1,4 @@
-﻿# Footnote v1 source ledger
+# Footnote v1 source ledger
 
 The 2026-12-25 solar-system puzzle remains. The following fifteen UTC days use familiar geography, food, sport, animals, landmarks, transit, entertainment, and everyday objects. Clues link to a primary or established reference source; each connection has exact accepted phrasings so broad guesses do not score by fuzzy matching.
 
@@ -13,3 +13,7 @@ The 2026-12-25 solar-system puzzle remains. The following fifteen UTC days use f
 The local review-note feature remains local-only. No answer or review text is sent to a service.
 
 The city-metros puzzle has a second distinct connection: London had an underground railway by 1863, Paris's Métro opened in 1900, and New York City's first subway opened in 1904. This explicitly marked Special connection is supported by TfL, RATP, and New York City records; it is a separate historical fact from each city's current metro network. Rarity tiers are editorial estimates from the number of independently verified connections in each puzzle, not player-frequency statistics.
+
+## Future prompt connection breadth — 2026-12-26
+
+Each future puzzle from Dec 27 onward now has at least two distinct accepted factual connections with three source links each. Added facts remain about the exact three clue entities: sport type/ball use; different historic civilizations; hot preparation of plant drinks; flight of the named pollinators; vertebrate classification; river outflows; songs in the Disney film soundtracks; wheeled and land transport; and non-powered physical navigation tools. Jan 9 was revised to spoon/fork/knife so the second shared fact (handle plus working end) is factual and distinct from their being meal cutlery. The already-played Dec 26 Paris puzzle is unchanged and is the sole remaining one-connection warning.
