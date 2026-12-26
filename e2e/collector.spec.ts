@@ -1,37 +1,21 @@
 import { expect, test, type Page } from '@playwright/test';
 
-async function pickWithKeyboard(page: Page, label: string, query: string, canonical: string) {
-  const field = page.getByRole('combobox', { name: label });
-  await field.fill(query);
-  await expect(page.getByRole('option', { name: canonical, exact: true })).toBeVisible();
-  await expect(field).toHaveValue(query);
-  await field.press('Enter');
-  await expect(field).toHaveValue(canonical);
-}
-
-async function pickWithTouch(page: Page, label: string, query: string, canonical: string) {
-  const field = page.getByRole('combobox', { name: label });
-  await field.fill(query);
-  const option = page.getByRole('option', { name: canonical, exact: true });
-  await expect(option).toBeVisible();
-  const optionBox = await option.boundingBox();
-  expect(optionBox).not.toBeNull();
-  expect(optionBox!.x).toBeGreaterThanOrEqual(0);
-  expect(optionBox!.x + optionBox!.width).toBeLessThanOrEqual(page.viewportSize()!.width);
-  await option.tap();
-  await expect(field).toHaveValue(canonical);
-}
-
-async function completeRound(page: Page, roundIndex: number, answers: [string, string, string], touch: boolean) {
+async function completeRound(page: Page, roundIndex: number, answers: [string, string, string], useTab = false) {
   const nav = page.getByRole('navigation', { name: 'Daily rounds' });
   await nav.getByRole('button').nth(roundIndex).click();
   const labels = roundIndex === 0 ? ['country answer 1', 'country answer 2', 'country answer 3']
     : roundIndex === 1 ? ['solar system object answer 1', 'solar system object answer 2', 'solar system object answer 3']
       : ['heritage site answer 1', 'heritage site answer 2', 'heritage site answer 3'];
+  const inputs = labels.map((label) => page.getByRole('textbox', { name: label }));
   const queries = roundIndex === 1 ? ['Mercuury', 'Venus', 'Jupiter'] : answers;
   for (let index = 0; index < answers.length; index += 1) {
-    if (touch) await pickWithTouch(page, labels[index], queries[index], answers[index]);
-    else await pickWithKeyboard(page, labels[index], queries[index], answers[index]);
+    await inputs[index].fill(queries[index]);
+    await expect(inputs[index]).toHaveValue(queries[index]);
+    await expect(page.getByRole('listbox')).toHaveCount(0);
+    if (index === 0 || (useTab && index === 1)) {
+      await inputs[index].press(useTab && index === 1 ? 'Tab' : 'Enter');
+      await expect(inputs[index]).toHaveValue(answers[index]);
+    }
   }
   await page.getByRole('button', { name: /submit and score/i }).click();
   await expect(page.locator('.score-reveal')).toContainText('5/5');
@@ -45,33 +29,66 @@ test.beforeEach(async ({ page }) => {
   await page.getByRole('dialog', { name: 'How to play Collector' }).getByRole('button', { name: /got it/i }).click();
 });
 
-test('scores all three rounds with keyboard search and persists the final spoiler-free score', async ({ page }) => {
-  await completeRound(page, 0, ['France', 'Germany', 'Austria'], false);
-  await completeRound(page, 1, ['Mercury', 'Venus', 'Jupiter'], false);
-  await completeRound(page, 2, ['Pyramids of Giza', 'Colosseum', 'Great Wall of China'], false);
+test('scores all three rounds with completed-field canonicalization and persists the spoiler-free score', async ({ page }) => {
+  await completeRound(page, 0, ['France', 'Germany', 'Austria']);
+  await completeRound(page, 1, ['Mercury', 'Venus', 'Jupiter']);
+  await completeRound(page, 2, ['Pyramids of Giza', 'Colosseum', 'Great Wall of China']);
 
   await expect(page.getByRole('region', { name: 'Cumulative score' })).toContainText('15 / 15 points');
   await expect(page.locator('.finish-stats')).toContainText('1 day streak');
   await expect(page.getByRole('button', { name: /share spoiler-free score/i })).toBeVisible();
   await expect(page.locator('.score-preview')).not.toContainText('France');
   await expect(page.locator('.score-preview')).toContainText('15/15 points');
-
-  const horizontalOverflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
-  expect(horizontalOverflow).toBe(false);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
 });
 
-test('search dropdown remains within the iPhone viewport and supports touch selection', async ({ page }, testInfo) => {
-  test.skip(testInfo.project.name !== 'iphone-14', 'Touch selection and mobile layout are checked on iPhone 14.');
+test('mobile fields have no suggestions and canonicalize on Enter and Tab', async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== 'iphone-14', 'The mobile keyboard flow is checked on iPhone 14.');
   await completeRound(page, 0, ['France', 'Germany', 'Austria'], true);
   await completeRound(page, 1, ['Mercury', 'Venus', 'Jupiter'], true);
   await completeRound(page, 2, ['Pyramids of Giza', 'Colosseum', 'Great Wall of China'], true);
   await expect(page.getByRole('region', { name: 'Cumulative score' })).toContainText('15 / 15 points');
-  await expect(page.locator('.finish-stats')).toContainText('1 day streak');
   const box = await page.locator('.question-card').boundingBox();
   expect(box).not.toBeNull();
-  const viewportWidth = page.viewportSize()!.width;
   expect(box!.x).toBeGreaterThanOrEqual(0);
-  expect(box!.x + box!.width).toBeLessThanOrEqual(viewportWidth);
-  const horizontalOverflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
-  expect(horizontalOverflow).toBe(false);
+  expect(box!.x + box!.width).toBeLessThanOrEqual(390);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+});
+
+test('scores the reported Jamaica, United States, Japan trio as four of five', async ({ page }) => {
+  await page.clock.setFixedTime(new Date('2026-12-26T00:05:00Z'));
+  await page.reload();
+  await expect(page.getByRole('heading', { name: 'A map across familiar places' })).toBeVisible();
+  const first = page.getByRole('textbox', { name: 'country answer 1' });
+  await first.fill('Jamaica');
+  await expect(first).toHaveValue('Jamaica');
+  await expect(page.getByRole('listbox')).toHaveCount(0);
+  await first.press('Enter');
+  await expect(first).toHaveValue('Jamaica');
+  await expect(page.locator('.daily-stats')).toContainText('0 / 15 points');
+
+  const second = page.getByRole('textbox', { name: 'country answer 2' });
+  await second.fill('united states');
+  await second.press('Tab');
+  await expect(second).toHaveValue('United States');
+  const third = page.getByRole('textbox', { name: 'country answer 3' });
+  await third.fill('japan');
+  await page.getByRole('button', { name: /submit and score/i }).click();
+
+  await expect(page.locator('.round-score')).toContainText('4/5');
+  await expect(page.locator('.result-summary')).toContainText('North America, Asia, Island country, Has territory in the tropics');
+  await expect(page.locator('.result-summary')).toContainText('Landlocked');
+});
+
+test('unknown Collector answers remain unchanged and do not consume a score', async ({ page }) => {
+  const first = page.getByRole('textbox', { name: 'country answer 1' });
+  await first.fill('Atlantis');
+  await first.press('Enter');
+  await expect(first).toHaveValue('Atlantis');
+  await expect(page.getByText(/Not recognized as a country/)).toBeVisible();
+  await page.getByRole('textbox', { name: 'country answer 2' }).fill('France');
+  await page.getByRole('textbox', { name: 'country answer 3' }).fill('Germany');
+  await page.getByRole('button', { name: /submit and score/i }).click();
+  await expect(page.getByRole('status')).toContainText('Check the highlighted answer fields');
+  await expect(page.locator('.daily-stats')).toContainText('0 / 15 points');
 });

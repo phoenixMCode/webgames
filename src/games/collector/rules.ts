@@ -42,30 +42,25 @@ function editDistanceAtMostOne(a: string, b: string): boolean {
 function answerNames(answer: Answer): string[] { return [answer.canonical, ...(answer.aliases ?? [])]; }
 
 export function resolveAnswer(input: string, topic: Topic): Answer | undefined {
+  const resolution = resolveAnswerInput(input, topic);
+  return resolution.kind === 'matched' ? resolution.answer : undefined;
+}
+
+export type AnswerResolution = { kind: 'matched'; answer: Answer } | { kind: 'unknown' } | { kind: 'ambiguous' };
+
+export function resolveAnswerInput(input: string, topic: Topic): AnswerResolution {
   const normalized = normalizeAnswer(input);
-  if (!normalized) return undefined;
+  if (!normalized) return { kind: 'unknown' };
   const exact = topic.answers.filter((answer) => answerNames(answer).some((name) => normalizeAnswer(name) === normalized));
-  return exact.length === 1 ? exact[0] : undefined;
-}
-
-function answerMatchRank(query: string, answer: Answer): number | undefined {
-  const names = answerNames(answer).map(normalizeAnswer);
-  if (names.includes(query)) return 0;
-  if (names.some((name) => name.startsWith(query) || name.split(' ').some((word) => word.startsWith(query)))) return 1;
-  if (names.some((name) => name.includes(query))) return 2;
-  if (query.length >= 4 && names.some((name) => name.split(' ').some((word) => editDistanceAtMostOne(word, query)))) return 3;
-  return undefined;
-}
-
-export function searchAnswers(query: string, topic: Topic, limit = 8): Answer[] {
-  const normalized = normalizeAnswer(query);
-  if (!normalized) return [];
-  return topic.answers
-    .map((answer) => ({ answer, rank: answerMatchRank(normalized, answer) }))
-    .filter((item): item is { answer: Answer; rank: number } => item.rank !== undefined)
-    .sort((a, b) => a.rank - b.rank || a.answer.canonical.localeCompare(b.answer.canonical))
-    .slice(0, limit)
-    .map((item) => item.answer);
+  if (exact.length === 1) return { kind: 'matched', answer: exact[0] };
+  if (exact.length > 1) return { kind: 'ambiguous' };
+  if (normalized.length < 4) return { kind: 'unknown' };
+  const fuzzy = topic.answers.filter((answer) => answerNames(answer).some((name) => {
+    const candidate = normalizeAnswer(name);
+    return candidate.length >= 4 && editDistanceAtMostOne(candidate, normalized);
+  }));
+  if (fuzzy.length === 1) return { kind: 'matched', answer: fuzzy[0] };
+  return fuzzy.length > 1 ? { kind: 'ambiguous' } : { kind: 'unknown' };
 }
 
 export function assessAnswers(inputs: string[], topic: Topic, round: Round) {

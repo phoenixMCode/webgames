@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { dailyGameStreak, loadDailyGameProgress, saveDailyGameProgress } from '../../lib/daily-game-progress';
-import { connectionForGuess, footnotePuzzleForDate } from './rules';
+import { canonicalizeConnectionInput, connectionForGuess, footnotePuzzleForDate } from './rules';
 import { emptyFootnoteDay, reconcileFootnoteProgress, type FootnoteDay } from './progress';
 import type { UiSound } from '../../lib/ui-sounds';
 
@@ -15,6 +15,7 @@ export default function FootnoteGame({ date, onSound }: { date: string; onSound:
   const [reviewOpen, setReviewOpen] = useState(false);
   const [reviewText, setReviewText] = useState('');
   const [notice, setNotice] = useState('');
+  const [inputMessage, setInputMessage] = useState('');
   const progress = days[date] ?? emptyFootnoteDay();
   const streak = dailyGameStreak(days, date, (entry) => entry.finished);
   const matchedConnection = connectionForGuess(progress.guess, puzzle);
@@ -34,6 +35,16 @@ export default function FootnoteGame({ date, onSound }: { date: string; onSound:
     setNotice(matches ? 'Connection found.' : 'That wording is not in today’s verified set. Save it as a local review note or reveal the curated connection.');
     onSound(matches ? 'correct' : 'incorrect');
     if (matches) window.setTimeout(() => onSound('complete'), 220);
+  }
+
+  function commitGuess(value: string) {
+    const canonical = canonicalizeConnectionInput(value, puzzle);
+    if (canonical) {
+      setGuess(canonical);
+      setInputMessage('');
+    } else if (value.trim()) {
+      setInputMessage('No verified connection matches yet. Your text was kept.');
+    }
   }
 
   function saveReview() {
@@ -69,7 +80,8 @@ export default function FootnoteGame({ date, onSound }: { date: string; onSound:
 
         {progress.hintUsed && !progress.finished && <p className="hint-card"><img src="/assets/collector/symbols/lightbulb.png" alt="" />{puzzle.hint}</p>}
         {!progress.attempted && !progress.finished && <form className="footnote-form" onSubmit={submitGuess}>
-          <label htmlFor="connection-answer">Your connection</label><input id="connection-answer" value={guess} onChange={(event) => setGuess(event.target.value)} maxLength={100} placeholder="What connects all three?" />
+          <label htmlFor="connection-answer">Your connection</label><input id="connection-answer" value={guess} onChange={(event) => { setGuess(event.target.value); setInputMessage(''); }} onBlur={(event) => commitGuess(event.currentTarget.value)} onKeyDown={(event) => { if (event.key === 'Enter' && !event.nativeEvent.isComposing) { event.preventDefault(); commitGuess(event.currentTarget.value); } }} aria-invalid={Boolean(inputMessage)} aria-describedby={inputMessage ? 'connection-answer-help' : undefined} maxLength={100} placeholder="What connects all three?" autoComplete="off" autoCorrect="off" autoCapitalize="off" enterKeyHint="done" />
+          <small id="connection-answer-help" className="answer-explanation" aria-live="polite">{inputMessage}</small>
           <div className="footnote-actions"><button type="button" className="quiet-button" onClick={() => { update({ hintUsed: true }); onSound('select'); }} disabled={progress.hintUsed}>GET A HINT · 2 PTS IF SOLVED</button><button type="submit" className="submit-button" disabled={!guess.trim()}>SUBMIT CONNECTION <span aria-hidden="true">→</span></button></div>
         </form>}
 

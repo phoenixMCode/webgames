@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { connectionForGuess, footnotePuzzleForDate, footnotePuzzles, isAcceptedConnection, normalizeConnection } from './rules';
+import { canonicalizeConnectionInput, connectionForGuess, footnotePuzzleForDate, footnotePuzzles, isAcceptedConnection, normalizeConnection } from './rules';
 
 describe('Footnote verified connection rules', () => {
   it('normalizes case, accents, punctuation and spaces without broad fuzzy matching', () => {
@@ -21,6 +21,9 @@ describe('Footnote verified connection rules', () => {
     const puzzle = footnotePuzzleForDate('2026-12-26');
     expect(isAcceptedConnection('Pariss', puzzle)).toBe(true);
     expect(isAcceptedConnection('Prais', puzzle)).toBe(true);
+    expect(canonicalizeConnectionInput('Pariss', puzzle)).toBe('Paris');
+    expect(canonicalizeConnectionInput('  PARIS  ', puzzle)).toBe('PARIS');
+    expect(canonicalizeConnectionInput('not Paris', puzzle)).toBeUndefined();
     expect(isAcceptedConnection('not Paris', puzzle)).toBe(false);
     expect(isAcceptedConnection('all are not in Paris', puzzle)).toBe(false);
     expect(isAcceptedConnection('the Eiffel Tower is in Paris', puzzle)).toBe(false);

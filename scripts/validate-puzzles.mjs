@@ -83,8 +83,7 @@ for (const day of days) {
       }
     }
     roundSolutionCounts.push({ date: day.date, round: round.id, solutions });
-    if (solutions < 12) errors.push(`${round.id} has only ${solutions} winning trios; target is 12–40 for comparable difficulty`);
-    if (solutions > 40) errors.push(`${round.id} has ${solutions} winning trios; target is 12–40 for comparable difficulty`);
+    if (solutions < 12) errors.push(`${round.id} has only ${solutions} winning trios; target is at least 12`);
   }
 }
 
@@ -133,10 +132,17 @@ for (const puzzle of footnote.puzzles) {
 }
 
 if (roundSolutionCounts.length > 0) {
-  const values = roundSolutionCounts.map(({ solutions }) => solutions);
+  // A country-wide geography pool intentionally has far more valid trios than
+  // compact specialist pools. Compare difficulty only among pools of similar size.
+  const comparable = roundSolutionCounts.filter(({ round }) => {
+    const day = days.find((candidate) => candidate.rounds.some((entry) => entry.id === round));
+    const entry = day?.rounds.find((candidate) => candidate.id === round);
+    return (topicById.get(entry?.topicId)?.answers.length ?? Infinity) <= 50;
+  });
+  const values = comparable.map(({ solutions }) => solutions);
   const min = Math.min(...values);
   const max = Math.max(...values);
-  if (max / min > 3.5) errors.push(`difficulty spread is too wide: ${min} to ${max} valid trios`);
+  if (values.length > 0 && max / min > 3.5) errors.push(`difficulty spread is too wide: ${min} to ${max} valid trios`);
   for (const result of roundSolutionCounts) console.log(`${result.date} ${result.round}: ${result.solutions} winning trios`);
 }
 

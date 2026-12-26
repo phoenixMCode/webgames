@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { dominoPuzzleForDate, dominoPuzzles, evaluateDominoRoute, searchDominoNodes } from './rules';
+import { dominoPuzzleForDate, dominoPuzzles, evaluateDominoRoute, resolveDominoNode } from './rules';
 
 describe('Domino sourced route rules', () => {
   it('accepts either curated four-stop route for the daily puzzle', () => {
@@ -37,13 +37,14 @@ describe('Domino sourced route rules', () => {
     }
   });
 
-  it('suggests only typed matches, including aliases, accents, and one-letter spelling errors', () => {
+  it('resolves complete aliases and a unique spelling correction without exposing suggestions', () => {
     const puzzle = dominoPuzzleForDate('2026-12-26');
-    expect(searchDominoNodes('pari', puzzle).map((node) => node.id)).toContain('paris');
-    expect(searchDominoNodes('Éarth', puzzle).map((node) => node.id)).toContain('earth');
-    expect(searchDominoNodes('Frnce', puzzle).map((node) => node.id)).toContain('france');
-    expect(searchDominoNodes('USA', dominoPuzzleForDate('2026-12-27')).map((node) => node.id)).toContain('united-states');
-    expect(searchDominoNodes('', puzzle)).toEqual([]);
-    expect(searchDominoNodes('pari', puzzle, ['paris']).some((node) => node.id === 'paris')).toBe(false);
+    expect(resolveDominoNode('Pari', puzzle, 'city')).toMatchObject({ kind: 'matched', node: { id: 'paris' } });
+    expect(resolveDominoNode('Frnce', puzzle, 'country')).toMatchObject({ kind: 'matched', node: { id: 'france' } });
+    const usRoute = dominoPuzzleForDate('2026-12-27');
+    for (const alias of ['USA', 'US', 'U.S.', 'U.S.A.', 'United States of America']) {
+      expect(resolveDominoNode(alias, usRoute, 'country')).toMatchObject({ kind: 'matched', node: { id: 'united-states' } });
+    }
+    expect(resolveDominoNode('Atlantis', puzzle, 'country').kind).toBe('unknown');
   });
 });

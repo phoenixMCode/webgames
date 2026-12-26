@@ -37,26 +37,24 @@ function editDistanceAtMostOne(left: string, right: string): boolean {
   return edits + Number(i < left.length || j < right.length) <= 1;
 }
 
-/** Returns only entries in this day's curated bank that match what the player typed. */
-export function searchDominoNodes(query: string, puzzle: DominoPuzzle, excludedIds: string[] = []): DominoNode[] {
-  const normalized = normalizeAnswer(query);
-  if (!normalized) return [];
-  const words = normalized.split(' ');
-  const matches = puzzle.poolIds.flatMap((id) => {
+export type DominoNodeResolution = { kind: 'matched'; node: DominoNode } | { kind: 'unknown' } | { kind: 'ambiguous' };
+
+export function resolveDominoNode(input: string, puzzle: DominoPuzzle, categoryLabel: string, excludedIds: string[] = []): DominoNodeResolution {
+  const normalized = normalizeAnswer(input);
+  if (!normalized) return { kind: 'unknown' };
+  const candidates = puzzle.poolIds.flatMap((id) => {
     const node = dominoNode(id);
-    if (!node || excludedIds.includes(id)) return [];
-    const names = [node.name, ...(node.aliases ?? [])].map(normalizeAnswer);
-    const rank = names.reduce((best, name) => {
-      if (name === normalized) return Math.min(best, 0);
-      if (name.startsWith(normalized) || name.split(' ').some((word) => word.startsWith(normalized))) return Math.min(best, 1);
-      if (name.includes(normalized)) return Math.min(best, 2);
-      const nameWords = name.split(' ');
-      if (words.some((queryWord) => nameWords.some((nameWord) => queryWord.length >= 4 && nameWord.length >= 4 && editDistanceAtMostOne(queryWord, nameWord)))) return Math.min(best, 3);
-      return best;
-    }, 4);
-    return rank < 4 ? [{ node, rank }] : [];
+    if (!node || node.categoryLabel !== categoryLabel || excludedIds.includes(id)) return [];
+    return [node];
   });
-  return matches.sort((a, b) => a.rank - b.rank || a.node.name.localeCompare(b.node.name)).map(({ node }) => node);
+  const namesFor = (node: DominoNode) => [node.name, ...(node.aliases ?? [])].map(normalizeAnswer);
+  const exact = candidates.filter((node) => namesFor(node).includes(normalized));
+  if (exact.length === 1) return { kind: 'matched', node: exact[0] };
+  if (exact.length > 1) return { kind: 'ambiguous' };
+  if (normalized.length < 4) return { kind: 'unknown' };
+  const fuzzy = candidates.filter((node) => namesFor(node).some((name) => name.length >= 4 && editDistanceAtMostOne(name, normalized)));
+  if (fuzzy.length === 1) return { kind: 'matched', node: fuzzy[0] };
+  return fuzzy.length > 1 ? { kind: 'ambiguous' } : { kind: 'unknown' };
 }
 
 export function dominoLink(a: string, b: string, puzzle: DominoPuzzle): DominoLink | undefined {

@@ -56,3 +56,6 @@
 .share-button{border-color:var(--gold);background:var(--panel2)}
 .site-footer{border-top-color:color-mix(in srgb,var(--gold) 17%,transparent);color:var(--muted)}
 @media(max-width:680px){.sound-toggle{min-width:52px;padding-inline:6px;font-size:8px}.header-right{gap:8px}.brand-caption{display:none}}
+.domino-suggestion-list{display:none}
+
+.footnote-form .answer-explanation{display:block;min-height:1.2em}

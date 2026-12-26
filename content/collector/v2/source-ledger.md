@@ -12,4 +12,10 @@ Collector preserves its 2026-12-25 day and the existing answer banks. From 2026-
 | Landmarks and culture | UNESCO World Heritage Centre, U.S. National Park Service, and Britannica | Landmark locations, construction, use, historical period, and World Heritage status |
 | Animated films | Official Disney movie pages, Pixar pages, and Academy Awards records | Studio, film release period, story setting, music, and awards |
 
-The validator enumerates all three-answer combinations and checks 12–40 winning trios, a neutral distractor, HTTPS sources, distinct daily topics, and 45 UTC-dated rounds. Editorial source wording should still be reviewed before public promotion.
+The validator enumerates all three-answer combinations and checks at least 12 winning trios, a neutral distractor, HTTPS sources, distinct daily topics, and 45 UTC-dated rounds. It compares solution counts for similarly sized banks; the complete country registry naturally has far more combinations. Editorial source wording should still be reviewed before public promotion.
+
+## World country registry expansion
+
+The world-geography answer bank is a static snapshot of 195 country records. Country names, ISO alpha-2/alpha-3 codes, and UN continental-region classifications are aligned with the [UN M49 overview](https://unstats.un.org/unsd/methodology/m49/overview/). Common and official names, alternate spellings, and landlocked metadata are also derived from the [mledoze/countries dataset](https://github.com/mledoze/countries), distributed under the [Open Database License (ODbL)](https://opendatacommons.org/licenses/odbl/1-0/); this derived country registry is attributed here and shared under ODbL terms.
+
+Territory-in-the-tropics facts are derived from the public-domain [Natural Earth Admin 0 country boundaries](https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/) by checking whether country polygons intersect the latitudes between the Tropics of Cancer and Capricorn. Coastline facts use the same boundaries. Island-country facts use a curated list of countries whose national territory is composed of islands; continental countries are excluded. The snapshot is bundled locally, so gameplay makes no country-data network requests.

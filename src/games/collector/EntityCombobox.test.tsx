@@ -3,39 +3,32 @@ import { fireEvent, render, screen } from '@testing-library/react';
 import EntityCombobox from './EntityCombobox';
 import { topicById } from './rules';
 
-describe('accessible entity combobox', () => {
-  it('offers a typo match and supports arrow, Enter and Escape keys', () => {
+describe('entity answer field', () => {
+  it('keeps typed text intact until Enter, then canonicalizes without opening suggestions', () => {
     const onChange = vi.fn();
     const view = render(<EntityCombobox index={0} value="" topic={topicById.get('planets')!} disabled={false} onChange={onChange} />);
-    const input = screen.getByRole('combobox', { name: 'solar system object answer 1' });
+    const input = screen.getByRole('textbox', { name: 'solar system object answer 1' });
     fireEvent.change(input, { target: { value: 'Mercuury' } });
     view.rerender(<EntityCombobox index={0} value="Mercuury" topic={topicById.get('planets')!} disabled={false} onChange={onChange} />);
-    expect(screen.getByRole('listbox')).toBeTruthy();
-    expect(screen.getByRole('option', { name: 'Mercury' })).toBeTruthy();
-    fireEvent.keyDown(input, { key: 'ArrowDown' });
-    expect(input.getAttribute('aria-activedescendant')).toBeTruthy();
-    fireEvent.keyDown(input, { key: 'Escape' });
+    expect(input).toHaveProperty('value', 'Mercuury');
     expect(screen.queryByRole('listbox')).toBeNull();
     fireEvent.keyDown(input, { key: 'Enter' });
-    expect(onChange).toHaveBeenLastCalledWith('Mercuury');
-    fireEvent.focus(input);
-    fireEvent.change(input, { target: { value: 'Mercuury' } });
-    view.rerender(<EntityCombobox index={0} value="Mercuury" topic={topicById.get('planets')!} disabled={false} onChange={onChange} />);
-    expect(onChange).toHaveBeenLastCalledWith('Mercuury');
-    fireEvent.keyDown(input, { key: 'Enter' });
     expect(onChange).toHaveBeenLastCalledWith('Mercury');
+    expect(screen.queryByRole('listbox')).toBeNull();
   });
 
-  it('selects aliases with touch and shows no trait or correctness metadata', () => {
+  it('canonicalizes recognized aliases on blur and keeps unknown text with an explanation', () => {
     const onChange = vi.fn();
-    const view = render(<EntityCombobox index={1} value="" topic={topicById.get('olympic-sports')!} disabled={false} onChange={onChange} />);
-    const input = screen.getByRole('combobox', { name: 'sport answer 2' });
-    fireEvent.change(input, { target: { value: 'chess' } });
-    view.rerender(<EntityCombobox index={1} value="chess" topic={topicById.get('olympic-sports')!} disabled={false} onChange={onChange} />);
-    const option = screen.getByRole('option', { name: 'Chess' });
-    fireEvent.pointerDown(option, { pointerType: 'touch' });
-    fireEvent.click(option);
-    expect(onChange).toHaveBeenLastCalledWith('Chess');
-    expect(screen.queryByText(/matched|trait|correct/i)).toBeNull();
+    const view = render(<EntityCombobox index={0} value="USA" topic={topicById.get('world-geography')!} disabled={false} onChange={onChange} />);
+    let input = screen.getByRole('textbox', { name: 'country answer 1' });
+    fireEvent.blur(input);
+    expect(onChange).toHaveBeenCalledWith('United States');
+
+    view.rerender(<EntityCombobox index={0} value="Atlantis" topic={topicById.get('world-geography')!} disabled={false} onChange={onChange} />);
+    input = screen.getByRole('textbox', { name: 'country answer 1' });
+    fireEvent.blur(input);
+    expect(onChange).toHaveBeenCalledTimes(1);
+    expect(screen.getByText(/Not recognized as a country/)).toBeTruthy();
+    expect(input).toHaveProperty('value', 'Atlantis');
   });
 });

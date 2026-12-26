@@ -15,7 +15,7 @@ function selectRound(index: number) {
 }
 
 function enterAnswers(type: string, answers: string[]) {
-  answers.forEach((answer, index) => fireEvent.change(screen.getByRole('combobox', { name: `${type} answer ${index + 1}` }), { target: { value: answer } }));
+  answers.forEach((answer, index) => fireEvent.change(screen.getByRole('textbox', { name: `${type} answer ${index + 1}` }), { target: { value: answer } }));
 }
 
 function submit() { fireEvent.click(screen.getByRole('button', { name: /submit and score/i })); }
@@ -24,7 +24,7 @@ describe('Collector one-shot rounds', () => {
   it('shows three topic rounds and switches one question at a time', () => {
     render(<App />);
     expect(document.querySelector('.progress-label')?.textContent).toContain('ROUND 1 / 3');
-    expect(screen.getAllByRole('combobox')).toHaveLength(3);
+    expect(screen.getAllByRole('textbox')).toHaveLength(3);
     selectRound(1);
     expect(document.querySelector('.category-label')?.textContent).toContain('Science');
     selectRound(2);
@@ -39,7 +39,7 @@ describe('Collector one-shot rounds', () => {
     expect(screen.getByRole('status').textContent).toContain('Fill all three');
     enterAnswers('solar system object', ['Mercury', 'Venus', 'unknown']);
     submit();
-    expect(screen.getByRole('status').textContent).toContain('recognized name');
+    expect(screen.getByText(/Not recognized as a solar system object/)).toBeTruthy();
     enterAnswers('solar system object', ['Mercury', 'Mercury', 'Jupiter']);
     submit();
     expect(screen.getByRole('status').textContent).toContain('must be different');
@@ -56,7 +56,7 @@ describe('Collector one-shot rounds', () => {
     expect(document.querySelector('.result-summary')?.textContent).toContain('Matched: Terrestrial planet, Has no natural moon, Has natural moons');
     expect(document.querySelector('.result-summary')?.textContent).toContain('Missed: Gas giant, Has a ring system');
     expect(document.querySelector('.daily-stats')?.textContent).toContain('3 / 15 points');
-    expect(screen.getByRole('combobox', { name: 'solar system object answer 1' }).hasAttribute('disabled')).toBe(true);
+    expect(screen.getByRole('textbox', { name: 'solar system object answer 1' }).hasAttribute('disabled')).toBe(true);
     expect(document.querySelector('.submit-button')?.hasAttribute('disabled')).toBe(true);
     fireEvent.click(screen.getByRole('button', { name: /next question/i }));
     expect(document.querySelector('.progress-label')?.textContent).toContain('ROUND 3 / 3');
@@ -74,7 +74,7 @@ describe('Collector one-shot rounds', () => {
     render(<App />);
     selectRound(1);
     expect(document.querySelector('.score-reveal')?.textContent).toContain('ROUND 2 RESULT · 5/5');
-    expect((screen.getByRole('combobox', { name: 'solar system object answer 1' }) as HTMLInputElement).value).toBe('Mercury');
+    expect((screen.getByRole('textbox', { name: 'solar system object answer 1' }) as HTMLInputElement).value).toBe('Mercury');
     expect(document.querySelector('.submit-button')?.hasAttribute('disabled')).toBe(true);
   });
 
@@ -89,6 +89,6 @@ describe('Collector one-shot rounds', () => {
     expect(document.querySelector('.progress-label')?.textContent).toContain('ROUND 1 / 3');
     expect(document.querySelector('.category-label')?.textContent).toContain('Geography');
     expect(document.querySelector('.daily-stats')?.textContent).toContain('0 / 15 points');
-    expect(screen.getAllByRole('combobox').every((input) => !(input as HTMLInputElement).disabled)).toBe(true);
+    expect(screen.getAllByRole('textbox').every((input) => !(input as HTMLInputElement).disabled)).toBe(true);
   });
 });

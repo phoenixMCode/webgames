@@ -1,5 +1,5 @@
-import { useId, useMemo, useState } from 'react';
-import { searchAnswers } from './rules';
+import { useId, useState } from 'react';
+import { resolveAnswerInput } from './rules';
 import type { Topic } from '../../types';
 
 type Props = {
@@ -7,44 +7,32 @@ type Props = {
   value: string;
   topic: Topic;
   disabled: boolean;
+  validationMessage?: string;
   onChange: (value: string) => void;
   onSelect?: () => void;
 };
 
-export default function EntityCombobox({ index, value, topic, disabled, onChange, onSelect }: Props) {
+export default function EntityCombobox({ index, value, topic, disabled, validationMessage, onChange, onSelect }: Props) {
   const generatedId = useId().replace(/:/g, '');
   const inputId = `answer-${generatedId}`;
-  const listId = `suggestions-${generatedId}`;
-  const [open, setOpen] = useState(false);
-  const [activeIndex, setActiveIndex] = useState(-1);
-  const suggestions = useMemo(() => searchAnswers(value, topic), [value, topic]);
-  const activeId = open && activeIndex >= 0 ? `${listId}-option-${activeIndex}` : undefined;
+  const helpId = `answer-help-${generatedId}`;
+  const [message, setMessage] = useState('');
+  const visibleMessage = validationMessage || message;
 
-  function choose(canonical: string) {
-    onChange(canonical);
-    onSelect?.();
-    setOpen(false);
-    setActiveIndex(-1);
-  }
-
-  function handleKeyDown(event: React.KeyboardEvent<HTMLInputElement>) {
-    if (event.key === 'ArrowDown' && suggestions.length) {
-      event.preventDefault();
-      setOpen(true);
-      setActiveIndex((current) => (current + 1) % suggestions.length);
-    } else if (event.key === 'ArrowUp' && suggestions.length) {
-      event.preventDefault();
-      setOpen(true);
-      setActiveIndex((current) => current <= 0 ? suggestions.length - 1 : current - 1);
-    } else if (event.key === 'Enter' && !event.nativeEvent.isComposing) {
-      event.preventDefault();
-      const selected = open ? suggestions[activeIndex >= 0 ? activeIndex : 0] : undefined;
-      if (selected) choose(selected.canonical);
-    } else if (event.key === 'Escape' && open) {
-      event.preventDefault();
-      setOpen(false);
-      setActiveIndex(-1);
+  function commit() {
+    if (!value.trim()) return;
+    const resolution = resolveAnswerInput(value, topic);
+    if (resolution.kind === 'matched') {
+      if (value !== resolution.answer.canonical) {
+        onChange(resolution.answer.canonical);
+        onSelect?.();
+      }
+      setMessage('');
+      return;
     }
+    setMessage(resolution.kind === 'ambiguous'
+      ? `This could be more than one ${topic.answerType}. Add more detail.`
+      : `Not recognized as a ${topic.answerType}. Your text was kept.`);
   }
 
   return <div className="answer-combobox">
@@ -52,18 +40,18 @@ export default function EntityCombobox({ index, value, topic, disabled, onChange
       <span>{index + 1}</span>
       <input
         id={inputId}
-        role="combobox"
         aria-label={`${topic.answerType} answer ${index + 1}`}
-        aria-autocomplete="list"
-        aria-haspopup="listbox"
-        aria-expanded={open && suggestions.length > 0}
-        aria-controls={listId}
-        aria-activedescendant={activeId}
+        aria-invalid={Boolean(visibleMessage)}
+        aria-describedby={visibleMessage ? helpId : undefined}
         value={value}
-        onChange={(event) => { onChange(event.target.value); setOpen(true); setActiveIndex(-1); }}
-        onFocus={() => { if (value.trim()) setOpen(true); }}
-        onBlur={() => { setOpen(false); setActiveIndex(-1); }}
-        onKeyDown={handleKeyDown}
+        onChange={(event) => { onChange(event.target.value); setMessage(''); }}
+        onBlur={commit}
+        onKeyDown={(event) => {
+          if (event.key === 'Enter' && !event.nativeEvent.isComposing) {
+            event.preventDefault();
+            commit();
+          }
+        }}
         placeholder={`${topic.answerType} ${index + 1}`}
         autoComplete="off"
         autoCorrect="off"
@@ -73,16 +61,6 @@ export default function EntityCombobox({ index, value, topic, disabled, onChange
         disabled={disabled}
       />
     </label>
-    {open && suggestions.length > 0 && <div className="suggestion-list" id={listId} role="listbox" aria-label={`${topic.category} suggestions`}>
-      {suggestions.map((answer, optionIndex) => <div
-        className={`suggestion-option ${activeIndex === optionIndex ? 'suggestion-active' : ''}`}
-        key={answer.id}
-        id={`${listId}-option-${optionIndex}`}
-        role="option"
-        aria-selected={activeIndex === optionIndex}
-        onPointerDown={(event) => event.preventDefault()}
-        onClick={() => choose(answer.canonical)}
-      >{answer.canonical}</div>)}
-    </div>}
+    {visibleMessage && <small id={helpId} className="answer-explanation" aria-live="polite">{visibleMessage}</small>}
   </div>;
 }

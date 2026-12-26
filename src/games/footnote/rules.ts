@@ -63,5 +63,20 @@ function safelyMatchesAlias(guess: string, alias: string): boolean {
 
 export function connectionForGuess(guess: string, puzzle: FootnotePuzzle): FootnoteConnection | undefined {
   const normalized = normalizeConnection(guess);
-  return normalized ? puzzle.connections.find((connection) => connection.aliases.some((alias) => safelyMatchesAlias(normalized, normalizeConnection(alias)))) : undefined;
+  if (!normalized) return undefined;
+  const matches = puzzle.connections.filter((connection) => connection.aliases.some((alias) => safelyMatchesAlias(normalized, normalizeConnection(alias))));
+  return matches.length === 1 ? matches[0] : undefined;
+}
+
+export function canonicalizeConnectionInput(guess: string, puzzle: FootnotePuzzle): string | undefined {
+  const cleaned = guess.trim().replace(/\s+/g, ' ');
+  const normalized = normalizeConnection(cleaned);
+  if (!normalized) return undefined;
+  const connection = connectionForGuess(cleaned, puzzle);
+  if (!connection) return undefined;
+  if (connection.aliases.some((alias) => normalizeConnection(alias) === normalized)) return cleaned;
+  const corrections = [...new Set(connection.aliases
+    .filter((alias) => safelyMatchesAlias(normalized, normalizeConnection(alias)))
+    .map((alias) => normalizeConnection(alias)))];
+  return corrections.length === 1 ? connection.aliases.find((alias) => normalizeConnection(alias) === corrections[0]) : undefined;
 }

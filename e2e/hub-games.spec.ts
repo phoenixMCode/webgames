@@ -101,14 +101,15 @@ test('game themes switch cleanly and sound stays gesture-driven and muted across
   expect(await page.evaluate(() => (window as Window & { __audioContexts?: number }).__audioContexts ?? 0)).toBeGreaterThan(0);
   await page.getByRole('button', { name: /Domino/ }).click();
   const beforeTyping = await soundCount();
-  const firstStop = page.getByRole('combobox', { name: 'Domino stop 1, planet group' });
-  await firstStop.fill('inner');
+  const firstStop = page.getByRole('textbox', { name: 'Domino stop 1, planet group' });
+  await firstStop.fill('inner planets');
   expect(await soundCount()).toBe(beforeTyping);
+  await expect(page.getByRole('listbox')).toHaveCount(0);
   const beforeSelection = await soundCount();
   await firstStop.press('Enter');
   expect(await soundCount()).toBeGreaterThan(beforeSelection);
   for (const [index, name] of ['Venus', 'Solar System', 'The Sun'].entries()) {
-    const input = page.getByRole('combobox', { name: `Domino stop ${index + 2}, ${['planet', 'system', 'star'][index]}` });
+    const input = page.getByRole('textbox', { name: `Domino stop ${index + 2}, ${['planet', 'system', 'star'][index]}` });
     await input.fill(name);
     await input.press('Enter');
   }
@@ -121,26 +122,20 @@ test('game themes switch cleanly and sound stays gesture-driven and muted across
 
 test('Domino builds and scores a four-stop sourced route', async ({ page }, testInfo) => {
   await page.getByRole('button', { name: /Domino/ }).click();
-  const first = page.getByRole('combobox', { name: 'Domino stop 1, planet group' });
-  await first.fill('inner');
-  await expect(first).toHaveValue('inner');
-  await expect(page.getByRole('listbox', { name: 'Stop 1 suggestions' })).toBeVisible();
+  const first = page.getByRole('textbox', { name: 'Domino stop 1, planet group' });
+  await first.fill('inner planets');
+  await expect(first).toHaveValue('inner planets');
+  await expect(page.getByRole('listbox')).toHaveCount(0);
   await expect(page.locator('.domino-route')).not.toContainText('Inner planets');
   await expect(page.locator('.domino-card-grid')).toHaveCount(0);
   await expect(page.locator('.route-facts')).toHaveCount(0);
-  await first.press('Escape');
-  await expect(page.getByRole('listbox', { name: 'Stop 1 suggestions' })).toHaveCount(0);
-  await expect(first).toHaveValue('inner');
-  await first.press('End');
-  await first.press('x');
-  await first.press('Backspace');
   await first.press('Enter');
   await expect(first).toHaveValue('Inner planets');
   await expect(page.locator('.domino-route')).toContainText('Inner planets');
   const savedBeforeSubmit = await page.evaluate(() => JSON.parse(localStorage.getItem('daily-puzzle-hub.domino.v1') ?? '{}')['2026-12-25']);
   expect(savedBeforeSubmit).toMatchObject({ attempts: 0, score: 0, routeIds: ['inner-planets', '', '', ''] });
   for (const [index, name] of ['Venus', 'Solar System', 'The Sun'].entries()) {
-    const input = page.getByRole('combobox', { name: `Domino stop ${index + 2}, ${['planet', 'system', 'star'][index]}` });
+    const input = page.getByRole('textbox', { name: `Domino stop ${index + 2}, ${['planet', 'system', 'star'][index]}` });
     await input.fill(name);
     await input.press('Enter');
     await expect(input).toHaveValue(name);
@@ -160,7 +155,7 @@ test('Domino restores an existing saved route result', async ({ page }) => {
   await page.reload();
   await page.getByRole('button', { name: /Domino/ }).click();
   await expect(page.getByRole('region', { name: 'Route result' })).toContainText('5/5');
-  await expect(page.getByRole('combobox', { name: 'Domino stop 1, planet group' })).toHaveValue('Inner planets');
+  await expect(page.getByRole('textbox', { name: 'Domino stop 1, planet group' })).toHaveValue('Inner planets');
 });
 
 test('Collector scores a general-knowledge round from the next UTC day', async ({ page }, testInfo) => {
@@ -170,9 +165,9 @@ test('Collector scores a general-knowledge round from the next UTC day', async (
   await expect(page.locator('.category-label')).toContainText('Geography');
   await expect(page.locator('.trait-list')).toContainText('North America');
   for (const [index, answer] of ['Mexico', 'Japan', 'Nepal'].entries()) {
-    await page.getByRole('combobox', { name: `country answer ${index + 1}` }).fill(answer);
+    await page.getByRole('textbox', { name: `country answer ${index + 1}` }).fill(answer);
   }
-  await page.getByRole('combobox', { name: 'country answer 3' }).press('Escape');
+  await page.getByRole('textbox', { name: 'country answer 3' }).press('Enter');
   const submit = page.getByRole('button', { name: /submit and score/i });
   if (testInfo.project.name === 'iphone-14') await submit.click({ force: true });
   else await submit.click();
@@ -185,25 +180,15 @@ test('Domino presents a familiar landmark route on the next UTC day', async ({ p
   await page.getByRole('button', { name: /Domino/ }).click();
   await expect(page.getByRole('heading', { name: 'A landmark to the Moon' })).toBeVisible();
   await expect(page.locator('.domino-route')).toContainText('Eiffel Tower');
-  const first = page.getByRole('combobox', { name: 'Domino stop 1, city' });
+  const first = page.getByRole('textbox', { name: 'Domino stop 1, city' });
   await first.fill('Pari');
   await expect(first).toHaveValue('Pari');
-  if (testInfo.project.name === 'iphone-14') {
-    const dropdownBox = await page.getByRole('listbox', { name: 'Stop 1 suggestions' }).boundingBox();
-    expect(dropdownBox).not.toBeNull();
-    expect(dropdownBox!.x).toBeGreaterThanOrEqual(0);
-    expect(dropdownBox!.x + dropdownBox!.width).toBeLessThanOrEqual(390);
-  }
-  if (testInfo.project.name === 'iphone-14') {
-    await page.getByRole('option', { name: 'Paris', exact: true }).tap({ force: true });
-  } else {
-    await first.press('ArrowDown');
-    await first.press('Enter');
-  }
+  await expect(page.getByRole('listbox')).toHaveCount(0);
+  await first.press('Enter');
   await expect(first).toHaveValue('Paris');
   const categoryHints = ['country', 'continent', 'planet'];
   for (const [index, name] of ['France', 'Europe', 'Earth'].entries()) {
-    const input = page.getByRole('combobox', { name: `Domino stop ${index + 2}, ${categoryHints[index]}` });
+    const input = page.getByRole('textbox', { name: `Domino stop ${index + 2}, ${categoryHints[index]}` });
     await input.fill(name);
     await input.press('Enter');
   }
@@ -260,4 +245,19 @@ test('Footnote restores a previously rejected Paris guess without replaying the 
   const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('daily-puzzle-hub.footnote.v1') ?? '{}'));
   expect(saved['2026-12-26']).toMatchObject({ attempted: true, finished: true, score: 3, guess: 'Paris', reviewSaved: true });
   expect(saved['2026-12-25']).toMatchObject({ score: 0, guess: 'not retrograde rotation' });
+});
+
+test('Footnote keeps raw text until Enter, corrects a clear typo, and never suggests answers', async ({ page }) => {
+  await page.clock.setFixedTime(new Date('2026-12-26T00:05:00Z'));
+  await page.reload();
+  await page.getByRole('button', { name: /Footnote/ }).click();
+  const answer = page.getByRole('textbox', { name: 'Your connection' });
+  await answer.fill('Pariss');
+  await expect(answer).toHaveValue('Pariss');
+  await expect(page.getByRole('listbox')).toHaveCount(0);
+  await answer.press('Enter');
+  await expect(answer).toHaveValue('Paris');
+  await expect(page.locator('.daily-stats')).toContainText('0 / 3 points');
+  await page.getByRole('button', { name: /submit connection/i }).click();
+  await expect(page.getByRole('region', { name: 'Connection result' })).toContainText('3/3');
 });

@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import EntityCombobox from './games/collector/EntityCombobox';
 import DominoGame from './games/domino/DominoGame';
 import FootnoteGame from './games/footnote/FootnoteGame';
-import { assessAnswers, days, displayUtcDate, topicById } from './games/collector/rules';
+import { assessAnswers, days, displayUtcDate, resolveAnswerInput, topicById } from './games/collector/rules';
 import { consecutiveSolvedDays, getRoundProgress, loadProgress, saveProgress, updateRoundProgress, utcDateToday } from './lib/progress';
 import { useUiSounds } from './lib/ui-sounds';
 import type { RoundProgress } from './types';
@@ -17,17 +17,17 @@ function hasSeenHelp(game: GameId) {
 const helpContent: Record<GameId, { title: string; steps: string[]; example: string }> = {
   collector: {
     title: 'How to play Collector',
-    steps: ['Choose three different answer suggestions.', 'Together, your answers can match the five traits.', 'Submit once. Each unique trait is worth one point.'],
+    steps: ['Type three different answers. No answer list is shown.', 'Press Enter, Tab, or leave a field to standardize a recognized name.', 'Submit once. Each unique trait matched is worth one point.'],
     example: 'If two answers share a trait, that trait still counts once.',
   },
   domino: {
     title: 'How to play Domino',
-    steps: ['The start and finish are fixed. Fill the four stop slots in order.', 'Type, then choose a suggestion. Every neighboring pair needs a sourced link.', 'Check your route. The wildcard can cover one missing category for one point.'],
+    steps: ['The start and finish are fixed. Type four stops in order; no answer list is shown.', 'Press Enter, Tab, or leave a field to standardize a recognized stop.', 'Check your route. The wildcard can cover one missing category for one point.'],
     example: 'A city and its country can be neighbors when a source confirms the link.',
   },
   footnote: {
     title: 'How to play Footnote',
-    steps: ['Read all three clues.', 'Enter one verified fact that connects them. A hint is available.', 'Submit one guess, or reveal the connection for one point.'],
+    steps: ['Read all three clues.', 'Type one fact that connects them. No answer list is shown; a hint lowers a correct score to two.', 'Submit once, or reveal for one point before guessing.'],
     example: 'Your connection must apply to all three clues.',
   },
 };
@@ -44,6 +44,7 @@ function App() {
     return firstOpen < 0 ? 2 : firstOpen;
   });
   const [inputs, setInputs] = useState(['', '', '']);
+  const [fieldIssues, setFieldIssues] = useState(['', '', '']);
   const [notice, setNotice] = useState('');
   const [copied, setCopied] = useState(false);
   const [helpOpen, setHelpOpen] = useState(() => !hasSeenHelp('collector'));
@@ -73,6 +74,7 @@ function App() {
       setToday(utcDateToday());
       setActiveIndex(0);
       setInputs(['', '', '']);
+      setFieldIssues(['', '', '']);
       setNotice('');
     }, Math.max(0, nextUtcMidnight - now.getTime() + 30));
     return () => window.clearTimeout(timer);
@@ -97,20 +99,44 @@ function App() {
     const item = getRoundProgress(saved, day.date, round.id);
     setActiveIndex(index);
     setInputs(item.submitted ? item.answerIds.map((id) => roundTopic.answers.find((answer) => answer.id === id)?.canonical ?? '') : ['', '', '']);
+    setFieldIssues(['', '', '']);
     setNotice('');
   }
 
   function changeInput(index: number, value: string) {
     setInputs((current) => current.map((item, slot) => slot === index ? value : item));
+    setFieldIssues((current) => current.map((item, slot) => slot === index ? '' : item));
     if (notice) setNotice('');
   }
 
   function submitGuess() {
     if (progress.submitted) return;
     const result = assessAnswers(inputs, topic, activeRound);
-    if (result.kind === 'incomplete') { setNotice('Fill all three answer fields before scoring this round.'); return; }
-    if (result.kind === 'invalid') { setNotice('Choose a suggestion or enter a complete recognized name in each field.'); return; }
-    if (result.kind === 'duplicate') { setNotice('Each of your three answers must be different.'); return; }
+    if (result.kind === 'incomplete') {
+      setFieldIssues(inputs.map((input) => input.trim() ? '' : 'Enter an answer for this field.'));
+      setNotice('Fill all three answer fields before scoring this round.');
+      return;
+    }
+    if (result.kind === 'invalid') {
+      setFieldIssues(inputs.map((input) => {
+        if (!input.trim()) return 'Enter an answer for this field.';
+        const resolution = resolveAnswerInput(input, topic);
+        return resolution.kind === 'ambiguous' ? `Could be more than one ${topic.answerType}; add detail.` : resolution.kind === 'unknown' ? `Not recognized as a ${topic.answerType}. Your text was kept.` : '';
+      }));
+      setNotice('Check the highlighted answer fields, then submit again.');
+      return;
+    }
+    if (result.kind === 'duplicate') {
+      const ids = inputs.map((input) => {
+        const resolution = resolveAnswerInput(input, topic);
+        return resolution.kind === 'matched' ? resolution.answer.id : '';
+      });
+      setFieldIssues(ids.map((id) => ids.filter((candidate) => candidate === id).length > 1 ? 'This answer is already used in another field.' : ''));
+      setNotice('Each of your three answers must be different.');
+      return;
+    }
+    setInputs(result.answers.map((answer) => answer.canonical));
+    setFieldIssues(['', '', '']);
     const next: RoundProgress = {
       submitted: true,
       score: result.score,
@@ -181,7 +207,7 @@ function App() {
           <form className="guess-form" onSubmit={(event) => { event.preventDefault(); submitGuess(); }}>
             <fieldset disabled={progress.submitted}>
               <legend>YOUR THREE ANSWERS</legend>
-              {inputs.map((value, index) => <EntityCombobox key={`${activeRound.id}-${index}`} index={index} value={value} topic={topic} disabled={progress.submitted} onChange={(next) => changeInput(index, next)} onSelect={() => play('select')} />)}
+              {inputs.map((value, index) => <EntityCombobox key={`${activeRound.id}-${index}`} index={index} value={value} topic={topic} disabled={progress.submitted} validationMessage={fieldIssues[index]} onChange={(next) => changeInput(index, next)} onSelect={() => play('select')} />)}
             </fieldset>
             <button className="submit-button" type="submit" disabled={progress.submitted}> {progress.submitted ? 'SCORE LOCKED' : 'SUBMIT AND SCORE'} <span aria-hidden="true">→</span></button>
           </form>

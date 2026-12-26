@@ -46,78 +46,113 @@
   ],
   "answers": [
     {
-      "id": "canada",
-      "canonical": "Canada",
+      "id": "afg",
+      "canonical": "Afghanistan",
       "aliases": [
-        "CA"
+        "Islamic Republic of Afghanistan",
+        "AF",
+        "Afġānistān",
+        "AFG"
       ],
       "facts": {
-        "north-america": {
-          "text": "Canada is in north america.",
-          "source": "https://www.britannica.com/place/Canada"
+        "asia": {
+          "text": "Afghanistan is classified in Asia by the UN geographic regions standard.",
+          "source": "https://unstats.un.org/unsd/methodology/m49/overview/"
         },
-        "coastline": {
-          "text": "Canada has a coastline.",
-          "source": "https://www.britannica.com/place/Canada"
+        "landlocked": {
+          "text": "Afghanistan is landlocked and has no coastline.",
+          "source": "https://github.com/mledoze/countries"
         }
       }
     },
     {
-      "id": "usa",
-      "canonical": "United States",
+      "id": "ago",
+      "canonical": "Angola",
       "aliases": [
-        "USA"
+        "Republic of Angola",
+        "AO",
+        "República de Angola",
+        "ʁɛpublika de an'ɡɔla",
+        "AGO"
       ],
       "facts": {
-        "north-america": {
-          "text": "United States is in north america.",
-          "source": "https://www.britannica.com/place/Usa"
+        "africa": {
+          "text": "Angola is classified in Africa by the UN geographic regions standard.",
+          "source": "https://unstats.un.org/unsd/methodology/m49/overview/"
         },
         "coastline": {
-          "text": "United States has a coastline.",
-          "source": "https://www.britannica.com/place/Usa"
-        }
-      }
-    },
-    {
-      "id": "mexico",
-      "canonical": "Mexico",
-      "aliases": [
-        "United Mexican States"
-      ],
-      "facts": {
-        "north-america": {
-          "text": "Mexico is in north america.",
-          "source": "https://www.britannica.com/place/Mexico"
-        },
-        "coastline": {
-          "text": "Mexico has a coastline.",
-          "source": "https://www.britannica.com/place/Mexico"
+          "text": "Angola has a coastline.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
         },
         "tropical": {
-          "text": "Some of Mexico?s territory lies in the tropics.",
-          "source": "https://www.britannica.com/place/Mexico"
+          "text": "Part of Angola lies between the Tropic of Cancer and the Tropic of Capricorn.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
         }
       }
     },
     {
-      "id": "brazil",
-      "canonical": "Brazil",
+      "id": "alb",
+      "canonical": "Albania",
       "aliases": [
-        "Brasil"
+        "Republic of Albania",
+        "AL",
+        "Shqipëri",
+        "Shqipëria",
+        "Shqipnia",
+        "ALB"
       ],
       "facts": {
-        "south-america": {
-          "text": "Brazil is in south america.",
-          "source": "https://www.britannica.com/place/Brazil"
+        "europe": {
+          "text": "Albania is classified in Europe by the UN geographic regions standard.",
+          "source": "https://unstats.un.org/unsd/methodology/m49/overview/"
         },
         "coastline": {
-          "text": "Brazil has a coastline.",
-          "source": "https://www.britannica.com/place/Brazil"
+          "text": "Albania has a coastline.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        }
+      }
+    },
+    {
+      "id": "and",
+      "canonical": "Andorra",
+      "aliases": [
+        "Principality of Andorra",
+        "AD",
+        "Principat d'Andorra",
+        "AND"
+      ],
+      "facts": {
+        "europe": {
+          "text": "Andorra is classified in Europe by the UN geographic regions standard.",
+          "source": "https://unstats.un.org/unsd/methodology/m49/overview/"
+        },
+        "landlocked": {
+          "text": "Andorra is landlocked and has no coastline.",
+          "source": "https://github.com/mledoze/countries"
+        }
+      }
+    },
+    {
+      "id": "are",
+      "canonical": "United Arab Emirates",
+      "aliases": [
+        "AE",
+        "UAE",
+        "Emirates",
+        "ARE"
+      ],
+      "facts": {
+        "asia": {
+          "text": "United Arab Emirates is classified in Asia by the UN geographic regions standard.",
+          "source": "https://unstats.un.org/unsd/methodology/m49/overview/"
+        },
+        "coastline": {
+          "text": "United Arab Emirates has a coastline.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
         },
         "tropical": {
-          "text": "Some of Brazil?s territory lies in the tropics.",
-          "source": "https://www.britannica.com/place/Brazil"
+          "text": "Part of United Arab Emirates lies between the Tropic of Cancer and the Tropic of Capricorn.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
         }
       }
     },
@@ -125,164 +160,70 @@
       "id": "argentina",
       "canonical": "Argentina",
       "aliases": [
-        "Argentine Republic"
+        "Argentine Republic",
+        "AR",
+        "República Argentina",
+        "ARG"
       ],
       "facts": {
         "south-america": {
-          "text": "Argentina is in south america.",
-          "source": "https://www.britannica.com/place/Argentina"
+          "text": "Argentina is classified in South America by the UN geographic regions standard.",
+          "source": "https://unstats.un.org/unsd/methodology/m49/overview/"
         },
         "coastline": {
           "text": "Argentina has a coastline.",
-          "source": "https://www.britannica.com/place/Argentina"
-        }
-      }
-    },
-    {
-      "id": "bolivia",
-      "canonical": "Bolivia",
-      "aliases": [
-        "Plurinational State of Bolivia"
-      ],
-      "facts": {
-        "south-america": {
-          "text": "Bolivia is in south america.",
-          "source": "https://www.britannica.com/place/Bolivia"
-        },
-        "landlocked": {
-          "text": "Bolivia is landlocked.",
-          "source": "https://www.britannica.com/place/Bolivia"
-        }
-      }
-    },
-    {
-      "id": "france",
-      "canonical": "France",
-      "aliases": [
-        "French Republic"
-      ],
-      "facts": {
-        "europe": {
-          "text": "France is in europe.",
-          "source": "https://www.britannica.com/place/France"
-        },
-        "coastline": {
-          "text": "France has a coastline.",
-          "source": "https://www.britannica.com/place/France"
-        }
-      }
-    },
-    {
-      "id": "italy",
-      "canonical": "Italy",
-      "aliases": [
-        "Italia"
-      ],
-      "facts": {
-        "europe": {
-          "text": "Italy is in europe.",
-          "source": "https://www.britannica.com/place/Italy"
-        },
-        "coastline": {
-          "text": "Italy has a coastline.",
-          "source": "https://www.britannica.com/place/Italy"
-        }
-      }
-    },
-    {
-      "id": "japan",
-      "canonical": "Japan",
-      "aliases": [
-        "Nippon"
-      ],
-      "facts": {
-        "asia": {
-          "text": "Japan is in asia.",
-          "source": "https://www.britannica.com/place/Japan"
-        },
-        "island-country": {
-          "text": "Japan is an island country.",
-          "source": "https://www.britannica.com/place/Japan"
-        },
-        "coastline": {
-          "text": "Japan has a coastline.",
-          "source": "https://www.britannica.com/place/Japan"
-        }
-      }
-    },
-    {
-      "id": "indonesia",
-      "canonical": "Indonesia",
-      "aliases": [
-        "Republic of Indonesia"
-      ],
-      "facts": {
-        "asia": {
-          "text": "Indonesia is in asia.",
-          "source": "https://www.britannica.com/place/Indonesia"
-        },
-        "island-country": {
-          "text": "Indonesia is an island country.",
-          "source": "https://www.britannica.com/place/Indonesia"
-        },
-        "coastline": {
-          "text": "Indonesia has a coastline.",
-          "source": "https://www.britannica.com/place/Indonesia"
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
         },
         "tropical": {
-          "text": "Some of Indonesia?s territory lies in the tropics.",
-          "source": "https://www.britannica.com/place/Indonesia"
+          "text": "Part of Argentina lies between the Tropic of Cancer and the Tropic of Capricorn.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
         }
       }
     },
     {
-      "id": "nepal",
-      "canonical": "Nepal",
+      "id": "arm",
+      "canonical": "Armenia",
       "aliases": [
-        "Federal Democratic Republic of Nepal"
+        "Republic of Armenia",
+        "AM",
+        "Hayastan",
+        "Հայաստանի Հանրապետություն",
+        "ARM"
       ],
       "facts": {
         "asia": {
-          "text": "Nepal is in asia.",
-          "source": "https://www.britannica.com/place/Nepal"
+          "text": "Armenia is classified in Asia by the UN geographic regions standard.",
+          "source": "https://unstats.un.org/unsd/methodology/m49/overview/"
         },
         "landlocked": {
-          "text": "Nepal is landlocked.",
-          "source": "https://www.britannica.com/place/Nepal"
+          "text": "Armenia is landlocked and has no coastline.",
+          "source": "https://github.com/mledoze/countries"
         }
       }
     },
     {
-      "id": "mongolia",
-      "canonical": "Mongolia",
+      "id": "atg",
+      "canonical": "Antigua and Barbuda",
       "aliases": [
-        "Mongolian State"
+        "AG",
+        "ATG"
       ],
       "facts": {
-        "asia": {
-          "text": "Mongolia is in asia.",
-          "source": "https://www.britannica.com/place/Mongolia"
-        },
-        "landlocked": {
-          "text": "Mongolia is landlocked.",
-          "source": "https://www.britannica.com/place/Mongolia"
-        }
-      }
-    },
-    {
-      "id": "egypt",
-      "canonical": "Egypt",
-      "aliases": [
-        "Arab Republic of Egypt"
-      ],
-      "facts": {
-        "africa": {
-          "text": "Egypt is in africa.",
-          "source": "https://www.britannica.com/place/Egypt"
+        "north-america": {
+          "text": "Antigua and Barbuda is classified in North America by the UN geographic regions standard.",
+          "source": "https://unstats.un.org/unsd/methodology/m49/overview/"
         },
         "coastline": {
-          "text": "Egypt has a coastline.",
-          "source": "https://www.britannica.com/place/Egypt"
+          "text": "Antigua and Barbuda has a coastline.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "island-country": {
+          "text": "Antigua and Barbuda is an island country.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "tropical": {
+          "text": "Part of Antigua and Barbuda lies between the Tropic of Cancer and the Tropic of Capricorn.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
         }
       }
     },
@@ -290,16 +231,4470 @@
       "id": "australia",
       "canonical": "Australia",
       "aliases": [
-        "Commonwealth of Australia"
+        "Commonwealth of Australia",
+        "AU",
+        "AUS"
       ],
       "facts": {
         "oceania": {
-          "text": "Australia is in oceania.",
-          "source": "https://www.britannica.com/place/Australia"
+          "text": "Australia is classified in Oceania by the UN geographic regions standard.",
+          "source": "https://unstats.un.org/unsd/methodology/m49/overview/"
         },
         "coastline": {
           "text": "Australia has a coastline.",
-          "source": "https://www.britannica.com/place/Australia"
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "tropical": {
+          "text": "Part of Australia lies between the Tropic of Cancer and the Tropic of Capricorn.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        }
+      }
+    },
+    {
+      "id": "aut",
+      "canonical": "Austria",
+      "aliases": [
+        "Republic of Austria",
+        "AT",
+        "Osterreich",
+        "Oesterreich",
+        "AUT"
+      ],
+      "facts": {
+        "europe": {
+          "text": "Austria is classified in Europe by the UN geographic regions standard.",
+          "source": "https://unstats.un.org/unsd/methodology/m49/overview/"
+        },
+        "landlocked": {
+          "text": "Austria is landlocked and has no coastline.",
+          "source": "https://github.com/mledoze/countries"
+        }
+      }
+    },
+    {
+      "id": "aze",
+      "canonical": "Azerbaijan",
+      "aliases": [
+        "Republic of Azerbaijan",
+        "AZ",
+        "Azərbaycan Respublikası",
+        "AZE"
+      ],
+      "facts": {
+        "asia": {
+          "text": "Azerbaijan is classified in Asia by the UN geographic regions standard.",
+          "source": "https://unstats.un.org/unsd/methodology/m49/overview/"
+        },
+        "landlocked": {
+          "text": "Azerbaijan is landlocked and has no coastline.",
+          "source": "https://github.com/mledoze/countries"
+        }
+      }
+    },
+    {
+      "id": "bdi",
+      "canonical": "Burundi",
+      "aliases": [
+        "Republic of Burundi",
+        "BI",
+        "Republika y'Uburundi",
+        "République du Burundi",
+        "BDI"
+      ],
+      "facts": {
+        "africa": {
+          "text": "Burundi is classified in Africa by the UN geographic regions standard.",
+          "source": "https://unstats.un.org/unsd/methodology/m49/overview/"
+        },
+        "landlocked": {
+          "text": "Burundi is landlocked and has no coastline.",
+          "source": "https://github.com/mledoze/countries"
+        },
+        "tropical": {
+          "text": "Part of Burundi lies between the Tropic of Cancer and the Tropic of Capricorn.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        }
+      }
+    },
+    {
+      "id": "bel",
+      "canonical": "Belgium",
+      "aliases": [
+        "Kingdom of Belgium",
+        "BE",
+        "België",
+        "Belgie",
+        "Belgien",
+        "Belgique",
+        "Koninkrijk België",
+        "Royaume de Belgique",
+        "Königreich Belgien",
+        "BEL"
+      ],
+      "facts": {
+        "europe": {
+          "text": "Belgium is classified in Europe by the UN geographic regions standard.",
+          "source": "https://unstats.un.org/unsd/methodology/m49/overview/"
+        },
+        "coastline": {
+          "text": "Belgium has a coastline.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        }
+      }
+    },
+    {
+      "id": "ben",
+      "canonical": "Benin",
+      "aliases": [
+        "Republic of Benin",
+        "BJ",
+        "République du Bénin",
+        "BEN"
+      ],
+      "facts": {
+        "africa": {
+          "text": "Benin is classified in Africa by the UN geographic regions standard.",
+          "source": "https://unstats.un.org/unsd/methodology/m49/overview/"
+        },
+        "coastline": {
+          "text": "Benin has a coastline.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "tropical": {
+          "text": "Part of Benin lies between the Tropic of Cancer and the Tropic of Capricorn.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        }
+      }
+    },
+    {
+      "id": "bfa",
+      "canonical": "Burkina Faso",
+      "aliases": [
+        "BF",
+        "BFA"
+      ],
+      "facts": {
+        "africa": {
+          "text": "Burkina Faso is classified in Africa by the UN geographic regions standard.",
+          "source": "https://unstats.un.org/unsd/methodology/m49/overview/"
+        },
+        "landlocked": {
+          "text": "Burkina Faso is landlocked and has no coastline.",
+          "source": "https://github.com/mledoze/countries"
+        },
+        "tropical": {
+          "text": "Part of Burkina Faso lies between the Tropic of Cancer and the Tropic of Capricorn.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        }
+      }
+    },
+    {
+      "id": "bgd",
+      "canonical": "Bangladesh",
+      "aliases": [
+        "People's Republic of Bangladesh",
+        "BD",
+        "Gônôprôjatôntri Bangladesh",
+        "BGD"
+      ],
+      "facts": {
+        "asia": {
+          "text": "Bangladesh is classified in Asia by the UN geographic regions standard.",
+          "source": "https://unstats.un.org/unsd/methodology/m49/overview/"
+        },
+        "coastline": {
+          "text": "Bangladesh has a coastline.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "tropical": {
+          "text": "Part of Bangladesh lies between the Tropic of Cancer and the Tropic of Capricorn.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        }
+      }
+    },
+    {
+      "id": "bgr",
+      "canonical": "Bulgaria",
+      "aliases": [
+        "Republic of Bulgaria",
+        "BG",
+        "Република България",
+        "BGR"
+      ],
+      "facts": {
+        "europe": {
+          "text": "Bulgaria is classified in Europe by the UN geographic regions standard.",
+          "source": "https://unstats.un.org/unsd/methodology/m49/overview/"
+        },
+        "coastline": {
+          "text": "Bulgaria has a coastline.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        }
+      }
+    },
+    {
+      "id": "bhr",
+      "canonical": "Bahrain",
+      "aliases": [
+        "Kingdom of Bahrain",
+        "BH",
+        "Mamlakat al-Baḥrayn",
+        "BHR"
+      ],
+      "facts": {
+        "asia": {
+          "text": "Bahrain is classified in Asia by the UN geographic regions standard.",
+          "source": "https://unstats.un.org/unsd/methodology/m49/overview/"
+        },
+        "coastline": {
+          "text": "Bahrain has a coastline.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "island-country": {
+          "text": "Bahrain is an island country.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        }
+      }
+    },
+    {
+      "id": "bhs",
+      "canonical": "Bahamas",
+      "aliases": [
+        "Commonwealth of the Bahamas",
+        "BS",
+        "BHS"
+      ],
+      "facts": {
+        "north-america": {
+          "text": "Bahamas is classified in North America by the UN geographic regions standard.",
+          "source": "https://unstats.un.org/unsd/methodology/m49/overview/"
+        },
+        "coastline": {
+          "text": "Bahamas has a coastline.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "island-country": {
+          "text": "Bahamas is an island country.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "tropical": {
+          "text": "Part of Bahamas lies between the Tropic of Cancer and the Tropic of Capricorn.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        }
+      }
+    },
+    {
+      "id": "bih",
+      "canonical": "Bosnia and Herzegovina",
+      "aliases": [
+        "BA",
+        "Bosnia-Herzegovina",
+        "Босна и Херцеговина",
+        "BIH"
+      ],
+      "facts": {
+        "europe": {
+          "text": "Bosnia and Herzegovina is classified in Europe by the UN geographic regions standard.",
+          "source": "https://unstats.un.org/unsd/methodology/m49/overview/"
+        },
+        "coastline": {
+          "text": "Bosnia and Herzegovina has a coastline.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        }
+      }
+    },
+    {
+      "id": "blr",
+      "canonical": "Belarus",
+      "aliases": [
+        "Republic of Belarus",
+        "BY",
+        "Bielaruś",
+        "Белоруссия",
+        "Республика Белоруссия",
+        "BLR"
+      ],
+      "facts": {
+        "europe": {
+          "text": "Belarus is classified in Europe by the UN geographic regions standard.",
+          "source": "https://unstats.un.org/unsd/methodology/m49/overview/"
+        },
+        "landlocked": {
+          "text": "Belarus is landlocked and has no coastline.",
+          "source": "https://github.com/mledoze/countries"
+        }
+      }
+    },
+    {
+      "id": "blz",
+      "canonical": "Belize",
+      "aliases": [
+        "BZ",
+        "BLZ"
+      ],
+      "facts": {
+        "north-america": {
+          "text": "Belize is classified in North America by the UN geographic regions standard.",
+          "source": "https://unstats.un.org/unsd/methodology/m49/overview/"
+        },
+        "coastline": {
+          "text": "Belize has a coastline.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "tropical": {
+          "text": "Part of Belize lies between the Tropic of Cancer and the Tropic of Capricorn.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        }
+      }
+    },
+    {
+      "id": "bolivia",
+      "canonical": "Bolivia",
+      "aliases": [
+        "Plurinational State of Bolivia",
+        "BO",
+        "Buliwya",
+        "Wuliwya",
+        "Bolivia, Plurinational State of",
+        "Estado Plurinacional de Bolivia",
+        "Buliwya Mamallaqta",
+        "Wuliwya Suyu",
+        "Tetã Volívia",
+        "BOL"
+      ],
+      "facts": {
+        "south-america": {
+          "text": "Bolivia is classified in South America by the UN geographic regions standard.",
+          "source": "https://unstats.un.org/unsd/methodology/m49/overview/"
+        },
+        "landlocked": {
+          "text": "Bolivia is landlocked and has no coastline.",
+          "source": "https://github.com/mledoze/countries"
+        },
+        "tropical": {
+          "text": "Part of Bolivia lies between the Tropic of Cancer and the Tropic of Capricorn.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        }
+      }
+    },
+    {
+      "id": "brazil",
+      "canonical": "Brazil",
+      "aliases": [
+        "Brasil",
+        "Federative Republic of Brazil",
+        "BR",
+        "República Federativa do Brasil",
+        "BRA"
+      ],
+      "facts": {
+        "south-america": {
+          "text": "Brazil is classified in South America by the UN geographic regions standard.",
+          "source": "https://unstats.un.org/unsd/methodology/m49/overview/"
+        },
+        "coastline": {
+          "text": "Brazil has a coastline.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "tropical": {
+          "text": "Part of Brazil lies between the Tropic of Cancer and the Tropic of Capricorn.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        }
+      }
+    },
+    {
+      "id": "brb",
+      "canonical": "Barbados",
+      "aliases": [
+        "BB",
+        "BRB"
+      ],
+      "facts": {
+        "north-america": {
+          "text": "Barbados is classified in North America by the UN geographic regions standard.",
+          "source": "https://unstats.un.org/unsd/methodology/m49/overview/"
+        },
+        "coastline": {
+          "text": "Barbados has a coastline.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "island-country": {
+          "text": "Barbados is an island country.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "tropical": {
+          "text": "Part of Barbados lies between the Tropic of Cancer and the Tropic of Capricorn.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        }
+      }
+    },
+    {
+      "id": "brn",
+      "canonical": "Brunei",
+      "aliases": [
+        "Nation of Brunei, Abode of Peace",
+        "BN",
+        "Brunei Darussalam",
+        "Nation of Brunei",
+        "the Abode of Peace",
+        "BRN"
+      ],
+      "facts": {
+        "asia": {
+          "text": "Brunei is classified in Asia by the UN geographic regions standard.",
+          "source": "https://unstats.un.org/unsd/methodology/m49/overview/"
+        },
+        "coastline": {
+          "text": "Brunei has a coastline.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "tropical": {
+          "text": "Part of Brunei lies between the Tropic of Cancer and the Tropic of Capricorn.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        }
+      }
+    },
+    {
+      "id": "btn",
+      "canonical": "Bhutan",
+      "aliases": [
+        "Kingdom of Bhutan",
+        "BT",
+        "BTN"
+      ],
+      "facts": {
+        "asia": {
+          "text": "Bhutan is classified in Asia by the UN geographic regions standard.",
+          "source": "https://unstats.un.org/unsd/methodology/m49/overview/"
+        },
+        "landlocked": {
+          "text": "Bhutan is landlocked and has no coastline.",
+          "source": "https://github.com/mledoze/countries"
+        }
+      }
+    },
+    {
+      "id": "bwa",
+      "canonical": "Botswana",
+      "aliases": [
+        "Republic of Botswana",
+        "BW",
+        "Lefatshe la Botswana",
+        "BWA"
+      ],
+      "facts": {
+        "africa": {
+          "text": "Botswana is classified in Africa by the UN geographic regions standard.",
+          "source": "https://unstats.un.org/unsd/methodology/m49/overview/"
+        },
+        "landlocked": {
+          "text": "Botswana is landlocked and has no coastline.",
+          "source": "https://github.com/mledoze/countries"
+        },
+        "tropical": {
+          "text": "Part of Botswana lies between the Tropic of Cancer and the Tropic of Capricorn.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        }
+      }
+    },
+    {
+      "id": "caf",
+      "canonical": "Central African Republic",
+      "aliases": [
+        "CF",
+        "République centrafricaine",
+        "CAF"
+      ],
+      "facts": {
+        "africa": {
+          "text": "Central African Republic is classified in Africa by the UN geographic regions standard.",
+          "source": "https://unstats.un.org/unsd/methodology/m49/overview/"
+        },
+        "landlocked": {
+          "text": "Central African Republic is landlocked and has no coastline.",
+          "source": "https://github.com/mledoze/countries"
+        },
+        "tropical": {
+          "text": "Part of Central African Republic lies between the Tropic of Cancer and the Tropic of Capricorn.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        }
+      }
+    },
+    {
+      "id": "canada",
+      "canonical": "Canada",
+      "aliases": [
+        "CA",
+        "CAN"
+      ],
+      "facts": {
+        "north-america": {
+          "text": "Canada is classified in North America by the UN geographic regions standard.",
+          "source": "https://unstats.un.org/unsd/methodology/m49/overview/"
+        },
+        "coastline": {
+          "text": "Canada has a coastline.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        }
+      }
+    },
+    {
+      "id": "che",
+      "canonical": "Switzerland",
+      "aliases": [
+        "Swiss Confederation",
+        "CH",
+        "Schweiz",
+        "Suisse",
+        "Svizzera",
+        "Svizra",
+        "CHE"
+      ],
+      "facts": {
+        "europe": {
+          "text": "Switzerland is classified in Europe by the UN geographic regions standard.",
+          "source": "https://unstats.un.org/unsd/methodology/m49/overview/"
+        },
+        "landlocked": {
+          "text": "Switzerland is landlocked and has no coastline.",
+          "source": "https://github.com/mledoze/countries"
+        }
+      }
+    },
+    {
+      "id": "chl",
+      "canonical": "Chile",
+      "aliases": [
+        "Republic of Chile",
+        "CL",
+        "República de Chile",
+        "CHL"
+      ],
+      "facts": {
+        "south-america": {
+          "text": "Chile is classified in South America by the UN geographic regions standard.",
+          "source": "https://unstats.un.org/unsd/methodology/m49/overview/"
+        },
+        "coastline": {
+          "text": "Chile has a coastline.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "tropical": {
+          "text": "Part of Chile lies between the Tropic of Cancer and the Tropic of Capricorn.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        }
+      }
+    },
+    {
+      "id": "chn",
+      "canonical": "China",
+      "aliases": [
+        "People's Republic of China",
+        "CN",
+        "Zhōngguó",
+        "Zhongguo",
+        "Zhonghua",
+        "中华人民共和国",
+        "Zhōnghuá Rénmín Gònghéguó",
+        "CHN"
+      ],
+      "facts": {
+        "asia": {
+          "text": "China is classified in Asia by the UN geographic regions standard.",
+          "source": "https://unstats.un.org/unsd/methodology/m49/overview/"
+        },
+        "coastline": {
+          "text": "China has a coastline.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "tropical": {
+          "text": "Part of China lies between the Tropic of Cancer and the Tropic of Capricorn.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        }
+      }
+    },
+    {
+      "id": "civ",
+      "canonical": "Ivory Coast",
+      "aliases": [
+        "Republic of Côte d'Ivoire",
+        "CI",
+        "Côte d'Ivoire",
+        "Cote d'Ivoire",
+        "République de Côte d'Ivoire",
+        "CIV"
+      ],
+      "facts": {
+        "africa": {
+          "text": "Ivory Coast is classified in Africa by the UN geographic regions standard.",
+          "source": "https://unstats.un.org/unsd/methodology/m49/overview/"
+        },
+        "coastline": {
+          "text": "Ivory Coast has a coastline.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "tropical": {
+          "text": "Part of Ivory Coast lies between the Tropic of Cancer and the Tropic of Capricorn.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        }
+      }
+    },
+    {
+      "id": "cmr",
+      "canonical": "Cameroon",
+      "aliases": [
+        "Republic of Cameroon",
+        "CM",
+        "République du Cameroun",
+        "CMR"
+      ],
+      "facts": {
+        "africa": {
+          "text": "Cameroon is classified in Africa by the UN geographic regions standard.",
+          "source": "https://unstats.un.org/unsd/methodology/m49/overview/"
+        },
+        "coastline": {
+          "text": "Cameroon has a coastline.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "tropical": {
+          "text": "Part of Cameroon lies between the Tropic of Cancer and the Tropic of Capricorn.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        }
+      }
+    },
+    {
+      "id": "cod",
+      "canonical": "DR Congo",
+      "aliases": [
+        "Democratic Republic of the Congo",
+        "CD",
+        "Congo-Kinshasa",
+        "Congo, the Democratic Republic of the",
+        "Democratic Republic of Congo",
+        "DRC",
+        "COD"
+      ],
+      "facts": {
+        "africa": {
+          "text": "DR Congo is classified in Africa by the UN geographic regions standard.",
+          "source": "https://unstats.un.org/unsd/methodology/m49/overview/"
+        },
+        "coastline": {
+          "text": "DR Congo has a coastline.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "tropical": {
+          "text": "Part of DR Congo lies between the Tropic of Cancer and the Tropic of Capricorn.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        }
+      }
+    },
+    {
+      "id": "cog",
+      "canonical": "Congo",
+      "aliases": [
+        "Republic of the Congo",
+        "CG",
+        "Congo-Brazzaville",
+        "COG"
+      ],
+      "facts": {
+        "africa": {
+          "text": "Congo is classified in Africa by the UN geographic regions standard.",
+          "source": "https://unstats.un.org/unsd/methodology/m49/overview/"
+        },
+        "coastline": {
+          "text": "Congo has a coastline.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "tropical": {
+          "text": "Part of Congo lies between the Tropic of Cancer and the Tropic of Capricorn.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        }
+      }
+    },
+    {
+      "id": "col",
+      "canonical": "Colombia",
+      "aliases": [
+        "Republic of Colombia",
+        "CO",
+        "República de Colombia",
+        "COL"
+      ],
+      "facts": {
+        "south-america": {
+          "text": "Colombia is classified in South America by the UN geographic regions standard.",
+          "source": "https://unstats.un.org/unsd/methodology/m49/overview/"
+        },
+        "coastline": {
+          "text": "Colombia has a coastline.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "tropical": {
+          "text": "Part of Colombia lies between the Tropic of Cancer and the Tropic of Capricorn.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        }
+      }
+    },
+    {
+      "id": "com",
+      "canonical": "Comoros",
+      "aliases": [
+        "Union of the Comoros",
+        "KM",
+        "Union des Comores",
+        "Udzima wa Komori",
+        "al-Ittiḥād al-Qumurī",
+        "COM"
+      ],
+      "facts": {
+        "africa": {
+          "text": "Comoros is classified in Africa by the UN geographic regions standard.",
+          "source": "https://unstats.un.org/unsd/methodology/m49/overview/"
+        },
+        "coastline": {
+          "text": "Comoros has a coastline.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "island-country": {
+          "text": "Comoros is an island country.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "tropical": {
+          "text": "Part of Comoros lies between the Tropic of Cancer and the Tropic of Capricorn.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        }
+      }
+    },
+    {
+      "id": "cpv",
+      "canonical": "Cape Verde",
+      "aliases": [
+        "Republic of Cabo Verde",
+        "CV",
+        "República de Cabo Verde",
+        "CPV"
+      ],
+      "facts": {
+        "africa": {
+          "text": "Cape Verde is classified in Africa by the UN geographic regions standard.",
+          "source": "https://unstats.un.org/unsd/methodology/m49/overview/"
+        },
+        "coastline": {
+          "text": "Cape Verde has a coastline.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "island-country": {
+          "text": "Cape Verde is an island country.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "tropical": {
+          "text": "Part of Cape Verde lies between the Tropic of Cancer and the Tropic of Capricorn.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        }
+      }
+    },
+    {
+      "id": "cri",
+      "canonical": "Costa Rica",
+      "aliases": [
+        "Republic of Costa Rica",
+        "CR",
+        "República de Costa Rica",
+        "CRI"
+      ],
+      "facts": {
+        "north-america": {
+          "text": "Costa Rica is classified in North America by the UN geographic regions standard.",
+          "source": "https://unstats.un.org/unsd/methodology/m49/overview/"
+        },
+        "coastline": {
+          "text": "Costa Rica has a coastline.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "tropical": {
+          "text": "Part of Costa Rica lies between the Tropic of Cancer and the Tropic of Capricorn.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        }
+      }
+    },
+    {
+      "id": "cub",
+      "canonical": "Cuba",
+      "aliases": [
+        "Republic of Cuba",
+        "CU",
+        "República de Cuba",
+        "CUB"
+      ],
+      "facts": {
+        "north-america": {
+          "text": "Cuba is classified in North America by the UN geographic regions standard.",
+          "source": "https://unstats.un.org/unsd/methodology/m49/overview/"
+        },
+        "coastline": {
+          "text": "Cuba has a coastline.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "island-country": {
+          "text": "Cuba is an island country.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "tropical": {
+          "text": "Part of Cuba lies between the Tropic of Cancer and the Tropic of Capricorn.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        }
+      }
+    },
+    {
+      "id": "cyp",
+      "canonical": "Cyprus",
+      "aliases": [
+        "Republic of Cyprus",
+        "CY",
+        "Kýpros",
+        "Kıbrıs",
+        "Κυπριακή Δημοκρατία",
+        "Kıbrıs Cumhuriyeti",
+        "CYP"
+      ],
+      "facts": {
+        "europe": {
+          "text": "Cyprus is classified in Europe by the UN geographic regions standard.",
+          "source": "https://unstats.un.org/unsd/methodology/m49/overview/"
+        },
+        "coastline": {
+          "text": "Cyprus has a coastline.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "island-country": {
+          "text": "Cyprus is an island country.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        }
+      }
+    },
+    {
+      "id": "cze",
+      "canonical": "Czechia",
+      "aliases": [
+        "Czech Republic",
+        "CZ",
+        "Česká republika",
+        "Česko",
+        "CZE"
+      ],
+      "facts": {
+        "europe": {
+          "text": "Czechia is classified in Europe by the UN geographic regions standard.",
+          "source": "https://unstats.un.org/unsd/methodology/m49/overview/"
+        },
+        "landlocked": {
+          "text": "Czechia is landlocked and has no coastline.",
+          "source": "https://github.com/mledoze/countries"
+        }
+      }
+    },
+    {
+      "id": "deu",
+      "canonical": "Germany",
+      "aliases": [
+        "Federal Republic of Germany",
+        "DE",
+        "Bundesrepublik Deutschland",
+        "DEU"
+      ],
+      "facts": {
+        "europe": {
+          "text": "Germany is classified in Europe by the UN geographic regions standard.",
+          "source": "https://unstats.un.org/unsd/methodology/m49/overview/"
+        },
+        "coastline": {
+          "text": "Germany has a coastline.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        }
+      }
+    },
+    {
+      "id": "dji",
+      "canonical": "Djibouti",
+      "aliases": [
+        "Republic of Djibouti",
+        "DJ",
+        "Jabuuti",
+        "Gabuuti",
+        "République de Djibouti",
+        "Gabuutih Ummuuno",
+        "Jamhuuriyadda Jabuuti",
+        "DJI"
+      ],
+      "facts": {
+        "africa": {
+          "text": "Djibouti is classified in Africa by the UN geographic regions standard.",
+          "source": "https://unstats.un.org/unsd/methodology/m49/overview/"
+        },
+        "coastline": {
+          "text": "Djibouti has a coastline.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "tropical": {
+          "text": "Part of Djibouti lies between the Tropic of Cancer and the Tropic of Capricorn.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        }
+      }
+    },
+    {
+      "id": "dma",
+      "canonical": "Dominica",
+      "aliases": [
+        "Commonwealth of Dominica",
+        "DM",
+        "Dominique",
+        "Wai‘tu kubuli",
+        "DMA"
+      ],
+      "facts": {
+        "north-america": {
+          "text": "Dominica is classified in North America by the UN geographic regions standard.",
+          "source": "https://unstats.un.org/unsd/methodology/m49/overview/"
+        },
+        "coastline": {
+          "text": "Dominica has a coastline.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "island-country": {
+          "text": "Dominica is an island country.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "tropical": {
+          "text": "Part of Dominica lies between the Tropic of Cancer and the Tropic of Capricorn.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        }
+      }
+    },
+    {
+      "id": "dnk",
+      "canonical": "Denmark",
+      "aliases": [
+        "Kingdom of Denmark",
+        "DK",
+        "Danmark",
+        "Kongeriget Danmark",
+        "DNK"
+      ],
+      "facts": {
+        "europe": {
+          "text": "Denmark is classified in Europe by the UN geographic regions standard.",
+          "source": "https://unstats.un.org/unsd/methodology/m49/overview/"
+        },
+        "coastline": {
+          "text": "Denmark has a coastline.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        }
+      }
+    },
+    {
+      "id": "dom",
+      "canonical": "Dominican Republic",
+      "aliases": [
+        "DO",
+        "DOM"
+      ],
+      "facts": {
+        "north-america": {
+          "text": "Dominican Republic is classified in North America by the UN geographic regions standard.",
+          "source": "https://unstats.un.org/unsd/methodology/m49/overview/"
+        },
+        "coastline": {
+          "text": "Dominican Republic has a coastline.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "island-country": {
+          "text": "Dominican Republic is an island country.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "tropical": {
+          "text": "Part of Dominican Republic lies between the Tropic of Cancer and the Tropic of Capricorn.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        }
+      }
+    },
+    {
+      "id": "dza",
+      "canonical": "Algeria",
+      "aliases": [
+        "People's Democratic Republic of Algeria",
+        "DZ",
+        "Dzayer",
+        "Algérie",
+        "DZA"
+      ],
+      "facts": {
+        "africa": {
+          "text": "Algeria is classified in Africa by the UN geographic regions standard.",
+          "source": "https://unstats.un.org/unsd/methodology/m49/overview/"
+        },
+        "coastline": {
+          "text": "Algeria has a coastline.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "tropical": {
+          "text": "Part of Algeria lies between the Tropic of Cancer and the Tropic of Capricorn.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        }
+      }
+    },
+    {
+      "id": "ecu",
+      "canonical": "Ecuador",
+      "aliases": [
+        "Republic of Ecuador",
+        "EC",
+        "República del Ecuador",
+        "ECU"
+      ],
+      "facts": {
+        "south-america": {
+          "text": "Ecuador is classified in South America by the UN geographic regions standard.",
+          "source": "https://unstats.un.org/unsd/methodology/m49/overview/"
+        },
+        "coastline": {
+          "text": "Ecuador has a coastline.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "tropical": {
+          "text": "Part of Ecuador lies between the Tropic of Cancer and the Tropic of Capricorn.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        }
+      }
+    },
+    {
+      "id": "egypt",
+      "canonical": "Egypt",
+      "aliases": [
+        "Arab Republic of Egypt",
+        "EG",
+        "EGY"
+      ],
+      "facts": {
+        "africa": {
+          "text": "Egypt is classified in Africa by the UN geographic regions standard.",
+          "source": "https://unstats.un.org/unsd/methodology/m49/overview/"
+        },
+        "coastline": {
+          "text": "Egypt has a coastline.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "tropical": {
+          "text": "Part of Egypt lies between the Tropic of Cancer and the Tropic of Capricorn.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        }
+      }
+    },
+    {
+      "id": "eri",
+      "canonical": "Eritrea",
+      "aliases": [
+        "State of Eritrea",
+        "ER",
+        "ሃገረ ኤርትራ",
+        "Dawlat Iritriyá",
+        "ʾErtrā",
+        "Iritriyā",
+        "ERI"
+      ],
+      "facts": {
+        "africa": {
+          "text": "Eritrea is classified in Africa by the UN geographic regions standard.",
+          "source": "https://unstats.un.org/unsd/methodology/m49/overview/"
+        },
+        "coastline": {
+          "text": "Eritrea has a coastline.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "tropical": {
+          "text": "Part of Eritrea lies between the Tropic of Cancer and the Tropic of Capricorn.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        }
+      }
+    },
+    {
+      "id": "esp",
+      "canonical": "Spain",
+      "aliases": [
+        "Kingdom of Spain",
+        "ES",
+        "Reino de España",
+        "ESP"
+      ],
+      "facts": {
+        "europe": {
+          "text": "Spain is classified in Europe by the UN geographic regions standard.",
+          "source": "https://unstats.un.org/unsd/methodology/m49/overview/"
+        },
+        "coastline": {
+          "text": "Spain has a coastline.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        }
+      }
+    },
+    {
+      "id": "est",
+      "canonical": "Estonia",
+      "aliases": [
+        "Republic of Estonia",
+        "EE",
+        "Eesti",
+        "Eesti Vabariik",
+        "EST"
+      ],
+      "facts": {
+        "europe": {
+          "text": "Estonia is classified in Europe by the UN geographic regions standard.",
+          "source": "https://unstats.un.org/unsd/methodology/m49/overview/"
+        },
+        "coastline": {
+          "text": "Estonia has a coastline.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        }
+      }
+    },
+    {
+      "id": "eth",
+      "canonical": "Ethiopia",
+      "aliases": [
+        "Federal Democratic Republic of Ethiopia",
+        "ET",
+        "ʾĪtyōṗṗyā",
+        "የኢትዮጵያ ፌዴራላዊ ዲሞክራሲያዊ ሪፐብሊክ",
+        "ETH"
+      ],
+      "facts": {
+        "africa": {
+          "text": "Ethiopia is classified in Africa by the UN geographic regions standard.",
+          "source": "https://unstats.un.org/unsd/methodology/m49/overview/"
+        },
+        "landlocked": {
+          "text": "Ethiopia is landlocked and has no coastline.",
+          "source": "https://github.com/mledoze/countries"
+        },
+        "tropical": {
+          "text": "Part of Ethiopia lies between the Tropic of Cancer and the Tropic of Capricorn.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        }
+      }
+    },
+    {
+      "id": "fin",
+      "canonical": "Finland",
+      "aliases": [
+        "Republic of Finland",
+        "FI",
+        "Suomi",
+        "Suomen tasavalta",
+        "Republiken Finland",
+        "FIN"
+      ],
+      "facts": {
+        "europe": {
+          "text": "Finland is classified in Europe by the UN geographic regions standard.",
+          "source": "https://unstats.un.org/unsd/methodology/m49/overview/"
+        },
+        "coastline": {
+          "text": "Finland has a coastline.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        }
+      }
+    },
+    {
+      "id": "fji",
+      "canonical": "Fiji",
+      "aliases": [
+        "Republic of Fiji",
+        "FJ",
+        "Viti",
+        "Matanitu ko Viti",
+        "Fijī Gaṇarājya",
+        "FJI"
+      ],
+      "facts": {
+        "oceania": {
+          "text": "Fiji is classified in Oceania by the UN geographic regions standard.",
+          "source": "https://unstats.un.org/unsd/methodology/m49/overview/"
+        },
+        "coastline": {
+          "text": "Fiji has a coastline.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "island-country": {
+          "text": "Fiji is an island country.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "tropical": {
+          "text": "Part of Fiji lies between the Tropic of Cancer and the Tropic of Capricorn.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        }
+      }
+    },
+    {
+      "id": "france",
+      "canonical": "France",
+      "aliases": [
+        "French Republic",
+        "FR",
+        "République française",
+        "FRA"
+      ],
+      "facts": {
+        "europe": {
+          "text": "France is classified in Europe by the UN geographic regions standard.",
+          "source": "https://unstats.un.org/unsd/methodology/m49/overview/"
+        },
+        "coastline": {
+          "text": "France has a coastline.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "tropical": {
+          "text": "Part of France lies between the Tropic of Cancer and the Tropic of Capricorn.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        }
+      }
+    },
+    {
+      "id": "fsm",
+      "canonical": "Micronesia",
+      "aliases": [
+        "Federated States of Micronesia",
+        "FM",
+        "Micronesia, Federated States of",
+        "FSM"
+      ],
+      "facts": {
+        "oceania": {
+          "text": "Micronesia is classified in Oceania by the UN geographic regions standard.",
+          "source": "https://unstats.un.org/unsd/methodology/m49/overview/"
+        },
+        "coastline": {
+          "text": "Micronesia has a coastline.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "island-country": {
+          "text": "Micronesia is an island country.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "tropical": {
+          "text": "Part of Micronesia lies between the Tropic of Cancer and the Tropic of Capricorn.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        }
+      }
+    },
+    {
+      "id": "gab",
+      "canonical": "Gabon",
+      "aliases": [
+        "Gabonese Republic",
+        "GA",
+        "République Gabonaise",
+        "GAB"
+      ],
+      "facts": {
+        "africa": {
+          "text": "Gabon is classified in Africa by the UN geographic regions standard.",
+          "source": "https://unstats.un.org/unsd/methodology/m49/overview/"
+        },
+        "coastline": {
+          "text": "Gabon has a coastline.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "tropical": {
+          "text": "Part of Gabon lies between the Tropic of Cancer and the Tropic of Capricorn.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        }
+      }
+    },
+    {
+      "id": "gbr",
+      "canonical": "United Kingdom",
+      "aliases": [
+        "United Kingdom of Great Britain and Northern Ireland",
+        "GB",
+        "UK",
+        "Great Britain",
+        "GBR"
+      ],
+      "facts": {
+        "europe": {
+          "text": "United Kingdom is classified in Europe by the UN geographic regions standard.",
+          "source": "https://unstats.un.org/unsd/methodology/m49/overview/"
+        },
+        "coastline": {
+          "text": "United Kingdom has a coastline.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "island-country": {
+          "text": "United Kingdom is an island country.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        }
+      }
+    },
+    {
+      "id": "geo",
+      "canonical": "Georgia",
+      "aliases": [
+        "GE",
+        "Sakartvelo",
+        "GEO"
+      ],
+      "facts": {
+        "asia": {
+          "text": "Georgia is classified in Asia by the UN geographic regions standard.",
+          "source": "https://unstats.un.org/unsd/methodology/m49/overview/"
+        },
+        "coastline": {
+          "text": "Georgia has a coastline.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        }
+      }
+    },
+    {
+      "id": "gha",
+      "canonical": "Ghana",
+      "aliases": [
+        "Republic of Ghana",
+        "GH",
+        "GHA"
+      ],
+      "facts": {
+        "africa": {
+          "text": "Ghana is classified in Africa by the UN geographic regions standard.",
+          "source": "https://unstats.un.org/unsd/methodology/m49/overview/"
+        },
+        "coastline": {
+          "text": "Ghana has a coastline.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "tropical": {
+          "text": "Part of Ghana lies between the Tropic of Cancer and the Tropic of Capricorn.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        }
+      }
+    },
+    {
+      "id": "gin",
+      "canonical": "Guinea",
+      "aliases": [
+        "Republic of Guinea",
+        "GN",
+        "République de Guinée",
+        "GIN"
+      ],
+      "facts": {
+        "africa": {
+          "text": "Guinea is classified in Africa by the UN geographic regions standard.",
+          "source": "https://unstats.un.org/unsd/methodology/m49/overview/"
+        },
+        "coastline": {
+          "text": "Guinea has a coastline.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "tropical": {
+          "text": "Part of Guinea lies between the Tropic of Cancer and the Tropic of Capricorn.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        }
+      }
+    },
+    {
+      "id": "gmb",
+      "canonical": "Gambia",
+      "aliases": [
+        "Republic of the Gambia",
+        "GM",
+        "GMB"
+      ],
+      "facts": {
+        "africa": {
+          "text": "Gambia is classified in Africa by the UN geographic regions standard.",
+          "source": "https://unstats.un.org/unsd/methodology/m49/overview/"
+        },
+        "coastline": {
+          "text": "Gambia has a coastline.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "tropical": {
+          "text": "Part of Gambia lies between the Tropic of Cancer and the Tropic of Capricorn.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        }
+      }
+    },
+    {
+      "id": "gnb",
+      "canonical": "Guinea-Bissau",
+      "aliases": [
+        "Republic of Guinea-Bissau",
+        "GW",
+        "República da Guiné-Bissau",
+        "GNB"
+      ],
+      "facts": {
+        "africa": {
+          "text": "Guinea-Bissau is classified in Africa by the UN geographic regions standard.",
+          "source": "https://unstats.un.org/unsd/methodology/m49/overview/"
+        },
+        "coastline": {
+          "text": "Guinea-Bissau has a coastline.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "tropical": {
+          "text": "Part of Guinea-Bissau lies between the Tropic of Cancer and the Tropic of Capricorn.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        }
+      }
+    },
+    {
+      "id": "gnq",
+      "canonical": "Equatorial Guinea",
+      "aliases": [
+        "Republic of Equatorial Guinea",
+        "GQ",
+        "República de Guinea Ecuatorial",
+        "République de Guinée équatoriale",
+        "República da Guiné Equatorial",
+        "GNQ"
+      ],
+      "facts": {
+        "africa": {
+          "text": "Equatorial Guinea is classified in Africa by the UN geographic regions standard.",
+          "source": "https://unstats.un.org/unsd/methodology/m49/overview/"
+        },
+        "coastline": {
+          "text": "Equatorial Guinea has a coastline.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "tropical": {
+          "text": "Part of Equatorial Guinea lies between the Tropic of Cancer and the Tropic of Capricorn.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        }
+      }
+    },
+    {
+      "id": "grc",
+      "canonical": "Greece",
+      "aliases": [
+        "Hellenic Republic",
+        "GR",
+        "Elláda",
+        "Ελληνική Δημοκρατία",
+        "GRC"
+      ],
+      "facts": {
+        "europe": {
+          "text": "Greece is classified in Europe by the UN geographic regions standard.",
+          "source": "https://unstats.un.org/unsd/methodology/m49/overview/"
+        },
+        "coastline": {
+          "text": "Greece has a coastline.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        }
+      }
+    },
+    {
+      "id": "grd",
+      "canonical": "Grenada",
+      "aliases": [
+        "GD",
+        "GRD"
+      ],
+      "facts": {
+        "north-america": {
+          "text": "Grenada is classified in North America by the UN geographic regions standard.",
+          "source": "https://unstats.un.org/unsd/methodology/m49/overview/"
+        },
+        "coastline": {
+          "text": "Grenada has a coastline.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "island-country": {
+          "text": "Grenada is an island country.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "tropical": {
+          "text": "Part of Grenada lies between the Tropic of Cancer and the Tropic of Capricorn.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        }
+      }
+    },
+    {
+      "id": "gtm",
+      "canonical": "Guatemala",
+      "aliases": [
+        "Republic of Guatemala",
+        "GT",
+        "GTM"
+      ],
+      "facts": {
+        "north-america": {
+          "text": "Guatemala is classified in North America by the UN geographic regions standard.",
+          "source": "https://unstats.un.org/unsd/methodology/m49/overview/"
+        },
+        "coastline": {
+          "text": "Guatemala has a coastline.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "tropical": {
+          "text": "Part of Guatemala lies between the Tropic of Cancer and the Tropic of Capricorn.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        }
+      }
+    },
+    {
+      "id": "guy",
+      "canonical": "Guyana",
+      "aliases": [
+        "Co-operative Republic of Guyana",
+        "GY",
+        "GUY"
+      ],
+      "facts": {
+        "south-america": {
+          "text": "Guyana is classified in South America by the UN geographic regions standard.",
+          "source": "https://unstats.un.org/unsd/methodology/m49/overview/"
+        },
+        "coastline": {
+          "text": "Guyana has a coastline.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "tropical": {
+          "text": "Part of Guyana lies between the Tropic of Cancer and the Tropic of Capricorn.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        }
+      }
+    },
+    {
+      "id": "hnd",
+      "canonical": "Honduras",
+      "aliases": [
+        "Republic of Honduras",
+        "HN",
+        "República de Honduras",
+        "HND"
+      ],
+      "facts": {
+        "north-america": {
+          "text": "Honduras is classified in North America by the UN geographic regions standard.",
+          "source": "https://unstats.un.org/unsd/methodology/m49/overview/"
+        },
+        "coastline": {
+          "text": "Honduras has a coastline.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "tropical": {
+          "text": "Part of Honduras lies between the Tropic of Cancer and the Tropic of Capricorn.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        }
+      }
+    },
+    {
+      "id": "hrv",
+      "canonical": "Croatia",
+      "aliases": [
+        "Republic of Croatia",
+        "HR",
+        "Hrvatska",
+        "Republika Hrvatska",
+        "HRV"
+      ],
+      "facts": {
+        "europe": {
+          "text": "Croatia is classified in Europe by the UN geographic regions standard.",
+          "source": "https://unstats.un.org/unsd/methodology/m49/overview/"
+        },
+        "coastline": {
+          "text": "Croatia has a coastline.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        }
+      }
+    },
+    {
+      "id": "hti",
+      "canonical": "Haiti",
+      "aliases": [
+        "Republic of Haiti",
+        "HT",
+        "République d'Haïti",
+        "Repiblik Ayiti",
+        "HTI"
+      ],
+      "facts": {
+        "north-america": {
+          "text": "Haiti is classified in North America by the UN geographic regions standard.",
+          "source": "https://unstats.un.org/unsd/methodology/m49/overview/"
+        },
+        "coastline": {
+          "text": "Haiti has a coastline.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "island-country": {
+          "text": "Haiti is an island country.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "tropical": {
+          "text": "Part of Haiti lies between the Tropic of Cancer and the Tropic of Capricorn.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        }
+      }
+    },
+    {
+      "id": "hun",
+      "canonical": "Hungary",
+      "aliases": [
+        "HU",
+        "HUN"
+      ],
+      "facts": {
+        "europe": {
+          "text": "Hungary is classified in Europe by the UN geographic regions standard.",
+          "source": "https://unstats.un.org/unsd/methodology/m49/overview/"
+        },
+        "landlocked": {
+          "text": "Hungary is landlocked and has no coastline.",
+          "source": "https://github.com/mledoze/countries"
+        }
+      }
+    },
+    {
+      "id": "indonesia",
+      "canonical": "Indonesia",
+      "aliases": [
+        "Republic of Indonesia",
+        "ID",
+        "Republik Indonesia",
+        "IDN"
+      ],
+      "facts": {
+        "asia": {
+          "text": "Indonesia is classified in Asia by the UN geographic regions standard.",
+          "source": "https://unstats.un.org/unsd/methodology/m49/overview/"
+        },
+        "island-country": {
+          "text": "Indonesia is an island country.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "coastline": {
+          "text": "Indonesia has a coastline.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "tropical": {
+          "text": "Part of Indonesia lies between the Tropic of Cancer and the Tropic of Capricorn.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        }
+      }
+    },
+    {
+      "id": "ind",
+      "canonical": "India",
+      "aliases": [
+        "Republic of India",
+        "IN",
+        "Bhārat",
+        "Bharat Ganrajya",
+        "இந்தியா",
+        "IND"
+      ],
+      "facts": {
+        "asia": {
+          "text": "India is classified in Asia by the UN geographic regions standard.",
+          "source": "https://unstats.un.org/unsd/methodology/m49/overview/"
+        },
+        "coastline": {
+          "text": "India has a coastline.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "tropical": {
+          "text": "Part of India lies between the Tropic of Cancer and the Tropic of Capricorn.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        }
+      }
+    },
+    {
+      "id": "irl",
+      "canonical": "Ireland",
+      "aliases": [
+        "Republic of Ireland",
+        "IE",
+        "Éire",
+        "Poblacht na hÉireann",
+        "IRL"
+      ],
+      "facts": {
+        "europe": {
+          "text": "Ireland is classified in Europe by the UN geographic regions standard.",
+          "source": "https://unstats.un.org/unsd/methodology/m49/overview/"
+        },
+        "coastline": {
+          "text": "Ireland has a coastline.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "island-country": {
+          "text": "Ireland is an island country.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        }
+      }
+    },
+    {
+      "id": "irn",
+      "canonical": "Iran",
+      "aliases": [
+        "Islamic Republic of Iran",
+        "IR",
+        "Iran, Islamic Republic of",
+        "Jomhuri-ye Eslāmi-ye Irān",
+        "IRN"
+      ],
+      "facts": {
+        "asia": {
+          "text": "Iran is classified in Asia by the UN geographic regions standard.",
+          "source": "https://unstats.un.org/unsd/methodology/m49/overview/"
+        },
+        "coastline": {
+          "text": "Iran has a coastline.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        }
+      }
+    },
+    {
+      "id": "irq",
+      "canonical": "Iraq",
+      "aliases": [
+        "Republic of Iraq",
+        "IQ",
+        "Jumhūriyyat al-‘Irāq",
+        "IRQ"
+      ],
+      "facts": {
+        "asia": {
+          "text": "Iraq is classified in Asia by the UN geographic regions standard.",
+          "source": "https://unstats.un.org/unsd/methodology/m49/overview/"
+        },
+        "coastline": {
+          "text": "Iraq has a coastline.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        }
+      }
+    },
+    {
+      "id": "isl",
+      "canonical": "Iceland",
+      "aliases": [
+        "IS",
+        "Island",
+        "Republic of Iceland",
+        "Lýðveldið Ísland",
+        "ISL"
+      ],
+      "facts": {
+        "europe": {
+          "text": "Iceland is classified in Europe by the UN geographic regions standard.",
+          "source": "https://unstats.un.org/unsd/methodology/m49/overview/"
+        },
+        "coastline": {
+          "text": "Iceland has a coastline.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "island-country": {
+          "text": "Iceland is an island country.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        }
+      }
+    },
+    {
+      "id": "isr",
+      "canonical": "Israel",
+      "aliases": [
+        "State of Israel",
+        "IL",
+        "Medīnat Yisrā'el",
+        "ISR"
+      ],
+      "facts": {
+        "asia": {
+          "text": "Israel is classified in Asia by the UN geographic regions standard.",
+          "source": "https://unstats.un.org/unsd/methodology/m49/overview/"
+        },
+        "coastline": {
+          "text": "Israel has a coastline.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        }
+      }
+    },
+    {
+      "id": "italy",
+      "canonical": "Italy",
+      "aliases": [
+        "Italia",
+        "Italian Republic",
+        "IT",
+        "Repubblica italiana",
+        "ITA"
+      ],
+      "facts": {
+        "europe": {
+          "text": "Italy is classified in Europe by the UN geographic regions standard.",
+          "source": "https://unstats.un.org/unsd/methodology/m49/overview/"
+        },
+        "coastline": {
+          "text": "Italy has a coastline.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        }
+      }
+    },
+    {
+      "id": "jam",
+      "canonical": "Jamaica",
+      "aliases": [
+        "JM",
+        "JAM"
+      ],
+      "facts": {
+        "north-america": {
+          "text": "Jamaica is classified in North America by the UN geographic regions standard.",
+          "source": "https://unstats.un.org/unsd/methodology/m49/overview/"
+        },
+        "coastline": {
+          "text": "Jamaica has a coastline.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "island-country": {
+          "text": "Jamaica is an island country.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "tropical": {
+          "text": "Part of Jamaica lies between the Tropic of Cancer and the Tropic of Capricorn.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        }
+      }
+    },
+    {
+      "id": "jor",
+      "canonical": "Jordan",
+      "aliases": [
+        "Hashemite Kingdom of Jordan",
+        "JO",
+        "al-Mamlakah al-Urdunīyah al-Hāshimīyah",
+        "JOR"
+      ],
+      "facts": {
+        "asia": {
+          "text": "Jordan is classified in Asia by the UN geographic regions standard.",
+          "source": "https://unstats.un.org/unsd/methodology/m49/overview/"
+        },
+        "coastline": {
+          "text": "Jordan has a coastline.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        }
+      }
+    },
+    {
+      "id": "japan",
+      "canonical": "Japan",
+      "aliases": [
+        "Nippon",
+        "JP",
+        "Nihon",
+        "JPN"
+      ],
+      "facts": {
+        "asia": {
+          "text": "Japan is classified in Asia by the UN geographic regions standard.",
+          "source": "https://unstats.un.org/unsd/methodology/m49/overview/"
+        },
+        "island-country": {
+          "text": "Japan is an island country.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "coastline": {
+          "text": "Japan has a coastline.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        }
+      }
+    },
+    {
+      "id": "kaz",
+      "canonical": "Kazakhstan",
+      "aliases": [
+        "Republic of Kazakhstan",
+        "KZ",
+        "Qazaqstan",
+        "Казахстан",
+        "Қазақстан Республикасы",
+        "Qazaqstan Respublïkası",
+        "Республика Казахстан",
+        "Respublika Kazakhstan",
+        "KAZ"
+      ],
+      "facts": {
+        "asia": {
+          "text": "Kazakhstan is classified in Asia by the UN geographic regions standard.",
+          "source": "https://unstats.un.org/unsd/methodology/m49/overview/"
+        },
+        "landlocked": {
+          "text": "Kazakhstan is landlocked and has no coastline.",
+          "source": "https://github.com/mledoze/countries"
+        }
+      }
+    },
+    {
+      "id": "ken",
+      "canonical": "Kenya",
+      "aliases": [
+        "Republic of Kenya",
+        "KE",
+        "Jamhuri ya Kenya",
+        "KEN"
+      ],
+      "facts": {
+        "africa": {
+          "text": "Kenya is classified in Africa by the UN geographic regions standard.",
+          "source": "https://unstats.un.org/unsd/methodology/m49/overview/"
+        },
+        "coastline": {
+          "text": "Kenya has a coastline.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "tropical": {
+          "text": "Part of Kenya lies between the Tropic of Cancer and the Tropic of Capricorn.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        }
+      }
+    },
+    {
+      "id": "kgz",
+      "canonical": "Kyrgyzstan",
+      "aliases": [
+        "Kyrgyz Republic",
+        "KG",
+        "Киргизия",
+        "Кыргыз Республикасы",
+        "Kyrgyz Respublikasy",
+        "KGZ"
+      ],
+      "facts": {
+        "asia": {
+          "text": "Kyrgyzstan is classified in Asia by the UN geographic regions standard.",
+          "source": "https://unstats.un.org/unsd/methodology/m49/overview/"
+        },
+        "landlocked": {
+          "text": "Kyrgyzstan is landlocked and has no coastline.",
+          "source": "https://github.com/mledoze/countries"
+        }
+      }
+    },
+    {
+      "id": "khm",
+      "canonical": "Cambodia",
+      "aliases": [
+        "Kingdom of Cambodia",
+        "KH",
+        "KHM"
+      ],
+      "facts": {
+        "asia": {
+          "text": "Cambodia is classified in Asia by the UN geographic regions standard.",
+          "source": "https://unstats.un.org/unsd/methodology/m49/overview/"
+        },
+        "coastline": {
+          "text": "Cambodia has a coastline.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "tropical": {
+          "text": "Part of Cambodia lies between the Tropic of Cancer and the Tropic of Capricorn.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        }
+      }
+    },
+    {
+      "id": "kir",
+      "canonical": "Kiribati",
+      "aliases": [
+        "Independent and Sovereign Republic of Kiribati",
+        "KI",
+        "Republic of Kiribati",
+        "Ribaberiki Kiribati",
+        "KIR"
+      ],
+      "facts": {
+        "oceania": {
+          "text": "Kiribati is classified in Oceania by the UN geographic regions standard.",
+          "source": "https://unstats.un.org/unsd/methodology/m49/overview/"
+        },
+        "coastline": {
+          "text": "Kiribati has a coastline.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "island-country": {
+          "text": "Kiribati is an island country.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "tropical": {
+          "text": "Part of Kiribati lies between the Tropic of Cancer and the Tropic of Capricorn.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        }
+      }
+    },
+    {
+      "id": "kna",
+      "canonical": "Saint Kitts and Nevis",
+      "aliases": [
+        "Federation of Saint Christopher and Nevis",
+        "KN",
+        "KNA"
+      ],
+      "facts": {
+        "north-america": {
+          "text": "Saint Kitts and Nevis is classified in North America by the UN geographic regions standard.",
+          "source": "https://unstats.un.org/unsd/methodology/m49/overview/"
+        },
+        "coastline": {
+          "text": "Saint Kitts and Nevis has a coastline.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "island-country": {
+          "text": "Saint Kitts and Nevis is an island country.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "tropical": {
+          "text": "Part of Saint Kitts and Nevis lies between the Tropic of Cancer and the Tropic of Capricorn.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        }
+      }
+    },
+    {
+      "id": "kor",
+      "canonical": "South Korea",
+      "aliases": [
+        "Republic of Korea",
+        "KR",
+        "Korea, Republic of",
+        "남한",
+        "남조선",
+        "KOR"
+      ],
+      "facts": {
+        "asia": {
+          "text": "South Korea is classified in Asia by the UN geographic regions standard.",
+          "source": "https://unstats.un.org/unsd/methodology/m49/overview/"
+        },
+        "coastline": {
+          "text": "South Korea has a coastline.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        }
+      }
+    },
+    {
+      "id": "kwt",
+      "canonical": "Kuwait",
+      "aliases": [
+        "State of Kuwait",
+        "KW",
+        "Dawlat al-Kuwait",
+        "KWT"
+      ],
+      "facts": {
+        "asia": {
+          "text": "Kuwait is classified in Asia by the UN geographic regions standard.",
+          "source": "https://unstats.un.org/unsd/methodology/m49/overview/"
+        },
+        "coastline": {
+          "text": "Kuwait has a coastline.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        }
+      }
+    },
+    {
+      "id": "lao",
+      "canonical": "Laos",
+      "aliases": [
+        "Lao People's Democratic Republic",
+        "LA",
+        "Lao",
+        "Sathalanalat Paxathipatai Paxaxon Lao",
+        "LAO"
+      ],
+      "facts": {
+        "asia": {
+          "text": "Laos is classified in Asia by the UN geographic regions standard.",
+          "source": "https://unstats.un.org/unsd/methodology/m49/overview/"
+        },
+        "landlocked": {
+          "text": "Laos is landlocked and has no coastline.",
+          "source": "https://github.com/mledoze/countries"
+        },
+        "tropical": {
+          "text": "Part of Laos lies between the Tropic of Cancer and the Tropic of Capricorn.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        }
+      }
+    },
+    {
+      "id": "lbn",
+      "canonical": "Lebanon",
+      "aliases": [
+        "Lebanese Republic",
+        "LB",
+        "Al-Jumhūrīyah Al-Libnānīyah",
+        "LBN"
+      ],
+      "facts": {
+        "asia": {
+          "text": "Lebanon is classified in Asia by the UN geographic regions standard.",
+          "source": "https://unstats.un.org/unsd/methodology/m49/overview/"
+        },
+        "coastline": {
+          "text": "Lebanon has a coastline.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        }
+      }
+    },
+    {
+      "id": "lbr",
+      "canonical": "Liberia",
+      "aliases": [
+        "Republic of Liberia",
+        "LR",
+        "LBR"
+      ],
+      "facts": {
+        "africa": {
+          "text": "Liberia is classified in Africa by the UN geographic regions standard.",
+          "source": "https://unstats.un.org/unsd/methodology/m49/overview/"
+        },
+        "coastline": {
+          "text": "Liberia has a coastline.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "tropical": {
+          "text": "Part of Liberia lies between the Tropic of Cancer and the Tropic of Capricorn.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        }
+      }
+    },
+    {
+      "id": "lby",
+      "canonical": "Libya",
+      "aliases": [
+        "State of Libya",
+        "LY",
+        "Dawlat Libya",
+        "LBY"
+      ],
+      "facts": {
+        "africa": {
+          "text": "Libya is classified in Africa by the UN geographic regions standard.",
+          "source": "https://unstats.un.org/unsd/methodology/m49/overview/"
+        },
+        "coastline": {
+          "text": "Libya has a coastline.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "tropical": {
+          "text": "Part of Libya lies between the Tropic of Cancer and the Tropic of Capricorn.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        }
+      }
+    },
+    {
+      "id": "lca",
+      "canonical": "Saint Lucia",
+      "aliases": [
+        "LC",
+        "LCA"
+      ],
+      "facts": {
+        "north-america": {
+          "text": "Saint Lucia is classified in North America by the UN geographic regions standard.",
+          "source": "https://unstats.un.org/unsd/methodology/m49/overview/"
+        },
+        "coastline": {
+          "text": "Saint Lucia has a coastline.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "island-country": {
+          "text": "Saint Lucia is an island country.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "tropical": {
+          "text": "Part of Saint Lucia lies between the Tropic of Cancer and the Tropic of Capricorn.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        }
+      }
+    },
+    {
+      "id": "lie",
+      "canonical": "Liechtenstein",
+      "aliases": [
+        "Principality of Liechtenstein",
+        "LI",
+        "Fürstentum Liechtenstein",
+        "LIE"
+      ],
+      "facts": {
+        "europe": {
+          "text": "Liechtenstein is classified in Europe by the UN geographic regions standard.",
+          "source": "https://unstats.un.org/unsd/methodology/m49/overview/"
+        },
+        "landlocked": {
+          "text": "Liechtenstein is landlocked and has no coastline.",
+          "source": "https://github.com/mledoze/countries"
+        }
+      }
+    },
+    {
+      "id": "lka",
+      "canonical": "Sri Lanka",
+      "aliases": [
+        "Democratic Socialist Republic of Sri Lanka",
+        "LK",
+        "ilaṅkai",
+        "LKA"
+      ],
+      "facts": {
+        "asia": {
+          "text": "Sri Lanka is classified in Asia by the UN geographic regions standard.",
+          "source": "https://unstats.un.org/unsd/methodology/m49/overview/"
+        },
+        "coastline": {
+          "text": "Sri Lanka has a coastline.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "island-country": {
+          "text": "Sri Lanka is an island country.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "tropical": {
+          "text": "Part of Sri Lanka lies between the Tropic of Cancer and the Tropic of Capricorn.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        }
+      }
+    },
+    {
+      "id": "lso",
+      "canonical": "Lesotho",
+      "aliases": [
+        "Kingdom of Lesotho",
+        "LS",
+        "Muso oa Lesotho",
+        "LSO"
+      ],
+      "facts": {
+        "africa": {
+          "text": "Lesotho is classified in Africa by the UN geographic regions standard.",
+          "source": "https://unstats.un.org/unsd/methodology/m49/overview/"
+        },
+        "landlocked": {
+          "text": "Lesotho is landlocked and has no coastline.",
+          "source": "https://github.com/mledoze/countries"
+        }
+      }
+    },
+    {
+      "id": "ltu",
+      "canonical": "Lithuania",
+      "aliases": [
+        "Republic of Lithuania",
+        "LT",
+        "Lietuvos Respublika",
+        "LTU"
+      ],
+      "facts": {
+        "europe": {
+          "text": "Lithuania is classified in Europe by the UN geographic regions standard.",
+          "source": "https://unstats.un.org/unsd/methodology/m49/overview/"
+        },
+        "coastline": {
+          "text": "Lithuania has a coastline.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        }
+      }
+    },
+    {
+      "id": "lux",
+      "canonical": "Luxembourg",
+      "aliases": [
+        "Grand Duchy of Luxembourg",
+        "LU",
+        "Grand-Duché de Luxembourg",
+        "Großherzogtum Luxemburg",
+        "Groussherzogtum Lëtzebuerg",
+        "LUX"
+      ],
+      "facts": {
+        "europe": {
+          "text": "Luxembourg is classified in Europe by the UN geographic regions standard.",
+          "source": "https://unstats.un.org/unsd/methodology/m49/overview/"
+        },
+        "landlocked": {
+          "text": "Luxembourg is landlocked and has no coastline.",
+          "source": "https://github.com/mledoze/countries"
+        }
+      }
+    },
+    {
+      "id": "lva",
+      "canonical": "Latvia",
+      "aliases": [
+        "Republic of Latvia",
+        "LV",
+        "Latvijas Republika",
+        "LVA"
+      ],
+      "facts": {
+        "europe": {
+          "text": "Latvia is classified in Europe by the UN geographic regions standard.",
+          "source": "https://unstats.un.org/unsd/methodology/m49/overview/"
+        },
+        "coastline": {
+          "text": "Latvia has a coastline.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        }
+      }
+    },
+    {
+      "id": "mar",
+      "canonical": "Morocco",
+      "aliases": [
+        "Kingdom of Morocco",
+        "MA",
+        "Al-Mamlakah al-Maġribiyah",
+        "MAR"
+      ],
+      "facts": {
+        "africa": {
+          "text": "Morocco is classified in Africa by the UN geographic regions standard.",
+          "source": "https://unstats.un.org/unsd/methodology/m49/overview/"
+        },
+        "coastline": {
+          "text": "Morocco has a coastline.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "tropical": {
+          "text": "Part of Morocco lies between the Tropic of Cancer and the Tropic of Capricorn.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        }
+      }
+    },
+    {
+      "id": "mco",
+      "canonical": "Monaco",
+      "aliases": [
+        "Principality of Monaco",
+        "MC",
+        "Principauté de Monaco",
+        "MCO"
+      ],
+      "facts": {
+        "europe": {
+          "text": "Monaco is classified in Europe by the UN geographic regions standard.",
+          "source": "https://unstats.un.org/unsd/methodology/m49/overview/"
+        },
+        "coastline": {
+          "text": "Monaco has a coastline.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        }
+      }
+    },
+    {
+      "id": "mda",
+      "canonical": "Moldova",
+      "aliases": [
+        "Republic of Moldova",
+        "MD",
+        "Moldova, Republic of",
+        "Republica Moldova",
+        "MDA"
+      ],
+      "facts": {
+        "europe": {
+          "text": "Moldova is classified in Europe by the UN geographic regions standard.",
+          "source": "https://unstats.un.org/unsd/methodology/m49/overview/"
+        },
+        "landlocked": {
+          "text": "Moldova is landlocked and has no coastline.",
+          "source": "https://github.com/mledoze/countries"
+        }
+      }
+    },
+    {
+      "id": "mdg",
+      "canonical": "Madagascar",
+      "aliases": [
+        "Republic of Madagascar",
+        "MG",
+        "Repoblikan'i Madagasikara",
+        "République de Madagascar",
+        "MDG"
+      ],
+      "facts": {
+        "africa": {
+          "text": "Madagascar is classified in Africa by the UN geographic regions standard.",
+          "source": "https://unstats.un.org/unsd/methodology/m49/overview/"
+        },
+        "coastline": {
+          "text": "Madagascar has a coastline.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "island-country": {
+          "text": "Madagascar is an island country.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "tropical": {
+          "text": "Part of Madagascar lies between the Tropic of Cancer and the Tropic of Capricorn.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        }
+      }
+    },
+    {
+      "id": "mdv",
+      "canonical": "Maldives",
+      "aliases": [
+        "Republic of the Maldives",
+        "MV",
+        "Maldive Islands",
+        "Dhivehi Raajjeyge Jumhooriyya",
+        "MDV"
+      ],
+      "facts": {
+        "asia": {
+          "text": "Maldives is classified in Asia by the UN geographic regions standard.",
+          "source": "https://unstats.un.org/unsd/methodology/m49/overview/"
+        },
+        "coastline": {
+          "text": "Maldives has a coastline.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "island-country": {
+          "text": "Maldives is an island country.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "tropical": {
+          "text": "Part of Maldives lies between the Tropic of Cancer and the Tropic of Capricorn.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        }
+      }
+    },
+    {
+      "id": "mexico",
+      "canonical": "Mexico",
+      "aliases": [
+        "United Mexican States",
+        "MX",
+        "Mexicanos",
+        "Estados Unidos Mexicanos",
+        "MEX"
+      ],
+      "facts": {
+        "north-america": {
+          "text": "Mexico is classified in North America by the UN geographic regions standard.",
+          "source": "https://unstats.un.org/unsd/methodology/m49/overview/"
+        },
+        "coastline": {
+          "text": "Mexico has a coastline.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "tropical": {
+          "text": "Part of Mexico lies between the Tropic of Cancer and the Tropic of Capricorn.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        }
+      }
+    },
+    {
+      "id": "mhl",
+      "canonical": "Marshall Islands",
+      "aliases": [
+        "Republic of the Marshall Islands",
+        "MH",
+        "Aolepān Aorōkin M̧ajeļ",
+        "MHL"
+      ],
+      "facts": {
+        "oceania": {
+          "text": "Marshall Islands is classified in Oceania by the UN geographic regions standard.",
+          "source": "https://unstats.un.org/unsd/methodology/m49/overview/"
+        },
+        "coastline": {
+          "text": "Marshall Islands has a coastline.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "island-country": {
+          "text": "Marshall Islands is an island country.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "tropical": {
+          "text": "Part of Marshall Islands lies between the Tropic of Cancer and the Tropic of Capricorn.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        }
+      }
+    },
+    {
+      "id": "mkd",
+      "canonical": "North Macedonia",
+      "aliases": [
+        "Republic of North Macedonia",
+        "MK",
+        "The former Yugoslav Republic of Macedonia",
+        "Macedonia, The Former Yugoslav Republic of",
+        "Република Северна Македонија",
+        "Macedonia",
+        "MKD"
+      ],
+      "facts": {
+        "europe": {
+          "text": "North Macedonia is classified in Europe by the UN geographic regions standard.",
+          "source": "https://unstats.un.org/unsd/methodology/m49/overview/"
+        },
+        "landlocked": {
+          "text": "North Macedonia is landlocked and has no coastline.",
+          "source": "https://github.com/mledoze/countries"
+        }
+      }
+    },
+    {
+      "id": "mli",
+      "canonical": "Mali",
+      "aliases": [
+        "Republic of Mali",
+        "ML",
+        "République du Mali",
+        "MLI"
+      ],
+      "facts": {
+        "africa": {
+          "text": "Mali is classified in Africa by the UN geographic regions standard.",
+          "source": "https://unstats.un.org/unsd/methodology/m49/overview/"
+        },
+        "landlocked": {
+          "text": "Mali is landlocked and has no coastline.",
+          "source": "https://github.com/mledoze/countries"
+        },
+        "tropical": {
+          "text": "Part of Mali lies between the Tropic of Cancer and the Tropic of Capricorn.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        }
+      }
+    },
+    {
+      "id": "mlt",
+      "canonical": "Malta",
+      "aliases": [
+        "Republic of Malta",
+        "MT",
+        "Repubblika ta' Malta",
+        "MLT"
+      ],
+      "facts": {
+        "europe": {
+          "text": "Malta is classified in Europe by the UN geographic regions standard.",
+          "source": "https://unstats.un.org/unsd/methodology/m49/overview/"
+        },
+        "coastline": {
+          "text": "Malta has a coastline.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "island-country": {
+          "text": "Malta is an island country.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        }
+      }
+    },
+    {
+      "id": "mmr",
+      "canonical": "Myanmar",
+      "aliases": [
+        "Republic of the Union of Myanmar",
+        "MM",
+        "Burma",
+        "Pyidaunzu Thanmăda Myăma Nainngandaw",
+        "MMR"
+      ],
+      "facts": {
+        "asia": {
+          "text": "Myanmar is classified in Asia by the UN geographic regions standard.",
+          "source": "https://unstats.un.org/unsd/methodology/m49/overview/"
+        },
+        "coastline": {
+          "text": "Myanmar has a coastline.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "tropical": {
+          "text": "Part of Myanmar lies between the Tropic of Cancer and the Tropic of Capricorn.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        }
+      }
+    },
+    {
+      "id": "mne",
+      "canonical": "Montenegro",
+      "aliases": [
+        "ME",
+        "Crna Gora",
+        "MNE"
+      ],
+      "facts": {
+        "europe": {
+          "text": "Montenegro is classified in Europe by the UN geographic regions standard.",
+          "source": "https://unstats.un.org/unsd/methodology/m49/overview/"
+        },
+        "coastline": {
+          "text": "Montenegro has a coastline.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        }
+      }
+    },
+    {
+      "id": "mongolia",
+      "canonical": "Mongolia",
+      "aliases": [
+        "Mongolian State",
+        "MN",
+        "MNG"
+      ],
+      "facts": {
+        "asia": {
+          "text": "Mongolia is classified in Asia by the UN geographic regions standard.",
+          "source": "https://unstats.un.org/unsd/methodology/m49/overview/"
+        },
+        "landlocked": {
+          "text": "Mongolia is landlocked and has no coastline.",
+          "source": "https://github.com/mledoze/countries"
+        }
+      }
+    },
+    {
+      "id": "moz",
+      "canonical": "Mozambique",
+      "aliases": [
+        "Republic of Mozambique",
+        "MZ",
+        "República de Moçambique",
+        "MOZ"
+      ],
+      "facts": {
+        "africa": {
+          "text": "Mozambique is classified in Africa by the UN geographic regions standard.",
+          "source": "https://unstats.un.org/unsd/methodology/m49/overview/"
+        },
+        "coastline": {
+          "text": "Mozambique has a coastline.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "tropical": {
+          "text": "Part of Mozambique lies between the Tropic of Cancer and the Tropic of Capricorn.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        }
+      }
+    },
+    {
+      "id": "mrt",
+      "canonical": "Mauritania",
+      "aliases": [
+        "Islamic Republic of Mauritania",
+        "MR",
+        "al-Jumhūriyyah al-ʾIslāmiyyah al-Mūrītāniyyah",
+        "MRT"
+      ],
+      "facts": {
+        "africa": {
+          "text": "Mauritania is classified in Africa by the UN geographic regions standard.",
+          "source": "https://unstats.un.org/unsd/methodology/m49/overview/"
+        },
+        "coastline": {
+          "text": "Mauritania has a coastline.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "tropical": {
+          "text": "Part of Mauritania lies between the Tropic of Cancer and the Tropic of Capricorn.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        }
+      }
+    },
+    {
+      "id": "mus",
+      "canonical": "Mauritius",
+      "aliases": [
+        "Republic of Mauritius",
+        "MU",
+        "République de Maurice",
+        "MUS"
+      ],
+      "facts": {
+        "africa": {
+          "text": "Mauritius is classified in Africa by the UN geographic regions standard.",
+          "source": "https://unstats.un.org/unsd/methodology/m49/overview/"
+        },
+        "coastline": {
+          "text": "Mauritius has a coastline.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "island-country": {
+          "text": "Mauritius is an island country.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "tropical": {
+          "text": "Part of Mauritius lies between the Tropic of Cancer and the Tropic of Capricorn.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        }
+      }
+    },
+    {
+      "id": "mwi",
+      "canonical": "Malawi",
+      "aliases": [
+        "Republic of Malawi",
+        "MW",
+        "MWI"
+      ],
+      "facts": {
+        "africa": {
+          "text": "Malawi is classified in Africa by the UN geographic regions standard.",
+          "source": "https://unstats.un.org/unsd/methodology/m49/overview/"
+        },
+        "landlocked": {
+          "text": "Malawi is landlocked and has no coastline.",
+          "source": "https://github.com/mledoze/countries"
+        },
+        "tropical": {
+          "text": "Part of Malawi lies between the Tropic of Cancer and the Tropic of Capricorn.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        }
+      }
+    },
+    {
+      "id": "mys",
+      "canonical": "Malaysia",
+      "aliases": [
+        "MY",
+        "MYS"
+      ],
+      "facts": {
+        "asia": {
+          "text": "Malaysia is classified in Asia by the UN geographic regions standard.",
+          "source": "https://unstats.un.org/unsd/methodology/m49/overview/"
+        },
+        "coastline": {
+          "text": "Malaysia has a coastline.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "tropical": {
+          "text": "Part of Malaysia lies between the Tropic of Cancer and the Tropic of Capricorn.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        }
+      }
+    },
+    {
+      "id": "nam",
+      "canonical": "Namibia",
+      "aliases": [
+        "Republic of Namibia",
+        "NA",
+        "Namibië",
+        "NAM"
+      ],
+      "facts": {
+        "africa": {
+          "text": "Namibia is classified in Africa by the UN geographic regions standard.",
+          "source": "https://unstats.un.org/unsd/methodology/m49/overview/"
+        },
+        "coastline": {
+          "text": "Namibia has a coastline.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "tropical": {
+          "text": "Part of Namibia lies between the Tropic of Cancer and the Tropic of Capricorn.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        }
+      }
+    },
+    {
+      "id": "ner",
+      "canonical": "Niger",
+      "aliases": [
+        "Republic of Niger",
+        "NE",
+        "Nijar",
+        "NER"
+      ],
+      "facts": {
+        "africa": {
+          "text": "Niger is classified in Africa by the UN geographic regions standard.",
+          "source": "https://unstats.un.org/unsd/methodology/m49/overview/"
+        },
+        "landlocked": {
+          "text": "Niger is landlocked and has no coastline.",
+          "source": "https://github.com/mledoze/countries"
+        },
+        "tropical": {
+          "text": "Part of Niger lies between the Tropic of Cancer and the Tropic of Capricorn.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        }
+      }
+    },
+    {
+      "id": "nga",
+      "canonical": "Nigeria",
+      "aliases": [
+        "Federal Republic of Nigeria",
+        "NG",
+        "Nijeriya",
+        "Naíjíríà",
+        "NGA"
+      ],
+      "facts": {
+        "africa": {
+          "text": "Nigeria is classified in Africa by the UN geographic regions standard.",
+          "source": "https://unstats.un.org/unsd/methodology/m49/overview/"
+        },
+        "coastline": {
+          "text": "Nigeria has a coastline.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "tropical": {
+          "text": "Part of Nigeria lies between the Tropic of Cancer and the Tropic of Capricorn.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        }
+      }
+    },
+    {
+      "id": "nic",
+      "canonical": "Nicaragua",
+      "aliases": [
+        "Republic of Nicaragua",
+        "NI",
+        "República de Nicaragua",
+        "NIC"
+      ],
+      "facts": {
+        "north-america": {
+          "text": "Nicaragua is classified in North America by the UN geographic regions standard.",
+          "source": "https://unstats.un.org/unsd/methodology/m49/overview/"
+        },
+        "coastline": {
+          "text": "Nicaragua has a coastline.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "tropical": {
+          "text": "Part of Nicaragua lies between the Tropic of Cancer and the Tropic of Capricorn.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        }
+      }
+    },
+    {
+      "id": "nld",
+      "canonical": "Netherlands",
+      "aliases": [
+        "Kingdom of the Netherlands",
+        "NL",
+        "Holland",
+        "Nederland",
+        "The Netherlands",
+        "NLD"
+      ],
+      "facts": {
+        "europe": {
+          "text": "Netherlands is classified in Europe by the UN geographic regions standard.",
+          "source": "https://unstats.un.org/unsd/methodology/m49/overview/"
+        },
+        "coastline": {
+          "text": "Netherlands has a coastline.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "tropical": {
+          "text": "Part of Netherlands lies between the Tropic of Cancer and the Tropic of Capricorn.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        }
+      }
+    },
+    {
+      "id": "nor",
+      "canonical": "Norway",
+      "aliases": [
+        "Kingdom of Norway",
+        "NO",
+        "Norge",
+        "Noreg",
+        "Kongeriket Norge",
+        "Kongeriket Noreg",
+        "NOR"
+      ],
+      "facts": {
+        "europe": {
+          "text": "Norway is classified in Europe by the UN geographic regions standard.",
+          "source": "https://unstats.un.org/unsd/methodology/m49/overview/"
+        },
+        "coastline": {
+          "text": "Norway has a coastline.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        }
+      }
+    },
+    {
+      "id": "nepal",
+      "canonical": "Nepal",
+      "aliases": [
+        "Federal Democratic Republic of Nepal",
+        "NP",
+        "Loktāntrik Ganatantra Nepāl",
+        "NPL"
+      ],
+      "facts": {
+        "asia": {
+          "text": "Nepal is classified in Asia by the UN geographic regions standard.",
+          "source": "https://unstats.un.org/unsd/methodology/m49/overview/"
+        },
+        "landlocked": {
+          "text": "Nepal is landlocked and has no coastline.",
+          "source": "https://github.com/mledoze/countries"
+        }
+      }
+    },
+    {
+      "id": "nru",
+      "canonical": "Nauru",
+      "aliases": [
+        "Republic of Nauru",
+        "NR",
+        "Naoero",
+        "Pleasant Island",
+        "Ripublik Naoero",
+        "NRU"
+      ],
+      "facts": {
+        "oceania": {
+          "text": "Nauru is classified in Oceania by the UN geographic regions standard.",
+          "source": "https://unstats.un.org/unsd/methodology/m49/overview/"
+        },
+        "coastline": {
+          "text": "Nauru has a coastline.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "island-country": {
+          "text": "Nauru is an island country.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "tropical": {
+          "text": "Part of Nauru lies between the Tropic of Cancer and the Tropic of Capricorn.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        }
+      }
+    },
+    {
+      "id": "nzl",
+      "canonical": "New Zealand",
+      "aliases": [
+        "NZ",
+        "Aotearoa",
+        "NZL"
+      ],
+      "facts": {
+        "oceania": {
+          "text": "New Zealand is classified in Oceania by the UN geographic regions standard.",
+          "source": "https://unstats.un.org/unsd/methodology/m49/overview/"
+        },
+        "coastline": {
+          "text": "New Zealand has a coastline.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "island-country": {
+          "text": "New Zealand is an island country.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "tropical": {
+          "text": "Part of New Zealand lies between the Tropic of Cancer and the Tropic of Capricorn.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        }
+      }
+    },
+    {
+      "id": "omn",
+      "canonical": "Oman",
+      "aliases": [
+        "Sultanate of Oman",
+        "OM",
+        "Salṭanat ʻUmān",
+        "OMN"
+      ],
+      "facts": {
+        "asia": {
+          "text": "Oman is classified in Asia by the UN geographic regions standard.",
+          "source": "https://unstats.un.org/unsd/methodology/m49/overview/"
+        },
+        "coastline": {
+          "text": "Oman has a coastline.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "tropical": {
+          "text": "Part of Oman lies between the Tropic of Cancer and the Tropic of Capricorn.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        }
+      }
+    },
+    {
+      "id": "pak",
+      "canonical": "Pakistan",
+      "aliases": [
+        "Islamic Republic of Pakistan",
+        "PK",
+        "Islāmī Jumhūriya'eh Pākistān",
+        "PAK"
+      ],
+      "facts": {
+        "asia": {
+          "text": "Pakistan is classified in Asia by the UN geographic regions standard.",
+          "source": "https://unstats.un.org/unsd/methodology/m49/overview/"
+        },
+        "coastline": {
+          "text": "Pakistan has a coastline.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        }
+      }
+    },
+    {
+      "id": "pan",
+      "canonical": "Panama",
+      "aliases": [
+        "Republic of Panama",
+        "PA",
+        "República de Panamá",
+        "PAN"
+      ],
+      "facts": {
+        "north-america": {
+          "text": "Panama is classified in North America by the UN geographic regions standard.",
+          "source": "https://unstats.un.org/unsd/methodology/m49/overview/"
+        },
+        "coastline": {
+          "text": "Panama has a coastline.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "tropical": {
+          "text": "Part of Panama lies between the Tropic of Cancer and the Tropic of Capricorn.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        }
+      }
+    },
+    {
+      "id": "per",
+      "canonical": "Peru",
+      "aliases": [
+        "Republic of Peru",
+        "PE",
+        "República del Perú",
+        "PER"
+      ],
+      "facts": {
+        "south-america": {
+          "text": "Peru is classified in South America by the UN geographic regions standard.",
+          "source": "https://unstats.un.org/unsd/methodology/m49/overview/"
+        },
+        "coastline": {
+          "text": "Peru has a coastline.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "tropical": {
+          "text": "Part of Peru lies between the Tropic of Cancer and the Tropic of Capricorn.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        }
+      }
+    },
+    {
+      "id": "phl",
+      "canonical": "Philippines",
+      "aliases": [
+        "Republic of the Philippines",
+        "PH",
+        "Repúblika ng Pilipinas",
+        "PHL"
+      ],
+      "facts": {
+        "asia": {
+          "text": "Philippines is classified in Asia by the UN geographic regions standard.",
+          "source": "https://unstats.un.org/unsd/methodology/m49/overview/"
+        },
+        "coastline": {
+          "text": "Philippines has a coastline.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "island-country": {
+          "text": "Philippines is an island country.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "tropical": {
+          "text": "Part of Philippines lies between the Tropic of Cancer and the Tropic of Capricorn.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        }
+      }
+    },
+    {
+      "id": "plw",
+      "canonical": "Palau",
+      "aliases": [
+        "Republic of Palau",
+        "PW",
+        "Beluu er a Belau",
+        "PLW"
+      ],
+      "facts": {
+        "oceania": {
+          "text": "Palau is classified in Oceania by the UN geographic regions standard.",
+          "source": "https://unstats.un.org/unsd/methodology/m49/overview/"
+        },
+        "coastline": {
+          "text": "Palau has a coastline.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "island-country": {
+          "text": "Palau is an island country.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "tropical": {
+          "text": "Part of Palau lies between the Tropic of Cancer and the Tropic of Capricorn.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        }
+      }
+    },
+    {
+      "id": "png",
+      "canonical": "Papua New Guinea",
+      "aliases": [
+        "Independent State of Papua New Guinea",
+        "PG",
+        "Independen Stet bilong Papua Niugini",
+        "PNG"
+      ],
+      "facts": {
+        "oceania": {
+          "text": "Papua New Guinea is classified in Oceania by the UN geographic regions standard.",
+          "source": "https://unstats.un.org/unsd/methodology/m49/overview/"
+        },
+        "coastline": {
+          "text": "Papua New Guinea has a coastline.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "island-country": {
+          "text": "Papua New Guinea is an island country.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "tropical": {
+          "text": "Part of Papua New Guinea lies between the Tropic of Cancer and the Tropic of Capricorn.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        }
+      }
+    },
+    {
+      "id": "pol",
+      "canonical": "Poland",
+      "aliases": [
+        "Republic of Poland",
+        "PL",
+        "Rzeczpospolita Polska",
+        "POL"
+      ],
+      "facts": {
+        "europe": {
+          "text": "Poland is classified in Europe by the UN geographic regions standard.",
+          "source": "https://unstats.un.org/unsd/methodology/m49/overview/"
+        },
+        "coastline": {
+          "text": "Poland has a coastline.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        }
+      }
+    },
+    {
+      "id": "prk",
+      "canonical": "North Korea",
+      "aliases": [
+        "Democratic People's Republic of Korea",
+        "KP",
+        "DPRK",
+        "조선민주주의인민공화국",
+        "Chosŏn Minjujuŭi Inmin Konghwaguk",
+        "Korea, Democratic People's Republic of",
+        "북한",
+        "북조선",
+        "PRK"
+      ],
+      "facts": {
+        "asia": {
+          "text": "North Korea is classified in Asia by the UN geographic regions standard.",
+          "source": "https://unstats.un.org/unsd/methodology/m49/overview/"
+        },
+        "coastline": {
+          "text": "North Korea has a coastline.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        }
+      }
+    },
+    {
+      "id": "prt",
+      "canonical": "Portugal",
+      "aliases": [
+        "Portuguese Republic",
+        "PT",
+        "Portuguesa",
+        "República Portuguesa",
+        "PRT"
+      ],
+      "facts": {
+        "europe": {
+          "text": "Portugal is classified in Europe by the UN geographic regions standard.",
+          "source": "https://unstats.un.org/unsd/methodology/m49/overview/"
+        },
+        "coastline": {
+          "text": "Portugal has a coastline.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        }
+      }
+    },
+    {
+      "id": "pry",
+      "canonical": "Paraguay",
+      "aliases": [
+        "Republic of Paraguay",
+        "PY",
+        "República del Paraguay",
+        "Tetã Paraguái",
+        "PRY"
+      ],
+      "facts": {
+        "south-america": {
+          "text": "Paraguay is classified in South America by the UN geographic regions standard.",
+          "source": "https://unstats.un.org/unsd/methodology/m49/overview/"
+        },
+        "landlocked": {
+          "text": "Paraguay is landlocked and has no coastline.",
+          "source": "https://github.com/mledoze/countries"
+        },
+        "tropical": {
+          "text": "Part of Paraguay lies between the Tropic of Cancer and the Tropic of Capricorn.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        }
+      }
+    },
+    {
+      "id": "qat",
+      "canonical": "Qatar",
+      "aliases": [
+        "State of Qatar",
+        "QA",
+        "Dawlat Qaṭar",
+        "QAT"
+      ],
+      "facts": {
+        "asia": {
+          "text": "Qatar is classified in Asia by the UN geographic regions standard.",
+          "source": "https://unstats.un.org/unsd/methodology/m49/overview/"
+        },
+        "coastline": {
+          "text": "Qatar has a coastline.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        }
+      }
+    },
+    {
+      "id": "rou",
+      "canonical": "Romania",
+      "aliases": [
+        "RO",
+        "Rumania",
+        "Roumania",
+        "ROU"
+      ],
+      "facts": {
+        "europe": {
+          "text": "Romania is classified in Europe by the UN geographic regions standard.",
+          "source": "https://unstats.un.org/unsd/methodology/m49/overview/"
+        },
+        "coastline": {
+          "text": "Romania has a coastline.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        }
+      }
+    },
+    {
+      "id": "rus",
+      "canonical": "Russia",
+      "aliases": [
+        "Russian Federation",
+        "RU",
+        "Российская Федерация",
+        "RUS"
+      ],
+      "facts": {
+        "europe": {
+          "text": "Russia is classified in Europe by the UN geographic regions standard.",
+          "source": "https://unstats.un.org/unsd/methodology/m49/overview/"
+        },
+        "coastline": {
+          "text": "Russia has a coastline.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        }
+      }
+    },
+    {
+      "id": "rwa",
+      "canonical": "Rwanda",
+      "aliases": [
+        "Republic of Rwanda",
+        "RW",
+        "Repubulika y'u Rwanda",
+        "République du Rwanda",
+        "RWA"
+      ],
+      "facts": {
+        "africa": {
+          "text": "Rwanda is classified in Africa by the UN geographic regions standard.",
+          "source": "https://unstats.un.org/unsd/methodology/m49/overview/"
+        },
+        "landlocked": {
+          "text": "Rwanda is landlocked and has no coastline.",
+          "source": "https://github.com/mledoze/countries"
+        },
+        "tropical": {
+          "text": "Part of Rwanda lies between the Tropic of Cancer and the Tropic of Capricorn.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        }
+      }
+    },
+    {
+      "id": "sau",
+      "canonical": "Saudi Arabia",
+      "aliases": [
+        "Kingdom of Saudi Arabia",
+        "Saudi",
+        "SA",
+        "Al-Mamlakah al-‘Arabiyyah as-Su‘ūdiyyah",
+        "SAU"
+      ],
+      "facts": {
+        "asia": {
+          "text": "Saudi Arabia is classified in Asia by the UN geographic regions standard.",
+          "source": "https://unstats.un.org/unsd/methodology/m49/overview/"
+        },
+        "coastline": {
+          "text": "Saudi Arabia has a coastline.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "tropical": {
+          "text": "Part of Saudi Arabia lies between the Tropic of Cancer and the Tropic of Capricorn.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        }
+      }
+    },
+    {
+      "id": "sdn",
+      "canonical": "Sudan",
+      "aliases": [
+        "Republic of the Sudan",
+        "SD",
+        "Jumhūrīyat as-Sūdān",
+        "SDN"
+      ],
+      "facts": {
+        "africa": {
+          "text": "Sudan is classified in Africa by the UN geographic regions standard.",
+          "source": "https://unstats.un.org/unsd/methodology/m49/overview/"
+        },
+        "coastline": {
+          "text": "Sudan has a coastline.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "tropical": {
+          "text": "Part of Sudan lies between the Tropic of Cancer and the Tropic of Capricorn.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        }
+      }
+    },
+    {
+      "id": "sen",
+      "canonical": "Senegal",
+      "aliases": [
+        "Republic of Senegal",
+        "SN",
+        "République du Sénégal",
+        "SEN"
+      ],
+      "facts": {
+        "africa": {
+          "text": "Senegal is classified in Africa by the UN geographic regions standard.",
+          "source": "https://unstats.un.org/unsd/methodology/m49/overview/"
+        },
+        "coastline": {
+          "text": "Senegal has a coastline.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "tropical": {
+          "text": "Part of Senegal lies between the Tropic of Cancer and the Tropic of Capricorn.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        }
+      }
+    },
+    {
+      "id": "sgp",
+      "canonical": "Singapore",
+      "aliases": [
+        "Republic of Singapore",
+        "SG",
+        "Singapura",
+        "Republik Singapura",
+        "新加坡共和国",
+        "SGP"
+      ],
+      "facts": {
+        "asia": {
+          "text": "Singapore is classified in Asia by the UN geographic regions standard.",
+          "source": "https://unstats.un.org/unsd/methodology/m49/overview/"
+        },
+        "coastline": {
+          "text": "Singapore has a coastline.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "island-country": {
+          "text": "Singapore is an island country.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "tropical": {
+          "text": "Part of Singapore lies between the Tropic of Cancer and the Tropic of Capricorn.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        }
+      }
+    },
+    {
+      "id": "slb",
+      "canonical": "Solomon Islands",
+      "aliases": [
+        "SB",
+        "SLB"
+      ],
+      "facts": {
+        "oceania": {
+          "text": "Solomon Islands is classified in Oceania by the UN geographic regions standard.",
+          "source": "https://unstats.un.org/unsd/methodology/m49/overview/"
+        },
+        "coastline": {
+          "text": "Solomon Islands has a coastline.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "island-country": {
+          "text": "Solomon Islands is an island country.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "tropical": {
+          "text": "Part of Solomon Islands lies between the Tropic of Cancer and the Tropic of Capricorn.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        }
+      }
+    },
+    {
+      "id": "sle",
+      "canonical": "Sierra Leone",
+      "aliases": [
+        "Republic of Sierra Leone",
+        "SL",
+        "SLE"
+      ],
+      "facts": {
+        "africa": {
+          "text": "Sierra Leone is classified in Africa by the UN geographic regions standard.",
+          "source": "https://unstats.un.org/unsd/methodology/m49/overview/"
+        },
+        "coastline": {
+          "text": "Sierra Leone has a coastline.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "tropical": {
+          "text": "Part of Sierra Leone lies between the Tropic of Cancer and the Tropic of Capricorn.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        }
+      }
+    },
+    {
+      "id": "slv",
+      "canonical": "El Salvador",
+      "aliases": [
+        "Republic of El Salvador",
+        "SV",
+        "República de El Salvador",
+        "SLV"
+      ],
+      "facts": {
+        "north-america": {
+          "text": "El Salvador is classified in North America by the UN geographic regions standard.",
+          "source": "https://unstats.un.org/unsd/methodology/m49/overview/"
+        },
+        "coastline": {
+          "text": "El Salvador has a coastline.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "tropical": {
+          "text": "Part of El Salvador lies between the Tropic of Cancer and the Tropic of Capricorn.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        }
+      }
+    },
+    {
+      "id": "smr",
+      "canonical": "San Marino",
+      "aliases": [
+        "Most Serene Republic of San Marino",
+        "SM",
+        "Republic of San Marino",
+        "Repubblica di San Marino",
+        "SMR"
+      ],
+      "facts": {
+        "europe": {
+          "text": "San Marino is classified in Europe by the UN geographic regions standard.",
+          "source": "https://unstats.un.org/unsd/methodology/m49/overview/"
+        },
+        "landlocked": {
+          "text": "San Marino is landlocked and has no coastline.",
+          "source": "https://github.com/mledoze/countries"
+        }
+      }
+    },
+    {
+      "id": "som",
+      "canonical": "Somalia",
+      "aliases": [
+        "Federal Republic of Somalia",
+        "SO",
+        "aṣ-Ṣūmāl",
+        "Jamhuuriyadda Federaalka Soomaaliya",
+        "Jumhūriyyat aṣ-Ṣūmāl al-Fiderāliyya",
+        "SOM"
+      ],
+      "facts": {
+        "africa": {
+          "text": "Somalia is classified in Africa by the UN geographic regions standard.",
+          "source": "https://unstats.un.org/unsd/methodology/m49/overview/"
+        },
+        "coastline": {
+          "text": "Somalia has a coastline.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "tropical": {
+          "text": "Part of Somalia lies between the Tropic of Cancer and the Tropic of Capricorn.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        }
+      }
+    },
+    {
+      "id": "srb",
+      "canonical": "Serbia",
+      "aliases": [
+        "Republic of Serbia",
+        "RS",
+        "Srbija",
+        "Republika Srbija",
+        "Србија",
+        "Република Србија",
+        "SRB"
+      ],
+      "facts": {
+        "europe": {
+          "text": "Serbia is classified in Europe by the UN geographic regions standard.",
+          "source": "https://unstats.un.org/unsd/methodology/m49/overview/"
+        },
+        "landlocked": {
+          "text": "Serbia is landlocked and has no coastline.",
+          "source": "https://github.com/mledoze/countries"
+        }
+      }
+    },
+    {
+      "id": "ssd",
+      "canonical": "South Sudan",
+      "aliases": [
+        "Republic of South Sudan",
+        "SS",
+        "SSD"
+      ],
+      "facts": {
+        "africa": {
+          "text": "South Sudan is classified in Africa by the UN geographic regions standard.",
+          "source": "https://unstats.un.org/unsd/methodology/m49/overview/"
+        },
+        "landlocked": {
+          "text": "South Sudan is landlocked and has no coastline.",
+          "source": "https://github.com/mledoze/countries"
+        },
+        "tropical": {
+          "text": "Part of South Sudan lies between the Tropic of Cancer and the Tropic of Capricorn.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        }
+      }
+    },
+    {
+      "id": "stp",
+      "canonical": "São Tomé and Príncipe",
+      "aliases": [
+        "Democratic Republic of São Tomé and Príncipe",
+        "ST",
+        "República Democrática de São Tomé e Príncipe",
+        "STP"
+      ],
+      "facts": {
+        "africa": {
+          "text": "São Tomé and Príncipe is classified in Africa by the UN geographic regions standard.",
+          "source": "https://unstats.un.org/unsd/methodology/m49/overview/"
+        },
+        "coastline": {
+          "text": "São Tomé and Príncipe has a coastline.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "island-country": {
+          "text": "São Tomé and Príncipe is an island country.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "tropical": {
+          "text": "Part of São Tomé and Príncipe lies between the Tropic of Cancer and the Tropic of Capricorn.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        }
+      }
+    },
+    {
+      "id": "sur",
+      "canonical": "Suriname",
+      "aliases": [
+        "Republic of Suriname",
+        "SR",
+        "Sarnam",
+        "Sranangron",
+        "Republiek Suriname",
+        "SUR"
+      ],
+      "facts": {
+        "south-america": {
+          "text": "Suriname is classified in South America by the UN geographic regions standard.",
+          "source": "https://unstats.un.org/unsd/methodology/m49/overview/"
+        },
+        "coastline": {
+          "text": "Suriname has a coastline.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "tropical": {
+          "text": "Part of Suriname lies between the Tropic of Cancer and the Tropic of Capricorn.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        }
+      }
+    },
+    {
+      "id": "svk",
+      "canonical": "Slovakia",
+      "aliases": [
+        "Slovak Republic",
+        "SK",
+        "Slovenská republika",
+        "SVK"
+      ],
+      "facts": {
+        "europe": {
+          "text": "Slovakia is classified in Europe by the UN geographic regions standard.",
+          "source": "https://unstats.un.org/unsd/methodology/m49/overview/"
+        },
+        "landlocked": {
+          "text": "Slovakia is landlocked and has no coastline.",
+          "source": "https://github.com/mledoze/countries"
+        }
+      }
+    },
+    {
+      "id": "svn",
+      "canonical": "Slovenia",
+      "aliases": [
+        "Republic of Slovenia",
+        "SI",
+        "Republika Slovenija",
+        "SVN"
+      ],
+      "facts": {
+        "europe": {
+          "text": "Slovenia is classified in Europe by the UN geographic regions standard.",
+          "source": "https://unstats.un.org/unsd/methodology/m49/overview/"
+        },
+        "coastline": {
+          "text": "Slovenia has a coastline.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        }
+      }
+    },
+    {
+      "id": "swe",
+      "canonical": "Sweden",
+      "aliases": [
+        "Kingdom of Sweden",
+        "SE",
+        "Konungariket Sverige",
+        "SWE"
+      ],
+      "facts": {
+        "europe": {
+          "text": "Sweden is classified in Europe by the UN geographic regions standard.",
+          "source": "https://unstats.un.org/unsd/methodology/m49/overview/"
+        },
+        "coastline": {
+          "text": "Sweden has a coastline.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        }
+      }
+    },
+    {
+      "id": "swz",
+      "canonical": "Eswatini",
+      "aliases": [
+        "Kingdom of Eswatini",
+        "SZ",
+        "Swaziland",
+        "weSwatini",
+        "Swatini",
+        "Ngwane",
+        "Umbuso weSwatini",
+        "SWZ"
+      ],
+      "facts": {
+        "africa": {
+          "text": "Eswatini is classified in Africa by the UN geographic regions standard.",
+          "source": "https://unstats.un.org/unsd/methodology/m49/overview/"
+        },
+        "landlocked": {
+          "text": "Eswatini is landlocked and has no coastline.",
+          "source": "https://github.com/mledoze/countries"
+        }
+      }
+    },
+    {
+      "id": "syc",
+      "canonical": "Seychelles",
+      "aliases": [
+        "Republic of Seychelles",
+        "SC",
+        "Repiblik Sesel",
+        "République des Seychelles",
+        "SYC"
+      ],
+      "facts": {
+        "africa": {
+          "text": "Seychelles is classified in Africa by the UN geographic regions standard.",
+          "source": "https://unstats.un.org/unsd/methodology/m49/overview/"
+        },
+        "coastline": {
+          "text": "Seychelles has a coastline.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "island-country": {
+          "text": "Seychelles is an island country.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "tropical": {
+          "text": "Part of Seychelles lies between the Tropic of Cancer and the Tropic of Capricorn.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        }
+      }
+    },
+    {
+      "id": "syr",
+      "canonical": "Syria",
+      "aliases": [
+        "Syrian Arab Republic",
+        "SY",
+        "Al-Jumhūrīyah Al-ʻArabīyah As-Sūrīyah",
+        "SYR"
+      ],
+      "facts": {
+        "asia": {
+          "text": "Syria is classified in Asia by the UN geographic regions standard.",
+          "source": "https://unstats.un.org/unsd/methodology/m49/overview/"
+        },
+        "coastline": {
+          "text": "Syria has a coastline.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        }
+      }
+    },
+    {
+      "id": "tcd",
+      "canonical": "Chad",
+      "aliases": [
+        "Republic of Chad",
+        "TD",
+        "Tchad",
+        "République du Tchad",
+        "TCD"
+      ],
+      "facts": {
+        "africa": {
+          "text": "Chad is classified in Africa by the UN geographic regions standard.",
+          "source": "https://unstats.un.org/unsd/methodology/m49/overview/"
+        },
+        "landlocked": {
+          "text": "Chad is landlocked and has no coastline.",
+          "source": "https://github.com/mledoze/countries"
+        },
+        "tropical": {
+          "text": "Part of Chad lies between the Tropic of Cancer and the Tropic of Capricorn.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        }
+      }
+    },
+    {
+      "id": "tgo",
+      "canonical": "Togo",
+      "aliases": [
+        "Togolese Republic",
+        "TG",
+        "Togolese",
+        "République Togolaise",
+        "TGO"
+      ],
+      "facts": {
+        "africa": {
+          "text": "Togo is classified in Africa by the UN geographic regions standard.",
+          "source": "https://unstats.un.org/unsd/methodology/m49/overview/"
+        },
+        "coastline": {
+          "text": "Togo has a coastline.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "tropical": {
+          "text": "Part of Togo lies between the Tropic of Cancer and the Tropic of Capricorn.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        }
+      }
+    },
+    {
+      "id": "tha",
+      "canonical": "Thailand",
+      "aliases": [
+        "Kingdom of Thailand",
+        "TH",
+        "Prathet",
+        "Thai",
+        "ราชอาณาจักรไทย",
+        "Ratcha Anachak Thai",
+        "THA"
+      ],
+      "facts": {
+        "asia": {
+          "text": "Thailand is classified in Asia by the UN geographic regions standard.",
+          "source": "https://unstats.un.org/unsd/methodology/m49/overview/"
+        },
+        "coastline": {
+          "text": "Thailand has a coastline.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "tropical": {
+          "text": "Part of Thailand lies between the Tropic of Cancer and the Tropic of Capricorn.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        }
+      }
+    },
+    {
+      "id": "tjk",
+      "canonical": "Tajikistan",
+      "aliases": [
+        "Republic of Tajikistan",
+        "TJ",
+        "Toçikiston",
+        "Ҷумҳурии Тоҷикистон",
+        "Çumhuriyi Toçikiston",
+        "TJK"
+      ],
+      "facts": {
+        "asia": {
+          "text": "Tajikistan is classified in Asia by the UN geographic regions standard.",
+          "source": "https://unstats.un.org/unsd/methodology/m49/overview/"
+        },
+        "landlocked": {
+          "text": "Tajikistan is landlocked and has no coastline.",
+          "source": "https://github.com/mledoze/countries"
+        }
+      }
+    },
+    {
+      "id": "tkm",
+      "canonical": "Turkmenistan",
+      "aliases": [
+        "TM",
+        "TKM"
+      ],
+      "facts": {
+        "asia": {
+          "text": "Turkmenistan is classified in Asia by the UN geographic regions standard.",
+          "source": "https://unstats.un.org/unsd/methodology/m49/overview/"
+        },
+        "landlocked": {
+          "text": "Turkmenistan is landlocked and has no coastline.",
+          "source": "https://github.com/mledoze/countries"
+        }
+      }
+    },
+    {
+      "id": "tls",
+      "canonical": "Timor-Leste",
+      "aliases": [
+        "Democratic Republic of Timor-Leste",
+        "TL",
+        "East Timor",
+        "Timor",
+        "República Democrática de Timor-Leste",
+        "Repúblika Demokrátika Timór-Leste",
+        "Timór Lorosa'e",
+        "Timor Lorosae",
+        "TLS"
+      ],
+      "facts": {
+        "asia": {
+          "text": "Timor-Leste is classified in Asia by the UN geographic regions standard.",
+          "source": "https://unstats.un.org/unsd/methodology/m49/overview/"
+        },
+        "coastline": {
+          "text": "Timor-Leste has a coastline.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "island-country": {
+          "text": "Timor-Leste is an island country.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "tropical": {
+          "text": "Part of Timor-Leste lies between the Tropic of Cancer and the Tropic of Capricorn.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        }
+      }
+    },
+    {
+      "id": "ton",
+      "canonical": "Tonga",
+      "aliases": [
+        "Kingdom of Tonga",
+        "TO",
+        "TON"
+      ],
+      "facts": {
+        "oceania": {
+          "text": "Tonga is classified in Oceania by the UN geographic regions standard.",
+          "source": "https://unstats.un.org/unsd/methodology/m49/overview/"
+        },
+        "coastline": {
+          "text": "Tonga has a coastline.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "island-country": {
+          "text": "Tonga is an island country.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "tropical": {
+          "text": "Part of Tonga lies between the Tropic of Cancer and the Tropic of Capricorn.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        }
+      }
+    },
+    {
+      "id": "tto",
+      "canonical": "Trinidad and Tobago",
+      "aliases": [
+        "Republic of Trinidad and Tobago",
+        "TT",
+        "TTO"
+      ],
+      "facts": {
+        "north-america": {
+          "text": "Trinidad and Tobago is classified in North America by the UN geographic regions standard.",
+          "source": "https://unstats.un.org/unsd/methodology/m49/overview/"
+        },
+        "coastline": {
+          "text": "Trinidad and Tobago has a coastline.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "island-country": {
+          "text": "Trinidad and Tobago is an island country.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "tropical": {
+          "text": "Part of Trinidad and Tobago lies between the Tropic of Cancer and the Tropic of Capricorn.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        }
+      }
+    },
+    {
+      "id": "tun",
+      "canonical": "Tunisia",
+      "aliases": [
+        "Tunisian Republic",
+        "TN",
+        "Republic of Tunisia",
+        "al-Jumhūriyyah at-Tūnisiyyah",
+        "TUN"
+      ],
+      "facts": {
+        "africa": {
+          "text": "Tunisia is classified in Africa by the UN geographic regions standard.",
+          "source": "https://unstats.un.org/unsd/methodology/m49/overview/"
+        },
+        "coastline": {
+          "text": "Tunisia has a coastline.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        }
+      }
+    },
+    {
+      "id": "tur",
+      "canonical": "Türkiye",
+      "aliases": [
+        "Republic of Türkiye",
+        "TR",
+        "Republic of Turkey",
+        "Türkiye Cumhuriyeti",
+        "TUR"
+      ],
+      "facts": {
+        "asia": {
+          "text": "Türkiye is classified in Asia by the UN geographic regions standard.",
+          "source": "https://unstats.un.org/unsd/methodology/m49/overview/"
+        },
+        "coastline": {
+          "text": "Türkiye has a coastline.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        }
+      }
+    },
+    {
+      "id": "tuv",
+      "canonical": "Tuvalu",
+      "aliases": [
+        "TV",
+        "TUV"
+      ],
+      "facts": {
+        "oceania": {
+          "text": "Tuvalu is classified in Oceania by the UN geographic regions standard.",
+          "source": "https://unstats.un.org/unsd/methodology/m49/overview/"
+        },
+        "coastline": {
+          "text": "Tuvalu has a coastline.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "island-country": {
+          "text": "Tuvalu is an island country.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "tropical": {
+          "text": "Part of Tuvalu lies between the Tropic of Cancer and the Tropic of Capricorn.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        }
+      }
+    },
+    {
+      "id": "tza",
+      "canonical": "Tanzania",
+      "aliases": [
+        "United Republic of Tanzania",
+        "TZ",
+        "Tanzania, United Republic of",
+        "Jamhuri ya Muungano wa Tanzania",
+        "TZA"
+      ],
+      "facts": {
+        "africa": {
+          "text": "Tanzania is classified in Africa by the UN geographic regions standard.",
+          "source": "https://unstats.un.org/unsd/methodology/m49/overview/"
+        },
+        "coastline": {
+          "text": "Tanzania has a coastline.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "tropical": {
+          "text": "Part of Tanzania lies between the Tropic of Cancer and the Tropic of Capricorn.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        }
+      }
+    },
+    {
+      "id": "uga",
+      "canonical": "Uganda",
+      "aliases": [
+        "Republic of Uganda",
+        "UG",
+        "Jamhuri ya Uganda",
+        "UGA"
+      ],
+      "facts": {
+        "africa": {
+          "text": "Uganda is classified in Africa by the UN geographic regions standard.",
+          "source": "https://unstats.un.org/unsd/methodology/m49/overview/"
+        },
+        "landlocked": {
+          "text": "Uganda is landlocked and has no coastline.",
+          "source": "https://github.com/mledoze/countries"
+        },
+        "tropical": {
+          "text": "Part of Uganda lies between the Tropic of Cancer and the Tropic of Capricorn.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        }
+      }
+    },
+    {
+      "id": "ukr",
+      "canonical": "Ukraine",
+      "aliases": [
+        "UA",
+        "Ukrayina",
+        "UKR"
+      ],
+      "facts": {
+        "europe": {
+          "text": "Ukraine is classified in Europe by the UN geographic regions standard.",
+          "source": "https://unstats.un.org/unsd/methodology/m49/overview/"
+        },
+        "coastline": {
+          "text": "Ukraine has a coastline.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        }
+      }
+    },
+    {
+      "id": "ury",
+      "canonical": "Uruguay",
+      "aliases": [
+        "Oriental Republic of Uruguay",
+        "UY",
+        "República Oriental del Uruguay",
+        "URY"
+      ],
+      "facts": {
+        "south-america": {
+          "text": "Uruguay is classified in South America by the UN geographic regions standard.",
+          "source": "https://unstats.un.org/unsd/methodology/m49/overview/"
+        },
+        "coastline": {
+          "text": "Uruguay has a coastline.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        }
+      }
+    },
+    {
+      "id": "usa",
+      "canonical": "United States",
+      "aliases": [
+        "USA",
+        "United States of America",
+        "US",
+        "U.S.",
+        "U.S.A."
+      ],
+      "facts": {
+        "north-america": {
+          "text": "United States is classified in North America by the UN geographic regions standard.",
+          "source": "https://unstats.un.org/unsd/methodology/m49/overview/"
+        },
+        "coastline": {
+          "text": "United States has a coastline.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "tropical": {
+          "text": "Part of United States lies between the Tropic of Cancer and the Tropic of Capricorn.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        }
+      }
+    },
+    {
+      "id": "uzb",
+      "canonical": "Uzbekistan",
+      "aliases": [
+        "Republic of Uzbekistan",
+        "UZ",
+        "O‘zbekiston Respublikasi",
+        "Ўзбекистон Республикаси",
+        "UZB"
+      ],
+      "facts": {
+        "asia": {
+          "text": "Uzbekistan is classified in Asia by the UN geographic regions standard.",
+          "source": "https://unstats.un.org/unsd/methodology/m49/overview/"
+        },
+        "landlocked": {
+          "text": "Uzbekistan is landlocked and has no coastline.",
+          "source": "https://github.com/mledoze/countries"
+        }
+      }
+    },
+    {
+      "id": "vat",
+      "canonical": "Vatican City",
+      "aliases": [
+        "Vatican City State",
+        "VA",
+        "Holy See (Vatican City State)",
+        "Vatican",
+        "Stato della Città del Vaticano",
+        "VAT"
+      ],
+      "facts": {
+        "europe": {
+          "text": "Vatican City is classified in Europe by the UN geographic regions standard.",
+          "source": "https://unstats.un.org/unsd/methodology/m49/overview/"
+        },
+        "landlocked": {
+          "text": "Vatican City is landlocked and has no coastline.",
+          "source": "https://github.com/mledoze/countries"
+        }
+      }
+    },
+    {
+      "id": "vct",
+      "canonical": "Saint Vincent and the Grenadines",
+      "aliases": [
+        "VC",
+        "VCT"
+      ],
+      "facts": {
+        "north-america": {
+          "text": "Saint Vincent and the Grenadines is classified in North America by the UN geographic regions standard.",
+          "source": "https://unstats.un.org/unsd/methodology/m49/overview/"
+        },
+        "coastline": {
+          "text": "Saint Vincent and the Grenadines has a coastline.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "island-country": {
+          "text": "Saint Vincent and the Grenadines is an island country.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "tropical": {
+          "text": "Part of Saint Vincent and the Grenadines lies between the Tropic of Cancer and the Tropic of Capricorn.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        }
+      }
+    },
+    {
+      "id": "ven",
+      "canonical": "Venezuela",
+      "aliases": [
+        "Bolivarian Republic of Venezuela",
+        "VE",
+        "Venezuela, Bolivarian Republic of",
+        "República Bolivariana de Venezuela",
+        "VEN"
+      ],
+      "facts": {
+        "south-america": {
+          "text": "Venezuela is classified in South America by the UN geographic regions standard.",
+          "source": "https://unstats.un.org/unsd/methodology/m49/overview/"
+        },
+        "coastline": {
+          "text": "Venezuela has a coastline.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "tropical": {
+          "text": "Part of Venezuela lies between the Tropic of Cancer and the Tropic of Capricorn.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        }
+      }
+    },
+    {
+      "id": "vnm",
+      "canonical": "Vietnam",
+      "aliases": [
+        "Socialist Republic of Vietnam",
+        "VN",
+        "Cộng hòa Xã hội chủ nghĩa Việt Nam",
+        "Viet Nam",
+        "VNM"
+      ],
+      "facts": {
+        "asia": {
+          "text": "Vietnam is classified in Asia by the UN geographic regions standard.",
+          "source": "https://unstats.un.org/unsd/methodology/m49/overview/"
+        },
+        "coastline": {
+          "text": "Vietnam has a coastline.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "tropical": {
+          "text": "Part of Vietnam lies between the Tropic of Cancer and the Tropic of Capricorn.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        }
+      }
+    },
+    {
+      "id": "vut",
+      "canonical": "Vanuatu",
+      "aliases": [
+        "Republic of Vanuatu",
+        "VU",
+        "Ripablik blong Vanuatu",
+        "République de Vanuatu",
+        "VUT"
+      ],
+      "facts": {
+        "oceania": {
+          "text": "Vanuatu is classified in Oceania by the UN geographic regions standard.",
+          "source": "https://unstats.un.org/unsd/methodology/m49/overview/"
+        },
+        "coastline": {
+          "text": "Vanuatu has a coastline.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "island-country": {
+          "text": "Vanuatu is an island country.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "tropical": {
+          "text": "Part of Vanuatu lies between the Tropic of Cancer and the Tropic of Capricorn.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        }
+      }
+    },
+    {
+      "id": "wsm",
+      "canonical": "Samoa",
+      "aliases": [
+        "Independent State of Samoa",
+        "WS",
+        "Malo Saʻoloto Tutoʻatasi o Sāmoa",
+        "WSM"
+      ],
+      "facts": {
+        "oceania": {
+          "text": "Samoa is classified in Oceania by the UN geographic regions standard.",
+          "source": "https://unstats.un.org/unsd/methodology/m49/overview/"
+        },
+        "coastline": {
+          "text": "Samoa has a coastline.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "island-country": {
+          "text": "Samoa is an island country.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "tropical": {
+          "text": "Part of Samoa lies between the Tropic of Cancer and the Tropic of Capricorn.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        }
+      }
+    },
+    {
+      "id": "yem",
+      "canonical": "Yemen",
+      "aliases": [
+        "Republic of Yemen",
+        "YE",
+        "Yemeni Republic",
+        "al-Jumhūriyyah al-Yamaniyyah",
+        "YEM"
+      ],
+      "facts": {
+        "asia": {
+          "text": "Yemen is classified in Asia by the UN geographic regions standard.",
+          "source": "https://unstats.un.org/unsd/methodology/m49/overview/"
+        },
+        "coastline": {
+          "text": "Yemen has a coastline.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "tropical": {
+          "text": "Part of Yemen lies between the Tropic of Cancer and the Tropic of Capricorn.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        }
+      }
+    },
+    {
+      "id": "zaf",
+      "canonical": "South Africa",
+      "aliases": [
+        "Republic of South Africa",
+        "ZA",
+        "RSA",
+        "Suid-Afrika",
+        "ZAF"
+      ],
+      "facts": {
+        "africa": {
+          "text": "South Africa is classified in Africa by the UN geographic regions standard.",
+          "source": "https://unstats.un.org/unsd/methodology/m49/overview/"
+        },
+        "coastline": {
+          "text": "South Africa has a coastline.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "tropical": {
+          "text": "Part of South Africa lies between the Tropic of Cancer and the Tropic of Capricorn.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        }
+      }
+    },
+    {
+      "id": "zmb",
+      "canonical": "Zambia",
+      "aliases": [
+        "Republic of Zambia",
+        "ZM",
+        "ZMB"
+      ],
+      "facts": {
+        "africa": {
+          "text": "Zambia is classified in Africa by the UN geographic regions standard.",
+          "source": "https://unstats.un.org/unsd/methodology/m49/overview/"
+        },
+        "landlocked": {
+          "text": "Zambia is landlocked and has no coastline.",
+          "source": "https://github.com/mledoze/countries"
+        },
+        "tropical": {
+          "text": "Part of Zambia lies between the Tropic of Cancer and the Tropic of Capricorn.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        }
+      }
+    },
+    {
+      "id": "zwe",
+      "canonical": "Zimbabwe",
+      "aliases": [
+        "Republic of Zimbabwe",
+        "ZW",
+        "ZWE"
+      ],
+      "facts": {
+        "africa": {
+          "text": "Zimbabwe is classified in Africa by the UN geographic regions standard.",
+          "source": "https://unstats.un.org/unsd/methodology/m49/overview/"
+        },
+        "landlocked": {
+          "text": "Zimbabwe is landlocked and has no coastline.",
+          "source": "https://github.com/mledoze/countries"
+        },
+        "tropical": {
+          "text": "Part of Zimbabwe lies between the Tropic of Cancer and the Tropic of Capricorn.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        }
+      }
+    },
+    {
+      "id": "pse",
+      "canonical": "Palestine",
+      "aliases": [
+        "State of Palestine",
+        "PS",
+        "Palestine, State of",
+        "Dawlat Filasṭin",
+        "PSE"
+      ],
+      "facts": {
+        "asia": {
+          "text": "Palestine is classified in Asia by the UN geographic regions standard.",
+          "source": "https://unstats.un.org/unsd/methodology/m49/overview/"
+        },
+        "coastline": {
+          "text": "Palestine has a coastline.",
+          "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
         }
       }
     }
