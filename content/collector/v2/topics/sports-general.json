@@ -328,6 +328,109 @@
           "source": "https://bowl.com/rules"
         }
       }
+    },
+    {
+      "id": "general-rugby-sevens",
+      "canonical": "Rugby sevens",
+      "aliases": [
+        "Rugby 7s",
+        "Sevens rugby"
+      ],
+      "facts": {
+        "team-sport": {
+          "text": "Rugby sevens is played by teams of seven players.",
+          "source": "https://www.world.rugby/the-game/laws/law/3"
+        },
+        "uses-ball": {
+          "text": "Rugby sevens is played with an oval rugby ball.",
+          "source": "https://www.world.rugby/the-game/laws/law/2"
+        }
+      }
+    },
+    {
+      "id": "general-skateboarding",
+      "canonical": "Skateboarding",
+      "aliases": [
+        "Olympic skateboarding",
+        "Skate board"
+      ],
+      "facts": {
+        "individual-sport": {
+          "text": "Skateboarding competitions are individual events.",
+          "source": "https://www.olympics.com/en/sports/skateboarding/"
+        },
+        "board-sport": {
+          "text": "Skateboarders ride and perform tricks on a skateboard.",
+          "source": "https://www.olympics.com/en/sports/skateboarding/"
+        }
+      }
+    },
+    {
+      "id": "general-breaking",
+      "canonical": "Breaking",
+      "aliases": [
+        "Breakdancing",
+        "B-boying",
+        "B-girling"
+      ],
+      "facts": {
+        "individual-sport": {
+          "text": "Breaking battles at Paris 2024 were one-on-one contests.",
+          "source": "https://www.olympics.com/en/sports/breaking/"
+        }
+      }
+    },
+    {
+      "id": "general-chess",
+      "canonical": "Chess",
+      "aliases": [
+        "International chess"
+      ],
+      "facts": {
+        "board-sport": {
+          "text": "Chess is a board game recognized and organized as a sport by the international chess federation.",
+          "source": "https://www.fide.com/"
+        }
+      }
+    },
+    {
+      "id": "general-lacrosse",
+      "canonical": "Lacrosse",
+      "aliases": [],
+      "facts": {
+        "team-sport": { "text": "Field lacrosse is played by two teams.", "source": "https://worldlacrosse.sport/discipline-mens-field/" },
+        "uses-ball": { "text": "Lacrosse players carry, throw, or bat a rubber ball with their sticks.", "source": "https://worldlacrosse.sport/discipline-mens-field/" },
+        "field-sport": { "text": "Men’s field lacrosse is an outdoor field sport.", "source": "https://worldlacrosse.sport/discipline-mens-field/" },
+        "stick": { "text": "Lacrosse players use long-handled sticks to catch, carry, and pass the ball.", "source": "https://worldlacrosse.sport/discipline-mens-field/" }
+      }
+    },
+    {
+      "id": "general-cricket",
+      "canonical": "Cricket",
+      "aliases": [],
+      "facts": {
+        "team-sport": { "text": "Traditional cricket is played between two teams of eleven players.", "source": "https://www.icc-cricket.com/criiio/about" },
+        "uses-ball": { "text": "Traditional cricket is played with a hard ball and a bat.", "source": "https://www.icc-cricket.com/criiio/about" },
+        "field-sport": { "text": "Cricket matches use a pitch and outfield for play.", "source": "https://www.icc-cricket.com/about/cricket/rules-and-regulations/playing-conditions" }
+      }
+    },
+    {
+      "id": "general-ice-hockey",
+      "canonical": "Ice hockey",
+      "aliases": [],
+      "facts": {
+        "team-sport": { "text": "Ice hockey is played by opposing teams on the ice.", "source": "https://blob.iihf.com/iihf-media/iihfmvc/media/downloads/rule%20book/2026-27_iihf_rule_book.pdf" },
+        "stick": { "text": "Ice hockey players use a stick to carry, pass, and shoot the puck.", "source": "https://blob.iihf.com/iihf-media/iihfmvc/media/downloads/rule%20book/2026-27_iihf_rule_book.pdf" }
+      }
+    },
+    {
+      "id": "general-rowing",
+      "canonical": "Rowing",
+      "aliases": ["Crew"],
+      "facts": {
+        "individual-sport": { "text": "Rowing includes single-scull events with one rower.", "source": "https://worldrowing.com/technical/rules/" },
+        "water-sport": { "text": "Rowing propels boats over water using oars.", "source": "https://worldrowing.com/technical/rules/" }
+      }
     }
   ]
 }

@@ -97,6 +97,13 @@ describe('Collector answer lookup and scoring', () => {
     expect(assessAnswers(['Penguin', 'Frog', 'Butterfly'], animals, round)).toMatchObject({ kind: 'result', score: 5 });
   });
 
+  it('includes additional common sports without importing Olympic-history traits', () => {
+    const sports = topicById.get('sports-general')!;
+    expect(sports.answers.length).toBeGreaterThanOrEqual(21);
+    for (const name of ['Rugby sevens', 'Skateboarding', 'Breaking', 'Chess', 'Lacrosse', 'Cricket', 'Ice hockey', 'Rowing']) expect(resolveAnswer(name, sports)).toBeDefined();
+    expect(sports.answers.find((answer) => answer.id === 'general-rugby-sevens')?.facts['debut-2016']).toBeUndefined();
+  });
+
   it('validates distinct topics, broad banks and a neutral answer in every scheduled round', () => {
     for (const day of days) {
       expect(day.rounds).toHaveLength(3);

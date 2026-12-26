@@ -109,11 +109,11 @@
         "title": "Sports we know",
         "prompt": "Name three distinct familiar answers that collectively match these five traits.",
         "requiredTraitIds": [
-          "team-sport",
           "uses-ball",
-          "court-sport",
-          "field-sport",
-          "water-sport"
+        "court-sport",
+        "stick",
+        "water-sport",
+        "board-sport"
         ]
       },
       {
@@ -198,9 +198,9 @@
         "prompt": "Name three distinct familiar answers that collectively match these five traits.",
         "requiredTraitIds": [
           "team-sport",
-          "uses-ball",
           "court-sport",
-          "field-sport",
+        "water-sport",
+        "stick",
           "board-sport"
         ]
       },
@@ -298,10 +298,10 @@
         "title": "Team and individual games",
         "prompt": "Name three distinct familiar answers that collectively match these five traits.",
         "requiredTraitIds": [
-          "team-sport",
-          "uses-ball",
-          "court-sport",
+        "team-sport",
           "net",
+        "water-sport",
+        "stick",
           "board-sport"
         ]
       }
@@ -417,10 +417,10 @@
         "title": "A few popular sports",
         "prompt": "Name three distinct familiar answers that collectively match these five traits.",
         "requiredTraitIds": [
-          "team-sport",
-          "uses-ball",
-          "court-sport",
-          "field-sport",
+        "court-sport",
+        "net",
+        "water-sport",
+        "stick",
           "board-sport"
         ]
       },
@@ -536,11 +536,11 @@
         "title": "Courts, fields, and waves",
         "prompt": "Name three distinct familiar answers that collectively match these five traits.",
         "requiredTraitIds": [
-          "team-sport",
-          "uses-ball",
-          "court-sport",
-          "field-sport",
-          "water-sport"
+        "team-sport",
+        "net",
+        "stick",
+        "water-sport",
+        "board-sport"
         ]
       },
       {
@@ -638,9 +638,9 @@
         "prompt": "Name three distinct familiar answers that collectively match these five traits.",
         "requiredTraitIds": [
           "team-sport",
-          "uses-ball",
-          "court-sport",
-          "net",
+        "field-sport",
+        "racket",
+        "water-sport",
           "board-sport"
         ]
       },
