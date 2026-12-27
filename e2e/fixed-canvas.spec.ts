@@ -84,7 +84,7 @@ for (const game of ['Collector', 'Domino', 'Footnote'] as const) {
     expect(focused.prompt?.top).toBe(first.prompt?.top);
     expect(focused.input?.top).toBe(first.input?.top);
     expect(focused.submit?.top).toBe(first.submit?.top);
-    await input.fill(game === 'Collector' ? 'France' : game === 'Domino' ? 'not a city' : 'ordinary wrong guess');
+    await input.fill(game === 'Collector' ? 'France' : game === 'Domino' ? 'Rome' : 'ordinary wrong guess');
     const typed = await geometry(page);
     expect(typed.scrollY).toBe(first.scrollY);
     expect(typed.header?.top).toBe(first.header?.top);

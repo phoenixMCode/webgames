@@ -19,19 +19,14 @@ const sourceByTopic: Record<Exclude<ChainCategory, 'city'>, string> = {
   film: 'https://www.loc.gov/programs/national-film-preservation-board/film-registry/', heritage: 'https://whc.unesco.org/en/list/',
 };
 const geoCityRows = Object.values(geonamesCities as unknown as Record<string, Array<[string, string, string, GeoNamesTierCode]>>).flat().map(([id, ascii, name, tierCode]) => ({ id, ascii, name: name || ascii, tierCode }));
-const tierByNormalizedName = new Map(geoCityRows.map((city) => [city.ascii.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase(), city.tierCode]));
+const priorGeoTierCodeByName = new Map(geoCityRows.map((city) => [city.ascii.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase(), city.tierCode]));
 const tierByCode: Record<GeoNamesTierCode, ChainAnswer['tier']> = { 0: 'common', 1: 'uncommon', 2: 'rare', 3: 'deep-cut' };
-const editorialCityTier = (name: string): ChainAnswer['tier'] => {
-  // Transparent GeoNames population bands are an editorial city-size proxy, not player-answer frequency.
-  const tierCode = tierByNormalizedName.get(name.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase()) ?? 3;
-  return tierByCode[tierCode];
-};
 const baseCities: ChainAnswer[] = [
   ['Riyadh','Q3692'], ['Riga','Q1773'], ['Rotterdam','Q34370'], ['Recife','Q48344'], ['Raleigh','Q41087'], ['Richmond','Q43421'], ['Rosario','Q52535'], ['Reno','Q49225'], ['Rennes','Q647'], ['Rawalpindi','Q93230'], ['Rovaniemi','Q103717'], ['Ruse','Q160173'], ['Ranchi','Q174461'], ['Rajkot','Q11854'], ['Regina','Q1214'], ['Reims','Q41876'],
   ['Rome','Q220'], ['Rabat','Q3551'], ['Rio de Janeiro','Q8678'],
 ].map(([canonical, qid], index) => ({ id: `city-${String(index + 1).padStart(2, '0')}`, canonical, aliases: [], category: 'city', categoryLabel: 'city', source: `https://www.wikidata.org/wiki/${qid}`, tier: index < 4 ? 'common' as const : index < 12 ? 'uncommon' as const : index < 17 ? 'rare' as const : 'deep-cut' as const }));
 const additionalCities: ChainAnswer[] = ([
-  ['London','Q84',[]], ['Paris','Q90',[]], ['Tokyo','Q1490',[]], ['New York City','Q60',['New York']], ['Cairo','Q85',[]], ['Delhi','Q1353',['New Delhi']],
+  ['London','Q84',['London, UK','London, England','London, United Kingdom']], ['Paris','Q90',['Paris, France']], ['Tokyo','Q1490',[]], ['New York City','Q60',['New York']], ['Cairo','Q85',[]], ['Delhi','Q1353',['New Delhi']],
   ['Mumbai','Q1156',['Bombay']], ['Singapore','Q334',[]], ['Seoul','Q8684',[]], ['Sydney','Q3130',[]], ['Mexico City','Q1489',['Ciudad de Mexico']],
   ['Lima','Q2868',[]], ['Buenos Aires','Q1486',[]], ['Toronto','Q172',[]], ['Cape Town','Q5465',[]], ['Manila','Q1461',[]], ['Bogota','Q2841',['Bogotá']],
  ] as Array<[string, string, string[]]>).map(([canonical, qid, aliases], index) => ({ id: `city-${String(index + baseCities.length + 1).padStart(2, '0')}`, canonical, aliases, category: 'city', categoryLabel: 'city', source: `https://www.wikidata.org/wiki/${qid}`, tier: index < 5 ? 'common' as const : index < 11 ? 'uncommon' as const : index < 15 ? 'rare' as const : 'deep-cut' as const }));
@@ -40,9 +35,19 @@ const legacyCityNames = new Set(legacyCities.map((city) => city.canonical.normal
 const geoCities: ChainAnswer[] = geoCityRows.filter((city) => !legacyCityNames.has(city.ascii.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase())).map((city) => ({
   id: `city-geonames-${city.id}`, canonical: city.ascii || city.name,
   aliases: city.name && city.name !== city.ascii ? [city.name] : [], category: 'city', categoryLabel: 'city',
-  source: `https://www.geonames.org/${city.id}/`, tier: editorialCityTier(city.ascii || city.name),
+  source: `https://www.geonames.org/${city.id}/`, tier: tierByCode[city.tierCode],
 }));
-const cities: ChainAnswer[] = [...legacyCities.map((city) => ({ ...city, tier: editorialCityTier(city.canonical) })), ...geoCities];
+const recognizableLegacyCities = new Set([
+  'riyadh','riga','rotterdam','recife','rome','rabat','rio de janeiro','london','paris','tokyo','new york city','cairo','delhi','mumbai',
+  'singapore','seoul','sydney','mexico city','lima','buenos aires','toronto','cape town','manila','bogota',
+]);
+const curatedLegacyCities: ChainAnswer[] = legacyCities.map((city) => ({
+    ...city,
+    // Familiar, source-identified legacy city entities use the Common editorial tier.
+    // GeoNames size bands apply to the rest; they are not answer-frequency data.
+    tier: recognizableLegacyCities.has(city.canonical.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase()) ? 'common' as const : city.tier,
+  }));
+const cities: ChainAnswer[] = [...curatedLegacyCities, ...geoCities];
 
 function bank(topic: TopicData, category: Exclude<ChainCategory, 'city'>, commonIds: string[], uncommonIds: string[], deepIds: string[], source = sourceByTopic[category]): ChainAnswer[] {
   return topic.answers.map((answer) => ({ ...answer, category, categoryLabel: category, source: Object.values(answer.facts ?? {}).find((fact) => fact.source.startsWith('https://'))?.source ?? source, tier: commonIds.includes(answer.id.toLowerCase()) ? 'common' : uncommonIds.includes(answer.id.toLowerCase()) ? 'uncommon' : deepIds.includes(answer.id.toLowerCase()) ? 'deep-cut' : 'rare' }));
@@ -59,7 +64,7 @@ const legacyAnimalAnswers = bank({ answers: legacyAnimals } as unknown as TopicD
 const legacyObjectAnswers = bank({ answers: objects.answers.filter((answer) => !['laptop','headphones','speaker','smartwatch','mug','plate','chopsticks','motorcycle','airplane','printer'].includes(answer.id)) } as unknown as TopicData, 'object', ['book','pencil','clock','watch','bicycle','car','phone','computer','spoon','cup'], ['keyboard','radio','television','timer','lamp','fork'], ['typewriter','sundial','hourglass','grandfather-clock','cuckoo-clock','stopwatch','digital-camera'], 'https://www.si.edu/spotlight/everyday-design');
 const legacySportAnswers = bank({ answers: sports.answers.filter((answer) => !['netball','softball','squash','padel','american-football','fencing','gymnastics','canoe-sprint','taekwondo','archery'].includes(answer.id)) } as unknown as TopicData, 'sport', ['basketball','football','tennis','baseball','swimming','golf','running','general-cricket','general-ice-hockey'], ['volleyball','badminton','surfing','bowling','rowing','rugby-union'], ['general-rugby-sevens','general-breaking','general-lacrosse','water-polo','team-handball'], sourceByTopic.sport);
 const legacyFilmAnswers = bank({ answers: films.answers.filter((answer) => !['inside-out','brave','soul','elemental','encanto'].includes(answer.id)) } as unknown as TopicData, 'film', ['toy-story','frozen','lion-king','finding-nemo','moana','coco','cars','aladdin'], ['incredibles','beauty-beast','cinderella','mulan','zootopia'], ['ponyo','luca','wall-e','ratatouille','tangled'], sourceByTopic.film);
-const legacyChainAnswers: Record<ChainCategory, ChainAnswer[]> = { city: legacyCities, country: countryAnswers, animal: legacyAnimalAnswers, object: legacyObjectAnswers, sport: legacySportAnswers, film: legacyFilmAnswers, heritage: heritageAnswers };
+const legacyChainAnswers: Record<ChainCategory, ChainAnswer[]> = { city: curatedLegacyCities, country: countryAnswers, animal: legacyAnimalAnswers, object: legacyObjectAnswers, sport: legacySportAnswers, film: legacyFilmAnswers, heritage: heritageAnswers };
 
 function indexAnswers(answersByCategory: Record<ChainCategory, ChainAnswer[]>) {
   return Object.fromEntries(Object.entries(answersByCategory).map(([category, answers]) => {
@@ -173,7 +178,10 @@ export function chainPuzzleForDate(date: string): ChainPuzzle {
   ];
   const preferred = ((day % patterns.length) + patterns.length) % patterns.length;
   const familiarAnchorNames = new Set(['Riyadh','Rome','Rabat','Rio de Janeiro','London','Paris','Tokyo','New York City','Cairo','Delhi','Mumbai','Singapore','Seoul','Sydney','Mexico City','Lima','Buenos Aires','Toronto','Cape Town','Manila','Bogota']);
-  const anchors = Object.values(chainAnswers).flat().filter((answer) => answer.tier === 'common' && familiarAnchorNames.has(answer.canonical));
+  // Freeze the existing anchor pool against this answer-tier correction so future daily routes stay put.
+  // GeoNames size tiers here are only an input to the pre-existing route schedule, not answer scoring.
+  const stableAnchorNames = new Set(legacyCities.filter((city) => (priorGeoTierCodeByName.get(city.canonical.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase()) ?? 3) === 0).map((city) => city.canonical));
+  const anchors = Object.values(chainAnswers).flat().filter((answer) => familiarAnchorNames.has(answer.canonical) && stableAnchorNames.has(answer.canonical));
   // Keep the current and historical prompt definitions stable for saved daily runs.
   if (day <= 1) {
       let selected = patterns[preferred];

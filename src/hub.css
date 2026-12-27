@@ -327,6 +327,7 @@
 .app-shell.challenge-active .domino-landscape,
 .app-shell.challenge-active .collector-sky,
 .app-shell.challenge-active .archive-atmosphere{pointer-events:none}
+.domino-attempt-notice{min-height:1.35em;margin:3px 0 0;color:#efb469;font-size:11px;line-height:1.35}
 @media(max-width:680px){
   .app-shell.challenge-active .topbar{flex-basis:calc(56px + env(safe-area-inset-top,0px));height:calc(56px + env(safe-area-inset-top,0px));padding-inline:12px}
   .app-shell.challenge-active .collector-play-shell,.app-shell.challenge-active .domino-play-shell,.app-shell.challenge-active .footnote-play-shell{padding-inline:10px}

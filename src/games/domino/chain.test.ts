@@ -27,6 +27,20 @@ describe('Domino active typed-chain v2 coverage', () => {
     expect(chainAnswers.city.some((answer) => answer.tier === 'deep-cut')).toBe(true);
   });
 
+  it('keeps familiar city rarity on the recognizable, source-identified city and accepts only qualified variants for it', () => {
+    for (const city of ['London','Paris','Tokyo','New York City','Cairo','Delhi','Mumbai','Singapore','Seoul','Sydney','Mexico City','Lima','Buenos Aires','Toronto','Cape Town','Manila','Bogota','Rome','Rabat','Rio de Janeiro','Riyadh','Riga']) {
+      expect(chainAnswers.city.find((answer) => answer.canonical === city)?.tier, city).toBe('common');
+    }
+    expect(chainResolve('Paris', 'city', 'P').answer).toMatchObject({ canonical: 'Paris', tier: 'common', source: 'https://www.wikidata.org/wiki/Q90' });
+    expect(chainResolve('Paris, France', 'city', 'P').answer).toMatchObject({ canonical: 'Paris', tier: 'common' });
+    expect(chainResolve('London, UK', 'city', 'L').answer).toMatchObject({ canonical: 'London', tier: 'common', source: 'https://www.wikidata.org/wiki/Q84' });
+    expect(chainResolve('London, England', 'city', 'L').answer?.canonical).toBe('London');
+    expect(chainResolve('London, Canada', 'city', 'L').answer).toBeUndefined();
+    expect(chainResolve('Paris, Texas', 'city', 'P').answer).toBeUndefined();
+    expect(chainResolve('Paris, France', 'city', 'P', undefined, [], undefined, 1, 1, 'legacy').answer).toMatchObject({ canonical: 'Paris', tier: 'common' });
+    expect(chainResolve('London, UK', 'city', 'L', undefined, [], undefined, 1, 1, 'legacy').answer).toMatchObject({ canonical: 'London', tier: 'common' });
+  });
+
   it('enforces at least five distinct reachable answers in every future prompt position', () => {
     const dates = Array.from({ length: 14 }, (_, index) => new Date(Date.UTC(2026, 11, 27 + index)).toISOString().slice(0, 10));
     const selectedPuzzles = dates.map((date) => chainPuzzleForDate(date));
@@ -54,6 +68,13 @@ describe('Domino active typed-chain v2 coverage', () => {
       }
     }
   }, 20_000);
+
+  it('keeps the already selected future date anchors unchanged while city rarity is corrected', () => {
+    const dates = Array.from({ length: 14 }, (_, index) => new Date(Date.UTC(2026, 11, 27 + index)).toISOString().slice(0, 10));
+    expect(dates.map((date) => chainPuzzleForDate(date).startAnchor)).toEqual([
+      'Cairo','Buenos Aires','Mexico City','Buenos Aires','Seoul','Singapore','Rabat','Mumbai','Manila','Buenos Aires','Mumbai','Buenos Aires','Seoul','Cape Town',
+    ]);
+  });
 
   it('keeps aliases from inflating answer choice counts and offers sourced alternate routes after play', () => {
     const puzzle = chainPuzzleForDate('2026-12-27');

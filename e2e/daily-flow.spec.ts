@@ -230,7 +230,7 @@ test('a countdown survives reload and starts its 60-second deadline only when th
   expect(running.deadlineAt).toBe(before.countdownUntil + 60_000);
 });
 
-test('Domino is a genuine last-letter chain and keeps wrong answers out of the score', async ({ page }) => {
+test('Domino invalid entries allow retry; unknown and wrong-prefix answers keep the timer and round intact', async ({ page }) => {
   await prepare(page);
   await chooseGame(page, 'Domino');
   await page.getByRole('dialog', { name: 'How to play Domino' }).getByRole('button', { name: /got it/i }).click();
@@ -238,19 +238,116 @@ test('Domino is a genuine last-letter chain and keeps wrong answers out of the s
   await startWithCountdown(page, /play the daily letter trail/i, 'daily-puzzle-hub.domino.flow.v2');
   await expect(page.getByRole('heading', { name: 'Name a city beginning with R' })).toBeVisible();
   const answer = page.getByRole('textbox', { name: 'Your city' });
+  const submit = page.getByRole('button', { name: /lock answer/i });
+  const initialFlow = await page.evaluate(() => JSON.parse(localStorage.getItem('daily-puzzle-hub.domino.flow.v2') ?? '{}')['2026-12-25']);
+  const deadline = initialFlow.deadlineAt;
+  await answer.fill('Atlantis');
+  await submit.click();
+  await expect(page.getByRole('status').filter({ hasText: 'Not accepted — try again.' })).toBeVisible();
+  await expect(answer).toBeFocused();
+  await expect(answer).toHaveValue('Atlantis');
+  await expect(page.getByRole('timer')).toHaveAttribute('aria-label', '60 seconds remaining');
+  let flow = await page.evaluate(() => JSON.parse(localStorage.getItem('daily-puzzle-hub.domino.flow.v2') ?? '{}')['2026-12-25']);
+  let stored = await page.evaluate(() => JSON.parse(localStorage.getItem('daily-puzzle-hub.domino.chain.v2') ?? '{}')['2026-12-25']);
+  expect(flow).toMatchObject({ phase: 'running', deadlineAt: deadline, roundIndex: 0 });
+  expect(stored.rounds[0]).toMatchObject({ scored: false, score: 0, draft: 'Atlantis' });
+
   await answer.fill('Paris');
-  await answer.press('Enter');
-  await expect(answer).toHaveValue('Paris');
-  await page.getByRole('button', { name: /lock answer/i }).click();
+  await submit.click();
+  await expect(page.getByRole('status').filter({ hasText: 'Not accepted — try again.' })).toBeVisible();
+  await expect(answer).toBeFocused();
+  flow = await page.evaluate(() => JSON.parse(localStorage.getItem('daily-puzzle-hub.domino.flow.v2') ?? '{}')['2026-12-25']);
+  stored = await page.evaluate(() => JSON.parse(localStorage.getItem('daily-puzzle-hub.domino.chain.v2') ?? '{}')['2026-12-25']);
+  expect(flow).toMatchObject({ phase: 'running', deadlineAt: deadline, roundIndex: 0 });
+  expect(stored.rounds[0]).toMatchObject({ scored: false, score: 0, draft: 'Paris' });
+
+  await answer.fill('Rome');
+  await submit.click();
+  await expect.poll(async () => page.evaluate(() => JSON.parse(localStorage.getItem('daily-puzzle-hub.domino.flow.v2') ?? '{}')['2026-12-25']?.phase)).toBe('feedback');
+  stored = await page.evaluate(() => JSON.parse(localStorage.getItem('daily-puzzle-hub.domino.chain.v2') ?? '{}')['2026-12-25']);
+  expect(stored.rounds[0]).toMatchObject({ answerId: 'city-17', draft: 'Rome', scored: true, score: 1, base: 1, bonus: 0, tier: 'common' });
   await page.clock.runFor(400);
-  const stored = await page.evaluate(() => JSON.parse(localStorage.getItem('daily-puzzle-hub.domino.chain.v2') ?? 'null'));
-  expect(stored['2026-12-25'].rounds[0]).toMatchObject({ draft: 'Paris', scored: true, score: 0 });
-  expect(stored['2026-12-25'].rounds[0].fallbackAnchor).toBeTruthy();
-  expect(stored['2026-12-25'].rounds[0].fallbackAnchor).not.toBe('Paris');
+  expect(await page.locator('.compact-result.chain-feedback').innerText()).toMatch(/1 points/i);
+});
+
+test('Domino keeps retrying misses free until the original deadline, then times out exactly once', async ({ page }) => {
+  await prepare(page);
+  await chooseGame(page, 'Domino');
+  await page.getByRole('dialog', { name: 'How to play Domino' }).getByRole('button', { name: /got it/i }).click();
+  await startWithCountdown(page, /play the daily letter trail/i, 'daily-puzzle-hub.domino.flow.v2');
+  const answer = page.getByRole('textbox', { name: 'Your city' });
+  const submit = page.getByRole('button', { name: /lock answer/i });
+  const initialFlow = await page.evaluate(() => JSON.parse(localStorage.getItem('daily-puzzle-hub.domino.flow.v2') ?? '{}')['2026-12-25']);
+  const deadline = initialFlow.deadlineAt;
+  for (const guess of ['Atlantis', 'Paris', 'Rubbish']) {
+    await answer.fill(guess);
+    await submit.click();
+    await expect(page.getByRole('status').filter({ hasText: 'Not accepted — try again.' })).toBeVisible();
+    const flow = await page.evaluate(() => JSON.parse(localStorage.getItem('daily-puzzle-hub.domino.flow.v2') ?? '{}')['2026-12-25']);
+    const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('daily-puzzle-hub.domino.chain.v2') ?? '{}')['2026-12-25']);
+    expect(flow).toMatchObject({ phase: 'running', deadlineAt: deadline, roundIndex: 0 });
+    expect(saved.rounds[0]).toMatchObject({ scored: false, score: 0, draft: guess });
+  }
+  await page.clock.runFor(60_000);
+  await expect.poll(async () => page.evaluate(() => JSON.parse(localStorage.getItem('daily-puzzle-hub.domino.flow.v2') ?? '{}')['2026-12-25']?.phase)).toBe('feedback');
+  let saved = await page.evaluate(() => JSON.parse(localStorage.getItem('daily-puzzle-hub.domino.chain.v2') ?? '{}')['2026-12-25']);
+  expect(saved.rounds[0]).toMatchObject({ scored: true, score: 0, base: 0, bonus: 0, draft: 'Rubbish', fallbackAnchor: expect.any(String) });
+  expect(saved.rounds[0].answerId).toBeUndefined();
+  await page.clock.runFor(1_000);
+  saved = await page.evaluate(() => JSON.parse(localStorage.getItem('daily-puzzle-hub.domino.chain.v2') ?? '{}')['2026-12-25']);
+  expect(saved.rounds[0].score).toBe(0);
+  expect(saved.rounds.filter((round: { scored: boolean }) => round.scored)).toHaveLength(1);
+  await expect(page.locator('.compact-result.chain-feedback')).toContainText('0 points');
+});
+
+test('Domino rejects a wrong prefix without consuming the round, then accepts a valid city', async ({ page }) => {
+  await prepare(page);
+  await chooseGame(page, 'Domino');
+  await page.getByRole('dialog', { name: 'How to play Domino' }).getByRole('button', { name: /got it/i }).click();
+  await startWithCountdown(page, /play the daily letter trail/i, 'daily-puzzle-hub.domino.flow.v2');
+  const answer = page.getByRole('textbox', { name: 'Your city' });
+  await answer.fill('Paris');
+  await page.getByRole('button', { name: /lock answer/i }).click();
+  await expect(page.getByRole('status').filter({ hasText: 'Not accepted — try again.' })).toBeVisible();
+  await expect(answer).toHaveValue('Paris');
+  let stored = await page.evaluate(() => JSON.parse(localStorage.getItem('daily-puzzle-hub.domino.chain.v2') ?? 'null'));
+  expect(stored['2026-12-25'].rounds[0]).toMatchObject({ draft: 'Paris', scored: false, score: 0 });
+  await answer.fill('Rome');
+  await page.getByRole('button', { name: /lock answer/i }).click();
+  await expect.poll(async () => page.evaluate(() => JSON.parse(localStorage.getItem('daily-puzzle-hub.domino.flow.v2') ?? '{}')['2026-12-25']?.phase)).toBe('feedback');
+  await page.clock.runFor(400);
+  stored = await page.evaluate(() => JSON.parse(localStorage.getItem('daily-puzzle-hub.domino.chain.v2') ?? 'null'));
+  expect(stored['2026-12-25'].rounds[0]).toMatchObject({ draft: 'Rome', scored: true, score: 1, tier: 'common' });
+  await expect(page.locator('.compact-result.chain-feedback')).toContainText(/1 points/i);
   await advanceThroughCountdown(page);
-  await expect(page.getByRole('heading', { name: /beginning with H/i })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Name a country beginning with E' })).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });
+
+test('Domino retains an already saved Paris score and tier after city rarity metadata changes', async ({ page }) => {
+  await prepare(page);
+  await chooseGame(page, 'Domino');
+  await page.getByRole('dialog', { name: 'How to play Domino' }).getByRole('button', { name: /got it/i }).click();
+  const deadlineAt = await page.evaluate(() => Date.now() + 60_000);
+  await page.evaluate((deadline) => {
+    localStorage.setItem('daily-puzzle-hub.domino.chain.v2', JSON.stringify({
+      '2026-12-25': { rounds: [
+        { answerId: 'city-21', draft: 'Paris', fallbackAnchor: 'Paris', scored: true, score: 2, base: 1, bonus: 1, tier: 'deep-cut' },
+        { draft: '', scored: false, score: 0, base: 0, bonus: 0 },
+        { draft: '', scored: false, score: 0, base: 0, bonus: 0 },
+      ] },
+    }));
+    localStorage.setItem('daily-puzzle-hub.domino.flow.v2', JSON.stringify({
+      '2026-12-25': { phase: 'running', roundIndex: 1, deadlineAt: deadline },
+    }));
+  }, deadlineAt);
+  await page.reload();
+  await chooseGame(page, 'Domino');
+  const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('daily-puzzle-hub.domino.chain.v2') ?? '{}')['2026-12-25']);
+  expect(saved.rounds[0]).toMatchObject({ answerId: 'city-21', draft: 'Paris', score: 2, tier: 'deep-cut' });
+  await expect(page.getByRole('heading', { name: /beginning with S/i })).toBeVisible();
+});
+
 
 test('Domino accepts a reachable chain, persists the current round and awards the completion tier only at finish', async ({ page }) => {
   test.setTimeout(60_000);

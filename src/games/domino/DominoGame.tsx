@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
         import { dailyGameStreak, loadDailyGameProgress, saveDailyGameProgress } from '../../lib/daily-game-progress';
 import { advanceDailyFlow, beginDailyFlow, loadDailyFlow, lockDailyRound, saveDailyFlow, showDailyPrompt, type DailyFlow } from '../../lib/daily-flow';
 import { formatPoints, rarityMultiplier, tierClass, type RarityTier } from '../../lib/rarity';
@@ -26,6 +26,9 @@ export default function DominoGame({ date, onSound }: { date: string; onSound: (
   });
   const progress = days[date] ?? emptyDay();
   const [drafts, setDrafts] = useState<Record<string, string>>({});
+  const [attemptNotice, setAttemptNotice] = useState('');
+  const inputRef = useRef<HTMLInputElement>(null);
+  const scoredRoundRef = useRef('');
   const submissions = progress.rounds.map((round) => round.scored);
   const flowStore = loadDailyFlow(FLOW_KEY);
   const savedFlow = flowStore[date];
@@ -55,6 +58,7 @@ export default function DominoGame({ date, onSound }: { date: string; onSound: (
   }, [flow]);
 
   function updateDraft(value: string) {
+    setAttemptNotice('');
     setDrafts((current) => ({ ...current, [`${date}:${index}`]: value }));
     setDays((current) => {
       const day = current[date] ?? emptyDay();
@@ -72,10 +76,20 @@ export default function DominoGame({ date, onSound }: { date: string; onSound: (
     if (result.answer) { updateDraft(result.answer.canonical); onSound(value.trim() === result.answer.canonical ? 'select' : 'select'); }
     else { updateDraft(value); }
   }
-  function submit() {
+  function submit(timedOut = false) {
     if (flow.phase !== 'running' || progress.rounds[index]?.scored) return;
-    if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
     const result = chainResolve(fieldValue, puzzle.categories[index], requiredLetter, nextCategory, usedIds, index === 0 ? puzzle.categories[2] : undefined, minimumChoices, index === 0 && puzzle.bankVersion === 'geonames-v1' ? 5 : 1, puzzle.bankVersion);
+    const expired = timedOut || (flow.deadlineAt !== undefined && Date.now() >= flow.deadlineAt);
+    if (!result.answer && !expired) {
+      setAttemptNotice('Not accepted — try again.');
+      inputRef.current?.focus({ preventScroll: true });
+      return;
+    }
+    const roundKey = `${date}:${index}`;
+    if (scoredRoundRef.current === roundKey) return;
+    scoredRoundRef.current = roundKey;
+    setAttemptNotice('');
+    if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
     const fallback = candidates[0]?.canonical ?? (index === 0 ? 'Riga' : 'Albania');
     const answer = result.answer;
     const tier: RarityTier | undefined = answer ? index === 2 && progress.rounds.slice(0, 2).every((round) => round.answerId) ? 'special' : answer.tier : undefined;
@@ -93,7 +107,7 @@ export default function DominoGame({ date, onSound }: { date: string; onSound: (
     else window.setTimeout(() => onSound('incorrect'), 350);
     if (index === 2) window.setTimeout(() => onSound('complete'), 2050);
   }
-  const seconds = useQuestionClock(flow.deadlineAt, flow.phase !== 'running', () => submit());
+  const seconds = useQuestionClock(flow.deadlineAt, flow.phase !== 'running', () => submit(true));
   const accepted = active.scored && Boolean(active.answerId);
   const done = flow.phase === 'complete';
   const promptRevealed = flow.phase === 'running' || flow.phase === 'feedback' || done;
@@ -116,7 +130,7 @@ export default function DominoGame({ date, onSound }: { date: string; onSound: (
         <h2 id="domino-title">Name {categoryArticle(puzzle.categories[index])} {puzzle.categories[index]} beginning with {requiredLetter}</h2>
         <p className="question-prompt">Start from <b>{anchor}</b>. Your answer becomes the next anchor.</p></>}
         {flow.phase === 'ready' && <button className="start-challenge-button" onClick={start}>PLAY THE DAILY LETTER TRAIL <span aria-hidden="true">→</span></button>}
-        {flow.phase === 'running' && <div className="chain-answer-row"><label htmlFor="chain-answer">Your {puzzle.categories[index]}</label><input id="chain-answer" value={fieldValue} onChange={(event) => updateDraft(event.target.value)} onBlur={(event) => commit(event.currentTarget.value)} onKeyDown={(event) => { if (event.key === 'Enter' || event.key === 'Tab') { if (event.key === 'Enter') event.preventDefault(); commit(event.currentTarget.value); } }} autoComplete="off" autoCorrect="off" spellCheck={false} placeholder={`Starts with ${requiredLetter}`} enterKeyHint="done" /><button className="submit-button" onClick={() => submit()} disabled={!fieldValue.trim()}>LOCK ANSWER</button></div>}
+        {flow.phase === 'running' && <><div className="chain-answer-row"><label htmlFor="chain-answer">Your {puzzle.categories[index]}</label><input ref={inputRef} id="chain-answer" value={fieldValue} aria-invalid={Boolean(attemptNotice)} aria-describedby="domino-attempt-status" onChange={(event) => updateDraft(event.target.value)} onBlur={(event) => commit(event.currentTarget.value)} onKeyDown={(event) => { if (event.key === 'Enter' || event.key === 'Tab') { if (event.key === 'Enter') event.preventDefault(); commit(event.currentTarget.value); } }} autoComplete="off" autoCorrect="off" spellCheck={false} placeholder={`Starts with ${requiredLetter}`} enterKeyHint="done" /><button className="submit-button" onClick={() => submit()} disabled={!fieldValue.trim()}>LOCK ANSWER</button></div><p id="domino-attempt-status" className="domino-attempt-notice" role="status" aria-live="polite">{attemptNotice || '\u00a0'}</p></>}
         {flow.phase === 'feedback' && !feedback.visible && <div className="scoring-anticipation" role="status">Answer locked · checking the letter trail…</div>}
         {flow.phase === 'feedback' && feedback.visible && <div className={`chain-feedback ${accepted ? 'success' : 'miss'} ${tierClass(active.tier ? [active.tier] : [])}`} role="status"><div className="result-scene domino-scene" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></div><strong>{accepted ? `${active.tier ? tierLabel(active.tier) : ''} · ${formatPoints(active.score)} points` : '0 points · no valid answer'}</strong><p>{accepted ? `${active.base} base + ${formatPoints(active.bonus)} bonus. ${active.draft} ends with ${chainLetter(active.draft)}.` : `The saved fallback is ${active.fallbackAnchor}; the next letter is ${chainLetter(active.fallbackAnchor ?? '')}.`}</p>{accepted && active.answerId && <a href={findAnswer(active.answerId)?.source} target="_blank" rel="noreferrer" onClick={() => onSound('link')}>Entity source ↗</a>}<small>Next round in {feedback.secondsUntilAdvance} {feedback.secondsUntilAdvance === 1 ? 'second' : 'seconds'}.</small></div>}
         {done && <section className="reveal-panel domino-reveal" aria-label="Daily chain result"><h3>Daily Letter Trail complete</h3><p className="result-summary">Milestone: 3/3 rounds · {formatPoints(score)} / 9 points · {streak} day streak</p><p className="tier-trail">Tier trail: {progress.rounds.map((round) => round.tier ? tierLabel(round.tier) : 'No bonus').join(' → ')}</p>{progress.rounds.map((round, i) => <p className="chain-round-result" key={i}>Round {i + 1}: {round.answerId ? findAnswer(round.answerId)?.canonical : 'No accepted answer'} · {formatPoints(round.score)} points {round.tier ? `· ${tierLabel(round.tier)}` : ''}</p>)}{alternatives.length > 0 && <section className="postgame-discoveries" aria-label="Other verified letter chains"><h4>Other verified chains</h4>{alternatives.map((route, routeIndex) => <p key={route.map((answer) => answer.id).join(':')}><b>Route {routeIndex + 1}:</b> {route.map((answer, answerIndex) => <span key={answer.id}>{answerIndex > 0 ? ' → ' : ''}<a href={answer.source} target="_blank" rel="noreferrer" onClick={() => onSound('link')}>{answer.canonical}</a> ({chainStarts(answer.canonical)}→{chainLetter(answer.canonical)})</span>)}</p>)}</section>}<button className="share-button" onClick={() => void navigator.clipboard?.writeText(shareText)}>SHARE SPOILER-FREE SCORE</button></section>}
