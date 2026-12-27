@@ -9,6 +9,9 @@ export type CollectorTraitScore = { traitId: string; hits: CollectorHitScore[]; 
 export type CollectorScoreBreakdown = {
   scoringVersion: 4;
   traitScores: CollectorTraitScore[];
+  uniqueHitBase?: number;
+  repeatHitCount?: number;
+  repeatHitPoints?: number;
   hitBase: number;
   rarityBonus: number;
   completionBonus: number;

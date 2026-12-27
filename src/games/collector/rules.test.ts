@@ -168,7 +168,7 @@ describe('Collector answer lookup and scoring', () => {
     expect(result.kind).toBe('result');
     if (result.kind !== 'result') throw new Error('expected a scored result');
     const score = scoreCollectorRound(result, round);
-    expect(score).toMatchObject({ scoringVersion: 4, hitBase: 6, rarityBonus: 3, completionBonus: 5, jackpotAnswerIds: [], jackpotBonus: 0, base: 11, bonus: 3, total: 14 });
+    expect(score).toMatchObject({ scoringVersion: 4, uniqueHitBase: 5, repeatHitCount: 1, repeatHitPoints: 1, hitBase: 6, rarityBonus: 3, completionBonus: 5, jackpotAnswerIds: [], jackpotBonus: 0, base: 11, bonus: 3, total: 14 });
     expect(score.traitScores.find((trait) => trait.traitId === 'a')?.hits).toHaveLength(2);
     expect(score.traitScores.reduce((sum, trait) => sum + trait.total, score.completionBonus + score.jackpotBonus)).toBe(score.total);
     expect(assessAnswers(['One', 'first', 'Three'], topic, round).kind).toBe('duplicate');

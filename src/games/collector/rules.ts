@@ -156,6 +156,9 @@ export function scoreCollectorRound(result: Extract<ReturnType<typeof assessAnsw
     return { traitId, hits, base: hits.length, bonus: hits.reduce((total, hit) => total + hit.bonus, 0), total: hits.reduce((total, hit) => total + hit.total, 0) };
   });
   const hitBase = traitScores.reduce((total, trait) => total + trait.base, 0);
+  const uniqueHitBase = traitScores.filter((trait) => trait.hits.length > 0).length;
+  const repeatHitCount = traitScores.reduce((total, trait) => total + Math.max(0, trait.hits.length - 1), 0);
+  const repeatHitPoints = repeatHitCount;
   const rarityBonus = traitScores.reduce((total, trait) => total + trait.bonus, 0);
   const completionBonus = result.matched.length === round.requiredTraitIds.length ? 5 : 0;
   const jackpotBonus = jackpots.length * 20;
@@ -165,6 +168,9 @@ export function scoreCollectorRound(result: Extract<ReturnType<typeof assessAnsw
   return {
     scoringVersion: 4,
     traitScores,
+    uniqueHitBase,
+    repeatHitCount,
+    repeatHitPoints,
     hitBase,
     rarityBonus,
     completionBonus,

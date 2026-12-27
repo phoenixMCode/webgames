@@ -5,7 +5,7 @@ import FootnoteGame from './games/footnote/FootnoteGame';
 import { assessAnswers, collectorEntityTier, days, displayUtcDate, ensureTopicDataLoaded, isTopicDataLoaded, resolveAnswerInput, scoreCollectorRound, topicById } from './games/collector/rules';
 import { consecutiveSolvedDays, getRoundProgress, loadProgress, saveProgress, updateRoundProgress, utcDateToday } from './lib/progress';
 import { useUiSounds } from './lib/ui-sounds';
-import type { RoundProgress, Topic } from './types';
+import type { Answer, Fact, Round, RoundProgress, Topic } from './types';
 import { Countdown, useQuestionClock } from './lib/use-question-clock';
 import { formatPoints, rarityMultiplier, strongestTier, tierClass, tierNames } from './lib/rarity';
 import { useDailyFlow } from './lib/daily-flow';
@@ -15,6 +15,14 @@ import { cueTierReveal, StartCountdown, useAnimatedScore, useFeedbackWindow } fr
 import './hub.css';
 
 type GameId = 'collector' | 'domino' | 'footnote';
+type CollectorReviewPage =
+  | { kind: 'summary' }
+  | { kind: 'round-math'; roundIndex: number; round: Round; progress: RoundProgress; topic: Topic }
+  | { kind: 'round-component'; roundIndex: number; label: string; points: number; detail: string }
+  | { kind: 'round-equation'; roundIndex: number; round: Round; progress: RoundProgress; topic: Topic }
+  | { kind: 'round-trait'; roundIndex: number; round: Round; progress: RoundProgress; topic: Topic; traitId: string }
+  | { kind: 'answer'; roundIndex: number; round: Round; progress: RoundProgress; answer: Answer; topic: Topic; traitId: string | null }
+  | { kind: 'alternative'; roundIndex: number; answer: Answer; topic: Topic; traitId: string; fact: Fact; tier: ReturnType<typeof collectorEntityTier> };
 const helpKey = (game: GameId) => `daily-puzzle-hub.help.${game}.v1`;
 const emptyFieldIssues = ['', '', ''];
 function hasSeenHelp(game: GameId) {
@@ -52,6 +60,8 @@ function App() {
   const [notices, setNotices] = useState<Record<string, string>>({});
   const [readyTopicId, setReadyTopicId] = useState('');
   const [copied, setCopied] = useState(false);
+  const [reviewCursor, setReviewCursor] = useState({ key: '', index: 0 });
+  const [reviewReadyDate, setReviewReadyDate] = useState('');
   const [helpOpen, setHelpOpen] = useState(() => !hasSeenHelp('collector'));
   const helpButtonRef = useRef<HTMLButtonElement>(null);
   const [gameMenuOpen, setGameMenuOpen] = useState(false);
@@ -100,16 +110,62 @@ function App() {
   const promptRevealed = flow.phase === 'running' || flow.phase === 'feedback' || flow.phase === 'complete';
   const alternativeFacts = useMemo(() => {
     if (!complete) return [];
-    return day.rounds.flatMap((round) => {
+    return day.rounds.flatMap((round, roundIndex) => {
       const item = getRoundProgress(saved, day.date, round.id);
       const sourceTopic = topicById.get(round.topicId)!;
       const selected = new Set(item.answerIds);
       return sourceTopic.answers.flatMap((answer) => round.requiredTraitIds.flatMap((traitId) => {
         const fact = answer.facts[traitId];
-        return !selected.has(answer.id) && fact?.text && /^https:\/\//i.test(fact.source) ? [{ answer, traitId, fact, tier: collectorEntityTier(answer) }] : [];
+        return !selected.has(answer.id) && fact?.text && /^https:\/\//i.test(fact.source) ? [{ answer, traitId, fact, tier: collectorEntityTier(answer), roundIndex }] : [];
       })).sort((left, right) => rarityMultiplier[left.tier] - rarityMultiplier[right.tier] || left.answer.canonical.localeCompare(right.answer.canonical)).slice(0, 1);
     });
   }, [complete, day, saved]);
+  useEffect(() => {
+    if (!complete) return;
+    let current = true;
+    void Promise.all(day.rounds.map((round) => ensureTopicDataLoaded(round.topicId))).then(() => { if (current) setReviewReadyDate(day.date); });
+    return () => { current = false; };
+  }, [complete, day]);
+  const reviewKey = `${activeGame}:${day.date}`;
+  const reviewPageIndex = reviewCursor.key === reviewKey ? reviewCursor.index : 0;
+  const reviewPages = useMemo<CollectorReviewPage[]>(() => {
+    if (!complete) return [];
+    const pages: CollectorReviewPage[] = [{ kind: 'summary' }];
+    if (reviewReadyDate !== day.date) return pages;
+    day.rounds.forEach((round, roundIndex) => {
+      const item = getRoundProgress(saved, day.date, round.id);
+      const sourceTopic = topicById.get(round.topicId)!;
+      pages.push({ kind: 'round-math', roundIndex, round, progress: item, topic: sourceTopic });
+      pages.push({ kind: 'round-equation', roundIndex, round, progress: item, topic: sourceTopic });
+      if (item.roundBreakdown) {
+        const breakdown = item.roundBreakdown;
+        const repeats = breakdown.repeatHitCount ?? breakdown.traitScores.reduce((sum, trait) => sum + Math.max(0, trait.hits.length - 1), 0);
+        const repeatPoints = breakdown.repeatHitPoints ?? repeats;
+        const uniquePoints = breakdown.uniqueHitBase ?? breakdown.traitScores.filter((trait) => trait.hits.length > 0).length;
+        const components = [
+          { label: 'First hit for each trait', points: uniquePoints, detail: 'One base point for each trait covered at least once.' },
+          { label: `Extra trait hits (${repeats} × 1)`, points: repeatPoints, detail: 'Each additional distinct answer matching an already-covered trait adds one base point.' },
+          { label: 'Editorial rarity bonus', points: breakdown.rarityBonus, detail: 'Estimated answer tiers add their shown bonus to credited trait hits.' },
+          ...(breakdown.completionBonus > 0 ? [{ label: 'Five-trait completion', points: breakdown.completionBonus, detail: 'All five traits were covered across this round.' }] : []),
+          ...breakdown.jackpotAnswerIds.map((answerId) => ({ label: `Special jackpot · ${sourceTopic.answers.find((answer) => answer.id === answerId)?.canonical ?? 'Full-match answer'}`, points: 20, detail: 'One distinct answer matched all five required traits.' })),
+        ];
+        components.forEach((component) => pages.push({ kind: 'round-component', roundIndex, ...component }));
+      }
+      for (const traitId of round.requiredTraitIds) pages.push({ kind: 'round-trait', roundIndex, round, progress: item, topic: sourceTopic, traitId });
+      for (const answerId of item.answerIds) {
+        const answer = sourceTopic.answers.find((candidate) => candidate.id === answerId);
+        if (answer) {
+          const matchedTraitIds = round.requiredTraitIds.filter((traitId) => answer.facts[traitId]);
+          if (matchedTraitIds.length) matchedTraitIds.forEach((traitId) => pages.push({ kind: 'answer', roundIndex, round, progress: item, answer, topic: sourceTopic, traitId }));
+          else pages.push({ kind: 'answer', roundIndex, round, progress: item, answer, topic: sourceTopic, traitId: null });
+        }
+      }
+      const alternative = alternativeFacts.find((candidate) => candidate.roundIndex === roundIndex);
+      if (alternative) pages.push({ kind: 'alternative', roundIndex, answer: alternative.answer, topic: sourceTopic, traitId: alternative.traitId, fact: alternative.fact, tier: alternative.tier });
+    });
+    return pages;
+  }, [alternativeFacts, complete, day, reviewReadyDate, saved]);
+  const reviewPage = reviewPages[Math.min(reviewPageIndex, Math.max(0, reviewPages.length - 1))];
   const scoreText = `COLLECTOR · ${displayUtcDate(day.date)}\n${formatPoints(totalScore)} points\n${day.rounds.map((round, index) => { const item = getRoundProgress(saved, day.date, round.id); return `${index + 1}: ${item.submitted ? `${formatPoints(item.score)} pts (${formatPoints(item.baseScore ?? item.score)} base + ${formatPoints(item.bonusScore ?? 0)} bonus; ${tierNames(item.earnedTiers)})` : '—'}`; }).join('\n')}\n🔥 ${streak} day streak`;
 
   useEffect(() => { saveProgress(saved); }, [saved]);
@@ -324,7 +380,8 @@ function App() {
 
           {flow.phase === 'feedback' && !feedback.visible && <div className="scoring-anticipation" role="status">Round locked · revealing the verified score…</div>}
           {notice && (!progress.submitted || feedback.visible) && <p className={`feedback-banner ${progress.submitted ? progress.matchedTraitIds.length === 5 ? 'success' : 'partial' : ''}`} role="status" aria-live="polite">{notice}</p>}
-          {progress.submitted && feedback.visible && <section className={`reveal-panel score-reveal ${tierClass(progress.earnedTiers)}`} aria-labelledby="reveal-heading"><div className="result-scene collector-scene" aria-hidden="true"><span>✦</span><span>◆</span><span>✧</span></div><div className="reveal-head"><span className="pixel-sparkle" aria-hidden="true">✦</span><div><p>ROUND {activeIndex + 1} RESULT · {formatPoints(progress.score)} PTS</p><h3 id="reveal-heading">{progress.matchedTraitIds.length === 5 ? 'Every trait collected.' : 'Your collection is counted.'}</h3></div></div>
+          {complete && reviewPage && <CollectorCompletionReview page={reviewPage} pageIndex={Math.min(reviewPageIndex, reviewPages.length - 1)} pageCount={reviewPages.length} totalScore={totalScore} reviewReady={reviewReadyDate === day.date} shareCopied={copied} onShare={shareScore} onPageChange={(index) => setReviewCursor({ key: reviewKey, index })} onSound={play} />}
+          {!complete && progress.submitted && feedback.visible && <section className={`reveal-panel score-reveal ${tierClass(progress.earnedTiers)}`} aria-labelledby="reveal-heading"><div className="result-scene collector-scene" aria-hidden="true"><span>✦</span><span>◆</span><span>✧</span></div><div className="reveal-head"><span className="pixel-sparkle" aria-hidden="true">✦</span><div><p>ROUND {activeIndex + 1} RESULT · {formatPoints(progress.score)} PTS</p><h3 id="reveal-heading">{progress.matchedTraitIds.length === 5 ? 'Every trait collected.' : 'Your collection is counted.'}</h3></div></div>
             <CollectorRoundScoreDetails progress={progress} topic={topic} />
             <p className="tier-award">{progress.scoringVersion === 4 ? 'Answer rarity is an editorial estimate, separate from how many answers match a trait.' : 'Legacy tier and score preserved.'}</p>
             <p className="result-summary"><strong>Matched:</strong> {progress.matchedTraitIds.length ? traits.filter((trait) => progress.matchedTraitIds.includes(trait.id)).map((trait) => trait.label).join(', ') : 'none this round'}<br /><strong>Missed:</strong> {progress.missingTraitIds.length ? traits.filter((trait) => progress.missingTraitIds.includes(trait.id)).map((trait) => trait.label).join(', ') : 'none'}</p>
@@ -334,7 +391,6 @@ function App() {
               return <p className="matched-fact" key={trait.id}><b>{trait.label}:</b> {answer.facts[trait.id].text} <a href={answer.facts[trait.id].source} target="_blank" rel="noreferrer" onClick={() => play('link')}>Source ↗</a></p>;
             })}</div>
             {flow.phase === 'feedback' && activeIndex < 2 && <p className="all-done" role="status">Next round in {feedback.secondsUntilAdvance} {feedback.secondsUntilAdvance === 1 ? 'second' : 'seconds'}.</p>}
-            {complete && <><p className="all-done">Milestone reached: 3/3 rounds. Today’s score is {formatPoints(totalScore)} points.</p>{alternativeFacts.length > 0 && <section className="postgame-discoveries" aria-label="Other verified answers"><h4>A few other verified finds</h4>{alternativeFacts.map(({ answer, traitId, fact }) => <p key={`${answer.id}:${traitId}`}><b>{answer.canonical}</b> · {fact.text} <a href={fact.source} target="_blank" rel="noreferrer" onClick={() => play('link')}>Source ↗</a></p>)}</section>}</>}
           </section>}
         </section>
       </section>
@@ -360,15 +416,73 @@ function App() {
 
 export default App;
 
-function CollectorRoundScoreDetails({ progress, topic }: { progress: RoundProgress; topic: Topic }) {
+function CollectorCompletionReview({ page, pageIndex, pageCount, totalScore, reviewReady, shareCopied, onPageChange, onShare, onSound }: {
+  page: CollectorReviewPage;
+  pageIndex: number;
+  pageCount: number;
+  totalScore: number;
+  reviewReady: boolean;
+  shareCopied: boolean;
+  onPageChange: (index: number) => void;
+  onShare: () => void;
+  onSound: (sound: 'link') => void;
+}) {
+  const title = page.kind === 'summary' ? 'Daily scorecard' : page.kind === 'round-math' ? `Round ${page.roundIndex + 1} · Round total` : page.kind === 'round-component' ? `Round ${page.roundIndex + 1} · ${page.label}` : page.kind === 'round-equation' ? `Round ${page.roundIndex + 1} · Score math` : page.kind === 'round-trait' ? `${page.topic.traits.find((trait) => trait.id === page.traitId)?.label ?? page.traitId} · Trait hits` : page.kind === 'answer' ? `Round ${page.roundIndex + 1} · ${page.answer.canonical}` : `Round ${page.roundIndex + 1} · Another verified find`;
+  return <section className="result-review" aria-label="Collector score and discovery review">
+    <header className="result-review-heading"><div><p>COLLECTOR COMPLETE</p><h3 aria-live="polite">{title}</h3></div><div className="result-review-actions">{page.kind === 'summary' && <button type="button" className="result-review-share" onClick={onShare}>{shareCopied ? 'COPIED' : 'SHARE SCORE'}</button>}<span className="result-page-count">{pageIndex + 1} / {pageCount}</span></div></header>
+    <div className="result-review-content" aria-live="polite" key={`${page.kind}-${pageIndex}`}>
+      {!reviewReady ? <p className="review-loading" role="status">Preparing your saved discoveries…</p> : page.kind === 'summary' ? <>
+        <div className="review-daily-total"><span>DAILY TOTAL · 3 ROUNDS</span><strong>{formatPoints(totalScore)} points</strong><small>No fixed score cap</small></div>
+      </> : page.kind === 'round-math' ? <>
+        <h4 className="review-round-prompt">{page.round.title}</h4>
+        <CollectorRoundScoreDetails progress={page.progress} topic={page.topic} mode="total" />
+      </> : page.kind === 'round-component' ? <>
+        <div className="review-score-component"><strong>{page.label}</strong><b>{page.points > 0 ? '+' : ''}{formatPoints(page.points)} points</b><p>{page.detail}</p></div>
+      </> : page.kind === 'round-equation' ? <>
+        <h4 className="review-round-prompt">How this round’s total was calculated</h4>
+        <CollectorRoundScoreDetails progress={page.progress} topic={page.topic} mode="equation" />
+      </> : page.kind === 'round-trait' ? <>
+        <h4 className="review-round-prompt">Round {page.roundIndex + 1} trait score</h4>
+        <CollectorRoundScoreDetails progress={page.progress} topic={page.topic} mode="traits" traitId={page.traitId} />
+      </> : page.kind === 'answer' ? <>
+        <div className="review-answer-heading"><h4>{page.answer.canonical}</h4><b className={`review-tier ${page.progress.roundBreakdown?.jackpotAnswerIds.includes(page.answer.id) ? 'tier-special' : `tier-${collectorEntityTier(page.answer)}`}`}>{page.progress.roundBreakdown?.jackpotAnswerIds.includes(page.answer.id) ? 'Special ×3 jackpot' : tierNames([collectorEntityTier(page.answer)])}</b></div>
+        {page.traitId ? <div className="review-facts"><p><b>{page.topic.traits.find((trait) => trait.id === page.traitId)?.label ?? page.traitId}</b> {page.answer.facts[page.traitId]?.text} <a href={page.answer.facts[page.traitId]?.source} target="_blank" rel="noreferrer" onClick={() => onSound('link')}>Source ↗</a></p></div> : <p className="review-alternative-fact">This valid answer did not match a trait in this round.</p>}
+      </> : <>
+        <div className="review-answer-heading"><h4>{page.answer.canonical}</h4><b className={`review-tier tier-${page.tier}`}>{tierNames([page.tier])}</b></div>
+        <p className="review-alternative-fact"><b>{page.topic.traits.find((trait) => trait.id === page.traitId)?.label ?? page.traitId}</b> {page.fact.text} <a href={page.fact.source} target="_blank" rel="noreferrer" onClick={() => onSound('link')}>Source ↗</a></p>
+      </>}
+    </div>
+    <nav className="result-review-nav" aria-label="Scorecard pages">
+      <button type="button" onClick={() => onPageChange(pageIndex - 1)} disabled={pageIndex === 0}>Previous</button>
+      <span aria-live="polite">Page {pageIndex + 1} of {pageCount}</span>
+      <button type="button" onClick={() => onPageChange(pageIndex + 1)} disabled={pageIndex >= pageCount - 1}>Next</button>
+    </nav>
+  </section>;
+}
+
+function CollectorRoundScoreDetails({ progress, topic, mode = 'full', traitId }: { progress: RoundProgress; topic: Topic; mode?: 'full' | 'total' | 'equation' | 'traits'; traitId?: string }) {
   const breakdown = progress.roundBreakdown;
   const animatedTotal = useAnimatedScore(progress.score, 0);
 
   if (!breakdown || progress.scoringVersion !== 4) return <section className="legacy-score-note" aria-label="Preserved legacy score"><strong>{formatPoints(progress.score)} points</strong><p>This saved round keeps its original scoring.</p></section>;
+  const uniqueHitBase = breakdown.uniqueHitBase ?? breakdown.traitScores.filter((trait) => trait.hits.length > 0).length;
+  const repeatHitCount = breakdown.repeatHitCount ?? breakdown.traitScores.reduce((total, trait) => total + Math.max(0, trait.hits.length - 1), 0);
+  const repeatHitPoints = breakdown.repeatHitPoints ?? repeatHitCount;
   return <section className="round-score-breakdown" aria-label="Round scoring breakdown" data-scoring-version="4">
-    <div className="round-total-panel" aria-live="polite"><span>ROUND TOTAL</span><strong>{formatPoints(animatedTotal)} points</strong><small>{formatPoints(breakdown.base)} base + {formatPoints(breakdown.bonus)} bonus</small></div>
-    <div className="trait-score-list" aria-label="Trait hits">
-      {breakdown.traitScores.map((traitScore, traitIndex) => {
+    {mode !== 'traits' && <>{mode !== 'equation' && <div className="round-total-panel" aria-live="polite"><span>ROUND TOTAL</span><strong>{formatPoints(animatedTotal)} points</strong><small>{formatPoints(breakdown.base)} base + {formatPoints(breakdown.bonus)} bonus</small></div>}
+    {(mode === 'full') && <>
+    <div className="round-bonuses" aria-label="Round score components">
+      <p className="unique-hit-points"><b>First hit for each trait</b><span>{formatPoints(uniqueHitBase)} points</span></p>
+      <p className="repeat-hit-points"><b>Extra trait hits ({repeatHitCount} × 1)</b><span>+{formatPoints(repeatHitPoints)} points</span></p>
+      <p className="rarity-points"><b>Editorial rarity bonus</b><span>+{formatPoints(breakdown.rarityBonus)} points</span></p>
+      {breakdown.completionBonus > 0 && <p className="completion-bonus"><b>Five-trait completion</b><span>+{formatPoints(breakdown.completionBonus)} points</span></p>}
+      {breakdown.jackpotAnswerIds.map((answerId) => <p className="jackpot-bonus" key={answerId}><b>Special jackpot · {topic.answers.find((answer) => answer.id === answerId)?.canonical ?? 'Full-match answer'}</b><span>+20 points</span></p>)}
+    </div></>}
+    {mode !== 'total' && <>
+    <p className="score-equation">{formatPoints(uniqueHitBase)} first hits + {formatPoints(repeatHitPoints)} repeat + {formatPoints(breakdown.completionBonus)} completion = {formatPoints(breakdown.base)} base; {formatPoints(breakdown.rarityBonus)} rarity + {formatPoints(breakdown.jackpotBonus)} jackpot = {formatPoints(breakdown.bonus)} bonus; <strong>{formatPoints(progress.score)} total</strong></p>
+    <small className="rarity-note">Entity rarity is an editorial estimate, separate from trait-pool size. Alias duplicates never earn extra hits.</small></>}</>}
+    {mode !== 'total' && mode !== 'equation' && <div className="trait-score-list" aria-label="Trait hits">
+      {breakdown.traitScores.filter((traitScore) => !traitId || traitScore.traitId === traitId).map((traitScore, traitIndex) => {
         const trait = topic.traits.find((candidate) => candidate.id === traitScore.traitId);
         return <div key={traitScore.traitId} className={`trait-score-row ${traitScore.hits.length > 1 ? 'trait-combo' : ''} ${traitScore.hits.some((hit) => hit.tier === 'special') ? 'trait-special-hit' : ''}`} style={{ animationDelay: `${traitIndex * 105}ms` }}>
           <div className="trait-score-heading"><b>{trait?.label ?? traitScore.traitId}</b><span>{traitScore.hits.length ? `x${traitScore.hits.length} hit${traitScore.hits.length === 1 ? '' : 's'}` : 'no hit'}</span><strong>{formatPoints(traitScore.total)} pts</strong></div>
@@ -378,13 +492,7 @@ function CollectorRoundScoreDetails({ progress, topic }: { progress: RoundProgre
           })}</div>}
         </div>;
       })}
-    </div>
-    <div className="round-bonuses">
-      {breakdown.completionBonus > 0 && <p className="completion-bonus"><b>Five-trait completion</b><span>+{formatPoints(breakdown.completionBonus)} points</span></p>}
-      {breakdown.jackpotAnswerIds.map((answerId) => <p className="jackpot-bonus" key={answerId}><b>Special jackpot · {topic.answers.find((answer) => answer.id === answerId)?.canonical ?? 'Full-match answer'}</b><span>+20 points</span></p>)}
-    </div>
-    <p className="score-equation">{formatPoints(breakdown.base)} base + {formatPoints(breakdown.bonus)} bonus = <strong>{formatPoints(progress.score)} round points</strong></p>
-    <small className="rarity-note">Entity rarity is an editorial estimate, separate from trait-pool size. Each distinct answer-trait hit is counted once.</small>
+    </div>}
   </section>;
 }
 

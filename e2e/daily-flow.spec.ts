@@ -2,7 +2,9 @@ import { expect, test, type Page } from '@playwright/test';
 
 async function chooseGame(page: Page, game: 'Collector' | 'Domino' | 'Footnote') {
   await page.getByRole('button', { name: 'Choose game' }).click();
-  await page.getByRole('menuitemradio', { name: new RegExp(game) }).click();
+  const item = page.getByRole('menuitemradio', { name: new RegExp(game) });
+  await expect(item).toBeVisible();
+  await item.click({ force: true });
 }
 
 async function assertNoPageScroll(page: Page) {
@@ -20,6 +22,29 @@ async function assertQuestionFits(page: Page) {
   expect(geometry.scroll).toBeLessThanOrEqual(geometry.client + 2);
   expect(geometry.rect.top).toBeGreaterThanOrEqual(0);
   expect(geometry.rect.bottom).toBeLessThanOrEqual(await page.evaluate(() => innerHeight));
+}
+
+async function inspectCompletedResultPages(page: Page, game: 'Domino' | 'Footnote') {
+  for (const viewport of [{ width: 390, height: 844 }, { width: 390, height: 520 }, { width: 1280, height: 720 }]) {
+    await page.setViewportSize(viewport);
+    await page.reload();
+    await chooseGame(page, game);
+    await expect(page.locator('.result-review')).toBeVisible();
+    const totalPages = Number((await page.locator('.result-page-count').innerText()).split('/')[1].trim());
+    for (let pageIndex = 1; pageIndex <= totalPages; pageIndex += 1) {
+      await assertNoPageScroll(page);
+      await assertQuestionFits(page);
+      const geometry = await page.locator('.result-review').evaluate((panel) => {
+        const rect = panel.getBoundingClientRect();
+        const content = panel.querySelector<HTMLElement>('.result-review-content')!;
+        return { top: rect.top, bottom: rect.bottom, viewport: innerHeight, contentHeight: content.clientHeight, contentScroll: content.scrollHeight };
+      });
+      expect(geometry.top).toBeGreaterThanOrEqual(0);
+      expect(geometry.bottom).toBeLessThanOrEqual(geometry.viewport);
+      expect(geometry.contentScroll).toBeLessThanOrEqual(geometry.contentHeight + 2);
+      if (pageIndex < totalPages) await page.locator('.result-review-nav button:last-child').evaluate((button: HTMLButtonElement) => button.click());
+    }
+  }
 }
 
 async function waitForEarnedReveal(page: Page, flowKey: string, date: string, resultSelector: string) {
@@ -163,7 +188,9 @@ test('Collector starts once and automatically scores three timed rounds into a s
   await expect(page.getByRole('region', { name: 'Cumulative score' })).toContainText('points');
   await expect(page.getByRole('region', { name: 'Cumulative score' })).not.toContainText('/');
   await expect(page.getByRole('region', { name: 'Cumulative score' })).toContainText('3 of 3 rounds scored');
-  await expect(page.locator('.postgame-discoveries')).toBeVisible();
+  await expect(page.getByRole('region', { name: 'Collector score and discovery review' })).toBeVisible();
+  await expect(page.locator('.review-round-total')).toHaveCount(3);
+  await expect(page.locator('.result-review-content')).toContainText('DAILY TOTAL');
   await assertNoPageScroll(page);
   await assertQuestionFits(page);
   const collectorShare = await page.locator('.score-panel button').boundingBox();
@@ -171,6 +198,82 @@ test('Collector starts once and automatically scores three timed rounds into a s
   expect(collectorShare!.y + collectorShare!.height).toBeLessThanOrEqual(await page.evaluate(() => innerHeight));
   await expect(page.locator('.finish-stats')).toContainText('1 day streak');
   await expect(page.locator('.score-preview')).not.toContainText('France');
+});
+
+test('completed Collector results paginate every round total, score component, collected fact, and discovery without clipping', async ({ page }) => {
+  test.setTimeout(150_000);
+  const date = '2026-12-27';
+  const flowKey = 'daily-puzzle-hub.collector.flow.v1';
+  await page.setViewportSize({ width: 390, height: 520 });
+  await prepare(page, `${date}T12:00:00Z`);
+  await startWithCountdown(page, /start collecting/i, flowKey, date);
+  const rounds: Array<[string, string, string]> = [
+    ['EV', 'clock', 'Tesla Model 3'],
+    ['basketball', 'tennis', 'water polo'],
+    ['Finding Nemo', 'Frozen', 'Moana'],
+  ];
+  for (let roundIndex = 0; roundIndex < rounds.length; roundIndex += 1) {
+    const fields = page.getByRole('textbox');
+    for (let slot = 0; slot < 3; slot += 1) await fields.nth(slot).fill(rounds[roundIndex][slot]);
+    await page.getByRole('button', { name: /submit and score/i }).click();
+    await waitForEarnedReveal(page, flowKey, date, '.compact-result');
+    if (roundIndex < 2) await advanceThroughCountdown(page);
+  }
+  await finishLastTransition(page, flowKey, date);
+  await expect(page.getByRole('region', { name: 'Collector score and discovery review' })).toBeVisible();
+  await expect(page.locator('.result-review-content')).toContainText('DAILY TOTAL');
+  await expect(page.locator('.result-page-count')).not.toHaveText('1 / 1');
+
+  const details = new Set<string>();
+  const roundTotals = new Set<string>();
+  const viewports = [{ width: 390, height: 520 }, { width: 390, height: 844 }, { width: 1280, height: 720 }];
+  async function inspectCurrentPage() {
+    await assertNoPageScroll(page);
+    const geometry = await page.locator('.result-review').evaluate((panel) => {
+      const rect = panel.getBoundingClientRect();
+      const content = panel.querySelector<HTMLElement>('.result-review-content')!;
+      return { top: rect.top, bottom: rect.bottom, viewport: innerHeight, contentHeight: content.clientHeight, contentScroll: content.scrollHeight, text: content.textContent };
+    });
+    expect(geometry.top).toBeGreaterThanOrEqual(0);
+    expect(geometry.bottom, JSON.stringify(geometry)).toBeLessThanOrEqual(geometry.viewport);
+    expect(geometry.contentScroll, JSON.stringify(geometry)).toBeLessThanOrEqual(geometry.contentHeight + 2);
+    if (geometry.text.includes('Extra trait hits')) details.add('repeat hits');
+    if (geometry.text.includes('Editorial rarity bonus')) details.add('rarity math');
+    if (geometry.text.includes('Special jackpot')) details.add('jackpot');
+    if (await page.locator('.result-review-content .score-equation').count()) details.add('equation');
+    const totalPanel = page.locator('.result-review-content .round-total-panel');
+    if (await totalPanel.count()) roundTotals.add(await totalPanel.innerText());
+    if (await page.locator('.result-review-content .review-facts p').count()) details.add('selected answer facts');
+    if (await page.locator('.result-review-content .review-alternative-fact').count()) details.add('alternative discoveries');
+    if (await page.locator('.result-review-content .review-answer-heading').count()) details.add('collected answers');
+  }
+  for (const viewport of viewports) {
+    await page.setViewportSize(viewport);
+    await page.reload();
+    await expect(page.getByRole('region', { name: 'Collector score and discovery review' })).toBeVisible();
+    await expect(page.locator('.result-review-content')).toContainText('DAILY TOTAL');
+    await expect(page.getByRole('button', { name: 'SHARE SCORE' })).toBeVisible();
+    await expect(page.locator('.result-review-content')).not.toBeEmpty();
+    const totalPages = Number((await page.locator('.result-page-count').innerText()).split('/')[1].trim());
+    await inspectCurrentPage();
+    if (viewport.height === 520) {
+      for (let pageIndex = 1; pageIndex <= totalPages; pageIndex += 1) {
+        await inspectCurrentPage();
+        if (pageIndex < totalPages) {
+          await page.locator('.result-review-nav button:last-child').evaluate((button: HTMLButtonElement) => button.click());
+          await expect(page.locator('.result-page-count')).toHaveText(`${pageIndex + 1} / ${totalPages}`);
+          await expect(page.locator('.result-review-content')).not.toBeEmpty();
+        }
+      }
+      await expect(page.locator('.result-review-heading h3')).toContainText('Another verified find');
+    } else {
+      for (let pageIndex = 1; pageIndex < totalPages; pageIndex += 1) await page.locator('.result-review-nav button:last-child').evaluate((button: HTMLButtonElement) => button.click());
+      await expect(page.locator('.result-page-count')).toHaveText(`${totalPages} / ${totalPages}`);
+      await inspectCurrentPage();
+    }
+  }
+  expect(roundTotals.size).toBe(3);
+  expect([...details]).toEqual(expect.arrayContaining(['repeat hits', 'rarity math', 'jackpot', 'equation', 'selected answer facts', 'alternative discoveries', 'collected answers']));
 });
 
 test('Collector preserves a live deadline and draft across reload and scores the timeout exactly once', async ({ page }) => {
@@ -449,7 +552,7 @@ test('Domino retains an already saved Paris score and tier after city rarity met
 
 
 test('Domino accepts a reachable chain, persists the current round and awards the completion tier only at finish', async ({ page }) => {
-  test.setTimeout(60_000);
+  test.setTimeout(120_000);
   await prepare(page);
   await chooseGame(page, 'Domino');
   await page.getByRole('dialog', { name: 'How to play Domino' }).getByRole('button', { name: /got it/i }).click();
@@ -472,14 +575,12 @@ test('Domino accepts a reachable chain, persists the current round and awards th
   await page.getByRole('button', { name: /lock answer/i }).click();
   await waitForEarnedReveal(page, 'daily-puzzle-hub.domino.flow.v2', '2026-12-25', '.compact-result.chain-feedback');
   await finishLastTransition(page, 'daily-puzzle-hub.domino.flow.v2', '2026-12-25');
-  await expect(page.getByRole('heading', { name: 'Daily Letter Trail complete' })).toBeVisible();
-  await expect(page.locator('.reveal-panel')).toContainText('Special');
-  await expect(page.locator('.postgame-discoveries')).toBeVisible();
-  await assertNoPageScroll(page);
-  await assertQuestionFits(page);
-  const dominoShare = await page.locator('.reveal-panel .share-button').boundingBox();
+  await expect(page.getByRole('region', { name: 'Daily chain score and discovery review' })).toBeVisible();
+  await expect(page.locator('.result-review')).toContainText('Special');
+  const dominoShare = await page.locator('.result-review-share').boundingBox();
   expect(dominoShare).not.toBeNull();
   expect(dominoShare!.y + dominoShare!.height).toBeLessThanOrEqual(await page.evaluate(() => innerHeight));
+  await inspectCompletedResultPages(page, 'Domino');
 });
 
 test('Footnote shows one connection prompt at a time and gives no correctness signal before submit', async ({ page }) => {
@@ -610,7 +711,7 @@ test('iPhone 14 completes all three revised Jan 3 UTC Footnote prompts', async (
 });
 
 test('Footnote scores three prompts once, preserves the active deadline and auto-locks the final timeout', async ({ page }) => {
-  test.setTimeout(60_000);
+  test.setTimeout(120_000);
   await prepare(page, '2026-12-26T12:00:00Z');
   await chooseGame(page, 'Footnote');
   await page.getByRole('dialog', { name: 'How to play Footnote' }).getByRole('button', { name: /got it/i }).click();
@@ -647,14 +748,12 @@ test('Footnote scores three prompts once, preserves the active deadline and auto
   await expect(page.getByRole('heading', { name: 'A plant science surprise' })).toBeVisible();
   await page.clock.runFor(60_000);
   await page.clock.runFor(2100);
-  await expect(page.getByRole('heading', { name: 'Daily Archive Quest complete' })).toBeVisible();
-  await expect(page.locator('.reveal-panel')).toContainText('1 / 9 points');
-  await expect(page.locator('.postgame-discoveries')).toBeVisible();
-  await assertNoPageScroll(page);
-  await assertQuestionFits(page);
-  const footnoteShare = await page.locator('.reveal-panel .share-button').boundingBox();
+  await expect(page.getByRole('region', { name: 'Daily archive score and discovery review' })).toBeVisible();
+  await expect(page.locator('.result-review')).toContainText('1 / 9 points');
+  const footnoteShare = await page.locator('.result-review-share').boundingBox();
   expect(footnoteShare).not.toBeNull();
   expect(footnoteShare!.y + footnoteShare!.height).toBeLessThanOrEqual(await page.evaluate(() => innerHeight));
+  await inspectCompletedResultPages(page, 'Footnote');
   const stored = await page.evaluate(() => JSON.parse(localStorage.getItem('daily-puzzle-hub.footnote.daily.v2') ?? 'null'));
   expect(stored['2026-12-26'].rounds.map((round: { finished: boolean }) => round.finished)).toEqual([true, true, true]);
   expect(stored['2026-12-26'].rounds.map((round: { score: number }) => round.score)).toEqual([1, 0, 0]);

@@ -304,6 +304,50 @@
 .legacy-score-note{padding:10px 12px;border:1px dashed var(--theme-border);border-radius:7px;color:var(--muted)}
 .legacy-score-note strong{color:var(--cream)}
 .legacy-score-note p{margin:3px 0 0;font-size:10px}
+.round-bonuses .unique-hit-points{background:color-mix(in srgb,var(--theme-panel) 72%,transparent);color:var(--cream)}
+.round-bonuses .repeat-hit-points{background:color-mix(in srgb,var(--theme-accent) 12%,var(--theme-panel));color:var(--cream)}
+.round-bonuses .rarity-points{background:color-mix(in srgb,#aa83c8 14%,var(--theme-panel));color:var(--cream)}
+.result-review{position:relative;z-index:2;display:flex;flex:1 1 auto;min-height:0;flex-direction:column;gap:6px;padding:9px;border:1px solid var(--theme-border);border-radius:8px;background:color-mix(in srgb,var(--theme-panel-deep) 96%,transparent)}
+.collector-play-shell[data-phase="complete"] .question-card>.result-review{flex:1 1 0%;height:0;min-height:0}
+.result-review-heading{display:flex;flex:none;align-items:center;justify-content:space-between;gap:8px;min-width:0}
+.result-review-actions{display:flex;flex:none;align-items:center;gap:5px}
+.result-review-share{min-height:26px;padding:4px 6px;border:1px solid var(--theme-border);border-radius:5px;background:var(--theme-panel);color:var(--theme-accent);font:700 8px var(--mono);cursor:pointer}
+.result-review-heading p{margin:0;color:var(--theme-accent);font:8px var(--mono);letter-spacing:.09em}
+.result-review-heading h3{margin:2px 0 0;font-size:clamp(14px,2.3vh,18px);line-height:1.15}
+.result-page-count{flex:none;padding:4px 6px;border:1px solid var(--theme-border);border-radius:5px;color:var(--muted);font:9px var(--mono);font-variant-numeric:tabular-nums}
+.result-review-content{flex:1 1 0%;height:0;min-height:0;overflow:hidden;color:var(--cream)}
+.result-review-nav{display:grid;flex:none;grid-template-columns:minmax(76px,1fr) auto minmax(76px,1fr);align-items:center;gap:8px;padding-top:5px;border-top:1px solid var(--theme-border)}
+.result-review-nav button{min-height:34px;padding:5px 9px;border:1px solid var(--theme-border);border-radius:6px;background:var(--theme-panel);color:var(--cream);font:700 9px var(--mono);cursor:pointer}
+.result-review-nav button:last-child{justify-self:end}
+.result-review-nav button:disabled{opacity:.42;cursor:default}
+.result-review-nav span{color:var(--muted);font:9px var(--mono);white-space:nowrap}
+.review-daily-total{display:grid;justify-items:center;gap:2px;margin-bottom:6px;padding:7px;border-bottom:1px solid var(--theme-border);text-align:center}
+.review-daily-total span{color:var(--theme-accent);font:8px var(--mono);letter-spacing:.1em}
+.review-daily-total strong{font:800 20px var(--mono);font-variant-numeric:tabular-nums}
+.review-daily-total small{color:var(--muted);font-size:9px}
+.review-round-totals{display:grid;gap:4px}
+.review-round-total{display:grid;grid-template-columns:1fr auto;gap:1px 8px;padding:5px 7px;border:1px solid var(--theme-border);border-radius:5px;background:var(--theme-panel)}
+.review-round-total>b{font-size:10px}.review-round-total>strong{font:700 10px var(--mono);font-variant-numeric:tabular-nums}
+.review-round-total>small{grid-column:1/-1;color:var(--muted);font-size:8px;line-height:1.25}
+.review-hint{margin:5px 0 0;color:var(--muted);font-size:8px;line-height:1.3;text-align:center}
+.review-round-prompt{margin:0 0 4px;color:var(--muted);font-size:10px;line-height:1.2}
+.result-review-content .round-score-breakdown{display:flex;gap:5px;margin:0;padding:0;border:0;border-radius:0;background:none}
+.result-review-content .round-total-panel{display:flex;align-items:baseline;gap:6px;padding:3px 5px;border:0;border-radius:4px}
+.result-review-content .round-total-panel>span{font-size:7px}.result-review-content .round-total-panel>strong{font-size:12px}.result-review-content .round-total-panel>small{font-size:8px}
+.result-review-content .round-bonuses{gap:2px}.result-review-content .round-bonuses p{min-height:18px;padding:2px 5px;font-size:8px;line-height:1.2}.result-review-content .round-bonuses span{font-size:8px}
+.result-review-content .score-equation{margin:0;font:8px/1.25 var(--mono)}.result-review-content .rarity-note{font-size:8px;line-height:1.25}
+.result-review-content .trait-score-list{gap:3px}.result-review-content .trait-score-row{padding:3px 5px;border-radius:4px}.result-review-content .trait-score-heading{gap:5px;font-size:9px;line-height:1.15}.result-review-content .trait-score-heading>span,.result-review-content .trait-score-heading>strong{font-size:8px}
+.result-review-content .trait-hit-badges{gap:3px;margin-top:3px}.result-review-content .trait-hit-badge{padding:2px 4px;font-size:7px;line-height:1.1}
+.review-answer-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:5px;padding-bottom:4px;border-bottom:1px solid var(--theme-border)}
+.review-answer-heading h4{margin:0;font-size:13px;line-height:1.15;overflow-wrap:anywhere}
+.review-tier{flex:none;color:var(--theme-accent);font:700 8px var(--mono);text-align:right}
+.review-tier.tier-rare{color:#efcf8b}.review-tier.tier-deep-cut{color:#deb1ff}.review-tier.tier-special{color:var(--theme-accent)}
+.review-facts{display:grid;gap:4px}.review-facts p,.review-alternative-fact{margin:0;padding:4px 5px;border-left:2px solid var(--theme-accent);background:color-mix(in srgb,var(--theme-panel) 78%,transparent);font-size:9px;line-height:1.25;overflow-wrap:anywhere}
+.review-facts b,.review-alternative-fact b{color:var(--theme-accent)}.review-facts a,.review-alternative-fact a{display:inline-block;margin-left:3px;color:var(--theme-accent);font-size:8px;white-space:nowrap}
+.review-loading{margin:8px 0;color:var(--muted);font-size:10px;text-align:center}
+.review-score-component{display:grid;gap:7px;padding:10px;border:1px solid var(--theme-border);border-left:3px solid var(--theme-accent);border-radius:6px;background:var(--theme-panel)}
+.review-score-component>strong{font-size:12px;line-height:1.25}.review-score-component>b{color:var(--theme-accent);font:800 13px var(--mono)}.review-score-component>p{margin:0;color:var(--muted);font-size:10px;line-height:1.35}
+@media(max-height:650px){.result-review{gap:3px;padding:6px}.result-review-heading h3{font-size:13px}.result-review-nav{gap:5px;padding-top:3px}.result-review-nav button{min-height:30px}.review-score-component{gap:4px;padding:6px}.review-score-component>strong{font-size:11px}.review-score-component>b{font-size:12px}.review-score-component>p{font-size:9px;line-height:1.2}}
 
 /* Final order after legacy challenge rules: the fixed canvas has no hidden reserve scroll area. */
 .app-shell.challenge-active .collector-play-shell .question-card,.app-shell.challenge-active .domino-play-shell .question-card,.app-shell.challenge-active .footnote-play-shell .question-card{padding-bottom:clamp(7px,1.4vh,12px)}
