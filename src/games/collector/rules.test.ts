@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { assessAnswers, days, ensureTopicDataLoaded, questionAnswerIndex, resolveAnswer, resolveAnswerInput, scoreCollectorRound, topicById } from './rules';
 import type { Topic } from '../../types';
+import { rarityForOptionCount } from '../../lib/rarity';
 
 describe('Collector answer lookup and scoring', () => {
   const science = topicById.get('planets')!;
@@ -42,6 +43,39 @@ describe('Collector answer lookup and scoring', () => {
     const exactMatch = assessAnswers(['Tesla Model 3', 'clock', 'violin'], objects, round);
     expect(exactMatch.kind).toBe('result');
     if (exactMatch.kind === 'result') expect(scoreCollectorRound(exactMatch, objects, round)).toMatchObject({ jackpotAnswerIds: ['tesla-model-3'], jackpotBonus: 20, completionBonus: 5 });
+  });
+
+  it('audits every scheduled Collector prompt, trait pool and authored alias without accepting unrelated guesses', async () => {
+    await ensureTopicDataLoaded('foods');
+    const visitedTopics = new Set<string>();
+    for (const day of days) for (const round of day.rounds) {
+      const topic = topicById.get(round.topicId)!;
+      visitedTopics.add(topic.id);
+      expect(topic, `${day.date}/${round.id}: topic bank exists`).toBeDefined();
+      for (const traitId of round.requiredTraitIds) {
+        const pool = topic.answers.filter((answer) => Boolean(answer.facts[traitId]));
+        expect(pool.length, `${day.date}/${round.id}/${traitId}: verified pool`).toBeGreaterThan(0);
+        expect(['common', 'uncommon', 'rare', 'deep-cut']).toContain(rarityForOptionCount(pool.length));
+        for (const answer of [pool[0], pool.at(-1)!]) {
+          expect(resolveAnswerInput(answer.canonical, topic), `${topic.id}/${answer.id} canonical`).toMatchObject({ kind: 'matched', answer });
+          const alias = answer.aliases?.[0];
+          if (alias) {
+            const resolved = resolveAnswerInput(alias, topic);
+            expect(['matched', 'ambiguous'], `${topic.id}/${answer.id} alias ${alias}`).toContain(resolved.kind);
+            if (resolved.kind === 'matched') expect(resolved.answer.id).toBe(answer.id);
+          }
+        }
+      }
+      expect(resolveAnswerInput(`unlisted guess ${day.date} ${round.id}`, topic).kind, `${day.date}/${round.id}: wrong answer`).toBe('unknown');
+    }
+    for (const topicId of visitedTopics) {
+      const topic = topicById.get(topicId)!;
+      for (const answer of topic.answers) for (const alias of answer.aliases ?? []) {
+        const resolved = resolveAnswerInput(alias, topic);
+        expect(['matched', 'ambiguous'], `${topic.id}/${answer.id}: ${alias}`).toContain(resolved.kind);
+        if (resolved.kind === 'matched') expect(resolved.answer.id, `${topic.id}/${alias}`).toBe(answer.id);
+      }
+    }
   });
 
   it('adds real everyday EV variants and niche animal/heritage choices without counting aliases as coverage', () => {

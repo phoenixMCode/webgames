@@ -19,6 +19,29 @@ describe('Domino active typed-chain v2 coverage', () => {
     expect(chainResolve('Atlantis', 'city', 'R', 'country').answer).toBeUndefined();
   });
 
+  it('accepts a unique minor spelling correction but leaves ambiguous and unknown entries unresolved', () => {
+    expect(chainResolve('Romm', 'city', 'R', undefined, [], undefined, 1, 1, 'legacy').answer).toMatchObject({ canonical: 'Rome' });
+    expect(chainResolve('Atlantis', 'city', 'R', undefined, [], undefined, 1, 1, 'legacy')).toEqual({ ambiguous: false });
+    const legacyPool = chainPool('city', 'R', undefined, [], undefined, 1, 1, 'legacy');
+    let ambiguousTypo: string | undefined;
+    for (const answer of legacyPool) {
+      const name = answer.canonical;
+      for (let index = 1; index < name.length - 1 && !ambiguousTypo; index += 1) {
+        const typo = `${name.slice(0, index)}x${name.slice(index + 1)}`;
+        if (typo === name) continue;
+        const matches = legacyPool.filter((candidate) => [candidate.canonical, ...(candidate.aliases ?? [])].some((entry) => entry.toLowerCase() === typo.toLowerCase()));
+        if (matches.length) continue;
+        const fuzzyMatches = legacyPool.filter((candidate) => {
+          const result = chainResolve(typo, 'city', 'R', undefined, [], undefined, 1, 1, 'legacy');
+          return result.ambiguous || result.answer?.id === candidate.id;
+        });
+        if (fuzzyMatches.length > 1) ambiguousTypo = typo;
+      }
+      if (ambiguousTypo) break;
+    }
+    if (ambiguousTypo) expect(chainResolve(ambiguousTypo, 'city', 'R', undefined, [], undefined, 1, 1, 'legacy')).toMatchObject({ ambiguous: true });
+  });
+
   it('uses the licensed broad offline city bank and transparent source-derived size tiers', () => {
     expect(chainAnswers.city.length).toBeGreaterThanOrEqual(64_000);
     expect(new Set(chainAnswers.city.map((answer) => answer.id)).size).toBe(chainAnswers.city.length);
@@ -68,6 +91,24 @@ describe('Domino active typed-chain v2 coverage', () => {
       }
     }
   }, 20_000);
+
+  it('checks accepted answers, common aliases and wrong inputs for every active daily prompt', () => {
+    const dates = Array.from({ length: 14 }, (_, index) => new Date(Date.UTC(2026, 11, 27 + index)).toISOString().slice(0, 10));
+    for (const date of dates) {
+      const puzzle = chainPuzzleForDate(date);
+      const pool = chainPool(puzzle.categories[0], chainLetter(puzzle.startAnchor), puzzle.categories[1], [], puzzle.categories[2], 5, 5, puzzle.bankVersion);
+      expect(pool.length, `${date}: answer bank`).toBeGreaterThan(0);
+      const common = pool.find((answer) => answer.tier === 'common') ?? pool[0];
+      const rarer = pool.find((answer) => answer.tier === 'deep-cut' || answer.tier === 'rare') ?? pool.at(-1)!;
+      for (const answer of new Map([common, rarer].map((candidate) => [candidate.id, candidate])).values()) {
+        expect(chainResolve(answer.canonical, puzzle.categories[0], chainLetter(puzzle.startAnchor), puzzle.categories[1], [], puzzle.categories[2], 5, 5, puzzle.bankVersion).answer?.id).toBe(answer.id);
+        for (const alias of answer.aliases ?? []) {
+          expect(chainResolve(alias, puzzle.categories[0], chainLetter(puzzle.startAnchor), puzzle.categories[1], [], puzzle.categories[2], 5, 5, puzzle.bankVersion).answer?.id, `${date}: ${alias}`).toBe(answer.id);
+        }
+      }
+      expect(chainResolve('unlisted answer', puzzle.categories[0], chainLetter(puzzle.startAnchor), puzzle.categories[1], [], puzzle.categories[2], 5, 5, puzzle.bankVersion).answer, `${date}: rejected input`).toBeUndefined();
+    }
+  });
 
   it('keeps the already selected future date anchors unchanged while city rarity is corrected', () => {
     const dates = Array.from({ length: 14 }, (_, index) => new Date(Date.UTC(2026, 11, 27 + index)).toISOString().slice(0, 10));

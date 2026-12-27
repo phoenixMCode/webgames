@@ -191,10 +191,12 @@ test('mobile food round accepts common names, keeps unknown text, and rejects al
   await expect(page.locator('.feedback-banner')).toContainText('Check the highlighted answer fields');
   await expect(fields.nth(2)).toHaveValue('Atlantis');
   await expect(fields.nth(2)).toHaveAttribute('aria-invalid', 'true');
+  await expect(fields.nth(2)).toBeFocused();
 
   await fields.nth(2).fill('kiwi fruit');
   await page.getByRole('button', { name: /submit and score/i }).click();
   await expect(page.locator('.feedback-banner')).toContainText('Each of your three answers must be different');
+  await expect(fields.nth(0)).toBeFocused();
   const rejected = await page.evaluate(([key, day]) => JSON.parse(localStorage.getItem(key) ?? '{}')[day], [flowKey, date]);
   expect(rejected?.submitted).not.toBe(true);
 
@@ -231,6 +233,7 @@ test('a countdown survives reload and starts its 60-second deadline only when th
 });
 
 test('Domino invalid entries allow retry; unknown and wrong-prefix answers keep the timer and round intact', async ({ page }) => {
+  test.setTimeout(60_000);
   await prepare(page);
   await chooseGame(page, 'Domino');
   await page.getByRole('dialog', { name: 'How to play Domino' }).getByRole('button', { name: /got it/i }).click();
@@ -242,7 +245,8 @@ test('Domino invalid entries allow retry; unknown and wrong-prefix answers keep 
   const initialFlow = await page.evaluate(() => JSON.parse(localStorage.getItem('daily-puzzle-hub.domino.flow.v2') ?? '{}')['2026-12-25']);
   const deadline = initialFlow.deadlineAt;
   await answer.fill('Atlantis');
-  await submit.click();
+  await answer.press('Tab');
+  await submit.press('Enter');
   await expect(page.getByRole('status').filter({ hasText: 'Not accepted — try again.' })).toBeVisible();
   await expect(answer).toBeFocused();
   await expect(answer).toHaveValue('Atlantis');
@@ -253,7 +257,8 @@ test('Domino invalid entries allow retry; unknown and wrong-prefix answers keep 
   expect(stored.rounds[0]).toMatchObject({ scored: false, score: 0, draft: 'Atlantis' });
 
   await answer.fill('Paris');
-  await submit.click();
+  await answer.press('Tab');
+  await submit.press('Enter');
   await expect(page.getByRole('status').filter({ hasText: 'Not accepted — try again.' })).toBeVisible();
   await expect(answer).toBeFocused();
   flow = await page.evaluate(() => JSON.parse(localStorage.getItem('daily-puzzle-hub.domino.flow.v2') ?? '{}')['2026-12-25']);
@@ -261,8 +266,10 @@ test('Domino invalid entries allow retry; unknown and wrong-prefix answers keep 
   expect(flow).toMatchObject({ phase: 'running', deadlineAt: deadline, roundIndex: 0 });
   expect(stored.rounds[0]).toMatchObject({ scored: false, score: 0, draft: 'Paris' });
 
-  await answer.fill('Rome');
-  await submit.click();
+  await answer.fill('Romm');
+  await answer.press('Tab');
+  await expect(answer).toHaveValue('Rome');
+  await submit.press('Enter');
   await expect.poll(async () => page.evaluate(() => JSON.parse(localStorage.getItem('daily-puzzle-hub.domino.flow.v2') ?? '{}')['2026-12-25']?.phase)).toBe('feedback');
   stored = await page.evaluate(() => JSON.parse(localStorage.getItem('daily-puzzle-hub.domino.chain.v2') ?? '{}')['2026-12-25']);
   expect(stored.rounds[0]).toMatchObject({ answerId: 'city-17', draft: 'Rome', scored: true, score: 1, base: 1, bonus: 0, tier: 'common' });
@@ -271,6 +278,7 @@ test('Domino invalid entries allow retry; unknown and wrong-prefix answers keep 
 });
 
 test('Domino keeps retrying misses free until the original deadline, then times out exactly once', async ({ page }) => {
+  test.setTimeout(60_000);
   await prepare(page);
   await chooseGame(page, 'Domino');
   await page.getByRole('dialog', { name: 'How to play Domino' }).getByRole('button', { name: /got it/i }).click();
@@ -281,7 +289,8 @@ test('Domino keeps retrying misses free until the original deadline, then times 
   const deadline = initialFlow.deadlineAt;
   for (const guess of ['Atlantis', 'Paris', 'Rubbish']) {
     await answer.fill(guess);
-    await submit.click();
+    await answer.press('Tab');
+    await submit.press('Enter');
     await expect(page.getByRole('status').filter({ hasText: 'Not accepted — try again.' })).toBeVisible();
     const flow = await page.evaluate(() => JSON.parse(localStorage.getItem('daily-puzzle-hub.domino.flow.v2') ?? '{}')['2026-12-25']);
     const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('daily-puzzle-hub.domino.chain.v2') ?? '{}')['2026-12-25']);
@@ -307,13 +316,15 @@ test('Domino rejects a wrong prefix without consuming the round, then accepts a 
   await startWithCountdown(page, /play the daily letter trail/i, 'daily-puzzle-hub.domino.flow.v2');
   const answer = page.getByRole('textbox', { name: 'Your city' });
   await answer.fill('Paris');
-  await page.getByRole('button', { name: /lock answer/i }).click();
+  await answer.press('Tab');
+  await page.getByRole('button', { name: /lock answer/i }).press('Enter');
   await expect(page.getByRole('status').filter({ hasText: 'Not accepted — try again.' })).toBeVisible();
   await expect(answer).toHaveValue('Paris');
   let stored = await page.evaluate(() => JSON.parse(localStorage.getItem('daily-puzzle-hub.domino.chain.v2') ?? 'null'));
   expect(stored['2026-12-25'].rounds[0]).toMatchObject({ draft: 'Paris', scored: false, score: 0 });
   await answer.fill('Rome');
-  await page.getByRole('button', { name: /lock answer/i }).click();
+  await answer.press('Tab');
+  await page.getByRole('button', { name: /lock answer/i }).press('Enter');
   await expect.poll(async () => page.evaluate(() => JSON.parse(localStorage.getItem('daily-puzzle-hub.domino.flow.v2') ?? '{}')['2026-12-25']?.phase)).toBe('feedback');
   await page.clock.runFor(400);
   stored = await page.evaluate(() => JSON.parse(localStorage.getItem('daily-puzzle-hub.domino.chain.v2') ?? 'null'));
@@ -397,6 +408,38 @@ test('Footnote shows one connection prompt at a time and gives no correctness si
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });
 
+test('Footnote rejected guesses keep the same round and deadline, then one valid phrasing locks once', async ({ page }) => {
+  test.setTimeout(60_000);
+  await prepare(page, '2026-12-26T12:00:00Z');
+  await chooseGame(page, 'Footnote');
+  await page.getByRole('dialog', { name: 'How to play Footnote' }).getByRole('button', { name: /got it/i }).click();
+  await startWithCountdown(page, /play the daily archive quest/i, 'daily-puzzle-hub.footnote.flow.v2', '2026-12-26');
+  const input = page.getByRole('textbox', { name: 'Your connection' });
+  const before = await page.evaluate(() => JSON.parse(localStorage.getItem('daily-puzzle-hub.footnote.flow.v2') ?? '{}')['2026-12-26']);
+  for (const wrong of ['not Paris', 'Atlantis']) {
+    await input.fill(wrong);
+    await input.press('Tab');
+    await page.getByRole('button', { name: /submit connection/i }).press('Enter');
+    await expect(page.getByRole('status').filter({ hasText: 'Not accepted — try again.' })).toBeVisible();
+    await expect(input).toHaveValue(wrong);
+    await expect(input).toBeFocused();
+    const state = await page.evaluate(() => JSON.parse(localStorage.getItem('daily-puzzle-hub.footnote.flow.v2') ?? '{}')['2026-12-26']);
+    expect(state.phase).toBe('running');
+    expect(state.roundIndex).toBe(0);
+    expect(state.deadlineAt).toBe(before.deadlineAt);
+    const progress = await page.evaluate(() => JSON.parse(localStorage.getItem('daily-puzzle-hub.footnote.daily.v2') ?? '{}')['2026-12-26']);
+    expect(progress.rounds[0].attempted).toBe(false);
+    expect(progress.rounds[0].score).toBe(0);
+  }
+  await input.fill('Paris, France');
+  await input.press('Tab');
+  await page.getByRole('button', { name: /submit connection/i }).press('Enter');
+  await waitForEarnedReveal(page, 'daily-puzzle-hub.footnote.flow.v2', '2026-12-26', '.compact-result.chain-feedback');
+  const accepted = await page.evaluate(() => JSON.parse(localStorage.getItem('daily-puzzle-hub.footnote.daily.v2') ?? '{}')['2026-12-26']);
+  expect(accepted.rounds[0].attempted).toBe(true);
+  expect(accepted.rounds[0].score).toBeGreaterThan(0);
+});
+
 test('Footnote future rotation keeps natural phrasing private until submit and scores the verified connection', async ({ page }) => {
   await prepare(page, '2026-12-27T12:00:00Z');
   await chooseGame(page, 'Footnote');
@@ -423,8 +466,8 @@ test('iPhone 14 accepts an authored without-phrase in a future UTC Footnote roun
   await page.getByRole('dialog', { name: 'How to play Footnote' }).getByRole('button', { name: /got it/i }).click();
   await startWithCountdown(page, /play the daily archive quest/i, flowKey, date);
 
-  for (let round = 0; round < 2; round += 1) {
-    await page.getByRole('textbox', { name: 'Your connection' }).fill('unlisted connection');
+  for (const guess of ['they are all cephalopods', 'citrus fruits']) {
+    await page.getByRole('textbox', { name: 'Your connection' }).fill(guess);
     await page.getByRole('button', { name: /submit connection/i }).click();
     await waitForEarnedReveal(page, flowKey, date, '.compact-result.chain-feedback');
     await advanceThroughCountdown(page);
@@ -479,8 +522,10 @@ test('Footnote scores three prompts once, preserves the active deadline and auto
   await chooseGame(page, 'Footnote');
   await page.getByRole('dialog', { name: 'How to play Footnote' }).getByRole('button', { name: /got it/i }).click();
   await startWithCountdown(page, /play the daily archive quest/i, 'daily-puzzle-hub.footnote.flow.v2', '2026-12-26');
-  await page.getByRole('textbox', { name: 'Your connection' }).fill('Paris');
-  await page.getByRole('button', { name: /submit connection/i }).click();
+  const firstAnswer = page.getByRole('textbox', { name: 'Your connection' });
+  await firstAnswer.fill('Paris');
+  await firstAnswer.press('Tab');
+  await page.getByRole('button', { name: /submit connection/i }).press('Enter');
   await waitForEarnedReveal(page, 'daily-puzzle-hub.footnote.flow.v2', '2026-12-26', '.compact-result.chain-feedback');
   await expect(page.locator('.compact-result.chain-feedback')).toContainText('Common');
   await advanceThroughCountdown(page);
@@ -495,6 +540,11 @@ test('Footnote scores three prompts once, preserves the active deadline and auto
   const flowAfter = await page.evaluate(() => JSON.parse(localStorage.getItem('daily-puzzle-hub.footnote.flow.v2') ?? 'null'));
   expect(flowAfter['2026-12-26'].deadlineAt).toBe(flowBefore['2026-12-26'].deadlineAt);
   await page.getByRole('button', { name: /submit connection/i }).click();
+  await expect(page.getByRole('status').filter({ hasText: 'Not accepted — try again.' })).toBeVisible();
+  const afterRejected = await page.evaluate(() => JSON.parse(localStorage.getItem('daily-puzzle-hub.footnote.flow.v2') ?? 'null'));
+  expect(afterRejected['2026-12-26'].phase).toBe('running');
+  expect(afterRejected['2026-12-26'].deadlineAt).toBe(flowBefore['2026-12-26'].deadlineAt);
+  await page.clock.pauseAt(new Date(flowBefore['2026-12-26'].deadlineAt));
   await waitForEarnedReveal(page, 'daily-puzzle-hub.footnote.flow.v2', '2026-12-26', '.compact-result.chain-feedback');
   await expect(page.locator('.compact-result.chain-feedback')).toContainText('0 points');
   await advanceThroughCountdown(page);

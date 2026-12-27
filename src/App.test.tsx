@@ -59,6 +59,7 @@ describe('Collector three-question daily flow', () => {
   it('validates empty, unknown and duplicate names without consuming the round', () => {
     render(<App />);
     beginScienceRound();
+    const flowBeforeInvalid = JSON.parse(localStorage.getItem('daily-puzzle-hub.collector.flow.v1') ?? '{}')['2026-12-25'];
     const earnedBeforeInvalid = document.querySelector('.daily-stats')?.textContent;
     enterAnswers('solar system object', ['Mercury', '', 'Jupiter']);
     submit();
@@ -70,6 +71,10 @@ describe('Collector three-question daily flow', () => {
     submit();
     expect(screen.getByRole('status').textContent).toContain('must be different');
     expect(document.querySelector('.daily-stats')?.textContent).toBe(earnedBeforeInvalid);
+    const flowAfterInvalid = JSON.parse(localStorage.getItem('daily-puzzle-hub.collector.flow.v1') ?? '{}')['2026-12-25'];
+    expect(flowAfterInvalid.phase).toBe('running');
+    expect(flowAfterInvalid.deadlineAt).toBe(flowBeforeInvalid.deadlineAt);
+    expect(JSON.parse(localStorage.getItem('daily-puzzle-hub.collector.v3') ?? '{}').days['2026-12-25']['sci-01']?.submitted).not.toBe(true);
     expect(screen.getByRole('button', { name: /submit and score/i }).hasAttribute('disabled')).toBe(false);
   });
 

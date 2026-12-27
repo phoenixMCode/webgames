@@ -6,6 +6,7 @@ import { cueTierReveal, StartCountdown, useAnimatedScore, useFeedbackWindow } fr
 import type { UiSound } from '../../lib/ui-sounds';
 import { Countdown, useQuestionClock } from '../../lib/use-question-clock';
 import { useFixedChallengeViewport } from '../../lib/use-fixed-challenge-viewport';
+import { attemptOutcome } from '../../lib/attempt-outcome';
 import { chainAlternativeRoutes, chainAnswers, chainLetter, chainPool, chainPuzzleForDate, chainResolve, chainStarts, type ChainAnswer } from './chain';
 import { dominoNode } from './rules';
 
@@ -77,10 +78,11 @@ export default function DominoGame({ date, onSound }: { date: string; onSound: (
     else { updateDraft(value); }
   }
   function submit(timedOut = false) {
-    if (flow.phase !== 'running' || progress.rounds[index]?.scored) return;
     const result = chainResolve(fieldValue, puzzle.categories[index], requiredLetter, nextCategory, usedIds, index === 0 ? puzzle.categories[2] : undefined, minimumChoices, index === 0 && puzzle.bankVersion === 'geonames-v1' ? 5 : 1, puzzle.bankVersion);
     const expired = timedOut || (flow.deadlineAt !== undefined && Date.now() >= flow.deadlineAt);
-    if (!result.answer && !expired) {
+    const outcome = attemptOutcome({ running: flow.phase === 'running', locked: Boolean(progress.rounds[index]?.scored), valid: Boolean(result.answer), expired });
+    if (outcome === 'ignore') return;
+    if (outcome === 'retry') {
       setAttemptNotice('Not accepted — try again.');
       inputRef.current?.focus({ preventScroll: true });
       return;

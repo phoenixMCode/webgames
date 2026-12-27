@@ -41,6 +41,26 @@ describe('Footnote verified connection rules', () => {
     }
   });
 
+  it('covers every scheduled Footnote prompt with an exact authored answer and rejects unrelated guesses', () => {
+    const first = Date.parse('2026-12-25T00:00:00Z');
+    const dayCount = footnotePuzzles.length;
+    for (let offset = 0; offset < dayCount; offset += 1) {
+      const date = new Date(first + offset * 86_400_000).toISOString().slice(0, 10);
+      const prompts = footnotePromptsForDate(date);
+      expect(prompts, date).toHaveLength(3);
+      for (const puzzle of prompts) {
+        expect(puzzle.connections.length, `${date}/${puzzle.id}: distinct facts`).toBeGreaterThanOrEqual(2);
+        for (const connection of puzzle.connections) {
+          for (const alias of connection.aliases) {
+            expect(connectionForGuess(alias, puzzle), `${date}/${puzzle.id}: ${alias}`).toBe(connection);
+          }
+        }
+        expect(connectionForGuess(`unverified unrelated guess ${date}`, puzzle), `${date}/${puzzle.id}: rejected input`).toBeUndefined();
+        expect(connectionForGuess('not ' + puzzle.connections[0].aliases[0], puzzle), `${date}/${puzzle.id}: negation`).toBeUndefined();
+      }
+    }
+  });
+
   it('provides three genuinely different supported connections on the expanded upcoming prompts', () => {
     for (const date of ['2026-12-27','2026-12-29','2027-01-04']) {
       const puzzle = footnotePuzzleForDate(date);

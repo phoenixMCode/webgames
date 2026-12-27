@@ -90,6 +90,24 @@ export function chainLetter(value: string): string {
   const letters = value.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLocaleUpperCase().match(/[A-Z]/g);
   return letters?.at(-1) ?? '';
 }
+
+function editDistanceAtMostOne(left: string, right: string): boolean {
+  if (Math.abs(left.length - right.length) > 1) return false;
+  if (left.length === right.length) {
+    let differences = 0;
+    for (let index = 0; index < left.length; index += 1) if (left[index] !== right[index] && ++differences > 1) return false;
+    return true;
+  }
+  const shorter = left.length < right.length ? left : right;
+  const longer = left.length < right.length ? right : left;
+  let i = 0; let j = 0; let skipped = false;
+  while (i < shorter.length && j < longer.length) {
+    if (shorter[i] === longer[j]) { i += 1; j += 1; }
+    else if (skipped) return false;
+    else { skipped = true; j += 1; }
+  }
+  return true;
+}
 export function chainStarts(value: string): string {
   const letters = value.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLocaleUpperCase().match(/[A-Z]/g);
   return letters?.[0] ?? '';
@@ -135,8 +153,13 @@ export function chainResolve(input: string, category: ChainCategory, requiredLet
   const normalize = (value: string) => value.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLocaleLowerCase().replace(/[^\p{Letter}\p{Number}]+/gu, ' ').trim().replace(/\s+/g, ' ');
   const candidate = normalize(input);
   if (!candidate) return { ambiguous: false };
-  const matches = chainPool(category, requiredLetter, nextCategory, used, afterNextCategory, minNextChoices, minAfterNextChoices, bankVersion).filter((answer) => [answer.canonical, ...(answer.aliases ?? [])].some((value) => normalize(value) === candidate));
-  return matches.length === 1 ? { answer: matches[0], ambiguous: false } : { ambiguous: matches.length > 1 };
+  const pool = chainPool(category, requiredLetter, nextCategory, used, afterNextCategory, minNextChoices, minAfterNextChoices, bankVersion);
+  const names = (answer: ChainAnswer) => [answer.canonical, ...(answer.aliases ?? [])].map(normalize);
+  const exact = pool.filter((answer) => names(answer).includes(candidate));
+  if (exact.length) return exact.length === 1 ? { answer: exact[0], ambiguous: false } : { ambiguous: true };
+  if (candidate.length < 4) return { ambiguous: false };
+  const fuzzy = pool.filter((answer) => names(answer).some((name) => name.length >= 4 && editDistanceAtMostOne(name, candidate)));
+  return fuzzy.length === 1 ? { answer: fuzzy[0], ambiguous: false } : { ambiguous: fuzzy.length > 1 };
 }
 
 export type ChainCoverage = { categories: [ChainCategory, ChainCategory, ChainCategory]; firstChoices: number; secondChoicesFloor: number; thirdChoicesFloor: number; completePathLowerBound: number };

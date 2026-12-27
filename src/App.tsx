@@ -10,11 +10,13 @@ import { Countdown, useQuestionClock } from './lib/use-question-clock';
 import { formatPoints, rarityMultiplier, strongestTier, tierClass, tierNames } from './lib/rarity';
 import { useDailyFlow } from './lib/daily-flow';
 import { useFixedChallengeViewport } from './lib/use-fixed-challenge-viewport';
+import { attemptOutcome } from './lib/attempt-outcome';
 import { cueTierReveal, StartCountdown, useAnimatedScore, useFeedbackWindow } from './lib/daily-feedback';
 import './hub.css';
 
 type GameId = 'collector' | 'domino' | 'footnote';
 const helpKey = (game: GameId) => `daily-puzzle-hub.help.${game}.v1`;
+const emptyFieldIssues = ['', '', ''];
 function hasSeenHelp(game: GameId) {
   try { return localStorage.getItem(helpKey(game)) === 'seen'; } catch { return false; }
 }
@@ -27,18 +29,19 @@ const helpContent: Record<GameId, { title: string; steps: string[]; example: str
   },
   domino: {
     title: 'How to play Domino',
-    steps: ['Press Play once to start all three timed chain rounds.', 'Enter a unique answer in the shown category that starts with the required letter.', 'Its last letter sets the next prompt. A wrong answer scores zero and shows the saved fallback anchor.'],
+    steps: ['Press Play once to start all three timed chain rounds.', 'Enter a unique answer in the shown category that starts with the required letter.', 'Its last letter sets the next prompt. Rejected entries can be corrected before time runs out; only a timeout scores zero and uses the saved fallback anchor.'],
     example: 'A correct answer’s final letter sets the next round’s required starting letter.',
   },
   footnote: {
     title: 'How to play Footnote',
-    steps: ['Press Play once to start all three timed questions.', 'For each set of clues, enter one verified fact connecting them.', 'Review its score and tier; the next question starts automatically.'],
+    steps: ['Press Play once to start all three timed questions.', 'For each set of clues, enter one verified fact connecting them.', 'If it is not accepted, revise it before the same countdown ends. A valid connection or timeout advances automatically.'],
     example: 'Your connection must be true for every clue. Common ×1 through Deep Cut ×2 reflect distinct verified facts; an editorially marked surprising alternate may earn Special ×3. Aliases never count as extra facts.',
   },
 };
 
 function App() {
   const [activeGame, setActiveGame] = useState<GameId>('collector');
+  const scoredRoundRef = useRef('');
   const [today, setToday] = useState(utcDateToday);
   const liveDay = days.find((candidate) => candidate.date === today);
   const day = useMemo(() => liveDay ?? { ...days[0], date: today }, [liveDay, today]);
@@ -71,7 +74,7 @@ function App() {
   const progress = getRoundProgress(saved, day.date, activeRound.id);
   const roundKey = `${day.date}:${activeRound.id}`;
   const inputs = inputDrafts[roundKey] ?? progress.draftInputs ?? ['', '', ''];
-  const fieldIssues = fieldIssueDrafts[roundKey] ?? ['', '', ''];
+  const fieldIssues = fieldIssueDrafts[roundKey] ?? emptyFieldIssues;
   const notice = notices[roundKey] ?? '';
   const setInputs = (value: string[]) => setInputDrafts((current) => ({ ...current, [roundKey]: value }));
   const setFieldIssues = (value: string[] | ((current: string[]) => string[])) => setFieldIssueDrafts((current) => ({ ...current, [roundKey]: typeof value === 'function' ? value(current[roundKey] ?? ['', '', '']) : value }));
@@ -108,6 +111,10 @@ function App() {
   const scoreText = `COLLECTOR · ${displayUtcDate(day.date)}\n${formatPoints(totalScore)} points\n${day.rounds.map((round, index) => { const item = getRoundProgress(saved, day.date, round.id); return `${index + 1}: ${item.submitted ? `${formatPoints(item.score)} pts (${formatPoints(item.baseScore ?? item.score)} base + ${formatPoints(item.bonusScore ?? 0)} bonus; ${tierNames(item.earnedTiers)})` : '—'}`; }).join('\n')}\n🔥 ${streak} day streak`;
 
   useEffect(() => { saveProgress(saved); }, [saved]);
+  useEffect(() => {
+    if (activeGame !== 'collector' || !fieldIssues.some(Boolean)) return;
+    document.querySelector<HTMLInputElement>('.collector-play-shell input[aria-invalid="true"]')?.focus({ preventScroll: true });
+  }, [activeGame, fieldIssues]);
   useEffect(() => {
     const now = new Date();
     const nextUtcMidnight = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() + 1);
@@ -161,6 +168,7 @@ function App() {
     if (notice) setNotice('');
   }
 
+
   function startQuestion() {
     if (flow.phase !== 'ready') return;
     dailyFlow.start();
@@ -168,9 +176,13 @@ function App() {
   }
 
   function submitGuess(expired = false) {
-    if (progress.submitted || flow.phase !== 'running') return;
     const result = assessAnswers(inputs, topic, activeRound);
-    if (expired && result.kind !== 'result') {
+    const outcome = attemptOutcome({ running: flow.phase === 'running', locked: progress.submitted, valid: result.kind === 'result', expired });
+    if (outcome === 'ignore') return;
+    const roundKey = `${day.date}:${activeRound.id}`;
+    if (scoredRoundRef.current === roundKey) return;
+    if (outcome === 'timeout') {
+      scoredRoundRef.current = roundKey;
       if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
       const missed: RoundProgress = { ...progress, submitted: true, score: 0, scoringVersion: 3, baseScore: 0, bonusScore: 0, earnedTiers: [], answerIds: [], matchedTraitIds: [], missingTraitIds: activeRound.requiredTraitIds, draftInputs: inputs };
       setSaved((current) => updateRoundProgress(current, day.date, activeRound.id, missed));
@@ -181,12 +193,12 @@ function App() {
       if (submittedCount === 2) window.setTimeout(() => play('complete'), 2050);
       return;
     }
-    if (result.kind === 'incomplete') {
+    if (outcome === 'retry' && result.kind === 'incomplete') {
       setFieldIssues(inputs.map((input) => input.trim() ? '' : 'Enter an answer for this field.'));
       setNotice('Fill all three answer fields before scoring this round.');
       return;
     }
-    if (result.kind === 'invalid') {
+    if (outcome === 'retry' && result.kind === 'invalid') {
       setFieldIssues(inputs.map((input) => {
         if (!input.trim()) return 'Enter an answer for this field.';
         const resolution = resolveAnswerInput(input, topic);
@@ -195,7 +207,7 @@ function App() {
       setNotice('Check the highlighted answer fields, then submit again.');
       return;
     }
-    if (result.kind === 'duplicate') {
+    if (outcome === 'retry' && result.kind === 'duplicate') {
       const ids = inputs.map((input) => {
         const resolution = resolveAnswerInput(input, topic);
         return resolution.kind === 'matched' ? resolution.answer.id : '';
@@ -204,6 +216,8 @@ function App() {
       setNotice('Each of your three answers must be different.');
       return;
     }
+    if (result.kind !== 'result') return;
+    scoredRoundRef.current = roundKey;
     if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
     setInputs(result.answers.map((answer) => answer.canonical));
     setFieldIssues(['', '', '']);
