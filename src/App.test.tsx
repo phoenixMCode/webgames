@@ -32,11 +32,14 @@ function beginScienceRound() {
 describe('Collector three-question daily flow', () => {
   it('has one daily start and automatically reveals the next timed question', () => {
     render(<App />);
-    expect(document.querySelectorAll('.round-tab')).toHaveLength(3);
-    expect(screen.getAllByRole('textbox')).toHaveLength(3);
-    expect((screen.getByRole('textbox', { name: 'country answer 1' }).closest('fieldset') as HTMLFieldSetElement).disabled).toBe(true);
-    expect(screen.getByRole('button', { name: /play the daily skyward sprint/i })).toBeTruthy();
+    expect(document.querySelectorAll('.round-tab')).toHaveLength(0);
+    expect(screen.queryAllByRole('textbox')).toHaveLength(0);
+    expect(document.querySelector('.question-card')?.textContent).not.toContain('Geography');
+    expect(document.querySelector('.question-card')?.textContent).not.toContain('countries');
+    expect(document.querySelector('.question-card')?.textContent).not.toContain('Worlds in one system');
+    expect(document.querySelector('.round-progress')).toBeNull();
     start();
+    expect(screen.getAllByRole('textbox')).toHaveLength(3);
     expect(document.querySelector('.progress-label')?.textContent).toContain('60');
     enterAnswers('country', ['France', 'Germany', 'Austria']);
     submit();
@@ -82,7 +85,7 @@ describe('Collector three-question daily flow', () => {
     expect(document.querySelector('.result-summary')?.textContent).toContain('Matched: Terrestrial planet, Has no natural moon, Has natural moons');
     expect(document.querySelector('.result-summary')?.textContent).toContain('Missed: Gas giant, Has a ring system');
     expect(document.querySelector('.daily-stats')?.textContent).toContain('/ 45 points');
-    expect((screen.getByRole('textbox', { name: 'solar system object answer 1' }) as HTMLInputElement).disabled).toBe(true);
+    expect(screen.queryByRole('textbox', { name: 'solar system object answer 1' })).toBeNull();
     transition();
     expect(document.querySelector('.progress-label')?.textContent).toContain('ROUND 3 / 3');
     expect(document.querySelector('.category-label')?.textContent).toContain('History');
@@ -115,8 +118,8 @@ describe('Collector three-question daily flow', () => {
     enterAnswers('country', ['France', 'Germany', 'Austria']);
     submit();
     act(() => { vi.advanceTimersByTime(1100); });
-    expect(document.querySelector('.progress-label')?.textContent).toContain('ROUND 1 / 3');
-    expect(document.querySelector('.category-label')?.textContent).toContain('Geography');
+    expect(document.querySelector('.progress-label')?.textContent).toContain('READY');
+    expect(document.querySelector('.category-label')?.textContent).toContain('DAILY CHALLENGE');
     expect(document.querySelector('.daily-stats')?.textContent).toContain('0 / 45 points');
     const saved = JSON.parse(localStorage.getItem('daily-puzzle-hub.collector.v3') ?? 'null');
     expect(saved.days['2026-12-25']['geo-01'].submitted).toBe(true);

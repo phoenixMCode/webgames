@@ -1,5 +1,10 @@
 import { expect, test, type Page } from '@playwright/test';
 
+async function chooseGame(page: Page, game: 'Collector' | 'Domino' | 'Footnote') {
+  await page.getByRole('button', { name: 'Choose game' }).click();
+  await page.getByRole('menuitemradio', { name: new RegExp(game) }).click();
+}
+
 async function waitForEarnedReveal(page: Page, flowKey: string, date: string, resultSelector: string) {
   let state: { revealAt: number; transitionUntil: number } | undefined;
   await expect.poll(async () => {
@@ -201,10 +206,11 @@ test('a countdown survives reload and starts its 60-second deadline only when th
 
 test('Domino is a genuine last-letter chain and keeps wrong answers out of the score', async ({ page }) => {
   await prepare(page);
-  await page.getByRole('button', { name: '02 Domino' }).click();
+  await chooseGame(page, 'Domino');
   await page.getByRole('dialog', { name: 'How to play Domino' }).getByRole('button', { name: /got it/i }).click();
-  await expect(page.getByRole('heading', { name: 'Name a city beginning with R' })).toBeVisible({ timeout: 20_000 });
+  await expect(page.getByRole('heading', { name: 'Name a city beginning with R' })).toHaveCount(0);
   await startWithCountdown(page, /play the daily letter trail/i, 'daily-puzzle-hub.domino.flow.v2');
+  await expect(page.getByRole('heading', { name: 'Name a city beginning with R' })).toBeVisible();
   const answer = page.getByRole('textbox', { name: 'Your city' });
   await answer.fill('Paris');
   await answer.press('Enter');
@@ -223,7 +229,7 @@ test('Domino is a genuine last-letter chain and keeps wrong answers out of the s
 test('Domino accepts a reachable chain, persists the current round and awards the completion tier only at finish', async ({ page }) => {
   test.setTimeout(60_000);
   await prepare(page);
-  await page.getByRole('button', { name: '02 Domino' }).click();
+  await chooseGame(page, 'Domino');
   await page.getByRole('dialog', { name: 'How to play Domino' }).getByRole('button', { name: /got it/i }).click();
   await startWithCountdown(page, /play the daily letter trail/i, 'daily-puzzle-hub.domino.flow.v2');
   await page.getByRole('textbox', { name: 'Your city' }).fill('Rome');
@@ -234,7 +240,7 @@ test('Domino accepts a reachable chain, persists the current round and awards th
   const country = page.getByRole('textbox', { name: 'Your country' });
   await country.fill('Ethiopia');
   await page.reload();
-  await page.getByRole('button', { name: '02 Domino' }).click();
+  await chooseGame(page, 'Domino');
   await expect(page.getByRole('textbox', { name: 'Your country' })).toHaveValue('Ethiopia', { timeout: 20_000 });
   await page.getByRole('button', { name: /lock answer/i }).click();
   await waitForEarnedReveal(page, 'daily-puzzle-hub.domino.flow.v2', '2026-12-25', '.compact-result.chain-feedback');
@@ -251,10 +257,11 @@ test('Domino accepts a reachable chain, persists the current round and awards th
 
 test('Footnote shows one connection prompt at a time and gives no correctness signal before submit', async ({ page }) => {
   await prepare(page, '2026-12-26T12:00:00Z');
-  await page.getByRole('button', { name: '03 Footnote' }).click();
+  await chooseGame(page, 'Footnote');
   await page.getByRole('dialog', { name: 'How to play Footnote' }).getByRole('button', { name: /got it/i }).click();
-  await expect(page.getByRole('heading', { name: 'In one city' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'In one city' })).toHaveCount(0);
   await startWithCountdown(page, /play the daily archive quest/i, 'daily-puzzle-hub.footnote.flow.v2', '2026-12-26');
+  await expect(page.getByRole('heading', { name: 'In one city' })).toBeVisible();
   const input = page.getByRole('textbox', { name: 'Your connection' });
   await input.fill('Pariss');
   await expect(page.locator('.feedback-banner, .chain-feedback')).toHaveCount(0);
@@ -269,10 +276,11 @@ test('Footnote shows one connection prompt at a time and gives no correctness si
 
 test('Footnote future rotation keeps natural phrasing private until submit and scores the verified connection', async ({ page }) => {
   await prepare(page, '2026-12-27T12:00:00Z');
-  await page.getByRole('button', { name: '03 Footnote' }).click();
+  await chooseGame(page, 'Footnote');
   await page.getByRole('dialog', { name: 'How to play Footnote' }).getByRole('button', { name: /got it/i }).click();
-  await expect(page.getByRole('heading', { name: 'Different games, shared field' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Different games, shared field' })).toHaveCount(0);
   await startWithCountdown(page, /play the daily archive quest/i, 'daily-puzzle-hub.footnote.flow.v2', '2026-12-27');
+  await expect(page.getByRole('heading', { name: 'Different games, shared field' })).toBeVisible();
   const input = page.getByRole('textbox', { name: 'Your connection' });
   await input.fill('all three are ball sports');
   await expect(input).toHaveValue('all three are ball sports');
@@ -288,7 +296,7 @@ test('iPhone 14 accepts an authored without-phrase in a future UTC Footnote roun
   const date = '2027-01-01';
   const flowKey = 'daily-puzzle-hub.footnote.flow.v2';
   await prepare(page, `${date}T12:00:00Z`);
-  await page.getByRole('button', { name: '03 Footnote' }).click();
+  await chooseGame(page, 'Footnote');
   await page.getByRole('dialog', { name: 'How to play Footnote' }).getByRole('button', { name: /got it/i }).click();
   await startWithCountdown(page, /play the daily archive quest/i, flowKey, date);
 
@@ -316,10 +324,11 @@ test('iPhone 14 completes all three revised Jan 3 UTC Footnote prompts', async (
   const date = '2027-01-03';
   const flowKey = 'daily-puzzle-hub.footnote.flow.v2';
   await prepare(page, `${date}T12:00:00Z`);
-  await page.getByRole('button', { name: '03 Footnote' }).click();
+  await chooseGame(page, 'Footnote');
   await page.getByRole('dialog', { name: 'How to play Footnote' }).getByRole('button', { name: /got it/i }).click();
-  await expect(page.getByRole('heading', { name: 'A long way out' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'A long way out' })).toHaveCount(0);
   await startWithCountdown(page, /play the daily archive quest/i, flowKey, date);
+  await expect(page.getByRole('heading', { name: 'A long way out' })).toBeVisible();
   const input = page.getByRole('textbox', { name: 'Your connection' });
   await input.fill('flew past Jupiter');
   await expect(page.locator('.chain-feedback, .compact-result')).toHaveCount(0);
@@ -344,7 +353,7 @@ test('iPhone 14 completes all three revised Jan 3 UTC Footnote prompts', async (
 test('Footnote scores three prompts once, preserves the active deadline and auto-locks the final timeout', async ({ page }) => {
   test.setTimeout(60_000);
   await prepare(page, '2026-12-26T12:00:00Z');
-  await page.getByRole('button', { name: '03 Footnote' }).click();
+  await chooseGame(page, 'Footnote');
   await page.getByRole('dialog', { name: 'How to play Footnote' }).getByRole('button', { name: /got it/i }).click();
   await startWithCountdown(page, /play the daily archive quest/i, 'daily-puzzle-hub.footnote.flow.v2', '2026-12-26');
   await page.getByRole('textbox', { name: 'Your connection' }).fill('Paris');
@@ -358,7 +367,7 @@ test('Footnote scores three prompts once, preserves the active deadline and auto
   await secondAnswer.fill('made up answer');
   const flowBefore = await page.evaluate(() => JSON.parse(localStorage.getItem('daily-puzzle-hub.footnote.flow.v2') ?? 'null'));
   await page.reload();
-  await page.getByRole('button', { name: '03 Footnote' }).click();
+  await chooseGame(page, 'Footnote');
   await expect(page.getByRole('textbox', { name: 'Your connection' })).toHaveValue('made up answer');
   const flowAfter = await page.evaluate(() => JSON.parse(localStorage.getItem('daily-puzzle-hub.footnote.flow.v2') ?? 'null'));
   expect(flowAfter['2026-12-26'].deadlineAt).toBe(flowBefore['2026-12-26'].deadlineAt);
@@ -380,7 +389,7 @@ test('Footnote scores three prompts once, preserves the active deadline and auto
 test('the game scene and prompt fit iPhone 14 width without horizontal overflow', async ({ page }, testInfo) => {
   test.skip(testInfo.project.name !== 'iphone-14', 'Mobile layout is checked in the iPhone 14 project.');
   await prepare(page);
-  await page.getByRole('button', { name: '02 Domino' }).click();
+  await chooseGame(page, 'Domino');
   await page.getByRole('dialog', { name: 'How to play Domino' }).getByRole('button', { name: /got it/i }).click();
   await startWithCountdown(page, /play the daily letter trail/i, 'daily-puzzle-hub.domino.flow.v2');
   const card = await page.locator('.question-card').boundingBox();
@@ -414,7 +423,7 @@ test('pixel scenes visibly move behind readable prompts and Domino tiles topple 
   expect(Number.parseFloat(altitudeAfter)).toBeLessThan(Number.parseFloat(altitudeBefore));
   await page.screenshot({ path: `test-results/${testInfo.project.name}-collector-after.png` });
 
-  await page.getByRole('button', { name: '02 Domino' }).click();
+  await chooseGame(page, 'Domino');
   await page.getByRole('dialog', { name: 'How to play Domino' }).getByRole('button', { name: /got it/i }).click();
   await startWithCountdown(page, /play the daily letter trail/i, 'daily-puzzle-hub.domino.flow.v2');
   await page.clock.pauseAt(new Date(await page.evaluate(() => Date.now() + 100)));
@@ -430,7 +439,7 @@ test('pixel scenes visibly move behind readable prompts and Domino tiles topple 
   expect(tileAfter).not.toBe(tileBefore);
   await page.screenshot({ path: `test-results/${testInfo.project.name}-domino-after.png` });
 
-  await page.getByRole('button', { name: '03 Footnote' }).click();
+  await chooseGame(page, 'Footnote');
   await page.getByRole('dialog', { name: 'How to play Footnote' }).getByRole('button', { name: /got it/i }).click();
   await startWithCountdown(page, /play the daily archive quest/i, 'daily-puzzle-hub.footnote.flow.v2', '2026-12-25');
   await page.clock.pauseAt(new Date(await page.evaluate(() => Date.now() + 100)));

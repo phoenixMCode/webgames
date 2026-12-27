@@ -27,7 +27,7 @@ const helpContent: Record<GameId, { title: string; steps: string[]; example: str
   domino: {
     title: 'How to play Domino',
     steps: ['Press Play once to start all three timed chain rounds.', 'Enter a unique answer in the shown category that starts with the required letter.', 'Its last letter sets the next prompt. A wrong answer scores zero and shows the saved fallback anchor.'],
-    example: 'Eiffel Tower ends in R, so Rome is a valid city answer and Paris is not. Rome ends in E, setting the next round’s letter.',
+    example: 'A correct answer’s final letter sets the next round’s required starting letter.',
   },
   footnote: {
     title: 'How to play Footnote',
@@ -49,6 +49,9 @@ function App() {
   const [copied, setCopied] = useState(false);
   const [helpOpen, setHelpOpen] = useState(() => !hasSeenHelp('collector'));
   const helpButtonRef = useRef<HTMLButtonElement>(null);
+  const [gameMenuOpen, setGameMenuOpen] = useState(false);
+  const gameMenuRef = useRef<HTMLDivElement>(null);
+  const gameMenuButtonRef = useRef<HTMLButtonElement>(null);
   const { enabled: soundEnabled, toggle: toggleSound, play } = useUiSounds();
   const initialDaily = day.rounds.map((round) => getRoundProgress(saved, day.date, round.id));
   const dailyFlow = useDailyFlow('daily-puzzle-hub.collector.flow.v1', day.date, initialDaily.map((item) => item.submitted), initialDaily.map((item) => item.deadlineAt));
@@ -86,6 +89,7 @@ function App() {
     return item.submitted && resultReady ? item.answerIds.map((id) => sourceTopic.answers.find((answer) => answer.id === id)!).filter(Boolean) : [];
   }), [activeIndex, day, feedback.visible, flow.phase, saved]);
   const complete = flow.phase === 'complete';
+  const promptRevealed = flow.phase === 'running' || flow.phase === 'feedback' || flow.phase === 'complete';
   const alternativeFacts = useMemo(() => {
     if (!complete) return [];
     return day.rounds.flatMap((round) => {
@@ -116,7 +120,30 @@ function App() {
     if (game !== activeGame) play('select');
     setActiveGame(game);
     setHelpOpen(!hasSeenHelp(game));
+    setGameMenuOpen(false);
   }
+
+  useEffect(() => {
+    if (!gameMenuOpen) return;
+    const menu = gameMenuRef.current;
+    menu?.querySelector<HTMLButtonElement>('[role="menuitemradio"]')?.focus();
+    function onPointerDown(event: PointerEvent) {
+      if (event.target instanceof Node && !gameMenuRef.current?.contains(event.target)) setGameMenuOpen(false);
+    }
+    function onKeyDown(event: KeyboardEvent) {
+      if (event.key === 'Escape') { event.preventDefault(); setGameMenuOpen(false); gameMenuButtonRef.current?.focus(); return; }
+      if (!['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(event.key)) return;
+      const items = [...(gameMenuRef.current?.querySelectorAll<HTMLButtonElement>('[role="menuitemradio"]') ?? [])];
+      if (!items.length) return;
+      event.preventDefault();
+      const current = items.indexOf(document.activeElement as HTMLButtonElement);
+      const next = event.key === 'Home' ? 0 : event.key === 'End' ? items.length - 1 : (current + (event.key === 'ArrowDown' ? 1 : -1) + items.length) % items.length;
+      items[next].focus();
+    }
+    document.addEventListener('pointerdown', onPointerDown);
+    document.addEventListener('keydown', onKeyDown);
+    return () => { document.removeEventListener('pointerdown', onPointerDown); document.removeEventListener('keydown', onKeyDown); };
+  }, [gameMenuOpen]);
 
   function dismissHelp() {
     try { localStorage.setItem(helpKey(activeGame), 'seen'); } catch { /* help can still be dismissed for this visit */ }
@@ -221,15 +248,16 @@ function App() {
         <span className="brand-caption">DAILY PUZZLE HUB</span>
       </a>
       <div className="header-right"><span className="header-date">{displayUtcDate(day.date, { month: 'short', day: 'numeric' })} · UTC</span>
+        <div className="game-switcher" ref={gameMenuRef}>
+          <button ref={gameMenuButtonRef} className="game-switcher-trigger" onClick={() => setGameMenuOpen((open) => !open)} aria-label="Choose game" aria-haspopup="menu" aria-expanded={gameMenuOpen} aria-controls="game-switcher-menu"><span aria-hidden="true">{activeGame === 'collector' ? '✦' : activeGame === 'domino' ? '▥' : '✎'}</span><span className="switcher-trigger-label">GAMES</span><span aria-hidden="true">⌄</span></button>
+          {gameMenuOpen && <div className="game-switcher-menu" id="game-switcher-menu" role="menu" aria-label="Choose a daily game">
+            {([['collector', '✦', 'Collector'], ['domino', '▥', 'Domino'], ['footnote', '✎', 'Footnote']] as const).map(([id, icon, label]) => <button key={id} role="menuitemradio" aria-checked={activeGame === id} className={activeGame === id ? 'game-switcher-item selected' : 'game-switcher-item'} onClick={() => selectGame(id)}><span className="switcher-game-icon" aria-hidden="true">{icon}</span><span>{label}</span><small>{activeGame === id ? 'Current' : 'Open'}</small></button>)}
+          </div>}
+        </div>
         <button className="sound-toggle" onClick={toggleSound} aria-label={soundEnabled ? 'Turn sound off' : 'Turn sound on'} aria-pressed={soundEnabled}>{soundEnabled ? 'SFX ON' : 'SFX OFF'}</button>
         <button ref={helpButtonRef} className="icon-button help-button" onClick={() => setHelpOpen(true)} aria-expanded={helpOpen} aria-controls="help-dialog" aria-label="How to play">?</button>
       </div>
     </header>
-    <nav className="hub-nav" aria-label="Daily games">
-      <button className={activeGame === 'collector' ? 'hub-tab active' : 'hub-tab'} aria-pressed={activeGame === 'collector'} onClick={() => selectGame('collector')}><span>01</span><b>Collector</b></button>
-      <button className={activeGame === 'domino' ? 'hub-tab active' : 'hub-tab'} aria-pressed={activeGame === 'domino'} onClick={() => selectGame('domino')}><span>02</span><b>Domino</b></button>
-      <button className={activeGame === 'footnote' ? 'hub-tab active' : 'hub-tab'} aria-pressed={activeGame === 'footnote'} onClick={() => selectGame('footnote')}><span>03</span><b>Footnote</b></button>
-    </nav>
     {helpOpen && <HowToPlayDialog game={activeGame} onClose={dismissHelp} />}
 
     {activeGame === 'collector' && <main id="main" className={`main-layout collector-play-shell ${flow.phase !== 'ready' ? 'active-flow' : ''}`}>
@@ -241,18 +269,10 @@ function App() {
         </div>
 
         <div className="scene-window collector-scene-window" aria-hidden="true" style={{ '--altitude': `${Math.min(68, displayScore * 2)}px` } as React.CSSProperties}><span className="sky-cloud cloud-one"/><span className="sky-cloud cloud-two"/><span className="sky-pilot"><img className="pilot-sprite" src="/assets/collector/symbols/person.png" alt=""/><b aria-hidden="true">✦</b></span><span className="sky-altitude">SKYWARD</span></div>
-        <ol className="round-nav" aria-label="Daily rounds">
-          {day.rounds.map((round, index) => {
-            const item = getRoundProgress(saved, day.date, round.id);
-            const scoreReady = item.submitted && (index !== activeIndex || feedback.visible);
-            return <li key={round.id} className={`round-tab ${activeIndex === index ? 'active' : ''} ${scoreReady ? 'done' : ''}`} aria-current={activeIndex === index ? 'step' : undefined}>
-              <span className="round-number">{scoreReady ? `${formatPoints(item.score)} pts` : `${index + 1}/3`}</span><span className="round-topic">{topicById.get(round.topicId)!.category}</span>
-            </li>;
-          })}
-        </ol>
+        {promptRevealed && <div className="round-progress" aria-label={`Round ${activeIndex + 1} of 3`}>ROUND {activeIndex + 1} / 3</div>}
 
-        <section className={`question-card ${flow.phase === 'countdown' ? 'countdown-state' : flow.phase === 'feedback' ? 'feedback-state' : ''}`} aria-labelledby="question-title">
-          <div className="question-topline"><span className="category-label">{topic.category} · {pluralAnswerType(topic.answerType)}</span><span className="progress-label">ROUND {activeIndex + 1} / 3 · {flow.phase === 'ready' ? 'READY' : flow.phase === 'countdown' ? 'GET READY' : flow.phase === 'complete' ? 'DAILY COMPLETE' : flow.phase === 'feedback' ? feedback.visible ? `${formatPoints(progress.score)} POINTS` : 'SCORE LOCKED' : <Countdown seconds={secondsLeft ?? 60} />}</span></div>
+        <section className={`question-card ${flow.phase === 'countdown' ? 'countdown-state' : flow.phase === 'feedback' ? 'feedback-state' : ''}`} aria-label={promptRevealed ? `Collector round ${activeIndex + 1}` : 'Collector daily challenge'}>
+          <div className="question-topline"><span className="category-label">{promptRevealed ? `${topic.category} · ${pluralAnswerType(topic.answerType)}` : 'DAILY CHALLENGE'}</span><span className="progress-label">{flow.phase === 'ready' ? 'READY' : flow.phase === 'countdown' ? 'GET READY' : flow.phase === 'complete' ? 'DAILY COMPLETE' : flow.phase === 'feedback' ? feedback.visible ? `ROUND ${activeIndex + 1} / 3 · ${formatPoints(progress.score)} POINTS` : `ROUND ${activeIndex + 1} / 3 · SCORE LOCKED` : <>ROUND {activeIndex + 1} / 3 · <Countdown seconds={secondsLeft ?? 60} /></>}</span></div>
           {flow.phase === 'countdown' && <StartCountdown seconds={feedback.secondsUntilPrompt} />}
           {flow.phase === 'feedback' && !feedback.visible && <div className="scoring-anticipation" role="status">Round locked · reveal in a moment</div>}
           {flow.phase === 'feedback' && feedback.visible && <section className={`compact-result ${tierClass(progress.earnedTiers)}`} aria-label={`Round ${activeIndex + 1} score result`}>
@@ -263,24 +283,24 @@ function App() {
             {activeIndex < 2 && <p className="all-done" role="status">Next round in {feedback.secondsUntilAdvance} {feedback.secondsUntilAdvance === 1 ? 'second' : 'seconds'}.</p>}
           </section>}
 
-          <h2 id="question-title">{activeRound.title}</h2><p className="question-prompt">{activeRound.prompt}</p>
+          {promptRevealed && <><h2 id="question-title">{activeRound.title}</h2><p className="question-prompt">{activeRound.prompt}</p>
           <div className="trait-box"><div className="trait-heading"><span>FIVE SCORING TRAITS</span>{progress.submitted && feedback.visible && <strong className="round-score">{formatPoints(progress.score)}/15 POINTS</strong>}</div>
             <ul className="trait-list">{traits.map((trait, index) => {
               const matched = progress.submitted && feedback.visible && progress.matchedTraitIds.includes(trait.id);
               const missed = progress.submitted && feedback.visible && progress.missingTraitIds.includes(trait.id);
               return <li key={trait.id} className={`${matched ? 'trait-matched' : ''} ${missed ? 'trait-missing' : ''}`}><span>{matched ? '✓' : missed ? '×' : String(index + 1).padStart(2, '0')}</span>{trait.label}</li>;
             })}</ul>
-          </div>
+          </div></>}
 
           {flow.phase === 'ready' && <button className="start-challenge-button" onClick={startQuestion}>PLAY THE DAILY SKYWARD SPRINT <span aria-hidden="true">→</span></button>}
-          <form className="guess-form" onSubmit={(event) => { event.preventDefault(); submitGuess(); }}>
+          {flow.phase === 'running' && <form className="guess-form" onSubmit={(event) => { event.preventDefault(); submitGuess(); }}>
             <fieldset disabled={flow.phase !== 'running' || !topicReady}>
               <legend>YOUR THREE ANSWERS</legend>
               {inputs.map((value, index) => <EntityCombobox key={`${activeRound.id}-${index}`} index={index} value={value} topic={topic} disabled={progress.submitted} validationMessage={fieldIssues[index]} onChange={(next) => changeInput(index, next)} onSelect={() => play('select')} />)}
             </fieldset>
             {!topicReady && <p role="status" className="answer-explanation">Loading the verified local food bank…</p>}
-            <button className="submit-button" type="submit" disabled={flow.phase !== 'running' || !topicReady}> {flow.phase === 'feedback' || progress.submitted ? 'SCORE LOCKED' : 'SUBMIT AND SCORE'} <span aria-hidden="true">→</span></button>
-          </form>
+            <button className="submit-button" type="submit" disabled={!topicReady}>SUBMIT AND SCORE <span aria-hidden="true">→</span></button>
+          </form>}
 
           {flow.phase === 'feedback' && !feedback.visible && <div className="scoring-anticipation" role="status">Round locked · revealing the verified score…</div>}
           {notice && (!progress.submitted || feedback.visible) && <p className={`feedback-banner ${progress.submitted ? progress.score === 5 ? 'success' : 'partial' : ''}`} role="status" aria-live="polite">{notice}</p>}
