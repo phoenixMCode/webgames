@@ -364,6 +364,22 @@ describe('Footnote verified connection rules', () => {
     expect(connectionForGuess('not a planet', footnotePuzzleForDate('2027-01-10'))).toBeUndefined();
   });
 
+  it('rejects unrelated short real words while permitting obvious typing slips', () => {
+    const [sports, , drinks] = footnotePromptsForDate('2026-12-27');
+    for (const guess of ['pants', 'planes', 'all of these are pants']) {
+      expect(connectionForGuess(guess, drinks), guess).toBeUndefined();
+    }
+    for (const guess of ['ports', 'spots', 'sorts', 'all of these are ports']) {
+      expect(connectionForGuess(guess, sports), guess).toBeUndefined();
+    }
+    for (const guess of ['plants', 'palnts', 'plantss', 'all of these are plants']) {
+      expect(connectionForGuess(guess, drinks), guess).toBe(connectionForGuess('plants', drinks));
+    }
+    for (const guess of ['sports', 'sporst', 'sportss', 'all of these are sports']) {
+      expect(connectionForGuess(guess, sports), guess).toBe(connectionForGuess('sports', sports));
+    }
+  });
+
   it('accepts everyday connections and natural phrasings for all 46 puzzle sets', () => {
     const everyday: Record<string, string> = {
       'reverse-spin': 'solar system', 'paris-landmarks': 'France', 'echo-location': 'mammals',
@@ -387,7 +403,7 @@ describe('Footnote verified connection rules', () => {
       const phrase = everyday[puzzle.id];
       const expected = connectionForGuess(phrase, puzzle);
       expect(expected, puzzle.id).toBeDefined();
-      for (const wording of [`they're all ${phrase}`, `all three ${phrase}`]) {
+      for (const wording of [`they're all ${phrase}`, `all three ${phrase}`, `all of these are ${phrase}`]) {
         expect(connectionForGuess(wording, puzzle), `${puzzle.id}: ${wording}`).toBe(expected);
       }
       expect(connectionForGuess(`not ${phrase}`, puzzle), puzzle.id).toBeUndefined();

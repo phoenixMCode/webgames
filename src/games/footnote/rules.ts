@@ -70,7 +70,7 @@ function differsByOneTypo(left: string, right: string): boolean {
   if (left === right || Math.abs(left.length - right.length) > 1 || Math.max(left.length, right.length) < 5 || Math.min(left.length, right.length) < 4) return false;
   if (left.length === right.length) {
     const differences = [...left].flatMap((character, index) => character === right[index] ? [] : [index]);
-    if (differences.length === 1) return true;
+    if (differences.length === 1) return Math.min(left.length, right.length) >= 8;
     if (differences.length !== 2 || differences[1] !== differences[0] + 1) return false;
     const first = differences[0];
     return left[first] === right[first + 1] && left[first + 1] === right[first];
@@ -78,6 +78,13 @@ function differsByOneTypo(left: string, right: string): boolean {
 
   const longer = left.length > right.length ? left : right;
   const shorter = left.length > right.length ? right : left;
+  // Short words have many legitimate one-edit neighbors (pants/plants,
+  // ports/sports). Only tolerate an accidental repeated key in this branch.
+  if (shorter.length < 8) {
+    return [...longer].some((character, index) =>
+      (character === longer[index - 1] || character === longer[index + 1]) &&
+      longer.slice(0, index) + longer.slice(index + 1) === shorter);
+  }
   let longIndex = 0;
   let shortIndex = 0;
   let skipped = false;
@@ -119,13 +126,13 @@ export function connectionForGuess(guess: string, puzzle: FootnotePuzzle): Footn
   if (hasExplicitNegation(normalized)) return undefined;
 
   const candidates = new Set([normalized]);
-  const wrappers = /^(?:all three are|they are all|they all are|all of them are|all three were|they were all|they all were|each of them is|each one is|each is|they are each|all three have|they all have|all of them have|each has|they each have)\s+/;
+  const wrappers = /^(?:all of these are|all these are|all three are|they are all|they all are|all of them are|all of these were|all these were|all three were|they were all|they all were|each of them is|each one is|each is|they are each|all of these have|all these have|all three have|they all have|all of them have|each has|they each have)\s+/;
   const stripped = normalized.replace(wrappers, '');
   if (stripped !== normalized) candidates.add(stripped);
   // Accept ordinary sentence starters while preserving the full factual predicate.
   // Exact authored aliases and the negation guard above remain authoritative.
   for (const candidate of [...candidates]) {
-    const plain = candidate.replace(/^(?:they re all|they re|all of them|all three|they all|they|each of them|each one|each|all)\s+/, '').replace(/^(?:are|were|is|was)\s+/, '');
+    const plain = candidate.replace(/^(?:they re all|they re|all of these|all these|all of them|all three|they all|they|each of them|each one|each|all)\s+/, '').replace(/^(?:are|were|is|was)\s+/, '');
     if (plain && plain !== candidate) candidates.add(plain);
   }
   for (const candidate of [...candidates]) {

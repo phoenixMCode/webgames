@@ -904,6 +904,17 @@ test('Footnote accepts ordinary one-word connections in all three daily rounds',
   await startWithCountdown(page, /open the archive/i, flowKey, date);
   const input = page.getByRole('textbox', { name: 'Your connection' });
   for (const guess of ['sports', 'famous landmarks', 'plants']) {
+    const wrong = guess === 'sports' ? 'ports' : guess === 'plants' ? 'pants' : null;
+    if (wrong) {
+      const before = await page.evaluate(([key, day]) => JSON.parse(localStorage.getItem(key) ?? '{}')[day], [flowKey, date]);
+      await input.fill(wrong);
+      await input.press('Tab');
+      await page.getByRole('button', { name: /submit connection/i }).press('Enter');
+      await expect(page.locator('#footnote-attempt-status')).toContainText(/Not accepted.*try again/);
+      const after = await page.evaluate(([key, day]) => JSON.parse(localStorage.getItem(key) ?? '{}')[day], [flowKey, date]);
+      expect(after.roundIndex).toBe(before.roundIndex);
+      expect(after.deadlineAt).toBe(before.deadlineAt);
+    }
     await input.fill(guess);
     await page.getByRole('button', { name: /submit connection/i }).click();
     await waitForEarnedReveal(page, flowKey, date, '.compact-result.chain-feedback');
