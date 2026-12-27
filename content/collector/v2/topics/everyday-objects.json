@@ -895,62 +895,257 @@
     {
       "id": "electric-bicycle",
       "canonical": "Electric bicycle",
-      "aliases": ["e-bike", "ebike", "electric bike", "electric bicycles"],
+      "aliases": [
+        "e-bike",
+        "ebike",
+        "electric bike",
+        "electric bicycles"
+      ],
       "facts": {
-        "electric": { "text": "An electric bicycle uses an electric motor to assist propulsion.", "source": "https://www.transportation.gov/rural/electric-vehicles/ev-toolkit/electric-micromobility" },
-        "transport": { "text": "Electric bicycles are used as personal transportation.", "source": "https://www.transportation.gov/rural/electric-vehicles/ev-toolkit/electric-micromobility" },
-        "wheels": { "text": "An electric bicycle is a bicycle with two wheels.", "source": "https://www.britannica.com/technology/bicycle" }
+        "electric": {
+          "text": "An electric bicycle uses an electric motor to assist propulsion.",
+          "source": "https://www.transportation.gov/rural/electric-vehicles/ev-toolkit/electric-micromobility"
+        },
+        "transport": {
+          "text": "Electric bicycles are used as personal transportation.",
+          "source": "https://www.transportation.gov/rural/electric-vehicles/ev-toolkit/electric-micromobility"
+        },
+        "wheels": {
+          "text": "An electric bicycle is a bicycle with two wheels.",
+          "source": "https://www.britannica.com/technology/bicycle"
+        }
       }
     },
     {
       "id": "electric-scooter",
       "canonical": "Electric scooter",
-      "aliases": ["e-scooter", "escooter", "electric kick scooter"],
+      "aliases": [
+        "e-scooter",
+        "escooter",
+        "electric kick scooter"
+      ],
       "facts": {
-        "electric": { "text": "An electric scooter is a low-speed electric-powered conveyance.", "source": "https://www.transportation.gov/rural/electric-vehicles/ev-toolkit/electric-micromobility" },
-        "transport": { "text": "Electric scooters are used for personal transportation.", "source": "https://www.transportation.gov/rural/electric-vehicles/ev-toolkit/electric-micromobility" },
-        "wheels": { "text": "An electric scooter is a wheeled conveyance.", "source": "https://www.transportation.gov/rural/electric-vehicles/ev-toolkit/electric-micromobility" }
+        "electric": {
+          "text": "An electric scooter is a low-speed electric-powered conveyance.",
+          "source": "https://www.transportation.gov/rural/electric-vehicles/ev-toolkit/electric-micromobility"
+        },
+        "transport": {
+          "text": "Electric scooters are used for personal transportation.",
+          "source": "https://www.transportation.gov/rural/electric-vehicles/ev-toolkit/electric-micromobility"
+        },
+        "wheels": {
+          "text": "An electric scooter is a wheeled conveyance.",
+          "source": "https://www.transportation.gov/rural/electric-vehicles/ev-toolkit/electric-micromobility"
+        }
       }
     },
     {
       "id": "electric-school-bus",
       "canonical": "Electric school bus",
-      "aliases": ["battery electric school bus", "electric school buses"],
+      "aliases": [
+        "battery electric school bus",
+        "electric school buses"
+      ],
       "facts": {
-        "electric": { "text": "Battery-electric school buses use batteries and electric motors instead of diesel engines.", "source": "https://afdc.energy.gov/vehicles/electric-school-buses-p1-m2" },
-        "transport": { "text": "School buses transport students to and from school.", "source": "https://afdc.energy.gov/vehicles/electric-school-buses-p1-m2" },
-        "wheels": { "text": "A school bus is a road vehicle with wheels.", "source": "https://afdc.energy.gov/vehicles/electric-school-buses-p1-m2" }
+        "electric": {
+          "text": "Battery-electric school buses use batteries and electric motors instead of diesel engines.",
+          "source": "https://afdc.energy.gov/vehicles/electric-school-buses-p1-m2"
+        },
+        "transport": {
+          "text": "School buses transport students to and from school.",
+          "source": "https://afdc.energy.gov/vehicles/electric-school-buses-p1-m2"
+        },
+        "wheels": {
+          "text": "A school bus is a road vehicle with wheels.",
+          "source": "https://afdc.energy.gov/vehicles/electric-school-buses-p1-m2"
+        }
       }
     },
     {
       "id": "violin",
       "canonical": "Violin",
-      "aliases": ["violins", "fiddle"],
-      "facts": { "music": { "text": "The violin is a bowed string instrument used to make music.", "source": "https://www.britannica.com/art/violin" } }
+      "aliases": [
+        "violins",
+        "fiddle"
+      ],
+      "facts": {
+        "music": {
+          "text": "The violin is a bowed string instrument used to make music.",
+          "source": "https://www.britannica.com/art/violin"
+        }
+      }
     },
     {
       "id": "cello",
       "canonical": "Cello",
-      "aliases": ["violoncello", "cellos"],
-      "facts": { "music": { "text": "The cello is a bowed string instrument used to make music.", "source": "https://www.britannica.com/art/cello" } }
+      "aliases": [
+        "violoncello",
+        "cellos"
+      ],
+      "facts": {
+        "music": {
+          "text": "The cello is a bowed string instrument used to make music.",
+          "source": "https://www.britannica.com/art/cello"
+        }
+      }
     },
     {
       "id": "trumpet",
       "canonical": "Trumpet",
-      "aliases": ["trumpets"],
-      "facts": { "music": { "text": "The trumpet is a brass wind instrument used in musical ensembles.", "source": "https://www.britannica.com/art/trumpet" } }
+      "aliases": [
+        "trumpets"
+      ],
+      "facts": {
+        "music": {
+          "text": "The trumpet is a brass wind instrument used in musical ensembles.",
+          "source": "https://www.britannica.com/art/trumpet"
+        }
+      }
     },
     {
       "id": "saxophone",
       "canonical": "Saxophone",
-      "aliases": ["sax", "saxophones"],
-      "facts": { "music": { "text": "The saxophone is a single-reed wind instrument used in music.", "source": "https://www.britannica.com/art/saxophone" } }
+      "aliases": [
+        "sax",
+        "saxophones"
+      ],
+      "facts": {
+        "music": {
+          "text": "The saxophone is a single-reed wind instrument used in music.",
+          "source": "https://www.britannica.com/art/saxophone"
+        }
+      }
     },
     {
       "id": "clarinet",
       "canonical": "Clarinet",
-      "aliases": ["clarinets"],
-      "facts": { "music": { "text": "The clarinet is a single-reed woodwind instrument used in music.", "source": "https://www.britannica.com/art/clarinet" } }
+      "aliases": [
+        "clarinets"
+      ],
+      "facts": {
+        "music": {
+          "text": "The clarinet is a single-reed woodwind instrument used in music.",
+          "source": "https://www.britannica.com/art/clarinet"
+        }
+      }
+    },
+    {
+      "id": "nokia-n95",
+      "canonical": "Nokia N95",
+      "aliases": [
+        "N95 phone"
+      ],
+      "facts": {
+        "read": {
+          "text": "The N95 user guide documents its web browser and PDF reader.",
+          "source": "https://s.productreview.com.au/products/manuals/32992_55e9025caec3a.pdf"
+        },
+        "write": {
+          "text": "The N95 supports writing text messages and notes.",
+          "source": "https://s.productreview.com.au/products/manuals/32992_55e9025caec3a.pdf"
+        },
+        "electric": {
+          "text": "The N95 is a battery-powered mobile phone.",
+          "source": "https://s.productreview.com.au/products/manuals/32992_55e9025caec3a.pdf"
+        },
+        "communicate": {
+          "text": "The N95 supports voice calls, messaging, and internet access.",
+          "source": "https://s.productreview.com.au/products/manuals/32992_55e9025caec3a.pdf"
+        },
+        "music": {
+          "text": "Its user guide documents the Music player for playing songs and playlists.",
+          "source": "https://s.productreview.com.au/products/manuals/32992_55e9025caec3a.pdf"
+        }
+      },
+      "editorialDifficulty": "deep-cut"
+    },
+    {
+      "id": "blackberry-bold-9900",
+      "canonical": "BlackBerry Bold 9900",
+      "aliases": [
+        "Bold 9900"
+      ],
+      "facts": {
+        "read": {
+          "text": "The BlackBerry Bold 9900 guide can display text for reading.",
+          "source": "https://support.bell.ca/_web/guides/User-Guides/Mobile/Blackberry/Blacberry-EN/BlackBerr_%20Bold_9900_Smartphone%28en%29.pdf"
+        },
+        "write": {
+          "text": "The BlackBerry Bold 9900 guide accepts text entry with its keyboard or on-screen keyboard.",
+          "source": "https://support.bell.ca/_web/guides/User-Guides/Mobile/Blackberry/Blacberry-EN/BlackBerr_%20Bold_9900_Smartphone%28en%29.pdf"
+        },
+        "electric": {
+          "text": "The BlackBerry Bold 9900 guide is an electronic, battery-powered device.",
+          "source": "https://support.bell.ca/_web/guides/User-Guides/Mobile/Blackberry/Blacberry-EN/BlackBerr_%20Bold_9900_Smartphone%28en%29.pdf"
+        },
+        "communicate": {
+          "text": "The BlackBerry Bold 9900 guide supports digital communication through messages or internet services.",
+          "source": "https://support.bell.ca/_web/guides/User-Guides/Mobile/Blackberry/Blacberry-EN/BlackBerr_%20Bold_9900_Smartphone%28en%29.pdf"
+        },
+        "music": {
+          "text": "The BlackBerry Bold 9900 guide includes music playback.",
+          "source": "https://support.bell.ca/_web/guides/User-Guides/Mobile/Blackberry/Blacberry-EN/BlackBerr_%20Bold_9900_Smartphone%28en%29.pdf"
+        }
+      },
+      "editorialDifficulty": "deep-cut"
+    },
+    {
+      "id": "ipod-touch",
+      "canonical": "iPod touch",
+      "aliases": [
+        "iPod Touch"
+      ],
+      "facts": {
+        "read": {
+          "text": "The iPod touch guide can display text for reading.",
+          "source": "https://cdsassets.apple.com/live/6GJYWVAV/user/ma1553_ipod_touch_ios4_1_user_guide.pdf"
+        },
+        "write": {
+          "text": "The iPod touch guide accepts text entry with its keyboard or on-screen keyboard.",
+          "source": "https://cdsassets.apple.com/live/6GJYWVAV/user/ma1553_ipod_touch_ios4_1_user_guide.pdf"
+        },
+        "electric": {
+          "text": "The iPod touch guide is an electronic, battery-powered device.",
+          "source": "https://cdsassets.apple.com/live/6GJYWVAV/user/ma1553_ipod_touch_ios4_1_user_guide.pdf"
+        },
+        "communicate": {
+          "text": "The iPod touch guide supports digital communication through messages or internet services.",
+          "source": "https://cdsassets.apple.com/live/6GJYWVAV/user/ma1553_ipod_touch_ios4_1_user_guide.pdf"
+        },
+        "music": {
+          "text": "The iPod touch guide includes music playback.",
+          "source": "https://cdsassets.apple.com/live/6GJYWVAV/user/ma1553_ipod_touch_ios4_1_user_guide.pdf"
+        }
+      }
+    },
+    {
+      "id": "tesla-model-3",
+      "canonical": "Tesla Model 3",
+      "aliases": [
+        "Model 3 Tesla"
+      ],
+      "facts": {
+        "electric": {
+          "text": "The Tesla Model 3 is an electric vehicle with electric motors.",
+          "source": "https://www.tesla.com/model3"
+        },
+        "transport": {
+          "text": "Tesla describes the Model 3 as a sedan designed for road driving.",
+          "source": "https://www.tesla.com/model3"
+        },
+        "wheels": {
+          "text": "The Model 3 has specified front and rear wheels in its owner manual.",
+          "source": "https://www.tesla.com/ownersmanual/model3/en_us/GUID-FDDB10EF-FFA9-46EB-B8CC-03614AE92B6B.html"
+        },
+        "tell-time": {
+          "text": "The Model 3 touchscreen can display the time in 12- or 24-hour format.",
+          "source": "https://www.tesla.com/ownersmanual/model3/en_lt/GUID-518C51C1-E9AC-4A68-AE12-07F4FF8C881E.html"
+        },
+        "music": {
+          "text": "The Model 3 media player can play music from supported services and connected devices.",
+          "source": "https://www.tesla.com/ownersmanual/model3/en_ae/GUID-7A85FB6B-9DF6-4C55-A2F9-793207E48E9D.html"
+        }
+      }
     }
   ]
 }

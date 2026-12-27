@@ -1,9 +1,24 @@
 export type Trait = { id: string; label: string };
 export type Fact = { text: string; source: string };
-export type Answer = { id: string; canonical: string; aliases: string[]; facts: Record<string, Fact> };
+export type Answer = { id: string; canonical: string; aliases: string[]; editorialDifficulty?: 'deep-cut'; facts: Record<string, Fact> };
 export type Topic = { id: string; category: string; answerType: string; traits: Trait[]; answers: Answer[] };
 export type Round = { id: string; topicId: string; title: string; prompt: string; requiredTraitIds: string[] };
 export type Day = { date: string; rounds: Round[] };
+export type CollectorHitScore = { answerId: string; traitId: string; tier: import('./lib/rarity').RarityTier; base: 1; bonus: number; total: number };
+export type CollectorTraitScore = { traitId: string; hits: CollectorHitScore[]; base: number; bonus: number; total: number };
+export type CollectorScoreBreakdown = {
+  scoringVersion: 3;
+  traitScores: CollectorTraitScore[];
+  hitBase: number;
+  rarityBonus: number;
+  completionBonus: number;
+  jackpotAnswerIds: string[];
+  jackpotBonus: number;
+  base: number;
+  bonus: number;
+  total: number;
+  tiers: import('./lib/rarity').RarityTier[];
+};
 export type RoundProgress = {
   submitted: boolean;
   score: number;
@@ -12,9 +27,10 @@ export type RoundProgress = {
   missingTraitIds: string[];
   deadlineAt?: number;
   draftInputs?: string[];
-  scoringVersion?: 2;
+  scoringVersion?: 2 | 3;
   baseScore?: number;
   bonusScore?: number;
   earnedTiers?: import('./lib/rarity').RarityTier[];
+  roundBreakdown?: CollectorScoreBreakdown;
 };
 export type DailyProgress = { version: 3; days: Record<string, Record<string, RoundProgress>> };

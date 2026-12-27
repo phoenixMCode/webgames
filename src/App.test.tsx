@@ -46,7 +46,8 @@ describe('Collector three-question daily flow', () => {
     expect(document.querySelector('.scoring-anticipation')).toBeTruthy();
     expect(document.querySelector('.compact-result')).toBeNull();
     reveal();
-    expect(document.querySelector('.compact-result')?.textContent).toContain('14 / 15 points');
+    expect(document.querySelector('.compact-result')?.textContent).toContain('ROUND 1 RESULT');
+    expect(document.querySelector('.round-score-breakdown')?.textContent).toContain('ROUND TOTAL');
     expect(screen.queryByRole('button', { name: /play the daily skyward sprint/i })).toBeNull();
     expect(screen.queryByRole('button', { name: /next question/i })).toBeNull();
     transition();
@@ -72,19 +73,23 @@ describe('Collector three-question daily flow', () => {
     expect(screen.getByRole('button', { name: /submit and score/i }).hasAttribute('disabled')).toBe(false);
   });
 
-  it('scores overlapping facts once and advances automatically after locked feedback', () => {
+  it('scores repeated trait hits across distinct answers and advances after the round total reveal', () => {
     render(<App />);
     beginScienceRound();
     enterAnswers('solar system object', ['Mercury', 'Venus', 'Earth']);
     submit();
     expect(document.querySelector('.scoring-anticipation')).toBeTruthy();
     reveal();
-    expect(document.querySelector('.compact-result')?.textContent).toContain('3 base +');
-    expect(document.querySelectorAll('.compact-result .answer-awards p')).toHaveLength(3);
-    expect(document.querySelector('.answer-awards')?.textContent).toContain('Mercury');
+    expect(document.querySelector('.compact-result')?.textContent).toContain('6 credited trait hits');
+    expect(document.querySelectorAll('.trait-hit-badge b').length).toBeGreaterThan(3);
+    expect(document.querySelector('.round-score-breakdown')?.textContent).toContain('x2 hits');
+    const displayedTotal = document.querySelector('.round-total-panel strong')?.textContent;
+    expect(displayedTotal).toContain('points');
+    act(() => { vi.advanceTimersByTime(600); });
+    expect(document.querySelector('.round-total-panel strong')?.textContent).toContain('11.5 points');
     expect(document.querySelector('.result-summary')?.textContent).toContain('Matched: Terrestrial planet, Has no natural moon, Has natural moons');
     expect(document.querySelector('.result-summary')?.textContent).toContain('Missed: Gas giant, Has a ring system');
-    expect(document.querySelector('.daily-stats')?.textContent).toContain('/ 45 points');
+    expect(document.querySelector('.daily-stats')?.textContent).toContain('points');
     expect(screen.queryByRole('textbox', { name: 'solar system object answer 1' })).toBeNull();
     transition();
     expect(document.querySelector('.progress-label')?.textContent).toContain('ROUND 3 / 3');
@@ -99,7 +104,7 @@ describe('Collector three-question daily flow', () => {
     reveal();
     expect(document.querySelector('.compact-result')?.textContent).toContain('ROUND 2 RESULT');
     const saved = JSON.parse(localStorage.getItem('daily-puzzle-hub.collector.v3') ?? 'null');
-    expect(saved.days['2026-12-25']['sci-01']).toMatchObject({ scoringVersion: 2, baseScore: 5, bonusScore: expect.any(Number), earnedTiers: expect.any(Array) });
+    expect(saved.days['2026-12-25']['sci-01']).toMatchObject({ scoringVersion: 3, baseScore: expect.any(Number), bonusScore: expect.any(Number), earnedTiers: expect.any(Array), roundBreakdown: expect.objectContaining({ scoringVersion: 3 }) });
     view.unmount();
 
     render(<App />);
@@ -120,9 +125,16 @@ describe('Collector three-question daily flow', () => {
     act(() => { vi.advanceTimersByTime(1100); });
     expect(document.querySelector('.progress-label')?.textContent).toContain('READY');
     expect(document.querySelector('.category-label')?.textContent).toContain('DAILY CHALLENGE');
-    expect(document.querySelector('.daily-stats')?.textContent).toContain('0 / 45 points');
+    expect(document.querySelector('.daily-stats')?.textContent).toContain('0 points');
     const saved = JSON.parse(localStorage.getItem('daily-puzzle-hub.collector.v3') ?? 'null');
     expect(saved.days['2026-12-25']['geo-01'].submitted).toBe(true);
     expect(document.querySelector('.start-challenge-button')).toBeTruthy();
+  });
+
+  it('preserves a saved scoring-version-2 result without retroactive rescore', () => {
+    const old = { version: 3, days: { '2026-12-25': { 'geo-01': { submitted: true, score: 37.5, answerIds: ['france', 'germany', 'austria'], matchedTraitIds: ['eu-member'], missingTraitIds: ['landlocked'], scoringVersion: 2, baseScore: 4, bonusScore: 1.5, earnedTiers: ['rare'] } } } };
+    localStorage.setItem('daily-puzzle-hub.collector.v3', JSON.stringify(old));
+    render(<App />);
+    expect(JSON.parse(localStorage.getItem('daily-puzzle-hub.collector.v3') ?? 'null').days['2026-12-25']['geo-01']).toMatchObject({ score: 37.5, scoringVersion: 2, baseScore: 4, bonusScore: 1.5 });
   });
 });

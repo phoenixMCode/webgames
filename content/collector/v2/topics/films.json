@@ -724,12 +724,57 @@
     {
       "id": "finding-dory",
       "canonical": "Finding Dory",
-      "aliases": ["Dory movie", "Disney Pixar Finding Dory"],
+      "aliases": [
+        "Dory movie",
+        "Disney Pixar Finding Dory"
+      ],
       "facts": {
-        "animated": { "text": "Finding Dory is an animated feature film.", "source": "https://thewaltdisneycompany.com/app/uploads/Finding-Dory-Ed-Guide.pdf" },
-        "pixar": { "text": "Finding Dory is a Disney and Pixar film.", "source": "https://thewaltdisneycompany.com/app/uploads/Finding-Dory-Ed-Guide.pdf" },
-        "after-2000": { "text": "Finding Dory was released in 2016.", "source": "https://thewaltdisneycompany.com/app/uploads/Finding-Dory-Ed-Guide.pdf" },
-        "ocean-story": { "text": "The film follows Dory on an adventure across the ocean to find her family.", "source": "https://thewaltdisneycompany.com/app/uploads/Finding-Dory-Ed-Guide.pdf" }
+        "animated": {
+          "text": "Finding Dory is an animated feature film.",
+          "source": "https://thewaltdisneycompany.com/app/uploads/Finding-Dory-Ed-Guide.pdf"
+        },
+        "pixar": {
+          "text": "Finding Dory is a Disney and Pixar film.",
+          "source": "https://thewaltdisneycompany.com/app/uploads/Finding-Dory-Ed-Guide.pdf"
+        },
+        "after-2000": {
+          "text": "Finding Dory was released in 2016.",
+          "source": "https://thewaltdisneycompany.com/app/uploads/Finding-Dory-Ed-Guide.pdf"
+        },
+        "ocean-story": {
+          "text": "The film follows Dory on an adventure across the ocean to find her family.",
+          "source": "https://thewaltdisneycompany.com/app/uploads/Finding-Dory-Ed-Guide.pdf"
+        }
+      }
+    },
+    {
+      "id": "princess-and-the-frog",
+      "canonical": "The Princess and the Frog",
+      "aliases": [
+        "Princess and the Frog"
+      ],
+      "editorialDifficulty": "deep-cut",
+      "facts": {
+        "animated": {
+          "text": "Disney identifies the film as animation and Walt Disney Animation Studios calls it an animated comedy.",
+          "source": "https://www.disneyanimation.com/films/the-princess-and-the-frog/"
+        },
+        "disney-animation": {
+          "text": "The film was produced by Walt Disney Animation Studios.",
+          "source": "https://www.disneyanimation.com/films/the-princess-and-the-frog/"
+        },
+        "musical": {
+          "text": "Walt Disney Animation Studios presents it as a musical.",
+          "source": "https://www.disneyanimation.com/films/the-princess-and-the-frog/"
+        },
+        "academy-award": {
+          "text": "The film received Academy Award nominations for Animated Feature and original songs.",
+          "source": "https://www.oscars.org/oscars/ceremonies/2010/I"
+        },
+        "after-2000": {
+          "text": "Disney lists the film release date as December 11, 2009.",
+          "source": "https://movies.disney.com/the-princess-and-the-frog"
+        }
       }
     }
   ]

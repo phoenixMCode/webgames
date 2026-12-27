@@ -141,8 +141,8 @@
         "prompt": "Name three distinct familiar answers that collectively match these five traits.",
         "requiredTraitIds": [
           "unesco",
-          "europe",
-          "asia",
+          "americas",
+          "precolumbian",
           "stonework",
           "ceremonial"
         ]
@@ -155,7 +155,7 @@
         "requiredTraitIds": [
           "fruit",
           "grain",
-          "beverage",
+          "baked",
           "sweet",
           "plant-based"
         ]
@@ -167,10 +167,10 @@
         "prompt": "Name three distinct familiar answers that collectively match these five traits.",
         "requiredTraitIds": [
           "north-america",
-          "europe",
-          "asia",
           "island-country",
-          "coastline"
+          "coastline",
+          "tropical",
+          "un-member"
         ]
       }
     ]
@@ -185,10 +185,10 @@
         "prompt": "Name three distinct familiar answers that collectively match these five traits.",
         "requiredTraitIds": [
           "bird",
-          "insect",
           "aquatic",
-          "domesticated",
-          "can-fly"
+          "lays-eggs",
+          "can-fly",
+          "wild"
         ]
       },
       {
@@ -200,8 +200,8 @@
           "team-sport",
           "uses-ball",
           "court-sport",
-          "field-sport",
-          "water-sport"
+          "net",
+          "racket"
         ]
       },
       {
@@ -213,8 +213,8 @@
           "read",
           "write",
           "electric",
-          "music",
-          "eat-drink"
+          "communicate",
+          "music"
         ]
       }
     ]
@@ -230,9 +230,9 @@
         "requiredTraitIds": [
           "animated",
           "disney-animation",
-          "pixar",
-          "before-2000",
-          "ocean-story"
+          "musical",
+          "academy-award",
+          "after-2000"
         ]
       },
       {
@@ -242,10 +242,10 @@
         "prompt": "Name three distinct familiar answers that collectively match these five traits.",
         "requiredTraitIds": [
           "unesco",
-          "europe",
           "africa",
           "stonework",
-          "ceremonial"
+          "ceremonial",
+          "fortification"
         ]
       },
       {
@@ -256,7 +256,7 @@
         "requiredTraitIds": [
           "fruit",
           "grain",
-          "baked",
+          "beverage",
           "sweet",
           "plant-based"
         ]
@@ -272,11 +272,11 @@
         "title": "Continents and islands",
         "prompt": "Name three distinct familiar answers that collectively match these five traits.",
         "requiredTraitIds": [
-          "south-america",
-          "asia",
+          "oceania",
           "island-country",
-          "landlocked",
-          "tropical"
+          "coastline",
+          "tropical",
+          "un-member"
         ]
       },
       {
@@ -285,10 +285,10 @@
         "title": "Air, water, and land",
         "prompt": "Name three distinct familiar answers that collectively match these five traits.",
         "requiredTraitIds": [
-          "mammal",
-          "bird",
-          "amphibian",
+          "insect",
           "aquatic",
+          "lays-eggs",
+          "can-fly",
           "wild"
         ]
       },
@@ -299,10 +299,10 @@
         "prompt": "Name three distinct familiar answers that collectively match these five traits.",
         "requiredTraitIds": [
           "team-sport",
-          "field-sport",
+          "uses-ball",
+          "court-sport",
           "net",
-          "individual-sport",
-          "water-sport"
+          "racket"
         ]
       }
     ]
@@ -318,9 +318,9 @@
         "requiredTraitIds": [
           "read",
           "write",
+          "electric",
           "communicate",
-          "music",
-          "eat-drink"
+          "music"
         ]
       },
       {
@@ -330,10 +330,10 @@
         "prompt": "Name three distinct familiar answers that collectively match these five traits.",
         "requiredTraitIds": [
           "unesco",
-          "asia",
           "americas",
           "precolumbian",
-          "fortification"
+          "stonework",
+          "ceremonial"
         ]
       },
       {
@@ -342,11 +342,11 @@
         "title": "Animated adventures",
         "prompt": "Name three distinct familiar answers that collectively match these five traits.",
         "requiredTraitIds": [
+          "animated",
           "disney-animation",
-          "pixar",
+          "musical",
           "academy-award",
-          "before-2000",
-          "ocean-story"
+          "after-2000"
         ]
       }
     ]
@@ -362,7 +362,7 @@
         "requiredTraitIds": [
           "fruit",
           "grain",
-          "beverage",
+          "baked",
           "sweet",
           "plant-based"
         ]
@@ -373,11 +373,11 @@
         "title": "Islands and inland places",
         "prompt": "Name three distinct familiar answers that collectively match these five traits.",
         "requiredTraitIds": [
-          "europe",
-          "asia",
+          "africa",
           "island-country",
           "coastline",
-          "tropical"
+          "tropical",
+          "un-member"
         ]
       },
       {
@@ -386,9 +386,9 @@
         "title": "Mammals and birds",
         "prompt": "Name three distinct familiar answers that collectively match these five traits.",
         "requiredTraitIds": [
-          "bird",
           "insect",
-          "domesticated",
+          "aquatic",
+          "lays-eggs",
           "can-fly",
           "wild"
         ]
@@ -404,10 +404,10 @@
         "title": "Things that move and connect",
         "prompt": "Name three distinct familiar answers that collectively match these five traits.",
         "requiredTraitIds": [
-          "tell-time",
-          "transport",
-          "wheels",
+          "read",
+          "write",
           "electric",
+          "communicate",
           "music"
         ]
       },
@@ -419,9 +419,9 @@
         "requiredTraitIds": [
           "team-sport",
           "uses-ball",
-          "field-sport",
+          "court-sport",
           "net",
-          "water-sport"
+          "racket"
         ]
       },
       {
@@ -431,8 +431,8 @@
         "prompt": "Name three distinct familiar answers that collectively match these five traits.",
         "requiredTraitIds": [
           "unesco",
-          "europe",
-          "asia",
+          "americas",
+          "precolumbian",
           "stonework",
           "ceremonial"
         ]
@@ -444,15 +444,15 @@
     "rounds": [
       {
         "id": "gk-10-1",
-        "topicId": "animated-films",
-        "title": "Films for all ages",
+        "topicId": "sports-general",
+        "title": "Rackets, balls, and courts",
         "prompt": "Name three distinct familiar answers that collectively match these five traits.",
         "requiredTraitIds": [
-          "disney-animation",
-          "pixar",
-          "musical",
-          "before-2000",
-          "ocean-story"
+          "team-sport",
+          "uses-ball",
+          "court-sport",
+          "net",
+          "racket"
         ]
       },
       {
@@ -461,11 +461,11 @@
         "title": "Animals with different homes",
         "prompt": "Name three distinct familiar answers that collectively match these five traits.",
         "requiredTraitIds": [
-          "bird",
           "insect",
           "aquatic",
-          "domesticated",
-          "lays-eggs"
+          "lays-eggs",
+          "can-fly",
+          "wild"
         ]
       },
       {
@@ -493,10 +493,10 @@
         "prompt": "Name three distinct familiar answers that collectively match these five traits.",
         "requiredTraitIds": [
           "north-america",
-          "asia",
           "island-country",
-          "landlocked",
-          "tropical"
+          "coastline",
+          "tropical",
+          "un-member"
         ]
       },
       {
@@ -505,11 +505,11 @@
         "title": "Useful objects",
         "prompt": "Name three distinct familiar answers that collectively match these five traits.",
         "requiredTraitIds": [
-          "tell-time",
-          "transport",
-          "wheels",
+          "read",
+          "write",
           "electric",
-          "eat-drink"
+          "communicate",
+          "music"
         ]
       },
       {
@@ -520,9 +520,9 @@
         "requiredTraitIds": [
           "unesco",
           "africa",
-          "asia",
           "stonework",
-          "ceremonial"
+          "ceremonial",
+          "fortification"
         ]
       }
     ]
@@ -537,10 +537,10 @@
         "prompt": "Name three distinct familiar answers that collectively match these five traits.",
         "requiredTraitIds": [
           "team-sport",
-          "field-sport",
+          "uses-ball",
+          "court-sport",
           "net",
-          "individual-sport",
-          "water-sport"
+          "racket"
         ]
       },
       {
@@ -549,10 +549,10 @@
         "title": "From breakfast to dessert",
         "prompt": "Name three distinct familiar answers that collectively match these five traits.",
         "requiredTraitIds": [
+          "fruit",
           "grain",
-          "dairy",
-          "beverage",
           "baked",
+          "sweet",
           "plant-based"
         ]
       },
@@ -563,10 +563,10 @@
         "prompt": "Name three distinct familiar answers that collectively match these five traits.",
         "requiredTraitIds": [
           "animated",
-          "pixar",
+          "disney-animation",
           "musical",
-          "before-2000",
-          "ocean-story"
+          "academy-award",
+          "after-2000"
         ]
       }
     ]
@@ -580,10 +580,10 @@
         "title": "Wildlife and pets",
         "prompt": "Name three distinct familiar answers that collectively match these five traits.",
         "requiredTraitIds": [
-          "mammal",
-          "bird",
           "insect",
-          "domesticated",
+          "aquatic",
+          "lays-eggs",
+          "can-fly",
           "wild"
         ]
       },
@@ -594,10 +594,10 @@
         "prompt": "Name three distinct familiar answers that collectively match these five traits.",
         "requiredTraitIds": [
           "unesco",
-          "asia",
           "americas",
           "precolumbian",
-          "fortification"
+          "stonework",
+          "ceremonial"
         ]
       },
       {
@@ -606,11 +606,11 @@
         "title": "Countries across continents",
         "prompt": "Name three distinct familiar answers that collectively match these five traits.",
         "requiredTraitIds": [
-          "europe",
-          "asia",
+          "africa",
           "island-country",
           "coastline",
-          "tropical"
+          "tropical",
+          "un-member"
         ]
       }
     ]
@@ -624,11 +624,11 @@
         "title": "At home and on the move",
         "prompt": "Name three distinct familiar answers that collectively match these five traits.",
         "requiredTraitIds": [
+          "read",
           "write",
           "electric",
           "communicate",
-          "music",
-          "eat-drink"
+          "music"
         ]
       },
       {
@@ -638,10 +638,10 @@
         "prompt": "Name three distinct familiar answers that collectively match these five traits.",
         "requiredTraitIds": [
           "team-sport",
-          "field-sport",
+          "uses-ball",
+          "court-sport",
           "net",
-          "individual-sport",
-          "water-sport"
+          "racket"
         ]
       },
       {
@@ -650,10 +650,10 @@
         "title": "A mix of familiar foods",
         "prompt": "Name three distinct familiar answers that collectively match these five traits.",
         "requiredTraitIds": [
+          "fruit",
           "grain",
-          "dairy",
           "beverage",
-          "baked",
+          "sweet",
           "plant-based"
         ]
       }

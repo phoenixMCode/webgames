@@ -404,7 +404,8 @@
           "text": "Its temples and plazas formed part of Maya political and ceremonial life.",
           "source": "https://whc.unesco.org/en/list/64/"
         }
-      }
+      },
+      "editorialDifficulty": "deep-cut"
     },
     {
       "id": "teotihuacan",
@@ -625,47 +626,117 @@
     {
       "id": "timbuktu",
       "canonical": "Timbuktu",
-      "aliases": ["Tombouctou", "Timbuktu mosques"],
+      "aliases": [
+        "Tombouctou",
+        "Timbuktu mosques"
+      ],
       "facts": {
-        "unesco": { "text": "Timbuktu is inscribed on UNESCO's World Heritage List.", "source": "https://whc.unesco.org/en/list/119/" },
-        "africa": { "text": "Timbuktu is in Mali, West Africa.", "source": "https://whc.unesco.org/en/list/119/" },
-        "ceremonial": { "text": "Its World Heritage property includes historic mosques and mausoleums of Muslim saints.", "source": "https://whc.unesco.org/en/list/119/" }
+        "unesco": {
+          "text": "Timbuktu is inscribed on UNESCO's World Heritage List.",
+          "source": "https://whc.unesco.org/en/list/119/"
+        },
+        "africa": {
+          "text": "Timbuktu is in Mali, West Africa.",
+          "source": "https://whc.unesco.org/en/list/119/"
+        },
+        "ceremonial": {
+          "text": "Its World Heritage property includes historic mosques and mausoleums of Muslim saints.",
+          "source": "https://whc.unesco.org/en/list/119/"
+        }
       }
     },
     {
       "id": "leptis-magna",
       "canonical": "Leptis Magna",
-      "aliases": ["Lepcis Magna", "Lebda", "Roman Leptis Magna"],
+      "aliases": [
+        "Lepcis Magna",
+        "Lebda",
+        "Roman Leptis Magna"
+      ],
       "facts": {
-        "unesco": { "text": "Leptis Magna is a UNESCO World Heritage archaeological site.", "source": "https://whc.unesco.org/en/list/183/" },
-        "africa": { "text": "Leptis Magna is in Libya, on the North African coast.", "source": "https://whc.unesco.org/en/list/183/" },
-        "classical": { "text": "The city expanded as part of the Roman Empire.", "source": "https://whc.unesco.org/en/list/183/" },
-        "stonework": { "text": "The site preserves monumental Roman buildings and marble architectural decoration.", "source": "https://whc.unesco.org/en/list/183/" },
-        "ceremonial": { "text": "Its remains include temples, a basilica, and other public monuments.", "source": "https://whc.unesco.org/en/list/183/" },
-        "fortification": { "text": "The archaeological remains include city fortifications.", "source": "https://whc.unesco.org/en/list/183/" }
-      }
+        "unesco": {
+          "text": "Leptis Magna is a UNESCO World Heritage archaeological site.",
+          "source": "https://whc.unesco.org/en/list/183/"
+        },
+        "africa": {
+          "text": "Leptis Magna is in Libya, on the North African coast.",
+          "source": "https://whc.unesco.org/en/list/183/"
+        },
+        "classical": {
+          "text": "The city expanded as part of the Roman Empire.",
+          "source": "https://whc.unesco.org/en/list/183/"
+        },
+        "stonework": {
+          "text": "The site preserves monumental Roman buildings and marble architectural decoration.",
+          "source": "https://whc.unesco.org/en/list/183/"
+        },
+        "ceremonial": {
+          "text": "Its remains include temples, a basilica, and other public monuments.",
+          "source": "https://whc.unesco.org/en/list/183/"
+        },
+        "fortification": {
+          "text": "The archaeological remains include city fortifications.",
+          "source": "https://whc.unesco.org/en/list/183/"
+        }
+      },
+      "editorialDifficulty": "deep-cut"
     },
     {
       "id": "historic-mexico-city",
       "canonical": "Historic Centre of Mexico City",
-      "aliases": ["Mexico City historic centre", "Historic Center of Mexico City", "Tenochtitlan"],
+      "aliases": [
+        "Mexico City historic centre",
+        "Historic Center of Mexico City",
+        "Tenochtitlan"
+      ],
       "facts": {
-        "unesco": { "text": "The Historic Centre of Mexico City and Xochimilco is a UNESCO World Heritage property.", "source": "https://whc.unesco.org/en/list/412/" },
-        "americas": { "text": "The historic centre is in Mexico City, North America.", "source": "https://whc.unesco.org/en/list/412/" },
-        "precolumbian": { "text": "The property includes remains of the Aztec capital Tenochtitlan and pre-Hispanic land use at Xochimilco.", "source": "https://whc.unesco.org/en/list/412/" },
-        "stonework": { "text": "The property includes monumental remains such as the Templo Mayor.", "source": "https://whc.unesco.org/en/list/412/" },
-        "ceremonial": { "text": "The Templo Mayor bears witness to religious cults of the Aztec civilization.", "source": "https://whc.unesco.org/en/list/412/" }
+        "unesco": {
+          "text": "The Historic Centre of Mexico City and Xochimilco is a UNESCO World Heritage property.",
+          "source": "https://whc.unesco.org/en/list/412/"
+        },
+        "americas": {
+          "text": "The historic centre is in Mexico City, North America.",
+          "source": "https://whc.unesco.org/en/list/412/"
+        },
+        "precolumbian": {
+          "text": "The property includes remains of the Aztec capital Tenochtitlan and pre-Hispanic land use at Xochimilco.",
+          "source": "https://whc.unesco.org/en/list/412/"
+        },
+        "stonework": {
+          "text": "The property includes monumental remains such as the Templo Mayor.",
+          "source": "https://whc.unesco.org/en/list/412/"
+        },
+        "ceremonial": {
+          "text": "The Templo Mayor bears witness to religious cults of the Aztec civilization.",
+          "source": "https://whc.unesco.org/en/list/412/"
+        }
       }
     },
     {
       "id": "kyoto-historic-monuments",
       "canonical": "Historic Monuments of Ancient Kyoto",
-      "aliases": ["Kyoto historic monuments", "Historic Kyoto", "Kyoto temples"],
+      "aliases": [
+        "Kyoto historic monuments",
+        "Historic Kyoto",
+        "Kyoto temples"
+      ],
       "facts": {
-        "unesco": { "text": "The Historic Monuments of Ancient Kyoto are a UNESCO World Heritage property.", "source": "https://whc.unesco.org/en/list/688/" },
-        "asia": { "text": "The listed monuments are in Kyoto, Uji, and Otsu in Japan.", "source": "https://whc.unesco.org/en/list/688/" },
-        "timber-built": { "text": "The property illustrates the development of Japanese wooden architecture.", "source": "https://whc.unesco.org/en/list/688/" },
-        "ceremonial": { "text": "The property includes religious architecture and temples.", "source": "https://whc.unesco.org/en/list/688/" }
+        "unesco": {
+          "text": "The Historic Monuments of Ancient Kyoto are a UNESCO World Heritage property.",
+          "source": "https://whc.unesco.org/en/list/688/"
+        },
+        "asia": {
+          "text": "The listed monuments are in Kyoto, Uji, and Otsu in Japan.",
+          "source": "https://whc.unesco.org/en/list/688/"
+        },
+        "timber-built": {
+          "text": "The property illustrates the development of Japanese wooden architecture.",
+          "source": "https://whc.unesco.org/en/list/688/"
+        },
+        "ceremonial": {
+          "text": "The property includes religious architecture and temples.",
+          "source": "https://whc.unesco.org/en/list/688/"
+        }
       }
     }
   ]

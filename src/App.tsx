@@ -2,12 +2,12 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import EntityCombobox from './games/collector/EntityCombobox';
 import DominoGame from './games/domino/DominoGame';
 import FootnoteGame from './games/footnote/FootnoteGame';
-import { assessAnswers, collectorAnswerAwards, days, displayUtcDate, ensureTopicDataLoaded, isTopicDataLoaded, questionAnswerIndex, resolveAnswerInput, scoreCollectorResult, topicById } from './games/collector/rules';
+import { assessAnswers, days, displayUtcDate, ensureTopicDataLoaded, isTopicDataLoaded, questionAnswerIndex, resolveAnswerInput, scoreCollectorRound, topicById } from './games/collector/rules';
 import { consecutiveSolvedDays, getRoundProgress, loadProgress, saveProgress, updateRoundProgress, utcDateToday } from './lib/progress';
 import { useUiSounds } from './lib/ui-sounds';
-import type { RoundProgress } from './types';
+import type { RoundProgress, Topic } from './types';
 import { Countdown, useQuestionClock } from './lib/use-question-clock';
-import { formatPoints, strongestTier, tierClass, tierNames } from './lib/rarity';
+import { formatPoints, rarityMultiplier, strongestTier, tierClass, tierNames } from './lib/rarity';
 import { useDailyFlow } from './lib/daily-flow';
 import { cueTierReveal, StartCountdown, useAnimatedScore, useFeedbackWindow } from './lib/daily-feedback';
 import './hub.css';
@@ -21,8 +21,8 @@ function hasSeenHelp(game: GameId) {
 const helpContent: Record<GameId, { title: string; steps: string[]; example: string }> = {
   collector: {
     title: 'How to play Collector',
-    steps: ['Press Play once to start all three timed rounds.', 'Enter three different answers that cover as many traits as you can.', 'Review each score and tier; the next round starts automatically.'],
-    example: 'A trait shared by two answers still scores once. Common ×1, Uncommon ×1.25, Rare ×1.5, Deep Cut ×2, and exceptional multi-trait Special ×3 use estimated question-relative tiers.',
+    steps: ['Press Play once to start all three timed rounds.', 'Enter three different answers and cover as many traits as possible.', 'Each distinct answer-trait hit scores; extra answers covering a trait add more hits.'],
+    example: 'Rarity is estimated from distinct verified options: Common x1, Uncommon x1.25, Rare x1.5, Deep Cut x2. A full-match answer earns Special x3 on its hits plus a +20 jackpot. Completing all five traits adds +5. Scores have no fixed maximum.',
   },
   domino: {
     title: 'How to play Domino',
@@ -81,7 +81,7 @@ function App() {
   const displayScore = useAnimatedScore(visibleScoreTarget);
   const streak = consecutiveSolvedDays(saved, today);
   const traits = activeRound.requiredTraitIds.map((id) => topic.traits.find((trait) => trait.id === id)!);
-  const answerAwards = progress.submitted ? collectorAnswerAwards(progress.answerIds, progress.matchedTraitIds, topic, activeRound) : [];
+  const roundBreakdown = progress.scoringVersion === 3 ? progress.roundBreakdown : undefined;
   const cabinetItems = useMemo(() => day.rounds.flatMap((round, index) => {
     const item = getRoundProgress(saved, day.date, round.id);
     const sourceTopic = topicById.get(round.topicId)!;
@@ -103,8 +103,7 @@ function App() {
       })).sort((left, right) => left.options - right.options || left.answer.canonical.localeCompare(right.answer.canonical)).slice(0, 1);
     });
   }, [complete, day, saved]);
-  const dailyScoreMax = 45;
-  const scoreText = `COLLECTOR · ${displayUtcDate(day.date)}\n${formatPoints(totalScore)}/${dailyScoreMax} points\n${day.rounds.map((round, index) => { const item = getRoundProgress(saved, day.date, round.id); return `${index + 1}: ${item.submitted ? `${formatPoints(item.score)} pts (${formatPoints(item.baseScore ?? item.score)} base + ${formatPoints(item.bonusScore ?? 0)} bonus; ${tierNames(item.earnedTiers)})` : '—'}`; }).join('\n')}\n🔥 ${streak} day streak`;
+  const scoreText = `COLLECTOR · ${displayUtcDate(day.date)}\n${formatPoints(totalScore)} points\n${day.rounds.map((round, index) => { const item = getRoundProgress(saved, day.date, round.id); return `${index + 1}: ${item.submitted ? `${formatPoints(item.score)} pts (${formatPoints(item.baseScore ?? item.score)} base + ${formatPoints(item.bonusScore ?? 0)} bonus; ${tierNames(item.earnedTiers)})` : '—'}`; }).join('\n')}\n🔥 ${streak} day streak`;
 
   useEffect(() => { saveProgress(saved); }, [saved]);
   useEffect(() => {
@@ -171,10 +170,10 @@ function App() {
     const result = assessAnswers(inputs, topic, activeRound);
     if (expired && result.kind !== 'result') {
       if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
-      const missed: RoundProgress = { ...progress, submitted: true, score: 0, scoringVersion: 2, baseScore: 0, bonusScore: 0, earnedTiers: [], answerIds: [], matchedTraitIds: [], missingTraitIds: activeRound.requiredTraitIds, draftInputs: inputs };
+      const missed: RoundProgress = { ...progress, submitted: true, score: 0, scoringVersion: 3, baseScore: 0, bonusScore: 0, earnedTiers: [], answerIds: [], matchedTraitIds: [], missingTraitIds: activeRound.requiredTraitIds, draftInputs: inputs };
       setSaved((current) => updateRoundProgress(current, day.date, activeRound.id, missed));
       dailyFlow.lock();
-      setNotice('Time is up. No valid three-answer set was ready, so this round scores 0/5.');
+      setNotice('Time is up. No valid three-answer set was ready, so this round scores 0 points.');
       play('select');
       window.setTimeout(() => play('incorrect'), 350);
       if (submittedCount === 2) window.setTimeout(() => play('complete'), 2050);
@@ -206,15 +205,16 @@ function App() {
     if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
     setInputs(result.answers.map((answer) => answer.canonical));
     setFieldIssues(['', '', '']);
-    const award = scoreCollectorResult(result, topic, activeRound);
+    const award = scoreCollectorRound(result, topic, activeRound);
     const next: RoundProgress = {
       ...progress,
       submitted: true,
       score: award.total,
-      scoringVersion: 2,
+      scoringVersion: 3,
       baseScore: award.base,
       bonusScore: award.bonus,
       earnedTiers: award.tiers,
+      roundBreakdown: award,
       answerIds: result.answers.map((answer) => answer.id),
       matchedTraitIds: result.matched,
       missingTraitIds: result.missing,
@@ -222,7 +222,7 @@ function App() {
     };
     setSaved((current) => updateRoundProgress(current, day.date, activeRound.id, next));
     dailyFlow.lock();
-    setNotice(`${expired ? 'Time is up. ' : ''}Round score: ${formatPoints(award.total)} points (${award.base} base + ${formatPoints(award.bonus)} bonus). ${result.matched.length} traits matched; ${result.missing.length} missed.`);
+    setNotice(`${expired ? 'Time is up. ' : ''}Round locked. Trait hits, rarity, and any round bonuses are being counted.`);
     play('select');
     if (award.tiers.length) cueTierReveal(play, strongestTier(award.tiers));
     else window.setTimeout(() => play('incorrect'), 350);
@@ -265,7 +265,7 @@ function App() {
       <section className="game-column" aria-label="Daily Collector game">
         <div className="game-heading">
           <div><p className="eyebrow">TODAY’S COLLECTION</p><h1>Three clues. Three finds.</h1></div>
-          <div className="daily-stats"><span><b>{formatPoints(displayScore)}</b> / {dailyScoreMax} points</span><span className="stat-dot">·</span><span><b>{streak}</b> day streak</span></div>
+          <div className="daily-stats"><span><b>{formatPoints(displayScore)}</b> points</span><span className="stat-dot">·</span><span><b>{streak}</b> day streak</span></div>
         </div>
 
         <div className="scene-window collector-scene-window" aria-hidden="true" style={{ '--altitude': `${Math.min(68, displayScore * 2)}px` } as React.CSSProperties}><span className="sky-cloud cloud-one"/><span className="sky-cloud cloud-two"/><span className="sky-pilot"><img className="pilot-sprite" src="/assets/collector/symbols/person.png" alt=""/><b aria-hidden="true">✦</b></span><span className="sky-altitude">SKYWARD</span></div>
@@ -276,19 +276,19 @@ function App() {
           {flow.phase === 'countdown' && <StartCountdown seconds={feedback.secondsUntilPrompt} />}
           {flow.phase === 'feedback' && !feedback.visible && <div className="scoring-anticipation" role="status">Round locked · reveal in a moment</div>}
           {flow.phase === 'feedback' && feedback.visible && <section className={`compact-result ${tierClass(progress.earnedTiers)}`} aria-label={`Round ${activeIndex + 1} score result`}>
-            <div className="result-scene collector-scene" aria-hidden="true"><span>✦</span><span>◆</span><span>✧</span></div><h3>ROUND {activeIndex + 1} RESULT · {formatPoints(progress.score)} / 15 points</h3><p className="tier-award">{tierNames(progress.earnedTiers)} · {formatPoints(progress.baseScore ?? progress.score)} base + {formatPoints(progress.bonusScore ?? 0)} bonus</p>
-            <div className="answer-awards">{answerAwards.map(({answer, award}) => <p key={answer.id}><b>{answer.canonical}</b><span>{tierNames(award.tiers)} · {formatPoints(award.total)} pts</span></p>)}</div>
+            <div className="result-scene collector-scene" aria-hidden="true"><span>✦</span><span>◆</span><span>✧</span></div><h3>ROUND {activeIndex + 1} RESULT · {formatPoints(progress.score)} points</h3><p className="tier-award">{tierNames(progress.earnedTiers)} · {formatPoints(progress.baseScore ?? progress.score)} base + {formatPoints(progress.bonusScore ?? 0)} bonus</p>
+            {roundBreakdown ? <p className="round-hit-summary">{roundBreakdown.hitBase} credited trait hits · {roundBreakdown.completionBonus} completion points · {roundBreakdown.jackpotBonus} jackpot points</p> : <p className="round-hit-summary">Legacy score preserved under its original scoring.</p>}
             <p className="result-summary"><strong>Matched:</strong> {progress.matchedTraitIds.length ? traits.filter((trait) => progress.matchedTraitIds.includes(trait.id)).map((trait) => trait.label).join(', ') : 'none'}<br/><strong>Missed:</strong> {progress.missingTraitIds.length ? traits.filter((trait) => progress.missingTraitIds.includes(trait.id)).map((trait) => trait.label).join(', ') : 'none'}</p>
             <details className="result-facts"><summary>Verified facts</summary>{traits.filter((trait) => progress.matchedTraitIds.includes(trait.id)).map((trait) => {const answer=topic.answers.find((candidate)=>progress.answerIds.includes(candidate.id)&&candidate.facts[trait.id]);return answer?<p className="matched-fact" key={trait.id}><b>{trait.label}:</b> {answer.facts[trait.id].text}</p>:null;})}</details>
             {activeIndex < 2 && <p className="all-done" role="status">Next round in {feedback.secondsUntilAdvance} {feedback.secondsUntilAdvance === 1 ? 'second' : 'seconds'}.</p>}
           </section>}
 
           {promptRevealed && <><h2 id="question-title">{activeRound.title}</h2><p className="question-prompt">{activeRound.prompt}</p>
-          <div className="trait-box"><div className="trait-heading"><span>FIVE SCORING TRAITS</span>{progress.submitted && feedback.visible && <strong className="round-score">{formatPoints(progress.score)}/15 POINTS</strong>}</div>
+          <div className="trait-box"><div className="trait-heading"><span>FIVE SCORING TRAITS</span>{progress.submitted && feedback.visible && <strong className="round-score">{formatPoints(progress.score)} POINTS</strong>}</div>
             <ul className="trait-list">{traits.map((trait, index) => {
               const matched = progress.submitted && feedback.visible && progress.matchedTraitIds.includes(trait.id);
               const missed = progress.submitted && feedback.visible && progress.missingTraitIds.includes(trait.id);
-              return <li key={trait.id} className={`${matched ? 'trait-matched' : ''} ${missed ? 'trait-missing' : ''}`}><span>{matched ? '✓' : missed ? '×' : String(index + 1).padStart(2, '0')}</span>{trait.label}</li>;
+              return <li key={trait.id} className={`${matched ? 'trait-matched' : ''} ${missed ? 'trait-missing' : ''}`}><span>{matched ? '✓' : missed ? '×' : String(index + 1).padStart(2, '0')}</span>{trait.label}{matched && roundBreakdown && <b className="trait-hit-stack">x{roundBreakdown.traitScores.find((item) => item.traitId === trait.id)?.hits.length ?? 1}</b>}</li>;
             })}</ul>
           </div></>}
 
@@ -303,10 +303,10 @@ function App() {
           </form>}
 
           {flow.phase === 'feedback' && !feedback.visible && <div className="scoring-anticipation" role="status">Round locked · revealing the verified score…</div>}
-          {notice && (!progress.submitted || feedback.visible) && <p className={`feedback-banner ${progress.submitted ? progress.score === 5 ? 'success' : 'partial' : ''}`} role="status" aria-live="polite">{notice}</p>}
-          {progress.submitted && feedback.visible && <section className={`reveal-panel score-reveal ${tierClass(progress.earnedTiers)}`} aria-labelledby="reveal-heading"><div className="result-scene collector-scene" aria-hidden="true"><span>✦</span><span>◆</span><span>✧</span></div><div className="reveal-head"><span className="pixel-sparkle" aria-hidden="true">✦</span><div><p>ROUND {activeIndex + 1} RESULT · {formatPoints(progress.score)}/15 PTS</p><h3 id="reveal-heading">{progress.matchedTraitIds.length === 5 ? 'Every trait collected.' : 'Your collection is counted.'}</h3></div></div>
-            <div className="answer-awards" aria-label="Answer points by tier">{answerAwards.map(({ answer, award }) => <p key={answer.id}><b>{answer.canonical}</b><span>{tierNames(award.tiers)} · {formatPoints(award.total)} pts ({formatPoints(award.base)} base + {formatPoints(award.bonus)} bonus)</span></p>)}</div>
-            <p className="tier-award"><b>{tierNames(progress.earnedTiers)}</b> · {progress.scoringVersion === 2 ? `${formatPoints(progress.baseScore ?? progress.score)} base + ${formatPoints(progress.bonusScore ?? 0)} bonus` : 'Legacy score preserved'}. Editorial rarity is estimated from verified choices available for this question.</p>
+          {notice && (!progress.submitted || feedback.visible) && <p className={`feedback-banner ${progress.submitted ? progress.matchedTraitIds.length === 5 ? 'success' : 'partial' : ''}`} role="status" aria-live="polite">{notice}</p>}
+          {progress.submitted && feedback.visible && <section className={`reveal-panel score-reveal ${tierClass(progress.earnedTiers)}`} aria-labelledby="reveal-heading"><div className="result-scene collector-scene" aria-hidden="true"><span>✦</span><span>◆</span><span>✧</span></div><div className="reveal-head"><span className="pixel-sparkle" aria-hidden="true">✦</span><div><p>ROUND {activeIndex + 1} RESULT · {formatPoints(progress.score)} PTS</p><h3 id="reveal-heading">{progress.matchedTraitIds.length === 5 ? 'Every trait collected.' : 'Your collection is counted.'}</h3></div></div>
+            <CollectorRoundScoreDetails progress={progress} topic={topic} />
+            <p className="tier-award">{progress.scoringVersion === 3 ? 'Rarity is estimated from distinct verified choices available for this question.' : 'Legacy tier and score preserved.'}</p>
             <p className="result-summary"><strong>Matched:</strong> {progress.matchedTraitIds.length ? traits.filter((trait) => progress.matchedTraitIds.includes(trait.id)).map((trait) => trait.label).join(', ') : 'none this round'}<br /><strong>Missed:</strong> {progress.missingTraitIds.length ? traits.filter((trait) => progress.missingTraitIds.includes(trait.id)).map((trait) => trait.label).join(', ') : 'none'}</p>
             <div className="fact-list">{traits.filter((trait) => progress.matchedTraitIds.includes(trait.id)).map((trait) => {
               const answer = topic.answers.find((candidate) => progress.answerIds.includes(candidate.id) && candidate.facts[trait.id]);
@@ -314,7 +314,7 @@ function App() {
               return <p className="matched-fact" key={trait.id}><b>{trait.label}:</b> {answer.facts[trait.id].text} <a href={answer.facts[trait.id].source} target="_blank" rel="noreferrer" onClick={() => play('link')}>Source ↗</a></p>;
             })}</div>
             {flow.phase === 'feedback' && activeIndex < 2 && <p className="all-done" role="status">Next round in {feedback.secondsUntilAdvance} {feedback.secondsUntilAdvance === 1 ? 'second' : 'seconds'}.</p>}
-            {complete && <><p className="all-done">Milestone reached: 3/3 rounds. Today’s score is {formatPoints(totalScore)}/45.</p>{alternativeFacts.length > 0 && <section className="postgame-discoveries" aria-label="Other verified answers"><h4>A few other verified finds</h4>{alternativeFacts.map(({ answer, traitId, fact }) => <p key={`${answer.id}:${traitId}`}><b>{answer.canonical}</b> · {fact.text} <a href={fact.source} target="_blank" rel="noreferrer" onClick={() => play('link')}>Source ↗</a></p>)}</section>}</>}
+            {complete && <><p className="all-done">Milestone reached: 3/3 rounds. Today’s score is {formatPoints(totalScore)} points.</p>{alternativeFacts.length > 0 && <section className="postgame-discoveries" aria-label="Other verified answers"><h4>A few other verified finds</h4>{alternativeFacts.map(({ answer, traitId, fact }) => <p key={`${answer.id}:${traitId}`}><b>{answer.canonical}</b> · {fact.text} <a href={fact.source} target="_blank" rel="noreferrer" onClick={() => play('link')}>Source ↗</a></p>)}</section>}</>}
           </section>}
         </section>
       </section>
@@ -326,7 +326,7 @@ function App() {
           return <div className="cabinet-shelf" key={shelf}>{items.length ? items.map((answer, index) => <div className="cabinet-item" key={`${answer.id}-${shelf}`} style={{ animationDelay: `${index * 90}ms` }}><img src="/assets/collector/symbols/gem.png" alt="" /><span>{answer.canonical}</span></div>) : <div className="cabinet-empty"><span>✧</span><small>{shelf === 0 ? 'Your first finds go here' : 'A shelf waiting to be filled'}</small></div>}</div>;
         })}<div className="cabinet-base"><span>{submittedCount} / 3 ROUNDS SCORED</span></div></div>
         <section className={`score-panel ${complete ? 'score-complete' : ''}`} aria-label="Cumulative score">
-          <div><span className="score-icon">✦</span><span><b>{formatPoints(displayScore)} / {dailyScoreMax} points</b><small>{submittedCount} of 3 rounds scored</small></span></div>
+          <div><span className="score-icon">✦</span><span><b>{formatPoints(displayScore)} points</b><small>{submittedCount} of 3 rounds scored</small></span></div>
           {complete && <div className="finish-stats"><span>{streak} day streak</span><button onClick={shareScore}>{copied ? 'COPIED!' : 'SHARE SPOILER-FREE SCORE'}</button></div>}
         </section>
         {complete && <pre className="score-preview" aria-label="Spoiler-free scorecard">{scoreText}</pre>}
@@ -339,6 +339,34 @@ function App() {
 }
 
 export default App;
+
+function CollectorRoundScoreDetails({ progress, topic }: { progress: RoundProgress; topic: Topic }) {
+  const breakdown = progress.roundBreakdown;
+  const animatedTotal = useAnimatedScore(progress.score, 0);
+
+  if (!breakdown || progress.scoringVersion !== 3) return <section className="legacy-score-note" aria-label="Preserved legacy score"><strong>{formatPoints(progress.score)} points</strong><p>This saved round keeps its original scoring.</p></section>;
+  return <section className="round-score-breakdown" aria-label="Round scoring breakdown" data-scoring-version="3">
+    <div className="round-total-panel" aria-live="polite"><span>ROUND TOTAL</span><strong>{formatPoints(animatedTotal)} points</strong><small>{formatPoints(breakdown.base)} base + {formatPoints(breakdown.bonus)} bonus</small></div>
+    <div className="trait-score-list" aria-label="Trait hits">
+      {breakdown.traitScores.map((traitScore, traitIndex) => {
+        const trait = topic.traits.find((candidate) => candidate.id === traitScore.traitId);
+        return <div key={traitScore.traitId} className={`trait-score-row ${traitScore.hits.length > 1 ? 'trait-combo' : ''} ${traitScore.hits.some((hit) => hit.tier === 'special') ? 'trait-special-hit' : ''}`} style={{ animationDelay: `${traitIndex * 105}ms` }}>
+          <div className="trait-score-heading"><b>{trait?.label ?? traitScore.traitId}</b><span>{traitScore.hits.length ? `x${traitScore.hits.length} hit${traitScore.hits.length === 1 ? '' : 's'}` : 'no hit'}</span><strong>{formatPoints(traitScore.total)} pts</strong></div>
+          {traitScore.hits.length > 0 && <div className="trait-hit-badges">{traitScore.hits.map((hit, hitIndex) => {
+            const answer = topic.answers.find((candidate) => candidate.id === hit.answerId);
+            return <span key={hit.answerId} className={`trait-hit-badge tier-${hit.tier}`} style={{ animationDelay: `${traitIndex * 105 + hitIndex * 75}ms` }}><b>{answer?.canonical ?? 'Verified answer'}</b> · {tierNames([hit.tier])} x{rarityMultiplier[hit.tier]} · {formatPoints(hit.total)} pt{hit.total === 1 ? '' : 's'}</span>;
+          })}</div>}
+        </div>;
+      })}
+    </div>
+    <div className="round-bonuses">
+      {breakdown.completionBonus > 0 && <p className="completion-bonus"><b>Five-trait completion</b><span>+{formatPoints(breakdown.completionBonus)} points</span></p>}
+      {breakdown.jackpotAnswerIds.map((answerId) => <p className="jackpot-bonus" key={answerId}><b>Special jackpot · {topic.answers.find((answer) => answer.id === answerId)?.canonical ?? 'Full-match answer'}</b><span>+20 points</span></p>)}
+    </div>
+    <p className="score-equation">{formatPoints(breakdown.base)} base + {formatPoints(breakdown.bonus)} bonus = <strong>{formatPoints(progress.score)} round points</strong></p>
+    <small className="rarity-note">Rarity is an editorial estimate from verified choices for this question. Each distinct answer-trait hit is counted once.</small>
+  </section>;
+}
 
 function pluralAnswerType(value: string): string {
   if (value === 'country') return 'countries';

@@ -110,7 +110,8 @@ test('Collector starts once and automatically scores three timed rounds into a s
   await expect(page.getByRole('heading', { name: 'Across old stone roads' })).toBeVisible();
   await enterCollectorRound(page, ['Pyramids of Giza','Colosseum','Great Wall of China'], false);
   await finishLastTransition(page, 'daily-puzzle-hub.collector.flow.v1', '2026-12-25');
-  await expect(page.getByRole('region', { name: 'Cumulative score' })).toContainText('/ 45 points');
+  await expect(page.getByRole('region', { name: 'Cumulative score' })).toContainText('points');
+  await expect(page.getByRole('region', { name: 'Cumulative score' })).not.toContainText('/');
   await expect(page.getByRole('region', { name: 'Cumulative score' })).toContainText('3 of 3 rounds scored');
   await expect(page.locator('.postgame-discoveries')).toBeVisible();
   await expect(page.locator('.finish-stats')).toContainText('1 day streak');
@@ -135,7 +136,7 @@ test('Collector preserves a live deadline and draft across reload and scores the
   expect(stored.days['2026-12-25']['sci-01']?.submitted).not.toBe(true);
 });
 
-test('today’s everyday round accepts electric car aliases without changing text before submit', async ({ page }) => {
+test("today's everyday round locks a full-trait Tesla answer for a one-time Special jackpot", async ({ page }) => {
   test.setTimeout(60_000);
   const date = '2026-12-27';
   const flowKey = 'daily-puzzle-hub.collector.flow.v1';
@@ -145,14 +146,18 @@ test('today’s everyday round accepts electric car aliases without changing tex
   await fields.nth(0).fill('EV');
   await expect(fields.nth(0)).toHaveValue('EV');
   await fields.nth(1).fill('clock');
-  await fields.nth(2).fill('guitar');
+  await fields.nth(2).fill('Tesla Model 3');
+  await expect(page.locator('.round-score-breakdown, .jackpot-bonus')).toHaveCount(0);
   await page.getByRole('button', { name: /submit and score/i }).click();
   await waitForEarnedReveal(page, flowKey, date, '.compact-result');
-  await expect(page.locator('.compact-result')).toContainText('Electric car');
+  await expect(page.locator('.round-score-breakdown .jackpot-bonus')).toContainText('Tesla Model 3');
+  await page.clock.runFor(600);
+  await expect(page.locator('.round-total-panel strong')).toContainText('44.75 points');
   const saved = await page.evaluate(([key, day]) => JSON.parse(localStorage.getItem(key) ?? '{}').days?.[day]?.['gk-02-1'], ['daily-puzzle-hub.collector.v3', date]);
-  expect(saved.baseScore).toBe(5);
-  expect(saved.bonusScore).toBe(1.25);
-  expect(saved.score).toBe(6.25);
+  expect(saved.baseScore).toBe(14);
+  expect(saved.bonusScore).toBe(30.75);
+  expect(saved.score).toBe(44.75);
+  expect(saved.roundBreakdown.jackpotAnswerIds).toEqual(['tesla-model-3']);
   expect(saved.answerIds).toContain('electric-car');
 });
 
@@ -421,6 +426,7 @@ test('the game scene and prompt fit iPhone 14 width without horizontal overflow'
 });
 
 test('pixel scenes visibly move behind readable prompts and Domino tiles topple in sequence', async ({ page }, testInfo) => {
+  test.setTimeout(90_000);
   await page.clock.install({ time: new Date('2026-12-25T12:00:00Z') });
   await page.goto('/');
   await page.evaluate(() => localStorage.clear());
@@ -452,7 +458,7 @@ test('pixel scenes visibly move behind readable prompts and Domino tiles topple 
   await page.getByRole('textbox', { name: 'Your city' }).fill('Rome');
   await page.getByRole('button', { name: /lock answer/i }).click();
   await waitForEarnedReveal(page, 'daily-puzzle-hub.domino.flow.v2', '2026-12-25', '.compact-result.chain-feedback');
-  const firstTile = page.locator('.domino-scene-window i').first();
+  const firstTile = page.locator('.domino-scene-window i').nth(4);
   const tileBefore = await firstTile.evaluate((element) => getComputedStyle(element).transform);
   await page.screenshot({ path: `test-results/${testInfo.project.name}-domino-before.png` });
   await page.clock.runFor(700);

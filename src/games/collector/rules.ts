@@ -10,8 +10,8 @@ import foodsData from '../../../content/collector/v2/topics/foods.json';
 import animalsGeneralData from '../../../content/collector/v2/topics/animals-general.json';
 import everydayObjectsData from '../../../content/collector/v2/topics/everyday-objects.json';
 import sportsGeneralData from '../../../content/collector/v2/topics/sports-general.json';
-import type { Answer, Day, Round, Topic } from '../../types';
-import { awardTieredUnits, rarityForOptionCount, strongestTier, type TieredAward } from '../../lib/rarity';
+import type { Answer, CollectorScoreBreakdown, Day, Round, Topic } from '../../types';
+import { rarityForOptionCount, rarityMultiplier } from '../../lib/rarity';
 
 export const days = daysData as Day[];
 const manualFoods = foodsData as unknown as Topic;
@@ -137,31 +137,37 @@ export function assessAnswers(inputs: string[], topic: Topic, round: Round) {
   return { kind: 'result' as const, answers, matched, missing, score: matched.length };
 }
 
-export function scoreCollectorResult(result: Extract<ReturnType<typeof assessAnswers>, { kind: 'result' }>, topic: Topic, round: Round): TieredAward {
+export function scoreCollectorRound(result: Extract<ReturnType<typeof assessAnswers>, { kind: 'result' }>, topic: Topic, round: Round): CollectorScoreBreakdown {
   const indexes = questionAnswerIndex(topic, round);
-  const exceptional = result.answers.find((answer) => round.requiredTraitIds.filter((traitId) => Boolean(answer.facts[traitId])).length >= 4);
-  const tiers = result.matched.map((traitId) => {
-    const contributors = result.answers.filter((answer) => Boolean(answer.facts[traitId]));
-    if (exceptional && contributors.some((answer) => answer.id === exceptional.id)) return 'special' as const;
-    const traitTier = rarityForOptionCount(indexes.get(traitId)?.length ?? 0);
-    return strongestTier(contributors.map(() => traitTier));
-  });
-  return awardTieredUnits(tiers);
-}
-
-export function collectorAnswerAwards(answerIds: string[], matchedTraitIds: string[], topic: Topic, round: Round): Array<{ answer: Answer; award: TieredAward }> {
-  const answers = answerIds.map((id) => topic.answers.find((answer) => answer.id === id)).filter((answer): answer is Answer => Boolean(answer));
-  const indexes = questionAnswerIndex(topic, round);
-  const exceptional = answers.find((answer) => round.requiredTraitIds.filter((traitId) => Boolean(answer.facts[traitId])).length >= 4);
-  return answers.map((answer) => {
-    const tiers = matchedTraitIds.flatMap((traitId) => {
-      const contributors = answers.filter((candidate) => Boolean(candidate.facts[traitId]));
-      const credited = exceptional && contributors.some((candidate) => candidate.id === exceptional.id) ? exceptional : contributors[0];
-      if (credited?.id !== answer.id) return [];
-      return [exceptional?.id === answer.id && contributors.includes(exceptional) ? 'special' as const : rarityForOptionCount(indexes.get(traitId)?.length ?? 0)];
+  const jackpots = result.answers.filter((answer) => round.requiredTraitIds.every((traitId) => Boolean(answer.facts[traitId])));
+  const traitScores = round.requiredTraitIds.map((traitId) => {
+    const hits = result.answers.filter((answer) => Boolean(answer.facts[traitId])).map((answer) => {
+      const tier = jackpots.some((jackpot) => jackpot.id === answer.id) ? 'special' as const : rarityForOptionCount(indexes.get(traitId)?.length ?? 0);
+      const bonus = rarityMultiplier[tier] - 1;
+      return { answerId: answer.id, traitId, tier, base: 1 as const, bonus, total: 1 + bonus };
     });
-    return { answer, award: awardTieredUnits(tiers) };
+    return { traitId, hits, base: hits.length, bonus: hits.reduce((total, hit) => total + hit.bonus, 0), total: hits.reduce((total, hit) => total + hit.total, 0) };
   });
+  const hitBase = traitScores.reduce((total, trait) => total + trait.base, 0);
+  const rarityBonus = traitScores.reduce((total, trait) => total + trait.bonus, 0);
+  const completionBonus = result.matched.length === round.requiredTraitIds.length ? 5 : 0;
+  const jackpotBonus = jackpots.length * 20;
+  const base = hitBase + completionBonus;
+  const bonus = rarityBonus + jackpotBonus;
+  const tiers = traitScores.flatMap((trait) => trait.hits.map((hit) => hit.tier));
+  return {
+    scoringVersion: 3,
+    traitScores,
+    hitBase,
+    rarityBonus,
+    completionBonus,
+    jackpotAnswerIds: jackpots.map((answer) => answer.id),
+    jackpotBonus,
+    base,
+    bonus,
+    total: base + bonus,
+    tiers: [...new Set(tiers)],
+  };
 }
 
 export function displayUtcDate(date: string, options: Intl.DateTimeFormatOptions = { month: 'long', day: 'numeric', year: 'numeric' }): string {

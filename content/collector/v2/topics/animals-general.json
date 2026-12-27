@@ -961,36 +961,141 @@
     {
       "id": "bullfrog",
       "canonical": "Bullfrog",
-      "aliases": ["American bullfrog"],
+      "aliases": [
+        "American bullfrog"
+      ],
       "facts": {
-        "amphibian": { "text": "Bullfrogs are large amphibians in the frog family.", "source": "https://www.britannica.com/animal/bullfrog" },
-        "aquatic": { "text": "Bullfrogs live in and around freshwater.", "source": "https://www.britannica.com/animal/bullfrog" },
-        "lays-eggs": { "text": "Female bullfrogs lay eggs in water.", "source": "https://www.britannica.com/animal/bullfrog" },
-        "wild": { "text": "Bullfrogs live in wild freshwater habitats.", "source": "https://www.britannica.com/animal/bullfrog" }
+        "amphibian": {
+          "text": "Bullfrogs are large amphibians in the frog family.",
+          "source": "https://www.britannica.com/animal/bullfrog"
+        },
+        "aquatic": {
+          "text": "Bullfrogs live in and around freshwater.",
+          "source": "https://www.britannica.com/animal/bullfrog"
+        },
+        "lays-eggs": {
+          "text": "Female bullfrogs lay eggs in water.",
+          "source": "https://www.britannica.com/animal/bullfrog"
+        },
+        "wild": {
+          "text": "Bullfrogs live in wild freshwater habitats.",
+          "source": "https://www.britannica.com/animal/bullfrog"
+        }
       }
     },
     {
       "id": "dragonfly",
       "canonical": "Dragonfly",
-      "aliases": ["dragonflies"],
+      "aliases": [
+        "dragonflies"
+      ],
       "facts": {
-        "insect": { "text": "Dragonflies are insects.", "source": "https://www.nhm.ac.uk/discover/dragonflies-the-ultimate-hunters.html" },
-        "aquatic": { "text": "Dragonfly nymphs live in water before becoming adults.", "source": "https://www.nhm.ac.uk/discover/dragonflies-the-ultimate-hunters.html" },
-        "lays-eggs": { "text": "Dragonflies lay eggs in or near water.", "source": "https://www.nhm.ac.uk/discover/dragonflies-the-ultimate-hunters.html" },
-        "can-fly": { "text": "Adult dragonflies fly using their wings.", "source": "https://www.nhm.ac.uk/discover/dragonflies-the-ultimate-hunters.html" },
-        "wild": { "text": "Dragonflies live in natural habitats near water.", "source": "https://www.nhm.ac.uk/discover/dragonflies-the-ultimate-hunters.html" }
+        "insect": {
+          "text": "Dragonflies are insects.",
+          "source": "https://www.nhm.ac.uk/discover/dragonflies-the-ultimate-hunters.html"
+        },
+        "aquatic": {
+          "text": "Dragonfly nymphs live in water before becoming adults.",
+          "source": "https://www.nhm.ac.uk/discover/dragonflies-the-ultimate-hunters.html"
+        },
+        "lays-eggs": {
+          "text": "Dragonflies lay eggs in or near water.",
+          "source": "https://www.nhm.ac.uk/discover/dragonflies-the-ultimate-hunters.html"
+        },
+        "can-fly": {
+          "text": "Adult dragonflies fly using their wings.",
+          "source": "https://www.nhm.ac.uk/discover/dragonflies-the-ultimate-hunters.html"
+        },
+        "wild": {
+          "text": "Dragonflies live in natural habitats near water.",
+          "source": "https://www.nhm.ac.uk/discover/dragonflies-the-ultimate-hunters.html"
+        }
       }
     },
     {
       "id": "grasshopper",
       "canonical": "Grasshopper",
-      "aliases": ["grasshoppers"],
+      "aliases": [
+        "grasshoppers"
+      ],
       "facts": {
-        "insect": { "text": "Grasshoppers are insects in the order Orthoptera.", "source": "https://ask.ifas.ufl.edu/publication/in130" },
-        "lays-eggs": { "text": "Female grasshoppers deposit eggs in soil.", "source": "https://ask.ifas.ufl.edu/publication/in130" },
-        "can-fly": { "text": "Adult American grasshoppers have fully developed wings.", "source": "https://ask.ifas.ufl.edu/publication/in130" },
-        "wild": { "text": "American grasshoppers are found in natural habitats across Florida, Mexico, and the Bahamas.", "source": "https://ask.ifas.ufl.edu/publication/in130" }
+        "insect": {
+          "text": "Grasshoppers are insects in the order Orthoptera.",
+          "source": "https://ask.ifas.ufl.edu/publication/in130"
+        },
+        "lays-eggs": {
+          "text": "Female grasshoppers deposit eggs in soil.",
+          "source": "https://ask.ifas.ufl.edu/publication/in130"
+        },
+        "can-fly": {
+          "text": "Adult American grasshoppers have fully developed wings.",
+          "source": "https://ask.ifas.ufl.edu/publication/in130"
+        },
+        "wild": {
+          "text": "American grasshoppers are found in natural habitats across Florida, Mexico, and the Bahamas.",
+          "source": "https://ask.ifas.ufl.edu/publication/in130"
+        }
       }
+    },
+    {
+      "id": "common-loon",
+      "canonical": "Common loon",
+      "aliases": [
+        "great northern diver"
+      ],
+      "facts": {
+        "bird": {
+          "text": "The common loon is a water bird in the loon family.",
+          "source": "https://www.allaboutbirds.org/guide/common_loon"
+        },
+        "aquatic": {
+          "text": "Common loons swim and dive underwater to catch fish.",
+          "source": "https://www.allaboutbirds.org/guide/common_loon"
+        },
+        "lays-eggs": {
+          "text": "Common loons nest near water and incubate eggs.",
+          "source": "https://www.allaboutbirds.org/guide/common_loon"
+        },
+        "can-fly": {
+          "text": "Common loons migrate by flying and have been recorded flying at high speeds.",
+          "source": "https://www.allaboutbirds.org/guide/common_loon"
+        },
+        "wild": {
+          "text": "The common loon is a wild North American bird.",
+          "source": "https://www.allaboutbirds.org/guide/common_loon"
+        }
+      },
+      "editorialDifficulty": "deep-cut"
+    },
+    {
+      "id": "mayfly",
+      "canonical": "Mayfly",
+      "aliases": [
+        "mayflies"
+      ],
+      "facts": {
+        "insect": {
+          "text": "Mayflies are insects in the order Ephemeroptera.",
+          "source": "https://www.britannica.com/animal/mayfly"
+        },
+        "aquatic": {
+          "text": "Mayfly nymphs live in freshwater before emerging as adults.",
+          "source": "https://www.britannica.com/animal/mayfly"
+        },
+        "lays-eggs": {
+          "text": "Adult mayflies lay eggs in water.",
+          "source": "https://www.britannica.com/animal/mayfly"
+        },
+        "can-fly": {
+          "text": "Adult mayflies have wings and fly briefly after emergence.",
+          "source": "https://www.britannica.com/animal/mayfly"
+        },
+        "wild": {
+          "text": "Mayflies are wild insects, not domesticated animals.",
+          "source": "https://www.britannica.com/animal/mayfly"
+        }
+      },
+      "editorialDifficulty": "deep-cut"
     }
   ]
 }

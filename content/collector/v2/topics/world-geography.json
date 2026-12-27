@@ -42,6 +42,10 @@
     {
       "id": "tropical",
       "label": "Has territory in the tropics"
+    },
+    {
+      "id": "un-member",
+      "label": "United Nations member state"
     }
   ],
   "answers": [
@@ -62,6 +66,10 @@
         "landlocked": {
           "text": "Afghanistan is landlocked and has no coastline.",
           "source": "https://github.com/mledoze/countries"
+        },
+        "un-member": {
+          "text": "This country is one of the 193 member states of the United Nations.",
+          "source": "https://www.un.org/en/about-us/member-states"
         }
       }
     },
@@ -87,6 +95,10 @@
         "tropical": {
           "text": "Part of Angola lies between the Tropic of Cancer and the Tropic of Capricorn.",
           "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "un-member": {
+          "text": "This country is one of the 193 member states of the United Nations.",
+          "source": "https://www.un.org/en/about-us/member-states"
         }
       }
     },
@@ -109,6 +121,10 @@
         "coastline": {
           "text": "Albania has a coastline.",
           "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "un-member": {
+          "text": "This country is one of the 193 member states of the United Nations.",
+          "source": "https://www.un.org/en/about-us/member-states"
         }
       }
     },
@@ -129,6 +145,10 @@
         "landlocked": {
           "text": "Andorra is landlocked and has no coastline.",
           "source": "https://github.com/mledoze/countries"
+        },
+        "un-member": {
+          "text": "This country is one of the 193 member states of the United Nations.",
+          "source": "https://www.un.org/en/about-us/member-states"
         }
       }
     },
@@ -153,6 +173,10 @@
         "tropical": {
           "text": "Part of United Arab Emirates lies between the Tropic of Cancer and the Tropic of Capricorn.",
           "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "un-member": {
+          "text": "This country is one of the 193 member states of the United Nations.",
+          "source": "https://www.un.org/en/about-us/member-states"
         }
       }
     },
@@ -177,6 +201,10 @@
         "tropical": {
           "text": "Part of Argentina lies between the Tropic of Cancer and the Tropic of Capricorn.",
           "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "un-member": {
+          "text": "This country is one of the 193 member states of the United Nations.",
+          "source": "https://www.un.org/en/about-us/member-states"
         }
       }
     },
@@ -198,6 +226,10 @@
         "landlocked": {
           "text": "Armenia is landlocked and has no coastline.",
           "source": "https://github.com/mledoze/countries"
+        },
+        "un-member": {
+          "text": "This country is one of the 193 member states of the United Nations.",
+          "source": "https://www.un.org/en/about-us/member-states"
         }
       }
     },
@@ -224,6 +256,10 @@
         "tropical": {
           "text": "Part of Antigua and Barbuda lies between the Tropic of Cancer and the Tropic of Capricorn.",
           "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "un-member": {
+          "text": "This country is one of the 193 member states of the United Nations.",
+          "source": "https://www.un.org/en/about-us/member-states"
         }
       }
     },
@@ -247,6 +283,10 @@
         "tropical": {
           "text": "Part of Australia lies between the Tropic of Cancer and the Tropic of Capricorn.",
           "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "un-member": {
+          "text": "This country is one of the 193 member states of the United Nations.",
+          "source": "https://www.un.org/en/about-us/member-states"
         }
       }
     },
@@ -268,6 +308,10 @@
         "landlocked": {
           "text": "Austria is landlocked and has no coastline.",
           "source": "https://github.com/mledoze/countries"
+        },
+        "un-member": {
+          "text": "This country is one of the 193 member states of the United Nations.",
+          "source": "https://www.un.org/en/about-us/member-states"
         }
       }
     },
@@ -288,6 +332,10 @@
         "landlocked": {
           "text": "Azerbaijan is landlocked and has no coastline.",
           "source": "https://github.com/mledoze/countries"
+        },
+        "un-member": {
+          "text": "This country is one of the 193 member states of the United Nations.",
+          "source": "https://www.un.org/en/about-us/member-states"
         }
       }
     },
@@ -313,6 +361,10 @@
         "tropical": {
           "text": "Part of Burundi lies between the Tropic of Cancer and the Tropic of Capricorn.",
           "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "un-member": {
+          "text": "This country is one of the 193 member states of the United Nations.",
+          "source": "https://www.un.org/en/about-us/member-states"
         }
       }
     },
@@ -339,6 +391,10 @@
         "coastline": {
           "text": "Belgium has a coastline.",
           "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "un-member": {
+          "text": "This country is one of the 193 member states of the United Nations.",
+          "source": "https://www.un.org/en/about-us/member-states"
         }
       }
     },
@@ -363,6 +419,10 @@
         "tropical": {
           "text": "Part of Benin lies between the Tropic of Cancer and the Tropic of Capricorn.",
           "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "un-member": {
+          "text": "This country is one of the 193 member states of the United Nations.",
+          "source": "https://www.un.org/en/about-us/member-states"
         }
       }
     },
@@ -385,6 +445,10 @@
         "tropical": {
           "text": "Part of Burkina Faso lies between the Tropic of Cancer and the Tropic of Capricorn.",
           "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "un-member": {
+          "text": "This country is one of the 193 member states of the United Nations.",
+          "source": "https://www.un.org/en/about-us/member-states"
         }
       }
     },
@@ -409,6 +473,10 @@
         "tropical": {
           "text": "Part of Bangladesh lies between the Tropic of Cancer and the Tropic of Capricorn.",
           "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "un-member": {
+          "text": "This country is one of the 193 member states of the United Nations.",
+          "source": "https://www.un.org/en/about-us/member-states"
         }
       }
     },
@@ -429,6 +497,10 @@
         "coastline": {
           "text": "Bulgaria has a coastline.",
           "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "un-member": {
+          "text": "This country is one of the 193 member states of the United Nations.",
+          "source": "https://www.un.org/en/about-us/member-states"
         }
       }
     },
@@ -453,6 +525,10 @@
         "island-country": {
           "text": "Bahrain is an island country.",
           "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "un-member": {
+          "text": "This country is one of the 193 member states of the United Nations.",
+          "source": "https://www.un.org/en/about-us/member-states"
         }
       }
     },
@@ -480,6 +556,10 @@
         "tropical": {
           "text": "Part of Bahamas lies between the Tropic of Cancer and the Tropic of Capricorn.",
           "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "un-member": {
+          "text": "This country is one of the 193 member states of the United Nations.",
+          "source": "https://www.un.org/en/about-us/member-states"
         }
       }
     },
@@ -500,6 +580,10 @@
         "coastline": {
           "text": "Bosnia and Herzegovina has a coastline.",
           "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "un-member": {
+          "text": "This country is one of the 193 member states of the United Nations.",
+          "source": "https://www.un.org/en/about-us/member-states"
         }
       }
     },
@@ -522,6 +606,10 @@
         "landlocked": {
           "text": "Belarus is landlocked and has no coastline.",
           "source": "https://github.com/mledoze/countries"
+        },
+        "un-member": {
+          "text": "This country is one of the 193 member states of the United Nations.",
+          "source": "https://www.un.org/en/about-us/member-states"
         }
       }
     },
@@ -544,6 +632,10 @@
         "tropical": {
           "text": "Part of Belize lies between the Tropic of Cancer and the Tropic of Capricorn.",
           "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "un-member": {
+          "text": "This country is one of the 193 member states of the United Nations.",
+          "source": "https://www.un.org/en/about-us/member-states"
         }
       }
     },
@@ -574,6 +666,10 @@
         "tropical": {
           "text": "Part of Bolivia lies between the Tropic of Cancer and the Tropic of Capricorn.",
           "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "un-member": {
+          "text": "This country is one of the 193 member states of the United Nations.",
+          "source": "https://www.un.org/en/about-us/member-states"
         }
       }
     },
@@ -599,6 +695,10 @@
         "tropical": {
           "text": "Part of Brazil lies between the Tropic of Cancer and the Tropic of Capricorn.",
           "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "un-member": {
+          "text": "This country is one of the 193 member states of the United Nations.",
+          "source": "https://www.un.org/en/about-us/member-states"
         }
       }
     },
@@ -625,6 +725,10 @@
         "tropical": {
           "text": "Part of Barbados lies between the Tropic of Cancer and the Tropic of Capricorn.",
           "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "un-member": {
+          "text": "This country is one of the 193 member states of the United Nations.",
+          "source": "https://www.un.org/en/about-us/member-states"
         }
       }
     },
@@ -651,6 +755,10 @@
         "tropical": {
           "text": "Part of Brunei lies between the Tropic of Cancer and the Tropic of Capricorn.",
           "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "un-member": {
+          "text": "This country is one of the 193 member states of the United Nations.",
+          "source": "https://www.un.org/en/about-us/member-states"
         }
       }
     },
@@ -670,6 +778,10 @@
         "landlocked": {
           "text": "Bhutan is landlocked and has no coastline.",
           "source": "https://github.com/mledoze/countries"
+        },
+        "un-member": {
+          "text": "This country is one of the 193 member states of the United Nations.",
+          "source": "https://www.un.org/en/about-us/member-states"
         }
       }
     },
@@ -694,6 +806,10 @@
         "tropical": {
           "text": "Part of Botswana lies between the Tropic of Cancer and the Tropic of Capricorn.",
           "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "un-member": {
+          "text": "This country is one of the 193 member states of the United Nations.",
+          "source": "https://www.un.org/en/about-us/member-states"
         }
       }
     },
@@ -717,6 +833,10 @@
         "tropical": {
           "text": "Part of Central African Republic lies between the Tropic of Cancer and the Tropic of Capricorn.",
           "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "un-member": {
+          "text": "This country is one of the 193 member states of the United Nations.",
+          "source": "https://www.un.org/en/about-us/member-states"
         }
       }
     },
@@ -735,6 +855,10 @@
         "coastline": {
           "text": "Canada has a coastline.",
           "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "un-member": {
+          "text": "This country is one of the 193 member states of the United Nations.",
+          "source": "https://www.un.org/en/about-us/member-states"
         }
       }
     },
@@ -758,6 +882,10 @@
         "landlocked": {
           "text": "Switzerland is landlocked and has no coastline.",
           "source": "https://github.com/mledoze/countries"
+        },
+        "un-member": {
+          "text": "This country is one of the 193 member states of the United Nations.",
+          "source": "https://www.un.org/en/about-us/member-states"
         }
       }
     },
@@ -782,6 +910,10 @@
         "tropical": {
           "text": "Part of Chile lies between the Tropic of Cancer and the Tropic of Capricorn.",
           "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "un-member": {
+          "text": "This country is one of the 193 member states of the United Nations.",
+          "source": "https://www.un.org/en/about-us/member-states"
         }
       }
     },
@@ -810,6 +942,10 @@
         "tropical": {
           "text": "Part of China lies between the Tropic of Cancer and the Tropic of Capricorn.",
           "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "un-member": {
+          "text": "This country is one of the 193 member states of the United Nations.",
+          "source": "https://www.un.org/en/about-us/member-states"
         }
       }
     },
@@ -836,6 +972,10 @@
         "tropical": {
           "text": "Part of Ivory Coast lies between the Tropic of Cancer and the Tropic of Capricorn.",
           "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "un-member": {
+          "text": "This country is one of the 193 member states of the United Nations.",
+          "source": "https://www.un.org/en/about-us/member-states"
         }
       }
     },
@@ -860,6 +1000,10 @@
         "tropical": {
           "text": "Part of Cameroon lies between the Tropic of Cancer and the Tropic of Capricorn.",
           "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "un-member": {
+          "text": "This country is one of the 193 member states of the United Nations.",
+          "source": "https://www.un.org/en/about-us/member-states"
         }
       }
     },
@@ -887,6 +1031,10 @@
         "tropical": {
           "text": "Part of DR Congo lies between the Tropic of Cancer and the Tropic of Capricorn.",
           "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "un-member": {
+          "text": "This country is one of the 193 member states of the United Nations.",
+          "source": "https://www.un.org/en/about-us/member-states"
         }
       }
     },
@@ -911,6 +1059,10 @@
         "tropical": {
           "text": "Part of Congo lies between the Tropic of Cancer and the Tropic of Capricorn.",
           "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "un-member": {
+          "text": "This country is one of the 193 member states of the United Nations.",
+          "source": "https://www.un.org/en/about-us/member-states"
         }
       }
     },
@@ -935,6 +1087,10 @@
         "tropical": {
           "text": "Part of Colombia lies between the Tropic of Cancer and the Tropic of Capricorn.",
           "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "un-member": {
+          "text": "This country is one of the 193 member states of the United Nations.",
+          "source": "https://www.un.org/en/about-us/member-states"
         }
       }
     },
@@ -965,6 +1121,10 @@
         "tropical": {
           "text": "Part of Comoros lies between the Tropic of Cancer and the Tropic of Capricorn.",
           "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "un-member": {
+          "text": "This country is one of the 193 member states of the United Nations.",
+          "source": "https://www.un.org/en/about-us/member-states"
         }
       }
     },
@@ -993,6 +1153,10 @@
         "tropical": {
           "text": "Part of Cape Verde lies between the Tropic of Cancer and the Tropic of Capricorn.",
           "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "un-member": {
+          "text": "This country is one of the 193 member states of the United Nations.",
+          "source": "https://www.un.org/en/about-us/member-states"
         }
       }
     },
@@ -1017,6 +1181,10 @@
         "tropical": {
           "text": "Part of Costa Rica lies between the Tropic of Cancer and the Tropic of Capricorn.",
           "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "un-member": {
+          "text": "This country is one of the 193 member states of the United Nations.",
+          "source": "https://www.un.org/en/about-us/member-states"
         }
       }
     },
@@ -1045,6 +1213,10 @@
         "tropical": {
           "text": "Part of Cuba lies between the Tropic of Cancer and the Tropic of Capricorn.",
           "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "un-member": {
+          "text": "This country is one of the 193 member states of the United Nations.",
+          "source": "https://www.un.org/en/about-us/member-states"
         }
       }
     },
@@ -1072,6 +1244,10 @@
         "island-country": {
           "text": "Cyprus is an island country.",
           "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "un-member": {
+          "text": "This country is one of the 193 member states of the United Nations.",
+          "source": "https://www.un.org/en/about-us/member-states"
         }
       }
     },
@@ -1093,6 +1269,10 @@
         "landlocked": {
           "text": "Czechia is landlocked and has no coastline.",
           "source": "https://github.com/mledoze/countries"
+        },
+        "un-member": {
+          "text": "This country is one of the 193 member states of the United Nations.",
+          "source": "https://www.un.org/en/about-us/member-states"
         }
       }
     },
@@ -1113,6 +1293,10 @@
         "coastline": {
           "text": "Germany has a coastline.",
           "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "un-member": {
+          "text": "This country is one of the 193 member states of the United Nations.",
+          "source": "https://www.un.org/en/about-us/member-states"
         }
       }
     },
@@ -1141,6 +1325,10 @@
         "tropical": {
           "text": "Part of Djibouti lies between the Tropic of Cancer and the Tropic of Capricorn.",
           "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "un-member": {
+          "text": "This country is one of the 193 member states of the United Nations.",
+          "source": "https://www.un.org/en/about-us/member-states"
         }
       }
     },
@@ -1170,6 +1358,10 @@
         "tropical": {
           "text": "Part of Dominica lies between the Tropic of Cancer and the Tropic of Capricorn.",
           "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "un-member": {
+          "text": "This country is one of the 193 member states of the United Nations.",
+          "source": "https://www.un.org/en/about-us/member-states"
         }
       }
     },
@@ -1191,6 +1383,10 @@
         "coastline": {
           "text": "Denmark has a coastline.",
           "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "un-member": {
+          "text": "This country is one of the 193 member states of the United Nations.",
+          "source": "https://www.un.org/en/about-us/member-states"
         }
       }
     },
@@ -1217,6 +1413,10 @@
         "tropical": {
           "text": "Part of Dominican Republic lies between the Tropic of Cancer and the Tropic of Capricorn.",
           "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "un-member": {
+          "text": "This country is one of the 193 member states of the United Nations.",
+          "source": "https://www.un.org/en/about-us/member-states"
         }
       }
     },
@@ -1242,6 +1442,10 @@
         "tropical": {
           "text": "Part of Algeria lies between the Tropic of Cancer and the Tropic of Capricorn.",
           "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "un-member": {
+          "text": "This country is one of the 193 member states of the United Nations.",
+          "source": "https://www.un.org/en/about-us/member-states"
         }
       }
     },
@@ -1266,6 +1470,10 @@
         "tropical": {
           "text": "Part of Ecuador lies between the Tropic of Cancer and the Tropic of Capricorn.",
           "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "un-member": {
+          "text": "This country is one of the 193 member states of the United Nations.",
+          "source": "https://www.un.org/en/about-us/member-states"
         }
       }
     },
@@ -1289,6 +1497,10 @@
         "tropical": {
           "text": "Part of Egypt lies between the Tropic of Cancer and the Tropic of Capricorn.",
           "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "un-member": {
+          "text": "This country is one of the 193 member states of the United Nations.",
+          "source": "https://www.un.org/en/about-us/member-states"
         }
       }
     },
@@ -1316,6 +1528,10 @@
         "tropical": {
           "text": "Part of Eritrea lies between the Tropic of Cancer and the Tropic of Capricorn.",
           "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "un-member": {
+          "text": "This country is one of the 193 member states of the United Nations.",
+          "source": "https://www.un.org/en/about-us/member-states"
         }
       }
     },
@@ -1336,6 +1552,10 @@
         "coastline": {
           "text": "Spain has a coastline.",
           "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "un-member": {
+          "text": "This country is one of the 193 member states of the United Nations.",
+          "source": "https://www.un.org/en/about-us/member-states"
         }
       }
     },
@@ -1357,6 +1577,10 @@
         "coastline": {
           "text": "Estonia has a coastline.",
           "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "un-member": {
+          "text": "This country is one of the 193 member states of the United Nations.",
+          "source": "https://www.un.org/en/about-us/member-states"
         }
       }
     },
@@ -1382,6 +1606,10 @@
         "tropical": {
           "text": "Part of Ethiopia lies between the Tropic of Cancer and the Tropic of Capricorn.",
           "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "un-member": {
+          "text": "This country is one of the 193 member states of the United Nations.",
+          "source": "https://www.un.org/en/about-us/member-states"
         }
       }
     },
@@ -1404,6 +1632,10 @@
         "coastline": {
           "text": "Finland has a coastline.",
           "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "un-member": {
+          "text": "This country is one of the 193 member states of the United Nations.",
+          "source": "https://www.un.org/en/about-us/member-states"
         }
       }
     },
@@ -1434,6 +1666,10 @@
         "tropical": {
           "text": "Part of Fiji lies between the Tropic of Cancer and the Tropic of Capricorn.",
           "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "un-member": {
+          "text": "This country is one of the 193 member states of the United Nations.",
+          "source": "https://www.un.org/en/about-us/member-states"
         }
       }
     },
@@ -1458,6 +1694,10 @@
         "tropical": {
           "text": "Part of France lies between the Tropic of Cancer and the Tropic of Capricorn.",
           "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "un-member": {
+          "text": "This country is one of the 193 member states of the United Nations.",
+          "source": "https://www.un.org/en/about-us/member-states"
         }
       }
     },
@@ -1486,6 +1726,10 @@
         "tropical": {
           "text": "Part of Micronesia lies between the Tropic of Cancer and the Tropic of Capricorn.",
           "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "un-member": {
+          "text": "This country is one of the 193 member states of the United Nations.",
+          "source": "https://www.un.org/en/about-us/member-states"
         }
       }
     },
@@ -1510,6 +1754,10 @@
         "tropical": {
           "text": "Part of Gabon lies between the Tropic of Cancer and the Tropic of Capricorn.",
           "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "un-member": {
+          "text": "This country is one of the 193 member states of the United Nations.",
+          "source": "https://www.un.org/en/about-us/member-states"
         }
       }
     },
@@ -1535,6 +1783,10 @@
         "island-country": {
           "text": "United Kingdom is an island country.",
           "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "un-member": {
+          "text": "This country is one of the 193 member states of the United Nations.",
+          "source": "https://www.un.org/en/about-us/member-states"
         }
       }
     },
@@ -1554,6 +1806,10 @@
         "coastline": {
           "text": "Georgia has a coastline.",
           "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "un-member": {
+          "text": "This country is one of the 193 member states of the United Nations.",
+          "source": "https://www.un.org/en/about-us/member-states"
         }
       }
     },
@@ -1577,6 +1833,10 @@
         "tropical": {
           "text": "Part of Ghana lies between the Tropic of Cancer and the Tropic of Capricorn.",
           "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "un-member": {
+          "text": "This country is one of the 193 member states of the United Nations.",
+          "source": "https://www.un.org/en/about-us/member-states"
         }
       }
     },
@@ -1601,6 +1861,10 @@
         "tropical": {
           "text": "Part of Guinea lies between the Tropic of Cancer and the Tropic of Capricorn.",
           "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "un-member": {
+          "text": "This country is one of the 193 member states of the United Nations.",
+          "source": "https://www.un.org/en/about-us/member-states"
         }
       }
     },
@@ -1624,6 +1888,10 @@
         "tropical": {
           "text": "Part of Gambia lies between the Tropic of Cancer and the Tropic of Capricorn.",
           "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "un-member": {
+          "text": "This country is one of the 193 member states of the United Nations.",
+          "source": "https://www.un.org/en/about-us/member-states"
         }
       }
     },
@@ -1648,6 +1916,10 @@
         "tropical": {
           "text": "Part of Guinea-Bissau lies between the Tropic of Cancer and the Tropic of Capricorn.",
           "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "un-member": {
+          "text": "This country is one of the 193 member states of the United Nations.",
+          "source": "https://www.un.org/en/about-us/member-states"
         }
       }
     },
@@ -1674,6 +1946,10 @@
         "tropical": {
           "text": "Part of Equatorial Guinea lies between the Tropic of Cancer and the Tropic of Capricorn.",
           "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "un-member": {
+          "text": "This country is one of the 193 member states of the United Nations.",
+          "source": "https://www.un.org/en/about-us/member-states"
         }
       }
     },
@@ -1695,6 +1971,10 @@
         "coastline": {
           "text": "Greece has a coastline.",
           "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "un-member": {
+          "text": "This country is one of the 193 member states of the United Nations.",
+          "source": "https://www.un.org/en/about-us/member-states"
         }
       }
     },
@@ -1721,6 +2001,10 @@
         "tropical": {
           "text": "Part of Grenada lies between the Tropic of Cancer and the Tropic of Capricorn.",
           "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "un-member": {
+          "text": "This country is one of the 193 member states of the United Nations.",
+          "source": "https://www.un.org/en/about-us/member-states"
         }
       }
     },
@@ -1744,6 +2028,10 @@
         "tropical": {
           "text": "Part of Guatemala lies between the Tropic of Cancer and the Tropic of Capricorn.",
           "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "un-member": {
+          "text": "This country is one of the 193 member states of the United Nations.",
+          "source": "https://www.un.org/en/about-us/member-states"
         }
       }
     },
@@ -1767,6 +2055,10 @@
         "tropical": {
           "text": "Part of Guyana lies between the Tropic of Cancer and the Tropic of Capricorn.",
           "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "un-member": {
+          "text": "This country is one of the 193 member states of the United Nations.",
+          "source": "https://www.un.org/en/about-us/member-states"
         }
       }
     },
@@ -1791,6 +2083,10 @@
         "tropical": {
           "text": "Part of Honduras lies between the Tropic of Cancer and the Tropic of Capricorn.",
           "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "un-member": {
+          "text": "This country is one of the 193 member states of the United Nations.",
+          "source": "https://www.un.org/en/about-us/member-states"
         }
       }
     },
@@ -1812,6 +2108,10 @@
         "coastline": {
           "text": "Croatia has a coastline.",
           "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "un-member": {
+          "text": "This country is one of the 193 member states of the United Nations.",
+          "source": "https://www.un.org/en/about-us/member-states"
         }
       }
     },
@@ -1841,6 +2141,10 @@
         "tropical": {
           "text": "Part of Haiti lies between the Tropic of Cancer and the Tropic of Capricorn.",
           "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "un-member": {
+          "text": "This country is one of the 193 member states of the United Nations.",
+          "source": "https://www.un.org/en/about-us/member-states"
         }
       }
     },
@@ -1859,6 +2163,10 @@
         "landlocked": {
           "text": "Hungary is landlocked and has no coastline.",
           "source": "https://github.com/mledoze/countries"
+        },
+        "un-member": {
+          "text": "This country is one of the 193 member states of the United Nations.",
+          "source": "https://www.un.org/en/about-us/member-states"
         }
       }
     },
@@ -1887,6 +2195,10 @@
         "tropical": {
           "text": "Part of Indonesia lies between the Tropic of Cancer and the Tropic of Capricorn.",
           "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "un-member": {
+          "text": "This country is one of the 193 member states of the United Nations.",
+          "source": "https://www.un.org/en/about-us/member-states"
         }
       }
     },
@@ -1913,6 +2225,10 @@
         "tropical": {
           "text": "Part of India lies between the Tropic of Cancer and the Tropic of Capricorn.",
           "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "un-member": {
+          "text": "This country is one of the 193 member states of the United Nations.",
+          "source": "https://www.un.org/en/about-us/member-states"
         }
       }
     },
@@ -1938,6 +2254,10 @@
         "island-country": {
           "text": "Ireland is an island country.",
           "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "un-member": {
+          "text": "This country is one of the 193 member states of the United Nations.",
+          "source": "https://www.un.org/en/about-us/member-states"
         }
       }
     },
@@ -1959,6 +2279,10 @@
         "coastline": {
           "text": "Iran has a coastline.",
           "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "un-member": {
+          "text": "This country is one of the 193 member states of the United Nations.",
+          "source": "https://www.un.org/en/about-us/member-states"
         }
       }
     },
@@ -1979,6 +2303,10 @@
         "coastline": {
           "text": "Iraq has a coastline.",
           "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "un-member": {
+          "text": "This country is one of the 193 member states of the United Nations.",
+          "source": "https://www.un.org/en/about-us/member-states"
         }
       }
     },
@@ -2004,6 +2332,10 @@
         "island-country": {
           "text": "Iceland is an island country.",
           "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "un-member": {
+          "text": "This country is one of the 193 member states of the United Nations.",
+          "source": "https://www.un.org/en/about-us/member-states"
         }
       }
     },
@@ -2024,6 +2356,10 @@
         "coastline": {
           "text": "Israel has a coastline.",
           "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "un-member": {
+          "text": "This country is one of the 193 member states of the United Nations.",
+          "source": "https://www.un.org/en/about-us/member-states"
         }
       }
     },
@@ -2045,6 +2381,10 @@
         "coastline": {
           "text": "Italy has a coastline.",
           "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "un-member": {
+          "text": "This country is one of the 193 member states of the United Nations.",
+          "source": "https://www.un.org/en/about-us/member-states"
         }
       }
     },
@@ -2071,6 +2411,10 @@
         "tropical": {
           "text": "Part of Jamaica lies between the Tropic of Cancer and the Tropic of Capricorn.",
           "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "un-member": {
+          "text": "This country is one of the 193 member states of the United Nations.",
+          "source": "https://www.un.org/en/about-us/member-states"
         }
       }
     },
@@ -2091,6 +2435,10 @@
         "coastline": {
           "text": "Jordan has a coastline.",
           "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "un-member": {
+          "text": "This country is one of the 193 member states of the United Nations.",
+          "source": "https://www.un.org/en/about-us/member-states"
         }
       }
     },
@@ -2115,6 +2463,10 @@
         "coastline": {
           "text": "Japan has a coastline.",
           "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "un-member": {
+          "text": "This country is one of the 193 member states of the United Nations.",
+          "source": "https://www.un.org/en/about-us/member-states"
         }
       }
     },
@@ -2140,6 +2492,10 @@
         "landlocked": {
           "text": "Kazakhstan is landlocked and has no coastline.",
           "source": "https://github.com/mledoze/countries"
+        },
+        "un-member": {
+          "text": "This country is one of the 193 member states of the United Nations.",
+          "source": "https://www.un.org/en/about-us/member-states"
         }
       }
     },
@@ -2164,6 +2520,10 @@
         "tropical": {
           "text": "Part of Kenya lies between the Tropic of Cancer and the Tropic of Capricorn.",
           "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "un-member": {
+          "text": "This country is one of the 193 member states of the United Nations.",
+          "source": "https://www.un.org/en/about-us/member-states"
         }
       }
     },
@@ -2186,6 +2546,10 @@
         "landlocked": {
           "text": "Kyrgyzstan is landlocked and has no coastline.",
           "source": "https://github.com/mledoze/countries"
+        },
+        "un-member": {
+          "text": "This country is one of the 193 member states of the United Nations.",
+          "source": "https://www.un.org/en/about-us/member-states"
         }
       }
     },
@@ -2209,6 +2573,10 @@
         "tropical": {
           "text": "Part of Cambodia lies between the Tropic of Cancer and the Tropic of Capricorn.",
           "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "un-member": {
+          "text": "This country is one of the 193 member states of the United Nations.",
+          "source": "https://www.un.org/en/about-us/member-states"
         }
       }
     },
@@ -2238,6 +2606,10 @@
         "tropical": {
           "text": "Part of Kiribati lies between the Tropic of Cancer and the Tropic of Capricorn.",
           "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "un-member": {
+          "text": "This country is one of the 193 member states of the United Nations.",
+          "source": "https://www.un.org/en/about-us/member-states"
         }
       }
     },
@@ -2265,6 +2637,10 @@
         "tropical": {
           "text": "Part of Saint Kitts and Nevis lies between the Tropic of Cancer and the Tropic of Capricorn.",
           "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "un-member": {
+          "text": "This country is one of the 193 member states of the United Nations.",
+          "source": "https://www.un.org/en/about-us/member-states"
         }
       }
     },
@@ -2287,6 +2663,10 @@
         "coastline": {
           "text": "South Korea has a coastline.",
           "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "un-member": {
+          "text": "This country is one of the 193 member states of the United Nations.",
+          "source": "https://www.un.org/en/about-us/member-states"
         }
       }
     },
@@ -2307,6 +2687,10 @@
         "coastline": {
           "text": "Kuwait has a coastline.",
           "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "un-member": {
+          "text": "This country is one of the 193 member states of the United Nations.",
+          "source": "https://www.un.org/en/about-us/member-states"
         }
       }
     },
@@ -2332,6 +2716,10 @@
         "tropical": {
           "text": "Part of Laos lies between the Tropic of Cancer and the Tropic of Capricorn.",
           "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "un-member": {
+          "text": "This country is one of the 193 member states of the United Nations.",
+          "source": "https://www.un.org/en/about-us/member-states"
         }
       }
     },
@@ -2352,6 +2740,10 @@
         "coastline": {
           "text": "Lebanon has a coastline.",
           "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "un-member": {
+          "text": "This country is one of the 193 member states of the United Nations.",
+          "source": "https://www.un.org/en/about-us/member-states"
         }
       }
     },
@@ -2375,6 +2767,10 @@
         "tropical": {
           "text": "Part of Liberia lies between the Tropic of Cancer and the Tropic of Capricorn.",
           "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "un-member": {
+          "text": "This country is one of the 193 member states of the United Nations.",
+          "source": "https://www.un.org/en/about-us/member-states"
         }
       }
     },
@@ -2399,6 +2795,10 @@
         "tropical": {
           "text": "Part of Libya lies between the Tropic of Cancer and the Tropic of Capricorn.",
           "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "un-member": {
+          "text": "This country is one of the 193 member states of the United Nations.",
+          "source": "https://www.un.org/en/about-us/member-states"
         }
       }
     },
@@ -2425,6 +2825,10 @@
         "tropical": {
           "text": "Part of Saint Lucia lies between the Tropic of Cancer and the Tropic of Capricorn.",
           "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "un-member": {
+          "text": "This country is one of the 193 member states of the United Nations.",
+          "source": "https://www.un.org/en/about-us/member-states"
         }
       }
     },
@@ -2445,6 +2849,10 @@
         "landlocked": {
           "text": "Liechtenstein is landlocked and has no coastline.",
           "source": "https://github.com/mledoze/countries"
+        },
+        "un-member": {
+          "text": "This country is one of the 193 member states of the United Nations.",
+          "source": "https://www.un.org/en/about-us/member-states"
         }
       }
     },
@@ -2473,6 +2881,10 @@
         "tropical": {
           "text": "Part of Sri Lanka lies between the Tropic of Cancer and the Tropic of Capricorn.",
           "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "un-member": {
+          "text": "This country is one of the 193 member states of the United Nations.",
+          "source": "https://www.un.org/en/about-us/member-states"
         }
       }
     },
@@ -2493,6 +2905,10 @@
         "landlocked": {
           "text": "Lesotho is landlocked and has no coastline.",
           "source": "https://github.com/mledoze/countries"
+        },
+        "un-member": {
+          "text": "This country is one of the 193 member states of the United Nations.",
+          "source": "https://www.un.org/en/about-us/member-states"
         }
       }
     },
@@ -2513,6 +2929,10 @@
         "coastline": {
           "text": "Lithuania has a coastline.",
           "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "un-member": {
+          "text": "This country is one of the 193 member states of the United Nations.",
+          "source": "https://www.un.org/en/about-us/member-states"
         }
       }
     },
@@ -2535,6 +2955,10 @@
         "landlocked": {
           "text": "Luxembourg is landlocked and has no coastline.",
           "source": "https://github.com/mledoze/countries"
+        },
+        "un-member": {
+          "text": "This country is one of the 193 member states of the United Nations.",
+          "source": "https://www.un.org/en/about-us/member-states"
         }
       }
     },
@@ -2555,6 +2979,10 @@
         "coastline": {
           "text": "Latvia has a coastline.",
           "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "un-member": {
+          "text": "This country is one of the 193 member states of the United Nations.",
+          "source": "https://www.un.org/en/about-us/member-states"
         }
       }
     },
@@ -2579,6 +3007,10 @@
         "tropical": {
           "text": "Part of Morocco lies between the Tropic of Cancer and the Tropic of Capricorn.",
           "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "un-member": {
+          "text": "This country is one of the 193 member states of the United Nations.",
+          "source": "https://www.un.org/en/about-us/member-states"
         }
       }
     },
@@ -2599,6 +3031,10 @@
         "coastline": {
           "text": "Monaco has a coastline.",
           "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "un-member": {
+          "text": "This country is one of the 193 member states of the United Nations.",
+          "source": "https://www.un.org/en/about-us/member-states"
         }
       }
     },
@@ -2620,6 +3056,10 @@
         "landlocked": {
           "text": "Moldova is landlocked and has no coastline.",
           "source": "https://github.com/mledoze/countries"
+        },
+        "un-member": {
+          "text": "This country is one of the 193 member states of the United Nations.",
+          "source": "https://www.un.org/en/about-us/member-states"
         }
       }
     },
@@ -2649,6 +3089,10 @@
         "tropical": {
           "text": "Part of Madagascar lies between the Tropic of Cancer and the Tropic of Capricorn.",
           "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "un-member": {
+          "text": "This country is one of the 193 member states of the United Nations.",
+          "source": "https://www.un.org/en/about-us/member-states"
         }
       }
     },
@@ -2678,6 +3122,10 @@
         "tropical": {
           "text": "Part of Maldives lies between the Tropic of Cancer and the Tropic of Capricorn.",
           "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "un-member": {
+          "text": "This country is one of the 193 member states of the United Nations.",
+          "source": "https://www.un.org/en/about-us/member-states"
         }
       }
     },
@@ -2703,6 +3151,10 @@
         "tropical": {
           "text": "Part of Mexico lies between the Tropic of Cancer and the Tropic of Capricorn.",
           "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "un-member": {
+          "text": "This country is one of the 193 member states of the United Nations.",
+          "source": "https://www.un.org/en/about-us/member-states"
         }
       }
     },
@@ -2731,6 +3183,10 @@
         "tropical": {
           "text": "Part of Marshall Islands lies between the Tropic of Cancer and the Tropic of Capricorn.",
           "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "un-member": {
+          "text": "This country is one of the 193 member states of the United Nations.",
+          "source": "https://www.un.org/en/about-us/member-states"
         }
       }
     },
@@ -2754,6 +3210,10 @@
         "landlocked": {
           "text": "North Macedonia is landlocked and has no coastline.",
           "source": "https://github.com/mledoze/countries"
+        },
+        "un-member": {
+          "text": "This country is one of the 193 member states of the United Nations.",
+          "source": "https://www.un.org/en/about-us/member-states"
         }
       }
     },
@@ -2778,6 +3238,10 @@
         "tropical": {
           "text": "Part of Mali lies between the Tropic of Cancer and the Tropic of Capricorn.",
           "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "un-member": {
+          "text": "This country is one of the 193 member states of the United Nations.",
+          "source": "https://www.un.org/en/about-us/member-states"
         }
       }
     },
@@ -2802,6 +3266,10 @@
         "island-country": {
           "text": "Malta is an island country.",
           "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "un-member": {
+          "text": "This country is one of the 193 member states of the United Nations.",
+          "source": "https://www.un.org/en/about-us/member-states"
         }
       }
     },
@@ -2827,6 +3295,10 @@
         "tropical": {
           "text": "Part of Myanmar lies between the Tropic of Cancer and the Tropic of Capricorn.",
           "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "un-member": {
+          "text": "This country is one of the 193 member states of the United Nations.",
+          "source": "https://www.un.org/en/about-us/member-states"
         }
       }
     },
@@ -2846,6 +3318,10 @@
         "coastline": {
           "text": "Montenegro has a coastline.",
           "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "un-member": {
+          "text": "This country is one of the 193 member states of the United Nations.",
+          "source": "https://www.un.org/en/about-us/member-states"
         }
       }
     },
@@ -2865,6 +3341,10 @@
         "landlocked": {
           "text": "Mongolia is landlocked and has no coastline.",
           "source": "https://github.com/mledoze/countries"
+        },
+        "un-member": {
+          "text": "This country is one of the 193 member states of the United Nations.",
+          "source": "https://www.un.org/en/about-us/member-states"
         }
       }
     },
@@ -2889,6 +3369,10 @@
         "tropical": {
           "text": "Part of Mozambique lies between the Tropic of Cancer and the Tropic of Capricorn.",
           "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "un-member": {
+          "text": "This country is one of the 193 member states of the United Nations.",
+          "source": "https://www.un.org/en/about-us/member-states"
         }
       }
     },
@@ -2913,6 +3397,10 @@
         "tropical": {
           "text": "Part of Mauritania lies between the Tropic of Cancer and the Tropic of Capricorn.",
           "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "un-member": {
+          "text": "This country is one of the 193 member states of the United Nations.",
+          "source": "https://www.un.org/en/about-us/member-states"
         }
       }
     },
@@ -2941,6 +3429,10 @@
         "tropical": {
           "text": "Part of Mauritius lies between the Tropic of Cancer and the Tropic of Capricorn.",
           "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "un-member": {
+          "text": "This country is one of the 193 member states of the United Nations.",
+          "source": "https://www.un.org/en/about-us/member-states"
         }
       }
     },
@@ -2964,6 +3456,10 @@
         "tropical": {
           "text": "Part of Malawi lies between the Tropic of Cancer and the Tropic of Capricorn.",
           "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "un-member": {
+          "text": "This country is one of the 193 member states of the United Nations.",
+          "source": "https://www.un.org/en/about-us/member-states"
         }
       }
     },
@@ -2986,6 +3482,10 @@
         "tropical": {
           "text": "Part of Malaysia lies between the Tropic of Cancer and the Tropic of Capricorn.",
           "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "un-member": {
+          "text": "This country is one of the 193 member states of the United Nations.",
+          "source": "https://www.un.org/en/about-us/member-states"
         }
       }
     },
@@ -3010,6 +3510,10 @@
         "tropical": {
           "text": "Part of Namibia lies between the Tropic of Cancer and the Tropic of Capricorn.",
           "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "un-member": {
+          "text": "This country is one of the 193 member states of the United Nations.",
+          "source": "https://www.un.org/en/about-us/member-states"
         }
       }
     },
@@ -3034,6 +3538,10 @@
         "tropical": {
           "text": "Part of Niger lies between the Tropic of Cancer and the Tropic of Capricorn.",
           "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "un-member": {
+          "text": "This country is one of the 193 member states of the United Nations.",
+          "source": "https://www.un.org/en/about-us/member-states"
         }
       }
     },
@@ -3059,6 +3567,10 @@
         "tropical": {
           "text": "Part of Nigeria lies between the Tropic of Cancer and the Tropic of Capricorn.",
           "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "un-member": {
+          "text": "This country is one of the 193 member states of the United Nations.",
+          "source": "https://www.un.org/en/about-us/member-states"
         }
       }
     },
@@ -3083,6 +3595,10 @@
         "tropical": {
           "text": "Part of Nicaragua lies between the Tropic of Cancer and the Tropic of Capricorn.",
           "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "un-member": {
+          "text": "This country is one of the 193 member states of the United Nations.",
+          "source": "https://www.un.org/en/about-us/member-states"
         }
       }
     },
@@ -3109,6 +3625,10 @@
         "tropical": {
           "text": "Part of Netherlands lies between the Tropic of Cancer and the Tropic of Capricorn.",
           "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "un-member": {
+          "text": "This country is one of the 193 member states of the United Nations.",
+          "source": "https://www.un.org/en/about-us/member-states"
         }
       }
     },
@@ -3132,6 +3652,10 @@
         "coastline": {
           "text": "Norway has a coastline.",
           "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "un-member": {
+          "text": "This country is one of the 193 member states of the United Nations.",
+          "source": "https://www.un.org/en/about-us/member-states"
         }
       }
     },
@@ -3152,6 +3676,10 @@
         "landlocked": {
           "text": "Nepal is landlocked and has no coastline.",
           "source": "https://github.com/mledoze/countries"
+        },
+        "un-member": {
+          "text": "This country is one of the 193 member states of the United Nations.",
+          "source": "https://www.un.org/en/about-us/member-states"
         }
       }
     },
@@ -3182,6 +3710,10 @@
         "tropical": {
           "text": "Part of Nauru lies between the Tropic of Cancer and the Tropic of Capricorn.",
           "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "un-member": {
+          "text": "This country is one of the 193 member states of the United Nations.",
+          "source": "https://www.un.org/en/about-us/member-states"
         }
       }
     },
@@ -3209,6 +3741,10 @@
         "tropical": {
           "text": "Part of New Zealand lies between the Tropic of Cancer and the Tropic of Capricorn.",
           "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "un-member": {
+          "text": "This country is one of the 193 member states of the United Nations.",
+          "source": "https://www.un.org/en/about-us/member-states"
         }
       }
     },
@@ -3233,6 +3769,10 @@
         "tropical": {
           "text": "Part of Oman lies between the Tropic of Cancer and the Tropic of Capricorn.",
           "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "un-member": {
+          "text": "This country is one of the 193 member states of the United Nations.",
+          "source": "https://www.un.org/en/about-us/member-states"
         }
       }
     },
@@ -3253,6 +3793,10 @@
         "coastline": {
           "text": "Pakistan has a coastline.",
           "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "un-member": {
+          "text": "This country is one of the 193 member states of the United Nations.",
+          "source": "https://www.un.org/en/about-us/member-states"
         }
       }
     },
@@ -3277,6 +3821,10 @@
         "tropical": {
           "text": "Part of Panama lies between the Tropic of Cancer and the Tropic of Capricorn.",
           "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "un-member": {
+          "text": "This country is one of the 193 member states of the United Nations.",
+          "source": "https://www.un.org/en/about-us/member-states"
         }
       }
     },
@@ -3301,6 +3849,10 @@
         "tropical": {
           "text": "Part of Peru lies between the Tropic of Cancer and the Tropic of Capricorn.",
           "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "un-member": {
+          "text": "This country is one of the 193 member states of the United Nations.",
+          "source": "https://www.un.org/en/about-us/member-states"
         }
       }
     },
@@ -3329,6 +3881,10 @@
         "tropical": {
           "text": "Part of Philippines lies between the Tropic of Cancer and the Tropic of Capricorn.",
           "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "un-member": {
+          "text": "This country is one of the 193 member states of the United Nations.",
+          "source": "https://www.un.org/en/about-us/member-states"
         }
       }
     },
@@ -3357,6 +3913,10 @@
         "tropical": {
           "text": "Part of Palau lies between the Tropic of Cancer and the Tropic of Capricorn.",
           "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "un-member": {
+          "text": "This country is one of the 193 member states of the United Nations.",
+          "source": "https://www.un.org/en/about-us/member-states"
         }
       }
     },
@@ -3385,6 +3945,10 @@
         "tropical": {
           "text": "Part of Papua New Guinea lies between the Tropic of Cancer and the Tropic of Capricorn.",
           "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "un-member": {
+          "text": "This country is one of the 193 member states of the United Nations.",
+          "source": "https://www.un.org/en/about-us/member-states"
         }
       }
     },
@@ -3405,6 +3969,10 @@
         "coastline": {
           "text": "Poland has a coastline.",
           "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "un-member": {
+          "text": "This country is one of the 193 member states of the United Nations.",
+          "source": "https://www.un.org/en/about-us/member-states"
         }
       }
     },
@@ -3430,6 +3998,10 @@
         "coastline": {
           "text": "North Korea has a coastline.",
           "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "un-member": {
+          "text": "This country is one of the 193 member states of the United Nations.",
+          "source": "https://www.un.org/en/about-us/member-states"
         }
       }
     },
@@ -3451,6 +4023,10 @@
         "coastline": {
           "text": "Portugal has a coastline.",
           "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "un-member": {
+          "text": "This country is one of the 193 member states of the United Nations.",
+          "source": "https://www.un.org/en/about-us/member-states"
         }
       }
     },
@@ -3476,6 +4052,10 @@
         "tropical": {
           "text": "Part of Paraguay lies between the Tropic of Cancer and the Tropic of Capricorn.",
           "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "un-member": {
+          "text": "This country is one of the 193 member states of the United Nations.",
+          "source": "https://www.un.org/en/about-us/member-states"
         }
       }
     },
@@ -3496,6 +4076,10 @@
         "coastline": {
           "text": "Qatar has a coastline.",
           "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "un-member": {
+          "text": "This country is one of the 193 member states of the United Nations.",
+          "source": "https://www.un.org/en/about-us/member-states"
         }
       }
     },
@@ -3516,6 +4100,10 @@
         "coastline": {
           "text": "Romania has a coastline.",
           "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "un-member": {
+          "text": "This country is one of the 193 member states of the United Nations.",
+          "source": "https://www.un.org/en/about-us/member-states"
         }
       }
     },
@@ -3536,6 +4124,10 @@
         "coastline": {
           "text": "Russia has a coastline.",
           "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "un-member": {
+          "text": "This country is one of the 193 member states of the United Nations.",
+          "source": "https://www.un.org/en/about-us/member-states"
         }
       }
     },
@@ -3561,6 +4153,10 @@
         "tropical": {
           "text": "Part of Rwanda lies between the Tropic of Cancer and the Tropic of Capricorn.",
           "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "un-member": {
+          "text": "This country is one of the 193 member states of the United Nations.",
+          "source": "https://www.un.org/en/about-us/member-states"
         }
       }
     },
@@ -3586,6 +4182,10 @@
         "tropical": {
           "text": "Part of Saudi Arabia lies between the Tropic of Cancer and the Tropic of Capricorn.",
           "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "un-member": {
+          "text": "This country is one of the 193 member states of the United Nations.",
+          "source": "https://www.un.org/en/about-us/member-states"
         }
       }
     },
@@ -3610,6 +4210,10 @@
         "tropical": {
           "text": "Part of Sudan lies between the Tropic of Cancer and the Tropic of Capricorn.",
           "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "un-member": {
+          "text": "This country is one of the 193 member states of the United Nations.",
+          "source": "https://www.un.org/en/about-us/member-states"
         }
       }
     },
@@ -3634,6 +4238,10 @@
         "tropical": {
           "text": "Part of Senegal lies between the Tropic of Cancer and the Tropic of Capricorn.",
           "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "un-member": {
+          "text": "This country is one of the 193 member states of the United Nations.",
+          "source": "https://www.un.org/en/about-us/member-states"
         }
       }
     },
@@ -3664,6 +4272,10 @@
         "tropical": {
           "text": "Part of Singapore lies between the Tropic of Cancer and the Tropic of Capricorn.",
           "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "un-member": {
+          "text": "This country is one of the 193 member states of the United Nations.",
+          "source": "https://www.un.org/en/about-us/member-states"
         }
       }
     },
@@ -3690,6 +4302,10 @@
         "tropical": {
           "text": "Part of Solomon Islands lies between the Tropic of Cancer and the Tropic of Capricorn.",
           "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "un-member": {
+          "text": "This country is one of the 193 member states of the United Nations.",
+          "source": "https://www.un.org/en/about-us/member-states"
         }
       }
     },
@@ -3713,6 +4329,10 @@
         "tropical": {
           "text": "Part of Sierra Leone lies between the Tropic of Cancer and the Tropic of Capricorn.",
           "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "un-member": {
+          "text": "This country is one of the 193 member states of the United Nations.",
+          "source": "https://www.un.org/en/about-us/member-states"
         }
       }
     },
@@ -3737,6 +4357,10 @@
         "tropical": {
           "text": "Part of El Salvador lies between the Tropic of Cancer and the Tropic of Capricorn.",
           "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "un-member": {
+          "text": "This country is one of the 193 member states of the United Nations.",
+          "source": "https://www.un.org/en/about-us/member-states"
         }
       }
     },
@@ -3758,6 +4382,10 @@
         "landlocked": {
           "text": "San Marino is landlocked and has no coastline.",
           "source": "https://github.com/mledoze/countries"
+        },
+        "un-member": {
+          "text": "This country is one of the 193 member states of the United Nations.",
+          "source": "https://www.un.org/en/about-us/member-states"
         }
       }
     },
@@ -3784,6 +4412,10 @@
         "tropical": {
           "text": "Part of Somalia lies between the Tropic of Cancer and the Tropic of Capricorn.",
           "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "un-member": {
+          "text": "This country is one of the 193 member states of the United Nations.",
+          "source": "https://www.un.org/en/about-us/member-states"
         }
       }
     },
@@ -3807,6 +4439,10 @@
         "landlocked": {
           "text": "Serbia is landlocked and has no coastline.",
           "source": "https://github.com/mledoze/countries"
+        },
+        "un-member": {
+          "text": "This country is one of the 193 member states of the United Nations.",
+          "source": "https://www.un.org/en/about-us/member-states"
         }
       }
     },
@@ -3830,6 +4466,10 @@
         "tropical": {
           "text": "Part of South Sudan lies between the Tropic of Cancer and the Tropic of Capricorn.",
           "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "un-member": {
+          "text": "This country is one of the 193 member states of the United Nations.",
+          "source": "https://www.un.org/en/about-us/member-states"
         }
       }
     },
@@ -3858,8 +4498,13 @@
         "tropical": {
           "text": "Part of São Tomé and Príncipe lies between the Tropic of Cancer and the Tropic of Capricorn.",
           "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "un-member": {
+          "text": "This country is one of the 193 member states of the United Nations.",
+          "source": "https://www.un.org/en/about-us/member-states"
         }
-      }
+      },
+      "editorialDifficulty": "deep-cut"
     },
     {
       "id": "sur",
@@ -3884,6 +4529,10 @@
         "tropical": {
           "text": "Part of Suriname lies between the Tropic of Cancer and the Tropic of Capricorn.",
           "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "un-member": {
+          "text": "This country is one of the 193 member states of the United Nations.",
+          "source": "https://www.un.org/en/about-us/member-states"
         }
       }
     },
@@ -3904,6 +4553,10 @@
         "landlocked": {
           "text": "Slovakia is landlocked and has no coastline.",
           "source": "https://github.com/mledoze/countries"
+        },
+        "un-member": {
+          "text": "This country is one of the 193 member states of the United Nations.",
+          "source": "https://www.un.org/en/about-us/member-states"
         }
       }
     },
@@ -3924,6 +4577,10 @@
         "coastline": {
           "text": "Slovenia has a coastline.",
           "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "un-member": {
+          "text": "This country is one of the 193 member states of the United Nations.",
+          "source": "https://www.un.org/en/about-us/member-states"
         }
       }
     },
@@ -3944,6 +4601,10 @@
         "coastline": {
           "text": "Sweden has a coastline.",
           "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "un-member": {
+          "text": "This country is one of the 193 member states of the United Nations.",
+          "source": "https://www.un.org/en/about-us/member-states"
         }
       }
     },
@@ -3968,6 +4629,10 @@
         "landlocked": {
           "text": "Eswatini is landlocked and has no coastline.",
           "source": "https://github.com/mledoze/countries"
+        },
+        "un-member": {
+          "text": "This country is one of the 193 member states of the United Nations.",
+          "source": "https://www.un.org/en/about-us/member-states"
         }
       }
     },
@@ -3997,6 +4662,10 @@
         "tropical": {
           "text": "Part of Seychelles lies between the Tropic of Cancer and the Tropic of Capricorn.",
           "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "un-member": {
+          "text": "This country is one of the 193 member states of the United Nations.",
+          "source": "https://www.un.org/en/about-us/member-states"
         }
       }
     },
@@ -4017,6 +4686,10 @@
         "coastline": {
           "text": "Syria has a coastline.",
           "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "un-member": {
+          "text": "This country is one of the 193 member states of the United Nations.",
+          "source": "https://www.un.org/en/about-us/member-states"
         }
       }
     },
@@ -4042,6 +4715,10 @@
         "tropical": {
           "text": "Part of Chad lies between the Tropic of Cancer and the Tropic of Capricorn.",
           "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "un-member": {
+          "text": "This country is one of the 193 member states of the United Nations.",
+          "source": "https://www.un.org/en/about-us/member-states"
         }
       }
     },
@@ -4067,6 +4744,10 @@
         "tropical": {
           "text": "Part of Togo lies between the Tropic of Cancer and the Tropic of Capricorn.",
           "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "un-member": {
+          "text": "This country is one of the 193 member states of the United Nations.",
+          "source": "https://www.un.org/en/about-us/member-states"
         }
       }
     },
@@ -4094,6 +4775,10 @@
         "tropical": {
           "text": "Part of Thailand lies between the Tropic of Cancer and the Tropic of Capricorn.",
           "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "un-member": {
+          "text": "This country is one of the 193 member states of the United Nations.",
+          "source": "https://www.un.org/en/about-us/member-states"
         }
       }
     },
@@ -4116,6 +4801,10 @@
         "landlocked": {
           "text": "Tajikistan is landlocked and has no coastline.",
           "source": "https://github.com/mledoze/countries"
+        },
+        "un-member": {
+          "text": "This country is one of the 193 member states of the United Nations.",
+          "source": "https://www.un.org/en/about-us/member-states"
         }
       }
     },
@@ -4134,6 +4823,10 @@
         "landlocked": {
           "text": "Turkmenistan is landlocked and has no coastline.",
           "source": "https://github.com/mledoze/countries"
+        },
+        "un-member": {
+          "text": "This country is one of the 193 member states of the United Nations.",
+          "source": "https://www.un.org/en/about-us/member-states"
         }
       }
     },
@@ -4167,6 +4860,10 @@
         "tropical": {
           "text": "Part of Timor-Leste lies between the Tropic of Cancer and the Tropic of Capricorn.",
           "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "un-member": {
+          "text": "This country is one of the 193 member states of the United Nations.",
+          "source": "https://www.un.org/en/about-us/member-states"
         }
       }
     },
@@ -4194,6 +4891,10 @@
         "tropical": {
           "text": "Part of Tonga lies between the Tropic of Cancer and the Tropic of Capricorn.",
           "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "un-member": {
+          "text": "This country is one of the 193 member states of the United Nations.",
+          "source": "https://www.un.org/en/about-us/member-states"
         }
       }
     },
@@ -4221,6 +4922,10 @@
         "tropical": {
           "text": "Part of Trinidad and Tobago lies between the Tropic of Cancer and the Tropic of Capricorn.",
           "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "un-member": {
+          "text": "This country is one of the 193 member states of the United Nations.",
+          "source": "https://www.un.org/en/about-us/member-states"
         }
       }
     },
@@ -4242,6 +4947,10 @@
         "coastline": {
           "text": "Tunisia has a coastline.",
           "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "un-member": {
+          "text": "This country is one of the 193 member states of the United Nations.",
+          "source": "https://www.un.org/en/about-us/member-states"
         }
       }
     },
@@ -4263,6 +4972,10 @@
         "coastline": {
           "text": "Türkiye has a coastline.",
           "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "un-member": {
+          "text": "This country is one of the 193 member states of the United Nations.",
+          "source": "https://www.un.org/en/about-us/member-states"
         }
       }
     },
@@ -4289,8 +5002,13 @@
         "tropical": {
           "text": "Part of Tuvalu lies between the Tropic of Cancer and the Tropic of Capricorn.",
           "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "un-member": {
+          "text": "This country is one of the 193 member states of the United Nations.",
+          "source": "https://www.un.org/en/about-us/member-states"
         }
-      }
+      },
+      "editorialDifficulty": "deep-cut"
     },
     {
       "id": "tza",
@@ -4314,6 +5032,10 @@
         "tropical": {
           "text": "Part of Tanzania lies between the Tropic of Cancer and the Tropic of Capricorn.",
           "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "un-member": {
+          "text": "This country is one of the 193 member states of the United Nations.",
+          "source": "https://www.un.org/en/about-us/member-states"
         }
       }
     },
@@ -4338,6 +5060,10 @@
         "tropical": {
           "text": "Part of Uganda lies between the Tropic of Cancer and the Tropic of Capricorn.",
           "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "un-member": {
+          "text": "This country is one of the 193 member states of the United Nations.",
+          "source": "https://www.un.org/en/about-us/member-states"
         }
       }
     },
@@ -4357,6 +5083,10 @@
         "coastline": {
           "text": "Ukraine has a coastline.",
           "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "un-member": {
+          "text": "This country is one of the 193 member states of the United Nations.",
+          "source": "https://www.un.org/en/about-us/member-states"
         }
       }
     },
@@ -4377,6 +5107,10 @@
         "coastline": {
           "text": "Uruguay has a coastline.",
           "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "un-member": {
+          "text": "This country is one of the 193 member states of the United Nations.",
+          "source": "https://www.un.org/en/about-us/member-states"
         }
       }
     },
@@ -4402,6 +5136,10 @@
         "tropical": {
           "text": "Part of United States lies between the Tropic of Cancer and the Tropic of Capricorn.",
           "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "un-member": {
+          "text": "This country is one of the 193 member states of the United Nations.",
+          "source": "https://www.un.org/en/about-us/member-states"
         }
       }
     },
@@ -4423,6 +5161,10 @@
         "landlocked": {
           "text": "Uzbekistan is landlocked and has no coastline.",
           "source": "https://github.com/mledoze/countries"
+        },
+        "un-member": {
+          "text": "This country is one of the 193 member states of the United Nations.",
+          "source": "https://www.un.org/en/about-us/member-states"
         }
       }
     },
@@ -4471,8 +5213,13 @@
         "tropical": {
           "text": "Part of Saint Vincent and the Grenadines lies between the Tropic of Cancer and the Tropic of Capricorn.",
           "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "un-member": {
+          "text": "This country is one of the 193 member states of the United Nations.",
+          "source": "https://www.un.org/en/about-us/member-states"
         }
-      }
+      },
+      "editorialDifficulty": "deep-cut"
     },
     {
       "id": "ven",
@@ -4496,6 +5243,10 @@
         "tropical": {
           "text": "Part of Venezuela lies between the Tropic of Cancer and the Tropic of Capricorn.",
           "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "un-member": {
+          "text": "This country is one of the 193 member states of the United Nations.",
+          "source": "https://www.un.org/en/about-us/member-states"
         }
       }
     },
@@ -4521,6 +5272,10 @@
         "tropical": {
           "text": "Part of Vietnam lies between the Tropic of Cancer and the Tropic of Capricorn.",
           "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "un-member": {
+          "text": "This country is one of the 193 member states of the United Nations.",
+          "source": "https://www.un.org/en/about-us/member-states"
         }
       }
     },
@@ -4550,6 +5305,10 @@
         "tropical": {
           "text": "Part of Vanuatu lies between the Tropic of Cancer and the Tropic of Capricorn.",
           "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "un-member": {
+          "text": "This country is one of the 193 member states of the United Nations.",
+          "source": "https://www.un.org/en/about-us/member-states"
         }
       }
     },
@@ -4578,6 +5337,10 @@
         "tropical": {
           "text": "Part of Samoa lies between the Tropic of Cancer and the Tropic of Capricorn.",
           "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "un-member": {
+          "text": "This country is one of the 193 member states of the United Nations.",
+          "source": "https://www.un.org/en/about-us/member-states"
         }
       }
     },
@@ -4603,6 +5366,10 @@
         "tropical": {
           "text": "Part of Yemen lies between the Tropic of Cancer and the Tropic of Capricorn.",
           "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "un-member": {
+          "text": "This country is one of the 193 member states of the United Nations.",
+          "source": "https://www.un.org/en/about-us/member-states"
         }
       }
     },
@@ -4628,6 +5395,10 @@
         "tropical": {
           "text": "Part of South Africa lies between the Tropic of Cancer and the Tropic of Capricorn.",
           "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "un-member": {
+          "text": "This country is one of the 193 member states of the United Nations.",
+          "source": "https://www.un.org/en/about-us/member-states"
         }
       }
     },
@@ -4651,6 +5422,10 @@
         "tropical": {
           "text": "Part of Zambia lies between the Tropic of Cancer and the Tropic of Capricorn.",
           "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "un-member": {
+          "text": "This country is one of the 193 member states of the United Nations.",
+          "source": "https://www.un.org/en/about-us/member-states"
         }
       }
     },
@@ -4674,6 +5449,10 @@
         "tropical": {
           "text": "Part of Zimbabwe lies between the Tropic of Cancer and the Tropic of Capricorn.",
           "source": "https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/"
+        },
+        "un-member": {
+          "text": "This country is one of the 193 member states of the United Nations.",
+          "source": "https://www.un.org/en/about-us/member-states"
         }
       }
     },

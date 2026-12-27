@@ -23,9 +23,9 @@ export function useFeedbackWindow(flow: DailyFlow): { visible: boolean; secondsU
   };
 }
 
-export function useAnimatedScore(target: number): number {
-  const [displayed, setDisplayed] = useState(target);
-  const current = useRef(target);
+export function useAnimatedScore(target: number, initialValue = target): number {
+  const [displayed, setDisplayed] = useState(initialValue);
+  const current = useRef(initialValue);
 
   useEffect(() => {
     const from = current.current;

@@ -269,6 +269,68 @@
           "source": "https://www.britannica.com/topic/chicken-poultry"
         }
       }
+    },
+    {
+      "id": "vegan-banana-bread",
+      "canonical": "Vegan banana bread",
+      "aliases": [
+        "plant-based banana bread",
+        "vegan banana loaf"
+      ],
+      "facts": {
+        "fruit": {
+          "text": "The Vegan Society recipe uses ripe bananas in the loaf.",
+          "source": "https://www.vegansociety.com/resources/recipes/cakes-meringues-and-desserts/banana-bread"
+        },
+        "grain": {
+          "text": "The recipe uses millet flour and rice flour.",
+          "source": "https://www.vegansociety.com/resources/recipes/cakes-meringues-and-desserts/banana-bread"
+        },
+        "baked": {
+          "text": "The batter is baked in loaf tins for 45 to 55 minutes.",
+          "source": "https://www.vegansociety.com/resources/recipes/cakes-meringues-and-desserts/banana-bread"
+        },
+        "sweet": {
+          "text": "The recipe includes ripe bananas and maple syrup.",
+          "source": "https://www.vegansociety.com/resources/recipes/cakes-meringues-and-desserts/banana-bread"
+        },
+        "plant-based": {
+          "text": "The Vegan Society recipe uses plant ingredients and no animal products.",
+          "source": "https://www.vegansociety.com/resources/recipes/cakes-meringues-and-desserts/banana-bread"
+        }
+      },
+      "editorialDifficulty": "deep-cut"
+    },
+    {
+      "id": "vegan-banana-oat-smoothie",
+      "canonical": "Vegan banana oat smoothie",
+      "aliases": [
+        "banana oat smoothie with plant milk",
+        "banana oatmeal smoothie vegan"
+      ],
+      "facts": {
+        "fruit": {
+          "text": "The recipe includes ripe bananas.",
+          "source": "https://www.veganrecipeclub.org.uk/recipes/vitality-smoothie/"
+        },
+        "grain": {
+          "text": "The recipe includes oats.",
+          "source": "https://www.veganrecipeclub.org.uk/recipes/vitality-smoothie/"
+        },
+        "beverage": {
+          "text": "The ingredients are blended into a smoothie.",
+          "source": "https://www.veganrecipeclub.org.uk/recipes/vitality-smoothie/"
+        },
+        "sweet": {
+          "text": "The recipe calls for very ripe bananas and describes the smoothie as tasting like a treat.",
+          "source": "https://www.veganrecipeclub.org.uk/recipes/vitality-smoothie/"
+        },
+        "plant-based": {
+          "text": "The recipe uses unsweetened plant milk and plant ingredients.",
+          "source": "https://www.veganrecipeclub.org.uk/recipes/vitality-smoothie/"
+        }
+      },
+      "editorialDifficulty": "deep-cut"
     }
   ]
 }
