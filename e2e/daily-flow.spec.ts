@@ -893,3 +893,24 @@ for (const game of [
     await expect(page.locator('.scene-window')).toBeVisible();
   });
 }
+
+test('Footnote accepts ordinary one-word connections in all three daily rounds', async ({ page }) => {
+  test.setTimeout(60_000);
+  const date = '2026-12-27';
+  const flowKey = 'daily-puzzle-hub.footnote.flow.v2';
+  await prepare(page, `${date}T12:00:00Z`);
+  await chooseGame(page, 'Footnote');
+  await page.getByRole('dialog', { name: 'How to play Footnote' }).getByRole('button', { name: /got it/i }).click();
+  await startWithCountdown(page, /open the archive/i, flowKey, date);
+  const input = page.getByRole('textbox', { name: 'Your connection' });
+  for (const guess of ['sports', 'famous landmarks', 'plants']) {
+    await input.fill(guess);
+    await page.getByRole('button', { name: /submit connection/i }).click();
+    await waitForEarnedReveal(page, flowKey, date, '.compact-result.chain-feedback');
+    await expect(page.locator('.compact-result.chain-feedback')).toContainText('points');
+    if (guess !== 'plants') await advanceThroughCountdown(page);
+  }
+  const saved = await page.evaluate(([key, day]) => JSON.parse(localStorage.getItem(key) ?? '{}')[day], ['daily-puzzle-hub.footnote.daily.v2', date]);
+  expect(saved.rounds.map((round: { guess: string; score: number }) => round.guess)).toEqual(['sports', 'famous landmarks', 'plants']);
+  expect(saved.rounds.every((round: { score: number }) => round.score > 0)).toBe(true);
+});

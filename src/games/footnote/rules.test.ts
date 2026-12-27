@@ -363,4 +363,40 @@ describe('Footnote verified connection rules', () => {
     expect(connectionForGuess('they are not museums', footnotePuzzleForDate('2027-01-11'))).toBeUndefined();
     expect(connectionForGuess('not a planet', footnotePuzzleForDate('2027-01-10'))).toBeUndefined();
   });
+
+  it('accepts everyday connections and natural phrasings for all 46 puzzle sets', () => {
+    const everyday: Record<string, string> = {
+      'reverse-spin': 'solar system', 'paris-landmarks': 'France', 'echo-location': 'mammals',
+      'botanical-fruit': 'fruits', 'team-ball-sports': 'sports', 'world-heritage': 'famous landmarks',
+      'plant-drinks': 'plants', 'city-metros': 'cities', pollinators: 'fly', 'egg-layers': 'eggs',
+      'net-games': 'nets', 'three-rivers': 'rivers', 'disney-animation': 'Disney',
+      'wheeled-transport': 'wheels', 'maps-and-navigation': 'directions', 'eating-utensils': 'utensils',
+      'solar-neighbors': 'planets', 'world-museums': 'museums', 'net-sports': 'nets',
+      cephalopods: 'sea creatures', 'citrus-fruit': 'fruit', 'inner-planets': 'planets',
+      'fox-family': 'fox', 'panthera-cats': 'big cats', 'flightless-birds': 'birds',
+      'farther-than-mars': 'spacecraft', 'names-in-science': 'physicists', 'citrus-cousins': 'dairy',
+      'stone-and-sun': 'Egyptian pyramids', 'worlds-on-page': 'books', 'bowed-together': 'instruments',
+      'high-points': 'mountains', 'three-observatories': 'telescopes', 'stories-in-motion': 'animated movies',
+      'capital-waterways': 'European rivers', 'game-icons': 'video games', 'lunar-missions': 'Apollo',
+      'seasonal-journeys': 'migration', 'three-volcanoes': 'volcanoes', 'cut-through': 'waterways',
+      'river-mouths': 'river deltas', 'board-moves': 'chess', 'coffee-methods': 'coffee',
+      'stage-favorites': 'stage shows', 'weather-readings': 'measuring instruments', drylands: 'deserts',
+    };
+    expect(Object.keys(everyday)).toHaveLength(footnotePuzzles.length);
+    for (const puzzle of footnotePuzzles) {
+      const phrase = everyday[puzzle.id];
+      const expected = connectionForGuess(phrase, puzzle);
+      expect(expected, puzzle.id).toBeDefined();
+      for (const wording of [`they're all ${phrase}`, `all three ${phrase}`]) {
+        expect(connectionForGuess(wording, puzzle), `${puzzle.id}: ${wording}`).toBe(expected);
+      }
+      expect(connectionForGuess(`not ${phrase}`, puzzle), puzzle.id).toBeUndefined();
+    }
+    const drinks = footnotePuzzles.find((p) => p.id === 'plant-drinks')!;
+    for (const guess of ['plants', 'plant based', 'they all come from plants', 'all three come from plants']) {
+      expect(connectionForGuess(guess, drinks)?.explanation).toContain('come from plants');
+    }
+    for (const guess of ['caffeine', 'hot drinks', 'drinks']) expect(connectionForGuess(guess, drinks)).toBeDefined();
+    for (const guess of ['not plants', 'plants and metal', 'coffee', 'all three are animals', 'things']) expect(connectionForGuess(guess, drinks)).toBeUndefined();
+  });
 });

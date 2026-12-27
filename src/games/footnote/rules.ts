@@ -122,6 +122,12 @@ export function connectionForGuess(guess: string, puzzle: FootnotePuzzle): Footn
   const wrappers = /^(?:all three are|they are all|they all are|all of them are|all three were|they were all|they all were|each of them is|each one is|each is|they are each|all three have|they all have|all of them have|each has|they each have)\s+/;
   const stripped = normalized.replace(wrappers, '');
   if (stripped !== normalized) candidates.add(stripped);
+  // Accept ordinary sentence starters while preserving the full factual predicate.
+  // Exact authored aliases and the negation guard above remain authoritative.
+  for (const candidate of [...candidates]) {
+    const plain = candidate.replace(/^(?:they re all|they re|all of them|all three|they all|they|each of them|each one|each|all)\s+/, '').replace(/^(?:are|were|is|was)\s+/, '');
+    if (plain && plain !== candidate) candidates.add(plain);
+  }
   for (const candidate of [...candidates]) {
     if (/^(?:the|a|an)\s+/.test(candidate)) candidates.add(candidate.replace(/^(?:the|a|an)\s+/, ''));
   }

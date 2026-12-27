@@ -35,7 +35,12 @@
             "spins in reverse",
             "they rotate the opposite way",
             "opposite direction of rotation",
-            "spinning east to west"
+            "spinning east to west",
+            "spin backwards",
+            "backwards spin",
+            "reverse spin",
+            "rotate backwards",
+            "spin the wrong way"
           ],
           "explanation": "Venus, Uranus, and Pluto rotate in a direction opposite most planets. Pluto is a dwarf planet, while Venus and Uranus are planets.",
           "special": true,
@@ -50,7 +55,11 @@
             "solar system bodies",
             "worlds in our solar system",
             "objects in the solar system",
-            "members of the solar system"
+            "members of the solar system",
+            "solar system",
+            "space objects",
+            "orbit the sun",
+            "they orbit the sun"
           ],
           "explanation": "Venus, Uranus, and Pluto are all bodies in our Solar System, though Pluto is classified as a dwarf planet.",
           "sources": [
@@ -102,7 +111,12 @@
             "all are in Paris",
             "they are all in Paris",
             "in the city of Paris",
-            "Parisian landmarks"
+            "Parisian landmarks",
+            "French landmarks",
+            "in France",
+            "France",
+            "tourist attractions in Paris",
+            "Paris tourist attractions"
           ],
           "explanation": "Each clue names a well-known landmark in Paris."
         },
@@ -115,7 +129,10 @@
             "landmarks on the Seine",
             "on the river Seine in Paris",
             "near the Seine",
-            "the Seine in Paris"
+            "the Seine in Paris",
+            "Seine",
+            "Seine river",
+            "by the Seine"
           ],
           "explanation": "UNESCO describes the Eiffel Tower, the Louvre, and Notre-Dame among the architectural masterpieces along the banks of the Seine in Paris.",
           "sources": [
@@ -129,7 +146,9 @@
             "part of a UNESCO World Heritage property",
             "included in the Paris World Heritage site",
             "listed in the Banks of the Seine site",
-            "UNESCO listed Paris monuments"
+            "UNESCO listed Paris monuments",
+            "world heritage",
+            "UNESCO"
           ],
           "explanation": "UNESCO names all three as masterpieces within the World Heritage property Paris, Banks of the Seine.",
           "sources": [
@@ -174,7 +193,11 @@
             "use reflected sound",
             "locate things with echoes",
             "find prey using sound",
-            "navigate with echoes"
+            "navigate with echoes",
+            "sonar",
+            "use sonar",
+            "use sound to navigate",
+            "use echoes"
           ],
           "explanation": "These animals use reflected sound to locate objects or prey.",
           "sources": [
@@ -188,7 +211,8 @@
             "all are mammals",
             "they are mammals",
             "mammals",
-            "mammalian animals"
+            "mammalian animals",
+            "warm blooded mammals"
           ],
           "explanation": "Bats and toothed whales, including dolphins, are mammals; these clues span land-flying and marine mammals.",
           "sources": [
@@ -206,7 +230,9 @@
             "mammals that breathe air",
             "they are air breathing mammals",
             "each breathes air",
-            "all three are air breathing mammals"
+            "all three are air breathing mammals",
+            "breathe air",
+            "air breathing"
           ],
           "explanation": "Bats, dolphins, and toothed whales are mammals that breathe air. Dolphins and whales surface to inhale, while bats breathe in air on land.",
           "sources": [
@@ -252,7 +278,12 @@
             "they are botanically fruits",
             "fruits in botanical terms",
             "botanical fruit",
-            "fruits that grow from flowers"
+            "fruits that grow from flowers",
+            "fruits",
+            "fruit",
+            "have seeds",
+            "contain seeds",
+            "seed bearing"
           ],
           "explanation": "In botanical terms, each develops from a flower and contains seeds.",
           "special": true,
@@ -267,7 +298,10 @@
             "cooking vegetables",
             "culinary vegetables",
             "called vegetables in cooking",
-            "used as vegetables in cooking"
+            "used as vegetables in cooking",
+            "vegetables",
+            "veg",
+            "used as vegetables"
           ],
           "explanation": "Tomatoes, cucumbers, and pumpkins are commonly treated as vegetables in cooking even though botanically they are fruits.",
           "sources": [
@@ -312,7 +346,10 @@
             "all involve a ball",
             "ball sports",
             "each game uses a ball",
-            "the ball is used in each sport"
+            "the ball is used in each sport",
+            "balls",
+            "play with a ball",
+            "use a ball"
           ],
           "sources": [
             "https://www.olympics.com/en/sports/basketball/",
@@ -326,7 +363,10 @@
             "they are all team sports",
             "each sport is played by teams",
             "teams compete in each one",
-            "every one is a team sport"
+            "every one is a team sport",
+            "sports",
+            "team games",
+            "played in teams"
           ],
           "sources": [
             "https://www.olympics.com/en/sports/basketball/",
@@ -344,7 +384,9 @@
             "basketball soccer and volleyball are Olympic sports",
             "all three have men's and women's Olympic events",
             "all three have mens and womens Olympic events",
-            "they each have men's and women's events at the Olympics"
+            "they each have men's and women's events at the Olympics",
+            "Olympics",
+            "Olympic events"
           ],
           "explanation": "Basketball, association football (soccer), and volleyball have all appeared on the Olympic sports programme.",
           "sources": [
@@ -356,13 +398,13 @@
         },
         {
           "explanation": "FIBA, FIFA, and FIVB are the international federations for basketball, association football, and volleyball, respectively.",
-          "aliases": ["international federations", "international sports federations", "FIBA FIFA and FIVB", "each has an international governing body", "global governing federations", "their own international federations"],
+          "aliases": ["international federations", "international sports federations", "FIBA FIFA and FIVB", "each has an international governing body", "global governing federations", "their own international federations", "governing bodies"],
           "tier": "uncommon",
           "sources": ["https://www.fiba.basketball/", "https://www.fifa.com/", "https://www.fivb.com/"]
         },
         {
           "explanation": "The official rules for all three allow teams to substitute players during play.",
-          "aliases": ["team substitutions", "players can be substituted", "they allow substitutions", "substitute players during a match", "each has player substitutions"],
+          "aliases": ["team substitutions", "players can be substituted", "they allow substitutions", "substitute players during a match", "each has player substitutions", "substitutions", "substitute players"],
           "tier": "deep-cut",
           "sources": ["https://www.fiba.basketball/documents/official-basketball-rules", "https://www.theifab.com/laws/latest/the-players/", "https://www.fivb.com/volleyball/the-game/"]
         }
@@ -403,7 +445,13 @@
             "World Heritage properties",
             "listed as World Heritage",
             "places on the UNESCO list",
-            "UNESCO World Heritage places"
+            "UNESCO World Heritage places",
+            "famous landmarks",
+            "historical landmarks",
+            "historic sites",
+            "historic landmarks",
+            "world heritage",
+            "UNESCO sites"
           ],
           "explanation": "Each place is formally inscribed on UNESCO?s World Heritage List.",
           "sources": [
@@ -418,7 +466,8 @@
             "built by different civilizations",
             "mughal chinese and inca works",
             "monuments from mughal china and inca societies",
-            "each reflects a different historic civilization"
+            "each reflects a different historic civilization",
+            "different civilizations"
           ],
           "sources": [
             "https://whc.unesco.org/en/list/252/",
@@ -428,19 +477,19 @@
         },
         {
           "explanation": "The three sites are in India, China, and Peru, respectively.",
-          "aliases": ["in India China and Peru", "sites in three countries", "located in India China and Peru", "they are in separate countries"],
+          "aliases": ["in India China and Peru", "sites in three countries", "located in India China and Peru", "they are in separate countries", "different countries", "three countries", "in three countries"],
           "tier": "common",
           "sources": ["https://whc.unesco.org/en/list/252/", "https://whc.unesco.org/en/list/438/", "https://whc.unesco.org/en/list/274/"]
         },
         {
           "explanation": "Stone is central to all three: marble at the Taj Mahal, masonry along the Great Wall, and precisely fitted stonework at Machu Picchu.",
-          "aliases": ["stone architecture", "built with stone", "stone buildings", "stonework at all three sites", "marble masonry and fitted stone"],
+          "aliases": ["stone architecture", "built with stone", "stone buildings", "stonework at all three sites", "marble masonry and fitted stone", "stone", "made of stone"],
           "tier": "uncommon",
           "sources": ["https://whc.unesco.org/en/list/252/", "https://whc.unesco.org/en/list/438/", "https://whc.unesco.org/en/list/274/"]
         },
         {
           "explanation": "All three were created before 1700: the Taj Mahal in the 17th century, the Great Wall over many centuries, and Machu Picchu in the 15th century.",
-          "aliases": ["built before 1700", "all predate the eighteenth century", "centuries old monuments", "built in earlier centuries"],
+          "aliases": ["built before 1700", "all predate the eighteenth century", "centuries old monuments", "built in earlier centuries", "over 300 years old", "built before the 18th century"],
           "tier": "rare",
           "sources": ["https://whc.unesco.org/en/list/252/", "https://whc.unesco.org/en/list/438/", "https://whc.unesco.org/en/list/274/"]
         }
@@ -481,7 +530,18 @@
             "made from plant ingredients",
             "plant-based products",
             "come from plant ingredients",
-            "made using parts of plants"
+            "made using parts of plants",
+            "plants",
+            "plant based",
+            "plant based foods",
+            "plant derived",
+            "derived from plants",
+            "from plants",
+            "all from plants",
+            "grown from plants",
+            "plant ingredients",
+            "made of plants",
+            "plant origins"
           ],
           "explanation": "Tea leaves, coffee seeds, and cacao seeds all come from plants.",
           "sources": [
@@ -496,7 +556,13 @@
             "they can all be hot drinks",
             "each is served hot",
             "hot beverages",
-            "all three can be prepared hot"
+            "all three can be prepared hot",
+            "drinks",
+            "beverages",
+            "hot drinks",
+            "served hot",
+            "can be drunk hot",
+            "can be drinks"
           ],
           "sources": [
             "https://www.britannica.com/topic/tea-beverage",
@@ -507,19 +573,19 @@
         },
         {
           "explanation": "Tea, coffee, and cacao all naturally contain caffeine, though the amount varies by serving and preparation.",
-          "aliases": ["they contain caffeine", "natural caffeine sources", "caffeine in all three", "each has caffeine", "caffeinated plant products"],
+          "aliases": ["they contain caffeine", "natural caffeine sources", "caffeine in all three", "each has caffeine", "caffeinated plant products", "caffeine", "caffeinated", "contain caffeine", "have caffeine", "caffeine sources"],
           "tier": "common",
           "sources": ["https://www.britannica.com/topic/tea-beverage", "https://www.britannica.com/topic/coffee", "https://www.britannica.com/topic/chocolate"]
         },
         {
           "explanation": "The plants behind these drinks come from different regions: tea from East Asia, coffee from Ethiopia, and cacao from tropical America.",
-          "aliases": ["different plant origins", "tea from East Asia coffee from Ethiopia and cacao from the Americas", "originate in different regions", "three plants from three regions"],
+          "aliases": ["different plant origins", "tea from East Asia coffee from Ethiopia and cacao from the Americas", "originate in different regions", "three plants from three regions", "originate in different places", "plants from different regions"],
           "tier": "rare",
           "sources": ["https://www.britannica.com/topic/tea-beverage", "https://www.britannica.com/topic/coffee", "https://www.britannica.com/topic/chocolate"]
         },
         {
           "explanation": "Each has a distinct tradition of serving: Chinese tea hospitality, the Ethiopian coffee ceremony, and cacao drinks in ancient Maya culture.",
-          "aliases": ["distinct serving traditions", "tea hospitality coffee ceremony and Maya cacao", "traditional drinks in different cultures", "cultural serving rituals"],
+          "aliases": ["distinct serving traditions", "tea hospitality coffee ceremony and Maya cacao", "traditional drinks in different cultures", "cultural serving rituals", "serving customs", "drink traditions"],
           "special": true,
           "sources": ["https://ich.unesco.org/RL/traditional-tea-processing-techniques-and-associated-social-practices-in-china-01884", "https://www.unesco.org/en/articles/ethiopia-home-coffee", "https://www.smithsonianmag.com/history/archaeology-chocolate-180954243/"]
         }
@@ -558,9 +624,16 @@
             "urban rapid transit",
             "underground rail systems",
             "cities with metro systems",
-            "cities with subways",
+            "cities with subways", "major cities", "cities",
             "metro and subway systems",
-            "urban rail transit systems"
+            "urban rail transit systems",
+            "subways",
+            "metro",
+            "subway systems",
+            "underground trains",
+            "public transport",
+            "public transit",
+            "major cities with trains"
           ],
           "explanation": "Each city has a rail transit network commonly known as a metro, subway, or underground.",
           "sources": [
@@ -574,7 +647,9 @@
             "all had metro railways by 1904",
             "metro systems opened before 1905",
             "each opened its metro before 1905",
-            "all three had underground rail by 1904"
+            "all three had underground rail by 1904",
+            "old subway systems",
+            "metros open by 1904"
           ],
           "explanation": "London's Metropolitan Railway opened in 1863, Paris's Métro opened in 1900, and New York City's first subway opened in 1904. Each city had a metro railway by the end of 1904.",
           "special": true,
@@ -585,19 +660,19 @@
           ]
         },
         {
-          "aliases": ["public transit authorities", "MTA TfL and RATP", "different city transit authorities", "agencies operate the networks"],
+          "aliases": ["public transit authorities", "MTA TfL and RATP", "different city transit authorities", "agencies operate the networks", "transit agencies"],
           "explanation": "The subway or metro network in each city is run by its public transit authority: the MTA, TfL, or RATP.",
           "tier": "uncommon",
           "sources": ["https://new.mta.info/agency/new-york-city-transit/subway-bus", "https://tfl.gov.uk/corporate/about-tfl/what-we-do/london-underground", "https://www.ratp.fr/en/decouvrir/coulisses/au-quotidien/histoire-metro"]
         },
         {
-          "aliases": ["multi line networks", "each has multiple lines", "many named metro lines", "several subway lines"],
+          "aliases": ["multi line networks", "each has multiple lines", "many named metro lines", "several subway lines", "multiple subway lines", "multiple metro lines"],
           "explanation": "Each network is made up of multiple routes or lines, not just a single railway.",
           "tier": "common",
           "sources": ["https://new.mta.info/agency/new-york-city-transit/subway-bus", "https://tfl.gov.uk/corporate/about-tfl/what-we-do/london-underground", "https://www.ratp.fr/en/decouvrir/coulisses/au-quotidien/histoire-metro"]
         },
         {
-          "aliases": ["cross the local river", "river crossings", "each crosses its city river", "railways cross major rivers"],
+          "aliases": ["cross the local river", "river crossings", "each crosses its city river", "railways cross major rivers", "subways cross rivers", "trains cross rivers"],
           "explanation": "The rail networks cross their cities' major rivers: the East River, Thames, and Seine.",
           "tier": "deep-cut",
           "sources": ["https://new.mta.info/agency/new-york-city-transit/subway-bus", "https://tfl.gov.uk/corporate/about-tfl/what-we-do/london-underground", "https://www.ratp.fr/en/decouvrir/coulisses/au-quotidien/histoire-metro"]
@@ -639,7 +714,12 @@
             "they pollinate flowers",
             "transfer pollen",
             "animals that move pollen",
-            "pollinating animals"
+            "pollinating animals",
+            "pollinate flowers",
+            "pollinate plants",
+            "pollination",
+            "spread pollen",
+            "help pollinate"
           ],
           "explanation": "Each can move pollen while feeding, helping plants reproduce.",
           "sources": [
@@ -654,7 +734,11 @@
             "all three can fly",
             "each one is capable of flight",
             "they are flying animals",
-            "all are able to fly"
+            "all are able to fly",
+            "fly",
+            "flying animals",
+            "have wings",
+            "winged animals"
           ],
           "sources": [
             "https://www.fs.usda.gov/wildflowers/pollinators/animals/bees.shtml",
@@ -664,7 +748,7 @@
         },
         {
           "explanation": "Adult honey bees, monarch butterflies, and ruby-throated hummingbirds all feed from nectar-producing flowers.",
-          "aliases": ["nectar feeders", "they feed on nectar", "flower nectar is food", "all drink nectar", "nectar feeding animals"],
+          "aliases": ["nectar feeders", "they feed on nectar", "flower nectar is food", "all drink nectar", "nectar feeding animals", "nectar", "drink nectar", "feed on nectar", "eat nectar"],
           "tier": "uncommon",
           "sources": ["https://www.fs.usda.gov/wildflowers/pollinators/animals/bees.shtml", "https://www.fws.gov/species/monarch-danaus-plexippus", "https://www.fs.usda.gov/wildflowers/pollinators/animals/birds.shtml"]
         }
@@ -705,7 +789,11 @@
             "animals that lay eggs",
             "they all lay eggs",
             "all lay eggs",
-            "egg-laying animals"
+            "egg-laying animals",
+            "eggs",
+            "egg laying",
+            "hatch from eggs",
+            "born from eggs"
           ],
           "explanation": "Birds, reptiles, and amphibians in these clues all lay eggs.",
           "sources": [
@@ -720,7 +808,10 @@
             "they are all vertebrates",
             "each is a vertebrate",
             "vertebrate animals",
-            "all three are vertebrates"
+            "all three are vertebrates",
+            "vertebrates",
+            "backbones",
+            "have backbones"
           ],
           "sources": [
             "https://www.britannica.com/animal/chicken",
@@ -730,13 +821,13 @@
         },
         {
           "explanation": "Each is a tetrapod: a four-limbed vertebrate. A bird's wings are its modified forelimbs.",
-          "aliases": ["tetrapods", "four limbed vertebrates", "four-limbed animals", "they are tetrapods", "vertebrates with four limbs"],
+          "aliases": ["tetrapods", "four limbed vertebrates", "four-limbed animals", "they are tetrapods", "vertebrates with four limbs", "four limbs", "have four limbs"],
           "tier": "deep-cut",
           "sources": ["https://www.britannica.com/animal/chicken", "https://www.fisheries.noaa.gov/species/green-turtle", "https://www.britannica.com/animal/frog"]
         },
         {
           "explanation": "Adult chickens, green sea turtles, and frogs all breathe air with lungs, even though frogs can also exchange gases through their skin.",
-          "aliases": ["adults breathe air", "they have lungs", "air breathing adults", "all breathe with lungs", "lung breathing vertebrates"],
+          "aliases": ["adults breathe air", "they have lungs", "air breathing adults", "all breathe with lungs", "lung breathing vertebrates", "lungs", "have lungs", "breathe air"],
           "tier": "uncommon",
           "sources": ["https://www.britannica.com/animal/chicken", "https://www.fisheries.noaa.gov/species/green-turtle", "https://www.britannica.com/animal/frog"]
         }
@@ -777,7 +868,11 @@
             "sports played over a net",
             "played across a net",
             "sports using a net",
-            "games played across a net"
+            "games played across a net",
+            "net",
+            "nets",
+            "use nets",
+            "use a net"
           ],
           "explanation": "Players send a ball or shuttlecock over a net in each sport.",
           "sources": [
@@ -791,7 +886,8 @@
             "played on courts",
             "court sports",
             "sports played on a court",
-            "all are court games"
+            "all are court games",
+            "courts"
           ],
           "explanation": "Tennis, badminton, and volleyball are each played on a marked court, though the court and equipment differ.",
           "sources": [
@@ -807,7 +903,9 @@
             "Olympic racket and net sports",
             "each appears at the Olympic Games",
             "they have been Olympic sports",
-            "tennis badminton and volleyball are Olympic sports"
+            "tennis badminton and volleyball are Olympic sports",
+            "Olympics",
+            "Olympic events"
           ],
           "explanation": "Tennis, badminton, and volleyball have each appeared on an Olympic sports programme.",
           "sources": [
@@ -819,13 +917,13 @@
         },
         {
           "explanation": "A serve starts play in tennis, badminton, and volleyball.",
-          "aliases": ["all have a serve", "serve starts play", "each sport has a serve", "players serve to begin a point", "service starts a rally"],
+          "aliases": ["all have a serve", "serve starts play", "each sport has a serve", "players serve to begin a point", "service starts a rally", "serving", "serves", "serve"],
           "tier": "common",
           "sources": ["https://www.itftennis.com/en/about-us/organisation/rules-and-regulations/", "https://corporate.bwfbadminton.com/statutes/", "https://www.fivb.com/volleyball/the-game/"]
         },
         {
           "explanation": "Matches in all three sports are organized as sets, though their scoring rules differ.",
-          "aliases": ["matches use sets", "each match is played in sets", "set based matches", "matches are decided in sets"],
+          "aliases": ["matches use sets", "each match is played in sets", "set based matches", "matches are decided in sets", "sets", "play in sets"],
           "tier": "uncommon",
           "sources": ["https://www.itftennis.com/en/about-us/organisation/rules-and-regulations/", "https://corporate.bwfbadminton.com/statutes/", "https://www.fivb.com/volleyball/the-game/"]
         }
@@ -862,7 +960,10 @@
             "three continents",
             "rivers in Africa South America and Asia",
             "span three continents",
-            "one in each of three continents"
+            "one in each of three continents",
+            "rivers on different continents", "rivers", "long rivers", "major rivers",
+            "different continents",
+            "long rivers on three continents"
           ],
           "explanation": "The Nile, Amazon, and Yangtze flow through Africa, South America, and Asia, respectively.",
           "sources": [
@@ -877,7 +978,10 @@
             "they all flow to a sea",
             "each river reaches a sea",
             "they empty into different seas",
-            "all three drain to the sea"
+            "all three drain to the sea",
+            "flow into the ocean",
+            "flow into a sea",
+            "reach the ocean"
           ],
           "sources": [
             "https://www.britannica.com/place/Nile-River",
@@ -886,19 +990,19 @@
           ]
         },
         {
-          "aliases": ["longest rivers in their continents", "longest in Africa South America and Asia", "each is longest in its continent", "the longest rivers of three continents"],
+          "aliases": ["longest rivers in their continents", "longest in Africa South America and Asia", "each is longest in its continent", "the longest rivers of three continents", "longest rivers", "longest on each continent"],
           "explanation": "Each is the longest river in its respective continent: the Nile in Africa, the Amazon in South America, and the Yangtze in Asia.",
           "tier": "uncommon",
           "sources": ["https://www.britannica.com/place/Nile-River", "https://www.britannica.com/place/Amazon-River", "https://www.britannica.com/place/Yangtze-River"]
         },
         {
-          "aliases": ["drainage basins over a million square kilometers", "basins larger than one million square kilometers", "million square kilometre river basins", "all have enormous drainage basins", "basins over 1 million km2"],
+          "aliases": ["drainage basins over a million square kilometers", "basins larger than one million square kilometers", "million square kilometre river basins", "all have enormous drainage basins", "basins over 1 million km2", "large drainage basins"],
           "explanation": "Each river has a drainage basin larger than one million square kilometres.",
           "tier": "rare",
           "sources": ["https://www.fao.org/4/y5716b/y5716b01.htm", "https://www.fao.org/4/an762e/an762e01.pdf", "https://www.fao.org/4/ac804E/ac804e04.htm"]
         },
         {
-          "aliases": ["major cities on their banks", "they flow by major cities", "cities along the rivers", "river cities"],
+          "aliases": ["major cities on their banks", "they flow by major cities", "cities along the rivers", "river cities", "flow through major cities"],
           "explanation": "Each river passes major cities: Cairo on the Nile, Manaus on the Amazon, and Shanghai near the Yangtze's mouth.",
           "tier": "deep-cut",
           "sources": ["https://www.britannica.com/place/Nile-River", "https://www.britannica.com/place/Amazon-River", "https://www.britannica.com/place/Yangtze-River"]
@@ -940,7 +1044,14 @@
             "Disney animated movies",
             "animated Disney movies",
             "Disney Animation films",
-            "films from Disney Animation Studios"
+            "films from Disney Animation Studios",
+            "Disney",
+            "Disney movies",
+            "animated movies",
+            "animation",
+            "cartoons",
+            "movies",
+            "films"
           ],
           "explanation": "All three are animated features from Walt Disney Animation Studios.",
           "sources": [
@@ -955,7 +1066,11 @@
             "all three have songs",
             "songs are part of each film",
             "each film has a soundtrack with songs",
-            "they are animated films with songs"
+            "they are animated films with songs",
+            "songs",
+            "musicals",
+            "singing",
+            "music"
           ],
           "sources": [
             "https://movies.disney.com/the-lion-king",
@@ -970,13 +1085,13 @@
           "sources": ["https://www.oscars.org/oscars/ceremonies/1995", "https://www.oscars.org/oscars/ceremonies/2014", "https://www.oscars.org/oscars/ceremonies/2017"]
         },
         {
-          "aliases": ["released in 1994 2013 and 2016", "release dates span 1994 to 2016", "released across three decades", "1994 2013 2016"],
+          "aliases": ["released in 1994 2013 and 2016", "release dates span 1994 to 2016", "released across three decades", "1994 2013 2016", "different release years"],
           "explanation": "The films were released in 1994, 2013, and 2016, respectively.",
           "tier": "uncommon",
           "sources": ["https://movies.disney.com/the-lion-king", "https://movies.disney.com/frozen", "https://movies.disney.com/moana"]
         },
         {
-          "aliases": ["animal companions", "animals accompany the main characters", "animal characters travel with the heroes", "animal sidekicks"],
+          "aliases": ["animal companions", "animals accompany the main characters", "animal characters travel with the heroes", "animal sidekicks", "animal characters", "animals in them"],
           "explanation": "Each story includes animal characters alongside its leads, including the Lion King cast, Sven in Frozen, and Heihei in Moana.",
           "tier": "common",
           "sources": ["https://movies.disney.com/the-lion-king", "https://movies.disney.com/frozen", "https://movies.disney.com/moana"]
@@ -1016,7 +1131,10 @@
             "they all have wheels",
             "vehicles that roll on wheels",
             "forms of wheeled transportation",
-            "each has wheels"
+            "each has wheels",
+            "wheels",
+            "vehicles",
+            "have wheels"
           ],
           "explanation": "Bicycles, cars, and buses each have wheels.",
           "sources": [
@@ -1031,7 +1149,10 @@
             "they are all land transport",
             "each travels on land",
             "forms of ground transportation",
-            "all are used for land travel"
+            "all are used for land travel",
+            "transport",
+            "transportation",
+            "land vehicles"
           ],
           "sources": [
             "https://www.britannica.com/technology/bicycle",
@@ -1040,19 +1161,19 @@
           ]
         },
         {
-          "aliases": ["carry people", "transport people", "move passengers", "used for passenger transport", "carry riders or passengers"],
+          "aliases": ["carry people", "transport people", "move passengers", "used for passenger transport", "carry riders or passengers", "carry passengers", "people transportation"],
           "explanation": "Each carries people: a bicycle carries its rider, while cars and buses carry drivers and passengers.",
           "tier": "common",
           "sources": ["https://www.britannica.com/technology/bicycle", "https://www.britannica.com/technology/automotive-industry", "https://www.britannica.com/technology/bus-vehicle"]
         },
         {
-          "aliases": ["brakes", "they have brakes", "each has a braking system", "use brakes to stop", "braking systems"],
+          "aliases": ["brakes", "they have brakes", "each has a braking system", "use brakes to stop", "braking systems", "have brakes"],
           "explanation": "Bicycles, cars, and buses all use brakes to slow down or stop.",
           "tier": "uncommon",
           "sources": ["https://www.britannica.com/technology/bicycle", "https://www.britannica.com/technology/automotive-industry", "https://www.britannica.com/technology/bus-vehicle"]
         },
         {
-          "aliases": ["steering", "they can be steered", "steering controls", "steerable vehicles"],
+          "aliases": ["steering", "they can be steered", "steering controls", "steerable vehicles", "steer"],
           "explanation": "A rider or driver steers each one to choose its direction of travel.",
           "tier": "rare",
           "sources": ["https://www.britannica.com/technology/bicycle", "https://www.britannica.com/technology/automotive-industry", "https://www.britannica.com/technology/bus-vehicle"]
@@ -1094,7 +1215,13 @@
             "tools for finding your way",
             "tools for navigation",
             "ways to find direction and location",
-            "tools that represent places"
+            "tools that represent places",
+            "navigation",
+            "directions",
+            "help you navigate",
+            "used for navigation",
+            "find your way",
+            "used to find directions"
           ],
           "explanation": "These are familiar tools or representations people use to understand direction and location.",
           "sources": [
@@ -1109,7 +1236,8 @@
             "they work without electricity",
             "can be used offline",
             "none needs an internet connection",
-            "they work without electrical power"
+            "they work without electrical power",
+            "no electricity needed"
           ],
           "sources": [
             "https://oceanservice.noaa.gov/facts/compass.html",
@@ -1118,13 +1246,13 @@
           ]
         },
         {
-          "aliases": ["a compass orients a map", "use a compass with a map or globe", "compasses help orient maps", "orienting a map with a compass"],
+          "aliases": ["a compass orients a map", "use a compass with a map or globe", "compasses help orient maps", "orienting a map with a compass", "orient maps", "use a compass with a map"],
           "explanation": "A compass can help orient a paper map or globe to the cardinal directions while navigating.",
           "tier": "uncommon",
           "sources": ["https://oceanservice.noaa.gov/facts/compass.html", "https://education.nationalgeographic.org/resource/map/", "https://www.britannica.com/technology/globe"]
         },
         {
-          "aliases": ["degrees", "measured in degrees", "degree measurements", "angles in degrees"],
+          "aliases": ["degrees", "measured in degrees", "degree measurements", "angles in degrees", "angles", "degrees of direction"],
           "explanation": "Compass bearings and the latitude-longitude grid shown on maps and globes can all be expressed in degrees.",
           "tier": "deep-cut",
           "sources": ["https://oceanservice.noaa.gov/facts/compass.html", "https://education.nationalgeographic.org/resource/map/", "https://www.britannica.com/technology/globe"]
@@ -1164,7 +1292,14 @@
             "eating cutlery",
             "table cutlery",
             "common eating utensils",
-            "silverware at a meal"
+            "silverware at a meal",
+            "cutlery",
+            "utensils",
+            "eating utensils",
+            "silverware",
+            "used for eating",
+            "used to eat",
+            "tableware"
           ],
           "sources": [
             "https://www.britannica.com/dictionary/spoon",
@@ -1178,7 +1313,9 @@
             "they have a handle and working end",
             "each has a handle and food end",
             "handles with functional ends",
-            "a handle plus a working end"
+            "a handle plus a working end",
+            "handles",
+            "have handles"
           ],
           "sources": [
             "https://www.britannica.com/dictionary/spoon",
@@ -1187,7 +1324,7 @@
           ]
         },
         {
-          "aliases": ["place setting", "set beside a plate", "table setting positions", "arranged around a dinner plate"],
+          "aliases": ["place setting", "set beside a plate", "table setting positions", "arranged around a dinner plate", "table setting", "set the table"],
           "explanation": "In a basic Western place setting, the fork is placed to the left of the plate, with the knife and spoon to the right.",
           "tier": "uncommon",
           "sources": ["https://emilypost.com/advice/basic-table-setting", "https://emilypost.com/advice/table-setting-guides", "https://emilypost.com/advice/formal-place-setting"]
@@ -1205,11 +1342,11 @@
         { "name": "Jupiter", "detail": "The largest planet", "fact": "Jupiter is a planet in the Solar System.", "source": "https://science.nasa.gov/jupiter/" }
       ],
       "connections": [
-        { "aliases": ["planets", "three planets", "solar system planets", "all are planets"], "explanation": "Venus, Mars, and Jupiter are all planets in our Solar System.", "sources": ["https://science.nasa.gov/venus/", "https://science.nasa.gov/mars/", "https://science.nasa.gov/jupiter/"] },
-        { "aliases": ["they orbit the sun", "all orbit the sun", "each orbits our sun", "they go around the sun"], "explanation": "Each of these planets follows an orbit around the Sun.", "sources": ["https://science.nasa.gov/venus/", "https://science.nasa.gov/mars/", "https://science.nasa.gov/jupiter/"] },
-        { "aliases": ["named for roman gods", "roman deity names", "named after roman gods", "names of roman gods"], "explanation": "Their English names come from Roman deities: Venus, Mars, and Jupiter.", "sources": ["https://science.nasa.gov/venus/", "https://science.nasa.gov/mars/", "https://science.nasa.gov/jupiter/"] },
-        { "aliases": ["visible to the naked eye", "can be seen without a telescope", "visible without a telescope", "seen with the unaided eye"], "explanation": "All three can be seen from Earth with the unaided eye when they are above the horizon.", "sources": ["https://science.nasa.gov/solar-system/planets/", "https://science.nasa.gov/mars/", "https://science.nasa.gov/jupiter/"] },
-        { "aliases": ["they rotate", "rotate on an axis", "each rotates", "all rotate"], "explanation": "Venus, Mars, and Jupiter each rotate on an axis, though at very different rates.", "sources": ["https://science.nasa.gov/venus/", "https://science.nasa.gov/mars/", "https://science.nasa.gov/jupiter/"] }
+        { "aliases": ["planets", "three planets", "solar system planets", "all are planets", "planets in our solar system"], "explanation": "Venus, Mars, and Jupiter are all planets in our Solar System.", "sources": ["https://science.nasa.gov/venus/", "https://science.nasa.gov/mars/", "https://science.nasa.gov/jupiter/"] },
+        { "aliases": ["they orbit the sun", "all orbit the sun", "each orbits our sun", "they go around the sun", "orbit the sun", "go around the sun"], "explanation": "Each of these planets follows an orbit around the Sun.", "sources": ["https://science.nasa.gov/venus/", "https://science.nasa.gov/mars/", "https://science.nasa.gov/jupiter/"] },
+        { "aliases": ["named for roman gods", "roman deity names", "named after roman gods", "names of roman gods", "Roman gods", "Roman mythology", "named after gods"], "explanation": "Their English names come from Roman deities: Venus, Mars, and Jupiter.", "sources": ["https://science.nasa.gov/venus/", "https://science.nasa.gov/mars/", "https://science.nasa.gov/jupiter/"] },
+        { "aliases": ["visible to the naked eye", "can be seen without a telescope", "visible without a telescope", "seen with the unaided eye", "visible from earth", "naked eye", "seen with the naked eye"], "explanation": "All three can be seen from Earth with the unaided eye when they are above the horizon.", "sources": ["https://science.nasa.gov/solar-system/planets/", "https://science.nasa.gov/mars/", "https://science.nasa.gov/jupiter/"] },
+        { "aliases": ["they rotate", "rotate on an axis", "each rotates", "all rotate", "spin", "rotate on their axes"], "explanation": "Venus, Mars, and Jupiter each rotate on an axis, though at very different rates.", "sources": ["https://science.nasa.gov/venus/", "https://science.nasa.gov/mars/", "https://science.nasa.gov/jupiter/"] }
       ],
       "hint": "Compare their names, visible appearance, and motion."
     },
@@ -1223,11 +1360,11 @@
         { "name": "The Metropolitan Museum of Art", "detail": "A museum in New York City", "fact": "The Met presents art from many cultures and periods.", "source": "https://www.metmuseum.org/about-the-met/history" }
       ],
       "connections": [
-        { "aliases": ["museums", "art museums", "world museums", "public museums"], "explanation": "All three are public museums with collections displayed for visitors.", "sources": ["https://www.louvre.fr/en/explore/the-palace/a-brief-history-of-the-louvre", "https://www.britishmuseum.org/about-us/british-museum-story/history", "https://www.metmuseum.org/about-the-met/history"] },
-        { "aliases": ["ancient egyptian collections", "egyptian antiquities", "they have egyptian artifacts", "they have ancient egyptian collections"], "explanation": "Each museum has a substantial collection or gallery devoted to ancient Egyptian objects.", "sources": ["https://collections.louvre.fr/en/", "https://www.britishmuseum.org/collection/galleries/egyptian-sculpture", "https://www.metmuseum.org/departments/egyptian-art"] },
-        { "aliases": ["greek and roman art", "classical antiquities", "ancient greek and roman collections", "classical art"], "explanation": "Each has collections of ancient Greek and Roman art or antiquities.", "sources": ["https://www.louvre.fr/en/explore/the-palace/greek-antiquities", "https://www.britishmuseum.org/collection/galleries/greece-rome", "https://www.metmuseum.org/departments/greek-and-roman-art"] },
-        { "aliases": ["opened before 1900", "old museums", "all opened before 1900", "opened in the eighteenth or nineteenth century"], "explanation": "The Louvre opened as a museum in 1793, the British Museum in 1759, and the Met in 1872.", "sources": ["https://www.louvre.fr/en/explore/the-palace/a-brief-history-of-the-louvre", "https://www.britishmuseum.org/about-us/british-museum-story/history", "https://www.metmuseum.org/about-the-met/history"] },
-        { "aliases": ["collections from around the world", "global collections", "art from many cultures", "art and objects from many regions"], "explanation": "Their collections span objects and artworks made in many regions and cultures.", "sources": ["https://www.louvre.fr/en/explore/the-palace/a-brief-history-of-the-louvre", "https://www.britishmuseum.org/about-us/british-museum-story/history", "https://www.metmuseum.org/about-the-met/history"] }
+        { "aliases": ["museums", "world museums", "public museums", "museum collections", "display art"], "explanation": "All three are public museums with collections displayed for visitors.", "sources": ["https://www.louvre.fr/en/explore/the-palace/a-brief-history-of-the-louvre", "https://www.britishmuseum.org/about-us/british-museum-story/history", "https://www.metmuseum.org/about-the-met/history"] },
+        { "aliases": ["ancient egyptian collections", "egyptian antiquities", "they have egyptian artifacts", "they have ancient egyptian collections", "Egyptian artifacts"], "explanation": "Each museum has a substantial collection or gallery devoted to ancient Egyptian objects.", "sources": ["https://collections.louvre.fr/en/", "https://www.britishmuseum.org/collection/galleries/egyptian-sculpture", "https://www.metmuseum.org/departments/egyptian-art"] },
+        { "aliases": ["greek and roman art", "classical antiquities", "ancient greek and roman collections", "classical art", "Greek and Roman collections"], "explanation": "Each has collections of ancient Greek and Roman art or antiquities.", "sources": ["https://www.louvre.fr/en/explore/the-palace/greek-antiquities", "https://www.britishmuseum.org/collection/galleries/greece-rome", "https://www.metmuseum.org/departments/greek-and-roman-art"] },
+        { "aliases": ["opened before 1900", "old museums", "all opened before 1900", "opened in the eighteenth or nineteenth century", "over a century old", "opened in the 1800s or earlier"], "explanation": "The Louvre opened as a museum in 1793, the British Museum in 1759, and the Met in 1872.", "sources": ["https://www.louvre.fr/en/explore/the-palace/a-brief-history-of-the-louvre", "https://www.britishmuseum.org/about-us/british-museum-story/history", "https://www.metmuseum.org/about-the-met/history"] },
+        { "aliases": ["collections from around the world", "global collections", "art from many cultures", "art and objects from many regions", "international collections", "art from around the world"], "explanation": "Their collections span objects and artworks made in many regions and cultures.", "sources": ["https://www.louvre.fr/en/explore/the-palace/a-brief-history-of-the-louvre", "https://www.britishmuseum.org/about-us/british-museum-story/history", "https://www.metmuseum.org/about-the-met/history"] }
       ],
       "hint": "Compare what these places preserve from different times."
     },
@@ -1241,11 +1378,11 @@
         { "name": "Beach volleyball", "detail": "A two-player-per-side court sport", "fact": "Beach volleyball is played by pairs across a net.", "source": "https://www.fivb.com/volleyball/the-game/" }
       ],
       "connections": [
-        { "aliases": ["net sports", "played over a net", "a net separates the sides", "sports played across a net"], "explanation": "A net separates the opponents in tennis, badminton, and beach volleyball.", "sources": ["https://www.itftennis.com/en/about-us/organisation/rules-and-regulations/", "https://corporate.bwfbadminton.com/statutes/", "https://www.fivb.com/volleyball/the-game/"] },
-        { "aliases": ["olympic sports", "played at the olympics", "all olympic events", "they are in the olympics"], "explanation": "Tennis, badminton, and beach volleyball are all Olympic sports.", "sources": ["https://olympics.com/en/sports/tennis/", "https://olympics.com/en/sports/badminton/", "https://olympics.com/en/sports/beach-volleyball/"] },
-        { "aliases": ["doubles formats", "can be played in pairs", "each sport can be played in doubles", "two players per side"], "explanation": "Each sport has a doubles or pairs format with two players on a side.", "sources": ["https://www.itftennis.com/en/about-us/organisation/rules-and-regulations/", "https://corporate.bwfbadminton.com/statutes/", "https://www.fivb.com/volleyball/the-game/"] },
-        { "aliases": ["they use a serve", "each has a service", "serve starts play", "players serve to begin a rally"], "explanation": "Each sport uses a serve to start a point or rally.", "sources": ["https://www.itftennis.com/en/about-us/organisation/rules-and-regulations/", "https://corporate.bwfbadminton.com/statutes/", "https://www.fivb.com/volleyball/the-game/"] },
-        { "aliases": ["court sports", "played on courts", "each has a marked court", "court games"], "explanation": "All three are played on marked courts with boundaries that define in or out.", "sources": ["https://www.itftennis.com/en/about-us/organisation/rules-and-regulations/", "https://corporate.bwfbadminton.com/statutes/", "https://www.fivb.com/volleyball/the-game/"] }
+        { "aliases": ["net sports", "played over a net", "a net separates the sides", "sports played across a net", "nets", "use a net", "play across a net"], "explanation": "A net separates the opponents in tennis, badminton, and beach volleyball.", "sources": ["https://www.itftennis.com/en/about-us/organisation/rules-and-regulations/", "https://corporate.bwfbadminton.com/statutes/", "https://www.fivb.com/volleyball/the-game/"] },
+        { "aliases": ["olympic sports", "played at the olympics", "all olympic events", "they are in the olympics", "Olympics", "Olympic events"], "explanation": "Tennis, badminton, and beach volleyball are all Olympic sports.", "sources": ["https://olympics.com/en/sports/tennis/", "https://olympics.com/en/sports/badminton/", "https://olympics.com/en/sports/beach-volleyball/"] },
+        { "aliases": ["doubles formats", "can be played in pairs", "each sport can be played in doubles", "two players per side", "doubles", "play in pairs"], "explanation": "Each sport has a doubles or pairs format with two players on a side.", "sources": ["https://www.itftennis.com/en/about-us/organisation/rules-and-regulations/", "https://corporate.bwfbadminton.com/statutes/", "https://www.fivb.com/volleyball/the-game/"] },
+        { "aliases": ["they use a serve", "each has a service", "serve starts play", "players serve to begin a rally", "serve", "serving"], "explanation": "Each sport uses a serve to start a point or rally.", "sources": ["https://www.itftennis.com/en/about-us/organisation/rules-and-regulations/", "https://corporate.bwfbadminton.com/statutes/", "https://www.fivb.com/volleyball/the-game/"] },
+        { "aliases": ["court sports", "played on courts", "each has a marked court", "court games", "courts", "played on a court"], "explanation": "All three are played on marked courts with boundaries that define in or out.", "sources": ["https://www.itftennis.com/en/about-us/organisation/rules-and-regulations/", "https://corporate.bwfbadminton.com/statutes/", "https://www.fivb.com/volleyball/the-game/"] }
       ],
       "hint": "Compare the equipment, formats, and scoring."
     },
@@ -1259,11 +1396,11 @@
         { "name": "Cuttlefish", "detail": "A color-changing hunter", "fact": "Cuttlefish are marine cephalopods related to squid and octopuses.", "source": "https://ocean.si.edu/ocean-life/invertebrates/taking-defensive-stance" }
       ],
       "connections": [
-        { "aliases": ["cephalopods", "head foot mollusks", "head-footed mollusks", "cephalopod mollusks", "they are all cephalopods"], "explanation": "Octopuses, squid, and cuttlefish are all cephalopods, a group whose name means ‘head-foot.’", "tier": "uncommon", "sources": ["https://ocean.si.edu/ocean-life/invertebrates/octopuses-squids-and-relatives", "https://repository.library.noaa.gov/view/noaa/9658", "https://ocean.si.edu/ocean-life/invertebrates/taking-defensive-stance"] },
-        { "aliases": ["three hearts", "they each have three hearts", "three hearted animals", "each has three hearts"], "explanation": "Octopuses, squid, and cuttlefish each have three hearts.", "special": true, "sources": ["https://ocean.si.edu/ocean-life/invertebrates/octopuses-squids-and-relatives", "https://repository.library.noaa.gov/view/noaa/9658", "https://www.seattleaquarium.org/animal/dwarf-cuttlefish/"] },
-        { "aliases": ["change color", "color changing animals", "they can change their skin color", "change color and pattern"], "explanation": "All three can rapidly change skin color or pattern, often for camouflage or signaling.", "tier": "uncommon", "sources": ["https://ocean.si.edu/ocean-life/invertebrates/how-octopuses-and-squids-change-color", "https://www.montereybayaquarium.org/animals-the-ocean/animals-a-to-z/cephalopods", "https://www.pbs.org/wgbh/nova/camo/anat-nf.html"] },
-        { "aliases": ["jet propulsion", "move by jet propulsion", "squirt water to move", "they propel themselves with water"], "explanation": "Each can propel itself by forcing water through a funnel or siphon.", "tier": "rare", "sources": ["https://ocean.si.edu/ocean-life/invertebrates/octopuses-squids-and-relatives", "https://repository.library.noaa.gov/view/noaa/9658", "https://www.pbs.org/wgbh/nova/camo/anat-nf.html"] },
-        { "aliases": ["ink for defense", "they can release ink", "ink as a defense", "squirt ink to escape"], "explanation": "Octopuses, squid, and cuttlefish can release ink as a defense against predators.", "tier": "deep-cut", "sources": ["https://ocean.si.edu/ocean-life/invertebrates/beautiful-and-deadly-octopus", "https://cdn.oceanservice.noaa.gov/oceanserviceprod/education/for_fun/OceanDiversityChallenge.pdf", "https://spo.nmfs.noaa.gov/Fishery%20Leaflets/leaflet524.pdf"] }
+        { "aliases": ["cephalopods", "head foot mollusks", "head-footed mollusks", "cephalopod mollusks", "they are all cephalopods", "marine molluscs", "mollusks", "molluscs", "sea creatures", "marine animals", "ocean animals"], "explanation": "Octopuses, squid, and cuttlefish are all cephalopods, a group whose name means ‘head-foot.’", "tier": "uncommon", "sources": ["https://ocean.si.edu/ocean-life/invertebrates/octopuses-squids-and-relatives", "https://repository.library.noaa.gov/view/noaa/9658", "https://ocean.si.edu/ocean-life/invertebrates/taking-defensive-stance"] },
+        { "aliases": ["three hearts", "they each have three hearts", "three hearted animals", "each has three hearts", "have three hearts", "3 hearts"], "explanation": "Octopuses, squid, and cuttlefish each have three hearts.", "special": true, "sources": ["https://ocean.si.edu/ocean-life/invertebrates/octopuses-squids-and-relatives", "https://repository.library.noaa.gov/view/noaa/9658", "https://www.seattleaquarium.org/animal/dwarf-cuttlefish/"] },
+        { "aliases": ["change color", "color changing animals", "they can change their skin color", "change color and pattern", "camouflage", "can camouflage", "change colour"], "explanation": "All three can rapidly change skin color or pattern, often for camouflage or signaling.", "tier": "uncommon", "sources": ["https://ocean.si.edu/ocean-life/invertebrates/how-octopuses-and-squids-change-color", "https://www.montereybayaquarium.org/animals-the-ocean/animals-a-to-z/cephalopods", "https://www.pbs.org/wgbh/nova/camo/anat-nf.html"] },
+        { "aliases": ["jet propulsion", "move by jet propulsion", "squirt water to move", "they propel themselves with water", "propel themselves with water"], "explanation": "Each can propel itself by forcing water through a funnel or siphon.", "tier": "rare", "sources": ["https://ocean.si.edu/ocean-life/invertebrates/octopuses-squids-and-relatives", "https://repository.library.noaa.gov/view/noaa/9658", "https://www.pbs.org/wgbh/nova/camo/anat-nf.html"] },
+        { "aliases": ["ink for defense", "they can release ink", "ink as a defense", "squirt ink to escape", "ink", "squirt ink", "release ink"], "explanation": "Octopuses, squid, and cuttlefish can release ink as a defense against predators.", "tier": "deep-cut", "sources": ["https://ocean.si.edu/ocean-life/invertebrates/beautiful-and-deadly-octopus", "https://cdn.oceanservice.noaa.gov/oceanserviceprod/education/for_fun/OceanDiversityChallenge.pdf", "https://spo.nmfs.noaa.gov/Fishery%20Leaflets/leaflet524.pdf"] }
       ],
       "hint": "Compare how they move, change appearance, and defend themselves."
     },
@@ -1277,11 +1414,11 @@
         { "name": "Lime", "detail": "A small green citrus", "fact": "Limes are citrus fruits in the rue family.", "source": "https://www.britannica.com/plant/lime" }
       ],
       "connections": [
-        { "aliases": ["citrus fruits", "citrus", "citrus family", "fruits in the citrus genus", "they are all citrus"], "explanation": "Oranges, lemons, and limes are all citrus fruits.", "tier": "common", "sources": ["https://www.britannica.com/plant/orange-fruit", "https://www.britannica.com/plant/lemon", "https://www.britannica.com/plant/lime"] },
+        { "aliases": ["citrus fruits", "citrus", "citrus family", "fruits in the citrus genus", "they are all citrus", "fruit", "fruits", "citrus fruit"], "explanation": "Oranges, lemons, and limes are all citrus fruits.", "tier": "common", "sources": ["https://www.britannica.com/plant/orange-fruit", "https://www.britannica.com/plant/lemon", "https://www.britannica.com/plant/lime"] },
         { "aliases": ["rutaceae", "rue family", "members of the rue family", "plants in rutaceae"], "explanation": "The orange, lemon, and lime belong to the Rutaceae, or rue, family.", "tier": "deep-cut", "sources": ["https://www.britannica.com/plant/orange-fruit", "https://www.britannica.com/plant/lemon", "https://www.britannica.com/plant/lime"] },
-        { "aliases": ["hesperidia", "hesperidium", "citrus berries", "specialized berries"], "explanation": "Botanically, these citrus fruits are hesperidia, a specialized kind of berry.", "special": true, "sources": ["https://www.britannica.com/plant/orange-fruit", "https://www.britannica.com/plant/lemon", "https://www.britannica.com/plant/lime"] },
+        { "aliases": ["hesperidia", "hesperidium", "citrus berries", "specialized berries", "botanical berries"], "explanation": "Botanically, these citrus fruits are hesperidia, a specialized kind of berry.", "special": true, "sources": ["https://www.britannica.com/plant/orange-fruit", "https://www.britannica.com/plant/lemon", "https://www.britannica.com/plant/lime"] },
         { "aliases": ["contain citric acid", "citric acid", "acidic fruits", "they contain fruit acids"], "explanation": "All three contain citric acid, which contributes to their tart taste.", "tier": "uncommon", "sources": ["https://www.britannica.com/plant/orange-fruit", "https://www.britannica.com/plant/lemon", "https://www.britannica.com/plant/lime"] },
-        { "aliases": ["vitamin c", "sources of vitamin c", "contain vitamin c", "ascorbic acid"], "explanation": "Each is a dietary source of vitamin C (ascorbic acid).", "tier": "common", "sources": ["https://www.britannica.com/plant/orange-fruit", "https://www.britannica.com/plant/lemon", "https://www.britannica.com/plant/lime"] }
+        { "aliases": ["vitamin c", "sources of vitamin c", "contain vitamin c", "ascorbic acid", "rich in vitamin c"], "explanation": "Each is a dietary source of vitamin C (ascorbic acid).", "tier": "common", "sources": ["https://www.britannica.com/plant/orange-fruit", "https://www.britannica.com/plant/lemon", "https://www.britannica.com/plant/lime"] }
       ],
       "hint": "Compare their taste and the details of their plant biology."
     },
@@ -1295,11 +1432,11 @@
         { "name": "Mars", "detail": "The red planet", "fact": "Mars is a rocky terrestrial planet in the inner Solar System.", "source": "https://science.nasa.gov/mars/" }
       ],
       "connections": [
-        { "aliases": ["terrestrial planets", "rocky planets", "inner rocky planets", "they are all rocky worlds"], "explanation": "Mercury, Venus, and Mars are terrestrial, or rocky, planets.", "tier": "common", "sources": ["https://science.nasa.gov/mercury/", "https://science.nasa.gov/venus/", "https://science.nasa.gov/mars/"] },
-        { "aliases": ["inner planets", "the inner solar system", "inner solar system planets", "they orbit inside the asteroid belt"], "explanation": "All three are inner planets, orbiting the Sun inside the asteroid belt.", "tier": "common", "sources": ["https://science.nasa.gov/mercury/", "https://science.nasa.gov/venus/", "https://science.nasa.gov/mars/"] },
-        { "aliases": ["named for roman deities", "roman gods and goddesses", "named after roman gods", "roman deity names"], "explanation": "Their English names come from Roman deities: Mercury, Venus, and Mars.", "tier": "uncommon", "sources": ["https://science.nasa.gov/mercury/", "https://science.nasa.gov/venus/", "https://science.nasa.gov/mars/"] },
-        { "aliases": ["impact craters", "their surfaces have impact craters", "cratered worlds", "they have craters"], "explanation": "Impact craters mark the surfaces of Mercury, Venus, and Mars.", "tier": "rare", "sources": ["https://science.nasa.gov/mercury/facts/", "https://science.nasa.gov/venus/", "https://science.nasa.gov/mars/facts/"] },
-        { "aliases": ["visible to the naked eye", "seen without a telescope", "visible from earth without a telescope", "can be seen with the unaided eye"], "explanation": "All three can be seen from Earth without a telescope when they are above the horizon.", "tier": "uncommon", "sources": ["https://science.nasa.gov/mercury/facts/", "https://science.nasa.gov/venus/", "https://science.nasa.gov/mars/facts/"] }
+        { "aliases": ["terrestrial planets", "rocky planets", "inner rocky planets", "they are all rocky worlds", "have rocky surfaces"], "explanation": "Mercury, Venus, and Mars are terrestrial, or rocky, planets.", "tier": "common", "sources": ["https://science.nasa.gov/mercury/", "https://science.nasa.gov/venus/", "https://science.nasa.gov/mars/"] },
+        { "aliases": ["inner planets", "the inner solar system", "inner solar system planets", "they orbit inside the asteroid belt", "planets", "solar system planets", "orbit the sun", "inner solar system"], "explanation": "All three are inner planets, orbiting the Sun inside the asteroid belt.", "tier": "common", "sources": ["https://science.nasa.gov/mercury/", "https://science.nasa.gov/venus/", "https://science.nasa.gov/mars/"] },
+        { "aliases": ["named for roman deities", "roman gods and goddesses", "named after roman gods", "roman deity names", "Roman gods", "Roman mythology", "named after gods"], "explanation": "Their English names come from Roman deities: Mercury, Venus, and Mars.", "tier": "uncommon", "sources": ["https://science.nasa.gov/mercury/", "https://science.nasa.gov/venus/", "https://science.nasa.gov/mars/"] },
+        { "aliases": ["impact craters", "their surfaces have impact craters", "cratered worlds", "they have craters", "craters", "have craters"], "explanation": "Impact craters mark the surfaces of Mercury, Venus, and Mars.", "tier": "rare", "sources": ["https://science.nasa.gov/mercury/facts/", "https://science.nasa.gov/venus/", "https://science.nasa.gov/mars/facts/"] },
+        { "aliases": ["visible to the naked eye", "seen without a telescope", "visible from earth without a telescope", "can be seen with the unaided eye", "naked eye", "visible from earth"], "explanation": "All three can be seen from Earth without a telescope when they are above the horizon.", "tier": "uncommon", "sources": ["https://science.nasa.gov/mercury/facts/", "https://science.nasa.gov/venus/", "https://science.nasa.gov/mars/facts/"] }
       ],
       "hint": "Compare physical features, visibility, and names."
     },
@@ -1313,11 +1450,11 @@
         { "name": "Fennec fox", "detail": "A small desert fox with large ears", "fact": "The fennec is a fox species and member of the dog family.", "source": "https://www.britannica.com/animal/fennec" }
       ],
       "connections": [
-        { "aliases": ["foxes", "they are all foxes", "fox species", "members of the fox family"], "explanation": "The red fox, Arctic fox, and fennec are all foxes.", "tier": "common", "sources": ["https://www.britannica.com/animal/red-fox-mammal", "https://www.britannica.com/animal/Arctic-fox", "https://www.britannica.com/animal/fennec"] },
-        { "aliases": ["dens", "fox dens", "they use dens", "burrows", "den dwelling foxes"], "explanation": "Red foxes, Arctic foxes, and fennecs all use dens or burrows for shelter and raising young.", "tier": "uncommon", "sources": ["https://www.britannica.com/animal/red-fox-mammal", "https://www.britannica.com/animal/Arctic-fox", "https://www.britannica.com/animal/fennec"] },
-        { "aliases": ["northern hemisphere", "all live north of the equator", "found in the northern hemisphere", "ranges north of the equator"], "explanation": "The red fox, Arctic fox, and fennec all have native ranges in the Northern Hemisphere.", "tier": "uncommon", "sources": ["https://www.britannica.com/animal/red-fox-mammal", "https://www.britannica.com/animal/Arctic-fox", "https://www.britannica.com/animal/fennec"] },
-        { "aliases": ["live birth", "give birth to live young", "they give birth", "mammals give birth to live young"], "explanation": "Like other canids, these foxes give birth to live young rather than laying eggs.", "tier": "rare", "sources": ["https://www.britannica.com/animal/red-fox-mammal", "https://www.britannica.com/animal/Arctic-fox", "https://www.britannica.com/animal/fennec"] },
-        { "aliases": ["fur coats", "covered in fur", "they have fur", "fur for insulation"], "explanation": "Each has a coat of fur; the Arctic fox’s seasonal coat is a notable cold-weather adaptation.", "tier": "deep-cut", "sources": ["https://www.britannica.com/animal/red-fox-mammal", "https://www.britannica.com/animal/Arctic-fox", "https://www.britannica.com/animal/fennec"] }
+        { "aliases": ["foxes", "they are all foxes", "fox species", "members of the fox family", "fox", "canines", "canids", "dog family"], "explanation": "The red fox, Arctic fox, and fennec are all foxes.", "tier": "common", "sources": ["https://www.britannica.com/animal/red-fox-mammal", "https://www.britannica.com/animal/Arctic-fox", "https://www.britannica.com/animal/fennec"] },
+        { "aliases": ["dens", "fox dens", "they use dens", "burrows", "den dwelling foxes", "live in dens", "use dens"], "explanation": "Red foxes, Arctic foxes, and fennecs all use dens or burrows for shelter and raising young.", "tier": "uncommon", "sources": ["https://www.britannica.com/animal/red-fox-mammal", "https://www.britannica.com/animal/Arctic-fox", "https://www.britannica.com/animal/fennec"] },
+        { "aliases": ["northern hemisphere", "all live north of the equator", "found in the northern hemisphere", "ranges north of the equator", "live in the northern hemisphere", "north hemisphere"], "explanation": "The red fox, Arctic fox, and fennec all have native ranges in the Northern Hemisphere.", "tier": "uncommon", "sources": ["https://www.britannica.com/animal/red-fox-mammal", "https://www.britannica.com/animal/Arctic-fox", "https://www.britannica.com/animal/fennec"] },
+        { "aliases": ["live birth", "give birth to live young", "they give birth", "mammals give birth to live young", "give live birth"], "explanation": "Like other canids, these foxes give birth to live young rather than laying eggs.", "tier": "rare", "sources": ["https://www.britannica.com/animal/red-fox-mammal", "https://www.britannica.com/animal/Arctic-fox", "https://www.britannica.com/animal/fennec"] },
+        { "aliases": ["fur coats", "covered in fur", "they have fur", "fur for insulation", "fur", "have fur", "furry"], "explanation": "Each has a coat of fur; the Arctic fox’s seasonal coat is a notable cold-weather adaptation.", "tier": "deep-cut", "sources": ["https://www.britannica.com/animal/red-fox-mammal", "https://www.britannica.com/animal/Arctic-fox", "https://www.britannica.com/animal/fennec"] }
       ],
       "hint": "Compare where they live, how they reproduce, and how they keep warm."
     },
@@ -1331,11 +1468,11 @@
         { "name": "Jaguar", "detail": "A spotted cat native to the Americas", "fact": "The jaguar is a large cat in the genus Panthera.", "source": "https://www.britannica.com/animal/jaguar-mammal" }
       ],
       "connections": [
-        { "aliases": ["panthera", "panthera genus", "members of panthera", "big cats in panthera"], "explanation": "Lions, tigers, and jaguars are all members of the genus Panthera.", "tier": "deep-cut", "sources": ["https://www.britannica.com/animal/lion", "https://www.britannica.com/animal/tiger", "https://www.britannica.com/animal/jaguar-mammal"] },
-        { "aliases": ["Africa Asia and the Americas", "different native regions", "ranges across Africa Asia and the Americas", "they live in different regions of the world"], "explanation": "Lions have ranges in Africa and India, tigers in Asia, and jaguars in the Americas.", "tier": "uncommon", "sources": ["https://www.britannica.com/animal/lion", "https://www.britannica.com/animal/tiger", "https://www.britannica.com/animal/jaguar-mammal"] },
+        { "aliases": ["panthera", "panthera genus", "members of panthera", "big cats in panthera", "cats", "big cats", "large cats", "felines", "cat family"], "explanation": "Lions, tigers, and jaguars are all members of the genus Panthera.", "tier": "deep-cut", "sources": ["https://www.britannica.com/animal/lion", "https://www.britannica.com/animal/tiger", "https://www.britannica.com/animal/jaguar-mammal"] },
+        { "aliases": ["Africa Asia and the Americas", "different native regions", "ranges across Africa Asia and the Americas", "they live in different regions of the world", "different continents", "live on different continents"], "explanation": "Lions have ranges in Africa and India, tigers in Asia, and jaguars in the Americas.", "tier": "uncommon", "sources": ["https://www.britannica.com/animal/lion", "https://www.britannica.com/animal/tiger", "https://www.britannica.com/animal/jaguar-mammal"] },
         { "aliases": ["apex predators", "top predators", "top of the food chain", "large predators in their habitats"], "explanation": "In their native ecosystems, these large cats can act as top predators.", "tier": "rare", "sources": ["https://www.britannica.com/animal/lion", "https://www.britannica.com/animal/tiger", "https://www.britannica.com/animal/jaguar-mammal"] },
-        { "aliases": ["carnivores", "meat eating mammals", "they eat meat", "carnivorous cats"], "explanation": "These cats are carnivorous predators.", "tier": "uncommon", "sources": ["https://www.britannica.com/animal/lion", "https://www.britannica.com/animal/tiger", "https://www.britannica.com/animal/jaguar-mammal"] },
-        { "aliases": ["roaring cats", "they can roar", "cats that roar", "a powerful roar"], "explanation": "Unlike most cats, these Panthera species can produce a roar.", "special": true, "sources": ["https://www.britannica.com/animal/lion", "https://www.britannica.com/animal/tiger", "https://www.britannica.com/animal/jaguar-mammal"] }
+        { "aliases": ["carnivores", "meat eating mammals", "they eat meat", "carnivorous cats", "meat eaters", "eat meat", "carnivorous", "predators"], "explanation": "These cats are carnivorous predators.", "tier": "uncommon", "sources": ["https://www.britannica.com/animal/lion", "https://www.britannica.com/animal/tiger", "https://www.britannica.com/animal/jaguar-mammal"] },
+        { "aliases": ["roaring cats", "they can roar", "cats that roar", "a powerful roar", "roar", "can roar"], "explanation": "Unlike most cats, these Panthera species can produce a roar.", "special": true, "sources": ["https://www.britannica.com/animal/lion", "https://www.britannica.com/animal/tiger", "https://www.britannica.com/animal/jaguar-mammal"] }
       ],
       "hint": "Compare their ranges, roles, and sounds."
     },
@@ -1350,10 +1487,10 @@
       ],
       "connections": [
         { "aliases": ["birds", "bird species", "they are birds", "avian animals"], "explanation": "Penguins, ostriches, and kiwis are all birds.", "tier": "common", "sources": ["https://www.britannica.com/animal/penguin", "https://www.britannica.com/animal/ostrich", "https://www.doc.govt.nz/nature/native-animals/birds/birds-a-z/kiwi/"] },
-        { "aliases": ["flightless birds", "flightless species", "unable to fly", "incapable of flight"], "explanation": "All three are flightless birds.", "tier": "uncommon", "sources": ["https://www.britannica.com/animal/penguin", "https://www.britannica.com/animal/ostrich", "https://www.doc.govt.nz/nature/native-animals/birds/birds-a-z/kiwi/"] },
-        { "aliases": ["lay eggs", "egg laying birds", "they lay eggs", "reproduce by laying eggs"], "explanation": "Each reproduces by laying eggs.", "tier": "common", "sources": ["https://www.britannica.com/animal/penguin", "https://www.britannica.com/animal/ostrich", "https://www.doc.govt.nz/nature/native-animals/birds/birds-a-z/kiwi/"] },
-        { "aliases": ["southern hemisphere", "they are native to the southern hemisphere", "live south of the equator", "southern hemisphere birds"], "explanation": "Emperor penguins, ostriches, and kiwi are native to the Southern Hemisphere.", "tier": "uncommon", "sources": ["https://www.britannica.com/animal/penguin", "https://www.britannica.com/animal/ostrich", "https://www.doc.govt.nz/nature/native-animals/birds/birds-a-z/kiwi/"] },
-        { "aliases": ["bipedal", "walk on two legs", "they are two legged", "two legged birds"], "explanation": "Each is bipedal, moving on two legs when walking on land.", "tier": "rare", "sources": ["https://www.britannica.com/animal/penguin", "https://www.britannica.com/animal/ostrich", "https://www.doc.govt.nz/nature/native-animals/birds/birds-a-z/kiwi/"] }
+        { "aliases": ["flightless birds", "flightless species", "unable to fly", "incapable of flight", "cannot fly", "flightless", "cant fly", "bird species that cannot fly"], "explanation": "All three are flightless birds.", "tier": "uncommon", "sources": ["https://www.britannica.com/animal/penguin", "https://www.britannica.com/animal/ostrich", "https://www.doc.govt.nz/nature/native-animals/birds/birds-a-z/kiwi/"] },
+        { "aliases": ["lay eggs", "egg laying birds", "they lay eggs", "reproduce by laying eggs", "eggs", "egg laying"], "explanation": "Each reproduces by laying eggs.", "tier": "common", "sources": ["https://www.britannica.com/animal/penguin", "https://www.britannica.com/animal/ostrich", "https://www.doc.govt.nz/nature/native-animals/birds/birds-a-z/kiwi/"] },
+        { "aliases": ["southern hemisphere", "they are native to the southern hemisphere", "live south of the equator", "southern hemisphere birds", "live in southern hemisphere"], "explanation": "Emperor penguins, ostriches, and kiwi are native to the Southern Hemisphere.", "tier": "uncommon", "sources": ["https://www.britannica.com/animal/penguin", "https://www.britannica.com/animal/ostrich", "https://www.doc.govt.nz/nature/native-animals/birds/birds-a-z/kiwi/"] },
+        { "aliases": ["bipedal", "walk on two legs", "they are two legged", "two legged birds", "two legs"], "explanation": "Each is bipedal, moving on two legs when walking on land.", "tier": "rare", "sources": ["https://www.britannica.com/animal/penguin", "https://www.britannica.com/animal/ostrich", "https://www.doc.govt.nz/nature/native-animals/birds/birds-a-z/kiwi/"] }
       ],
       "hint": "Compare their habitats and how each gets around."
     }
