@@ -68,7 +68,7 @@
       }
     },
     {
-      "id": "uranus", "canonical": "Uranus", "aliases": ["Planet Uranus"],
+      "id": "uranus", "canonical": "Uranus", "aliases": ["Planet Uranus"], "editorialRarity": "rare",
       "facts": {
         "ice-giant": { "text": "Uranus is an ice giant.", "source": "https://science.nasa.gov/solar-system/planets/" },
         "natural-moon": { "text": "Uranus has more than two dozen officially recognized moons.", "source": "https://science.nasa.gov/uranus/moons/" },

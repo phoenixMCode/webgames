@@ -39,7 +39,7 @@ const geoCities: ChainAnswer[] = geoCityRows.filter((city) => !legacyCityNames.h
 }));
 const recognizableLegacyCities = new Set([
   'riyadh','riga','rotterdam','recife','rome','rabat','rio de janeiro','london','paris','tokyo','new york city','cairo','delhi','mumbai',
-  'singapore','seoul','sydney','mexico city','lima','buenos aires','toronto','cape town','manila','bogota',
+  'singapore','seoul','sydney','mexico city','lima','buenos aires','toronto','cape town','manila','bogota','oslo',
 ]);
 const curatedLegacyCities: ChainAnswer[] = legacyCities.map((city) => ({
     ...city,
@@ -50,11 +50,13 @@ const curatedLegacyCities: ChainAnswer[] = legacyCities.map((city) => ({
 const cities: ChainAnswer[] = [...curatedLegacyCities, ...geoCities];
 
 function bank(topic: TopicData, category: Exclude<ChainCategory, 'city'>, commonIds: string[], uncommonIds: string[], deepIds: string[], source = sourceByTopic[category]): ChainAnswer[] {
-  return topic.answers.map((answer) => ({ ...answer, category, categoryLabel: category, source: Object.values(answer.facts ?? {}).find((fact) => fact.source.startsWith('https://'))?.source ?? source, tier: commonIds.includes(answer.id.toLowerCase()) ? 'common' : uncommonIds.includes(answer.id.toLowerCase()) ? 'uncommon' : deepIds.includes(answer.id.toLowerCase()) ? 'deep-cut' : 'rare' }));
+  // Unclassified entities get a neutral Uncommon estimate. Rare is reserved for
+  // deliberately reviewed IDs; absence from an editorial list is not evidence of rarity.
+  return topic.answers.map((answer) => ({ ...answer, category, categoryLabel: category, source: Object.values(answer.facts ?? {}).find((fact) => fact.source.startsWith('https://'))?.source ?? source, tier: commonIds.includes(answer.id.toLowerCase()) ? 'common' : uncommonIds.includes(answer.id.toLowerCase()) ? 'uncommon' : deepIds.includes(answer.id.toLowerCase()) ? 'deep-cut' : 'uncommon' }));
 }
 const countryAnswers = bank(geography as unknown as TopicData, 'country', ['usa','can','mex','gbr','fra','ita','esp','deu','jpn','ind','aus','bra','jam','egy','alb','ecu'], ['btn','kna','vct','tls','com','dza','ago','atg','brn','cpv','lso','mdv','eth'], ['fsm','kir','mhl','plw','stp','slb','tuv','vut','gnq','and']);
 const animalAnswers = bank(animals as unknown as TopicData, 'animal', ['dog','cat','horse','elephant','whale','penguin','animal-domestic-cow','animal-domestic-pig','dolphin','frog'], ['wildlife-koala','wildlife-giant-panda','wildlife-mallard','toad','salamander','mosquito','ladybug'], ['wildlife-echidna','wildlife-platypus','wildlife-axolotl','wildlife-honey-bee'], 'https://www.si.edu/spotlight/biodiversity');
-const objectAnswers = bank(objects as unknown as TopicData, 'object', ['book','pencil','clock','watch','bicycle','car','phone','computer','spoon','cup'], ['keyboard','radio','television','timer','lamp','fork'], ['typewriter','sundial','hourglass','grandfather-clock','cuckoo-clock','stopwatch','digital-camera'], 'https://www.si.edu/spotlight/everyday-design');
+const objectAnswers = bank(objects as unknown as TopicData, 'object', ['book','pencil','clock','watch','bicycle','car','phone','computer','spoon','cup','jukebox','electric-scooter'], ['keyboard','radio','television','timer','lamp','fork'], ['typewriter','sundial','hourglass','grandfather-clock','cuckoo-clock','stopwatch','digital-camera'], 'https://www.si.edu/spotlight/everyday-design');
 const sportAnswers = bank(sports as unknown as TopicData, 'sport', ['basketball','football','tennis','baseball','swimming','golf','running','general-cricket','general-ice-hockey'], ['volleyball','badminton','surfing','bowling','rowing','rugby-union'], ['general-rugby-sevens','general-breaking','general-lacrosse','water-polo','team-handball'], sourceByTopic.sport);
 const filmAnswers = bank(films as unknown as TopicData, 'film', ['toy-story','frozen','lion-king','finding-nemo','moana','coco','cars','aladdin'], ['incredibles','beauty-beast','cinderella','mulan','zootopia'], ['ponyo','luca','wall-e','ratatouille','tangled'], sourceByTopic.film);
 const heritageAnswers = bank(heritage as unknown as TopicData, 'heritage', ['giza','colosseum','great-wall','machu-picchu','stonehenge','taj-mahal'], ['alhambra','petra','acropolis','chichen-itza'], ['kilwa-kisiwani','great-zimbabwe','rapa-nui','lalibela','tikal','teotihuacan'], sourceByTopic.heritage);

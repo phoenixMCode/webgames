@@ -2,8 +2,9 @@
   "source": "Editorial canonical names and carefully reviewed everyday aliases for USDA FNDDS entries. FDC IDs remain the stable entity IDs.",
   "records": {
     "2709239": { "canonical": "Kiwi", "aliases": ["kiwi fruit", "kiwi fruits", "kiwifruit", "kiwi fruit raw"], "plural": true },
-    "2709283": { "canonical": "Strawberry", "aliases": ["fresh strawberry", "strawberries raw"], "ambiguousAliases": ["berries"], "plural": true },
-    "2709275": { "canonical": "Blueberry", "aliases": ["fresh blueberry", "blueberries raw"], "ambiguousAliases": ["berries"], "plural": true },
+    "2707796": { "editorialRarity": "rare" },
+    "2709283": { "canonical": "Strawberry", "aliases": ["fresh strawberry", "strawberries raw"], "plural": true },
+    "2709275": { "canonical": "Blueberry", "aliases": ["fresh blueberry", "blueberries raw"], "plural": true },
     "2709260": { "canonical": "Pineapple", "aliases": ["fresh pineapple", "pineapple raw"], "plural": true },
     "2709242": { "canonical": "Mango", "aliases": ["fresh mango", "mango raw", "mangoes"], "plural": true },
     "2709171": { "canonical": "Orange", "aliases": ["fresh orange", "orange raw"], "plural": true },

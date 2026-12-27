@@ -42,6 +42,26 @@
   ],
   "answers": [
     {
+      "id": "mixed-berries",
+      "canonical": "Mixed berries",
+      "aliases": [
+        "berries",
+        "berry mix",
+        "mixed berry"
+      ],
+      "editorialRarity": "common",
+      "facts": {
+        "fruit": {
+          "text": "USDA MyPlate lists berries, including strawberries and blueberries, as fruit-group examples.",
+          "source": "https://fns-prod.azureedge.us/sites/default/files/resource-files/tn-fmhl-6-info-text-1.pdf"
+        },
+        "plant-based": {
+          "text": "Berries are fruits and therefore plant foods.",
+          "source": "https://fns-prod.azureedge.us/sites/default/files/resource-files/tn-fmhl-6-info-text-1.pdf"
+        }
+      }
+    },
+    {
       "id": "apple",
       "canonical": "Apple",
       "aliases": [

@@ -29065,7 +29065,8 @@
         }
       },
       "dataSource": "USDA FoodData Central FNDDS 2021-2023 (October 2024 snapshot)",
-      "dataCategory": "Yeast breads"
+      "dataCategory": "Yeast breads",
+      "editorialRarity": "rare"
     },
     {
       "id": "fdc-2707797",
@@ -48683,7 +48684,6 @@
       "aliases": [
         "fresh blueberry",
         "blueberries raw",
-        "berries",
         "Blueberries, raw",
         "blueberries"
       ],
@@ -48816,7 +48816,6 @@
       "aliases": [
         "fresh strawberry",
         "strawberries raw",
-        "berries",
         "Strawberries, raw",
         "strawberries"
       ],

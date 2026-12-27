@@ -7,6 +7,9 @@ describe('Domino active typed-chain v2 coverage', () => {
     expect(chainPuzzleForDate('2026-12-26')).toMatchObject({ startAnchor: 'Rotterdam', categories: ['country','animal','object'], bankVersion: 'legacy' });
     for (const id of ['city-01','city-17','city-36']) expect(chainAnswers.city.find((answer) => answer.id === id)).toBeDefined();
     expect(chainAnswers.city.find((answer) => answer.canonical === 'Rome')?.tier).toBe('common');
+    expect(chainAnswers.city.find((answer) => answer.canonical === 'Oslo')?.tier).toBe('common');
+    expect(chainAnswers.object.find((answer) => answer.id === 'jukebox')?.tier).toBe('common');
+    expect(chainAnswers.object.find((answer) => answer.id === 'electric-scooter')?.tier).toBe('common');
     expect(chainPool('animal','G',undefined,[],undefined,1,1,'legacy').some((answer) => answer.canonical === 'Goat')).toBe(false);
     expect(chainPool('animal','G').some((answer) => answer.canonical === 'Goat')).toBe(true);
     expect(chainPool('object','L',undefined,[],undefined,1,1,'legacy').some((answer) => answer.canonical === 'Laptop computer')).toBe(false);

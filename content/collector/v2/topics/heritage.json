@@ -405,7 +405,8 @@
           "source": "https://whc.unesco.org/en/list/64/"
         }
       },
-      "editorialDifficulty": "deep-cut"
+      "editorialDifficulty": "deep-cut",
+      "editorialRarity": "rare"
     },
     {
       "id": "teotihuacan",
@@ -679,7 +680,8 @@
           "source": "https://whc.unesco.org/en/list/183/"
         }
       },
-      "editorialDifficulty": "deep-cut"
+      "editorialDifficulty": "deep-cut",
+      "editorialRarity": "rare"
     },
     {
       "id": "historic-mexico-city",

@@ -91,7 +91,7 @@ describe('Collector three-question daily flow', () => {
     const displayedTotal = document.querySelector('.round-total-panel strong')?.textContent;
     expect(displayedTotal).toContain('points');
     act(() => { vi.advanceTimersByTime(600); });
-    expect(document.querySelector('.round-total-panel strong')?.textContent).toContain('11.5 points');
+    expect(document.querySelector('.round-total-panel strong')?.textContent).toContain('6 points');
     expect(document.querySelector('.result-summary')?.textContent).toContain('Matched: Terrestrial planet, Has no natural moon, Has natural moons');
     expect(document.querySelector('.result-summary')?.textContent).toContain('Missed: Gas giant, Has a ring system');
     expect(document.querySelector('.daily-stats')?.textContent).toContain('points');
@@ -109,7 +109,7 @@ describe('Collector three-question daily flow', () => {
     reveal();
     expect(document.querySelector('.compact-result')?.textContent).toContain('ROUND 2 RESULT');
     const saved = JSON.parse(localStorage.getItem('daily-puzzle-hub.collector.v3') ?? 'null');
-    expect(saved.days['2026-12-25']['sci-01']).toMatchObject({ scoringVersion: 3, baseScore: expect.any(Number), bonusScore: expect.any(Number), earnedTiers: expect.any(Array), roundBreakdown: expect.objectContaining({ scoringVersion: 3 }) });
+    expect(saved.days['2026-12-25']['sci-01']).toMatchObject({ scoringVersion: 4, baseScore: expect.any(Number), bonusScore: expect.any(Number), earnedTiers: expect.any(Array), roundBreakdown: expect.objectContaining({ scoringVersion: 4 }) });
     view.unmount();
 
     render(<App />);

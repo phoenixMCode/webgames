@@ -104,6 +104,15 @@
       "facts": {
         "coastal": { "text": "Kenya has a coastline along the Indian Ocean.", "source": "https://www.britannica.com/place/Kenya" }
       }
+    },
+    {
+      "id": "luxembourg", "canonical": "Luxembourg", "aliases": ["Grand Duchy of Luxembourg"],
+      "editorialRarity": "rare",
+      "facts": {
+        "eu-member": { "text": "Luxembourg is a member state of the European Union.", "source": "https://european-union.europa.eu/principles-countries-history/eu-countries_en" },
+        "landlocked": { "text": "Luxembourg is landlocked and has no coastline.", "source": "https://www.britannica.com/place/Luxembourg" },
+        "borders-france": { "text": "Luxembourg shares a land border with France.", "source": "https://www.britannica.com/place/Luxembourg" }
+      }
     }
   ]
 }

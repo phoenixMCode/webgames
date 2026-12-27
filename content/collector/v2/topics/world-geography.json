@@ -1126,7 +1126,8 @@
           "text": "This country is one of the 193 member states of the United Nations.",
           "source": "https://www.un.org/en/about-us/member-states"
         }
-      }
+      },
+      "editorialRarity": "rare"
     },
     {
       "id": "cpv",
@@ -2642,7 +2643,8 @@
           "text": "This country is one of the 193 member states of the United Nations.",
           "source": "https://www.un.org/en/about-us/member-states"
         }
-      }
+      },
+      "editorialRarity": "rare"
     },
     {
       "id": "kor",
@@ -3715,7 +3717,8 @@
           "text": "This country is one of the 193 member states of the United Nations.",
           "source": "https://www.un.org/en/about-us/member-states"
         }
-      }
+      },
+      "editorialRarity": "rare"
     },
     {
       "id": "nzl",

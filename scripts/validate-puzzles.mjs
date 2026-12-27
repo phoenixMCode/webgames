@@ -19,7 +19,7 @@ for (const [fdcId, record] of Object.entries(foodCuration.records)) for (const a
   intentionalFoodAliases.set(key, ids);
 }
 const topics = loadedTopics.map((topic) => topic.id === 'foods'
-  ? { ...topic, answers: [...topic.answers, ...expandedFoodBank.answers] }
+  ? { ...topic, answers: [...topic.answers, ...expandedFoodBank.answers.map((answer) => ({ ...answer, aliases: (answer.aliases ?? []).filter((alias) => normalize(alias) !== 'berries') }))] }
   : topic);
 const [domino, footnoteBase, footnoteJan03To09] = await Promise.all([
   load('../content/domino/v1/puzzles.json'),
@@ -39,11 +39,8 @@ function normalize(value) {
   return value.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase().replace(/[^\p{Letter}\p{Number}]+/gu, ' ').trim().replace(/\s+/g, ' ');
 }
 
-function editorialTierForPool(count) {
-  if (count >= 20) return 'common';
-  if (count >= 10) return 'uncommon';
-  if (count >= 5) return 'rare';
-  return 'deep-cut';
+function entityTier(answer) {
+  return answer.editorialRarity ?? (answer.editorialDifficulty === 'deep-cut' ? 'deep-cut' : 'common');
 }
 
 function countWinningTrios(answers, requiredTraitIds) {
@@ -131,16 +128,20 @@ for (const day of days) {
 
     const solutions = countWinningTrios(topic.answers, round.requiredTraitIds);
     const perTrait = Object.fromEntries(round.requiredTraitIds.map((traitId) => [traitId, topic.answers.filter((answer) => Boolean(answer.facts[traitId])).length]));
-    const tierCoverage = Object.fromEntries(round.requiredTraitIds.map((traitId) => [traitId, editorialTierForPool(perTrait[traitId])]));
+    const tierCoverage = Object.fromEntries(round.requiredTraitIds.map((traitId) => [traitId, Object.fromEntries(['common', 'uncommon', 'rare', 'deep-cut'].map((tier) => [tier, topic.answers.filter((answer) => answer.facts[traitId] && entityTier(answer) === tier).length]))]));
     const qualifyingEntities = topic.answers.filter((answer) => round.requiredTraitIds.some((traitId) => answer.facts[traitId])).length;
     const neutralAnswers = topic.answers.filter((answer) => !round.requiredTraitIds.some((traitId) => answer.facts[traitId]));
     if (neutralAnswers.length < 1 && topic.id !== 'animated-films') errors.push(`${round.id} needs at least one answer that matches none of its five traits`);
     const fullMatches = topic.answers.filter((answer) => round.requiredTraitIds.every((traitId) => Boolean(answer.facts[traitId])));
     const deepCutFullMatches = fullMatches.filter((answer) => answer.editorialDifficulty === 'deep-cut');
-    roundSolutionCounts.push({ date: day.date, round: round.id, topicId: round.topicId, solutions, qualifyingEntities, perTrait, tierCoverage, fullMatches: fullMatches.map((answer) => answer.canonical), deepCutFullMatches: deepCutFullMatches.map((answer) => answer.canonical) });
+    const eligibleAnswers = topic.answers.filter((answer) => round.requiredTraitIds.some((traitId) => answer.facts[traitId]));
+    const commonChoices = eligibleAnswers.filter((answer) => entityTier(answer) === 'common').length;
+    const rareChoices = eligibleAnswers.filter((answer) => answer.editorialRarity === 'rare').length;
+    roundSolutionCounts.push({ date: day.date, round: round.id, topicId: round.topicId, solutions, qualifyingEntities, perTrait, tierCoverage, commonChoices, rareChoices, fullMatches: fullMatches.map((answer) => answer.canonical), deepCutFullMatches: deepCutFullMatches.map((answer) => answer.canonical) });
     if (day.date >= '2026-12-28' && fullMatches.length < 1) errors.push(`${round.id} needs a source-backed answer matching all five traits for the Special jackpot`);
     if (day.date >= '2026-12-28' && deepCutFullMatches.length < 1) errors.push(`${round.id} needs a source-backed editorial deep-cut matching all five traits`);
     if (day.date >= '2026-12-28') for (const [traitId, count] of Object.entries(perTrait)) if (count < 5) errors.push(`${round.id}/${traitId} has ${count} answers; the future prompt minimum is five`);
+    if (commonChoices < 1 || rareChoices < 1) errors.push(`${round.id} needs at least one common and one explicit rare answer with a required-trait fact`);
     if (solutions < 12) errors.push(`${round.id} has only ${solutions} winning trios; target is at least 12`);
   }
 }
@@ -232,7 +233,7 @@ if (roundSolutionCounts.length > 0) {
     if (values.length > 1 && max / min > 3.5) errors.push(`${topicId} upcoming difficulty spread is too wide: ${min} to ${max} valid trios`);
   }
   for (const result of roundSolutionCounts) {
-    console.log(`Collector ${result.date} ${result.round}: ${result.qualifyingEntities} unique scoring entities; trait coverage ${Object.entries(result.perTrait).map(([trait, count]) => `${trait}=${count}(${result.tierCoverage[trait]})`).join(', ')}; ${result.solutions} valid three-answer combinations; ${result.fullMatches.length} exact five-trait answer${result.fullMatches.length === 1 ? '' : 's'}${result.fullMatches.length ? ` (${result.fullMatches.join(', ')})` : ''}; ${result.deepCutFullMatches.length} editorial deep-cut jackpot${result.deepCutFullMatches.length === 1 ? '' : 's'}`);
+    console.log(`Collector ${result.date} ${result.round}: ${result.qualifyingEntities} scoring entities; common/rare benchmark ${result.commonChoices}/${result.rareChoices}; trait coverage ${Object.entries(result.perTrait).map(([trait, count]) => `${trait}=${count} (Common ${result.tierCoverage[trait].common}/Uncommon ${result.tierCoverage[trait].uncommon}/Rare ${result.tierCoverage[trait].rare}/Deep Cut ${result.tierCoverage[trait]['deep-cut']})`).join(', ')}; ${result.solutions} valid three-answer combinations; ${result.fullMatches.length} exact five-trait answer${result.fullMatches.length === 1 ? '' : 's'}${result.fullMatches.length ? ` (${result.fullMatches.join(', ')})` : ''}; ${result.deepCutFullMatches.length} editorial deep-cut jackpot${result.deepCutFullMatches.length === 1 ? '' : 's'}`);
     if (result.qualifyingEntities < 20) console.warn(`Coverage target missed: Collector ${result.round} has fewer than 20 unique scoring entities.`);
     for (const [trait, count] of Object.entries(result.perTrait)) if (count < 4) console.warn(`Coverage target missed: Collector ${result.round} has only ${count} candidates for required trait ${trait}.`);
   }

@@ -73,6 +73,18 @@ describe('Footnote verified connection rules', () => {
     expect(connectionForGuess('each appears at the Olympic Games', footnotePuzzleForDate('2027-01-04'))).toBeDefined();
   });
 
+  it('accepts the verified men’s and women’s Olympic-events phrasing for all three sports', () => {
+    const puzzle = footnotePromptsForDate('2026-12-27').find((candidate) => candidate.id === 'team-ball-sports')!;
+    const answer = puzzle.connections.find((connection) => connection.explanation.includes('Olympic sports programme'))!;
+    for (const phrase of [
+      "all three have men's and women's Olympic events",
+      'All three have men’s and women’s Olympic events',
+      "they each have men's and women's events at the Olympics",
+    ]) expect(connectionForGuess(phrase, puzzle)).toBe(answer);
+    expect(connectionForGuess('all three do not have men’s and women’s Olympic events', puzzle)).toBeUndefined();
+    expect(connectionForGuess('all three have men’s and women’s Olympic events for hockey', puzzle)).toBeUndefined();
+  });
+
   it('accepts a small spelling error but rejects negated and clue-only guesses', () => {
     const puzzle = footnotePuzzleForDate('2026-12-26');
     expect(isAcceptedConnection('Pariss', puzzle)).toBe(true);

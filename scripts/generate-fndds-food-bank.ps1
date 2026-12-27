@@ -102,11 +102,13 @@ foreach ($food in $download.SurveyFoods) {
     if ((Normalize-Label $sourceName) -ne (Normalize-Label $name)) { $aliases.Add($sourceName) }
     if ($curation.plural) { $aliases.Add((Get-CommonPlural $name)) }
   }
-  $records.Add([ordered]@{
+  $record = [ordered]@{
     id = "fdc-$id"; canonical = $name; aliases = @($aliases | Where-Object { $_ } | Select-Object -Unique); facts = $facts
     dataSource = 'USDA FoodData Central FNDDS 2021-2023 (October 2024 snapshot)'
     dataCategory = $category
-  })
+  }
+  if ($curation -and $curation.editorialRarity) { $record.editorialRarity = [string]$curation.editorialRarity }
+  $records.Add($record)
 }
 
 # Preserve hand-curated food IDs when FNDDS repeats one of their exact names.

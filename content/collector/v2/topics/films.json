@@ -24,6 +24,10 @@
       "label": "Received an Academy Award"
     },
     {
+      "id": "original-song",
+      "label": "Original song written for the film"
+    },
+    {
       "id": "before-2000",
       "label": "Released before 2000"
     },
@@ -84,6 +88,10 @@
         },
         "academy-award": {
           "text": "Frozen received Academy Awards for animated feature and original song.",
+          "source": "https://www.oscars.org/oscars/ceremonies/2014"
+        },
+        "original-song": {
+          "text": "Let It Go from Frozen was nominated for Music (Original Song).",
           "source": "https://www.oscars.org/oscars/ceremonies/2014"
         },
         "after-2000": {
@@ -237,6 +245,10 @@
         "after-2000": {
           "text": "Moana was released in 2016.",
           "source": "https://movies.disney.com/moana"
+        },
+        "original-song": {
+          "text": "How Far I’ll Go from Moana was nominated for Music (Original Song).",
+          "source": "https://www.oscars.org/oscars/ceremonies/2017"
         },
         "ocean-story": {
           "text": "Moana sets out across the ocean on a voyage of discovery.",
@@ -456,6 +468,10 @@
         "after-2000": {
           "text": "Tangled was released in 2010.",
           "source": "https://movies.disney.com/tangled"
+        },
+        "original-song": {
+          "text": "I See the Light from Tangled was nominated for Music (Original Song).",
+          "source": "https://www.oscars.org/oscars/ceremonies/2011"
         }
       }
     },
@@ -507,6 +523,10 @@
         "after-2000": {
           "text": "Frozen II was released in 2019.",
           "source": "https://movies.disney.com/frozen-2"
+        },
+        "original-song": {
+          "text": "Into the Unknown from Frozen II was nominated for Music (Original Song).",
+          "source": "https://www.oscars.org/oscars/ceremonies/2020"
         }
       }
     },
@@ -718,6 +738,10 @@
         "after-2000": {
           "text": "Encanto was released in 2021.",
           "source": "https://movies.disney.com/encanto"
+        },
+        "original-song": {
+          "text": "Dos Oruguitas from Encanto was nominated for Music (Original Song).",
+          "source": "https://www.oscars.org/oscars/ceremonies/2022"
         }
       }
     },
@@ -745,7 +769,8 @@
           "text": "The film follows Dory on an adventure across the ocean to find her family.",
           "source": "https://thewaltdisneycompany.com/app/uploads/Finding-Dory-Ed-Guide.pdf"
         }
-      }
+      },
+      "editorialRarity": "rare"
     },
     {
       "id": "princess-and-the-frog",
@@ -767,15 +792,16 @@
           "text": "Walt Disney Animation Studios presents it as a musical.",
           "source": "https://www.disneyanimation.com/films/the-princess-and-the-frog/"
         },
-        "academy-award": {
-          "text": "The film received Academy Award nominations for Animated Feature and original songs.",
+        "original-song": {
+          "text": "Almost There and Down in New Orleans from the film were nominated for Music (Original Song).",
           "source": "https://www.oscars.org/oscars/ceremonies/2010/I"
         },
         "after-2000": {
           "text": "Disney lists the film release date as December 11, 2009.",
           "source": "https://movies.disney.com/the-princess-and-the-frog"
         }
-      }
+      },
+      "editorialRarity": "rare"
     }
   ]
 }

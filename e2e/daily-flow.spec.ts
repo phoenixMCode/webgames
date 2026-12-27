@@ -33,6 +33,7 @@ async function waitForEarnedReveal(page: Page, flowKey: string, date: string, re
   expect(transitionUntil - revealAt).toBe(1700);
   await page.clock.pauseAt(new Date(revealAt));
   await expect(page.locator(resultSelector)).toBeVisible();
+  await assertNoPageScroll(page);
   if (page.viewportSize()?.width === 390) {
     const result = await page.locator(resultSelector).boundingBox();
     const viewportHeight = await page.evaluate(() => innerHeight);
@@ -58,6 +59,7 @@ async function startWithCountdown(page: Page, name: RegExp, flowKey: string, dat
   await expect(page.locator('.launch-countdown')).toHaveCount(0);
   await expect(page.getByRole('timer')).toHaveAttribute('aria-label', '60 seconds remaining');
   await expect(page.locator('.question-card input').first()).toBeVisible();
+  await assertNoPageScroll(page);
   if (page.viewportSize()?.width === 390) {
     const controls = await page.locator('.question-card input:visible, .question-card .submit-button:visible').evaluateAll((elements) => elements.map((element) => { const rect = element.getBoundingClientRect(); return { top: rect.top, bottom: rect.bottom }; }));
     const viewportHeight = await page.evaluate(() => innerHeight);
@@ -88,6 +90,7 @@ async function advanceThroughCountdown(page: Page) {
   });
   await page.clock.pauseAt(new Date(countdown.countdownUntil));
   await expect(page.getByRole('timer')).toHaveAttribute('aria-label', '60 seconds remaining');
+  await assertNoPageScroll(page);
 }
 
 async function finishLastTransition(page: Page, flowKey: string, date: string) {
@@ -112,7 +115,37 @@ async function prepare(page: Page, date = '2026-12-25T12:00:00Z') {
   await page.reload();
   const dialog = page.getByRole('dialog');
   if (await dialog.count()) await dialog.getByRole('button', { name: /got it/i }).click();
+  await assertNoPageScroll(page);
 }
+
+test('each pre-start game shell, picker, tutorial, and settings stay fixed and keep daily clues out of the DOM', async ({ page }) => {
+  await prepare(page);
+  const games = [
+    { name: 'Collector' as const, forbidden: ['A European route', 'eu-member', 'landlocked'] },
+    { name: 'Domino' as const, forbidden: ['A route through the inner system', 'Mercury', 'Venus'] },
+    { name: 'Footnote' as const, forbidden: ['In one city', 'Eiffel Tower', 'Louvre Museum'] },
+  ];
+  for (const game of games) {
+    await chooseGame(page, game.name);
+    const firstVisitHelp = page.getByRole('dialog', { name: `How to play ${game.name}` });
+    if (await firstVisitHelp.count()) await firstVisitHelp.getByRole('button', { name: /got it/i }).click();
+    await page.getByRole('button', { name: 'Choose game' }).click();
+    await expect(page.getByRole('menu', { name: 'Choose a daily game' })).toBeVisible();
+    await assertNoPageScroll(page);
+    await page.keyboard.press('Escape');
+    await page.getByRole('button', { name: 'Settings' }).click();
+    await expect(page.getByRole('dialog', { name: 'Settings' })).toBeVisible();
+    await assertNoPageScroll(page);
+    await page.keyboard.press('Escape');
+    await page.getByRole('button', { name: 'How to play' }).click();
+    await expect(page.getByRole('dialog', { name: `How to play ${game.name}` })).toBeVisible();
+    await assertNoPageScroll(page);
+    await page.keyboard.press('Escape');
+    const text = await page.locator('body').textContent();
+    for (const clue of game.forbidden) expect(text).not.toContain(clue);
+    await assertNoPageScroll(page);
+  }
+});
 
 test('Collector starts once and automatically scores three timed rounds into a spoiler-free daily total', async ({ page }) => {
   test.setTimeout(60_000);
@@ -174,16 +207,16 @@ test("today's everyday round locks a full-trait Tesla answer for a one-time Spec
   await waitForEarnedReveal(page, flowKey, date, '.compact-result');
   await expect(page.locator('.round-score-breakdown .jackpot-bonus')).toContainText('Tesla Model 3');
   await page.clock.runFor(600);
-  await expect(page.locator('.round-total-panel strong')).toContainText('44.75 points');
+  await expect(page.locator('.round-total-panel strong')).toContainText('44 points');
   const saved = await page.evaluate(([key, day]) => JSON.parse(localStorage.getItem(key) ?? '{}').days?.[day]?.['gk-02-1'], ['daily-puzzle-hub.collector.v3', date]);
   expect(saved.baseScore).toBe(14);
-  expect(saved.bonusScore).toBe(30.75);
-  expect(saved.score).toBe(44.75);
+  expect(saved.bonusScore).toBe(30);
+  expect(saved.score).toBe(44);
   expect(saved.roundBreakdown.jackpotAnswerIds).toEqual(['tesla-model-3']);
   expect(saved.answerIds).toContain('electric-car');
 });
 
-test('mobile food round accepts common names, keeps unknown text, and rejects alias duplicates before scoring', async ({ page }) => {
+test('mobile food round accepts berries, keeps unknown text, and rejects duplicate aliases before scoring', async ({ page }) => {
   test.setTimeout(60_000);
   const date = '2026-12-26';
   const flowKey = 'daily-puzzle-hub.collector.flow.v1';
@@ -195,18 +228,19 @@ test('mobile food round accepts common names, keeps unknown text, and rejects al
   await page.getByRole('button', { name: /submit and score/i }).click();
   await waitForEarnedReveal(page, flowKey, date, '.compact-result');
   await advanceThroughCountdown(page);
+  const foodDeadline = await page.evaluate(([key, day]) => JSON.parse(localStorage.getItem(key) ?? '{}')[day]?.deadlineAt, [flowKey, date]);
 
   await fields.nth(0).fill('kiwifruit');
   await expect(fields.nth(0)).toHaveValue('kiwifruit');
   await expect(page.getByRole('listbox')).toHaveCount(0);
   await fields.nth(1).fill('strawberries');
-  await fields.nth(2).fill('berries');
+  await fields.nth(2).fill('kiwi fruit');
   await expect(fields.nth(0)).toHaveValue('Kiwi');
   await expect(fields.nth(1)).toHaveValue('Strawberry');
   await page.getByRole('button', { name: /submit and score/i }).click();
-  await expect(fields.nth(2)).toHaveValue('berries');
+  await expect(fields.nth(2)).toHaveValue('Kiwi');
   await expect(fields.nth(2)).toHaveAttribute('aria-invalid', 'true');
-  await expect(page.locator('.answer-explanation')).toContainText('Could be more than one food; add detail');
+  await expect(page.locator('.feedback-banner')).toContainText('Each of your three answers must be different');
 
   await fields.nth(2).fill('Atlantis');
   await page.getByRole('button', { name: /submit and score/i }).click();
@@ -221,14 +255,16 @@ test('mobile food round accepts common names, keeps unknown text, and rejects al
   await expect(fields.nth(0)).toBeFocused();
   const rejected = await page.evaluate(([key, day]) => JSON.parse(localStorage.getItem(key) ?? '{}')[day], [flowKey, date]);
   expect(rejected?.submitted).not.toBe(true);
+  expect(rejected?.deadlineAt).toBe(foodDeadline);
 
-  await fields.nth(2).fill('blueberries');
+  await fields.nth(1).fill('strawberries');
+  await fields.nth(2).fill('berries');
   await page.getByRole('button', { name: /submit and score/i }).click();
   await waitForEarnedReveal(page, flowKey, date, '.compact-result');
   const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('daily-puzzle-hub.collector.v3') ?? 'null'));
   expect(saved.days[date]['gk-01-2']).toMatchObject({
     submitted: true,
-    answerIds: ['fdc-2709239', 'fdc-2709283', 'fdc-2709275'],
+    answerIds: ['fdc-2709239', 'fdc-2709283', 'mixed-berries'],
     matchedTraitIds: ['fruit', 'plant-based'],
     missingTraitIds: ['grain', 'baked', 'sweet'],
   });
@@ -329,6 +365,36 @@ test('Domino keeps retrying misses free until the original deadline, then times 
   expect(saved.rounds[0].score).toBe(0);
   expect(saved.rounds.filter((round: { scored: boolean }) => round.scored)).toHaveLength(1);
   await expect(page.locator('.compact-result.chain-feedback')).toContainText('0 points');
+});
+
+test('Footnote rejects an unknown answer without advancing or resetting time, then accepts the Olympic-events paraphrase', async ({ page }) => {
+  const date = '2026-12-27';
+  const flowKey = 'daily-puzzle-hub.footnote.flow.v2';
+  await prepare(page, `${date}T12:00:00Z`);
+  await chooseGame(page, 'Footnote');
+  const help = page.getByRole('dialog', { name: 'How to play Footnote' });
+  if (await help.count()) await help.getByRole('button', { name: /got it/i }).click();
+  await assertNoPageScroll(page);
+  await startWithCountdown(page, /open the archive/i, flowKey, date);
+  const initial = await page.evaluate(([key, day]) => JSON.parse(localStorage.getItem(key) ?? '{}')[day], [flowKey, date]);
+  const deadline = initial.deadlineAt;
+  const input = page.getByRole('textbox', { name: 'Your connection' });
+  await input.fill('they have a stadium');
+  await page.getByRole('button', { name: /submit connection/i }).click();
+  await expect(page.getByRole('status').filter({ hasText: 'Not accepted' })).toBeVisible();
+  await expect(page.getByRole('timer')).toHaveAttribute('aria-label', '60 seconds remaining');
+  const flow = await page.evaluate(([key, day]) => JSON.parse(localStorage.getItem(key) ?? '{}')[day], [flowKey, date]);
+  let saved = await page.evaluate(([key, day]) => JSON.parse(localStorage.getItem(key) ?? '{}')[day], ['daily-puzzle-hub.footnote.daily.v2', date]);
+  expect(flow).toMatchObject({ phase: 'running', deadlineAt: deadline, roundIndex: 0 });
+  expect(saved.rounds[0]).toMatchObject({ attempted: false, score: 0, guess: 'they have a stadium' });
+  await assertNoPageScroll(page);
+
+  await input.fill('all three have men’s and women’s Olympic events');
+  await page.getByRole('button', { name: /submit connection/i }).click();
+  await expect.poll(async () => page.evaluate(([key, day]) => JSON.parse(localStorage.getItem(key) ?? '{}')[day]?.phase, [flowKey, date])).toBe('feedback');
+  saved = await page.evaluate(([key, day]) => JSON.parse(localStorage.getItem(key) ?? '{}')[day], ['daily-puzzle-hub.footnote.daily.v2', date]);
+  expect(saved.rounds[0]).toMatchObject({ attempted: true, score: 1.5, base: 1, bonus: 0.5, tier: 'rare', connectionIndex: expect.any(Number) });
+  await assertNoPageScroll(page);
 });
 
 test('Domino rejects a wrong prefix without consuming the round, then accepts a valid city', async ({ page }) => {

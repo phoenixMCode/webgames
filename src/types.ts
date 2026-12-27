@@ -1,13 +1,13 @@
 export type Trait = { id: string; label: string };
 export type Fact = { text: string; source: string };
-export type Answer = { id: string; canonical: string; aliases: string[]; editorialDifficulty?: 'deep-cut'; facts: Record<string, Fact> };
+export type Answer = { id: string; canonical: string; aliases: string[]; editorialDifficulty?: 'deep-cut'; editorialRarity?: Exclude<import('./lib/rarity').RarityTier, 'special'>; facts: Record<string, Fact> };
 export type Topic = { id: string; category: string; answerType: string; traits: Trait[]; answers: Answer[] };
 export type Round = { id: string; topicId: string; title: string; prompt: string; requiredTraitIds: string[] };
 export type Day = { date: string; rounds: Round[] };
 export type CollectorHitScore = { answerId: string; traitId: string; tier: import('./lib/rarity').RarityTier; base: 1; bonus: number; total: number };
 export type CollectorTraitScore = { traitId: string; hits: CollectorHitScore[]; base: number; bonus: number; total: number };
 export type CollectorScoreBreakdown = {
-  scoringVersion: 3;
+  scoringVersion: 4;
   traitScores: CollectorTraitScore[];
   hitBase: number;
   rarityBonus: number;
@@ -27,7 +27,7 @@ export type RoundProgress = {
   missingTraitIds: string[];
   deadlineAt?: number;
   draftInputs?: string[];
-  scoringVersion?: 2 | 3;
+  scoringVersion?: 2 | 3 | 4;
   baseScore?: number;
   bonusScore?: number;
   earnedTiers?: import('./lib/rarity').RarityTier[];

@@ -922,8 +922,11 @@
       "aliases": [
         "e-scooter",
         "escooter",
-        "electric kick scooter"
+        "e scooter",
+        "electric kick scooter",
+        "battery electric scooter"
       ],
+      "editorialRarity": "common",
       "facts": {
         "electric": {
           "text": "An electric scooter is a low-speed electric-powered conveyance.",
@@ -936,6 +939,20 @@
         "wheels": {
           "text": "An electric scooter is a wheeled conveyance.",
           "source": "https://www.transportation.gov/rural/electric-vehicles/ev-toolkit/electric-micromobility"
+        }
+      }
+    },
+    {
+      "id": "jukebox",
+      "canonical": "Jukebox",
+      "aliases": [
+        "juke box"
+      ],
+      "editorialRarity": "common",
+      "facts": {
+        "music": {
+          "text": "A jukebox plays a selected recording of music.",
+          "source": "https://dictionary.cambridge.org/dictionary/english/jukebox"
         }
       }
     },
@@ -959,7 +976,8 @@
           "text": "A school bus is a road vehicle with wheels.",
           "source": "https://afdc.energy.gov/vehicles/electric-school-buses-p1-m2"
         }
-      }
+      },
+      "editorialRarity": "rare"
     },
     {
       "id": "violin",
@@ -1145,7 +1163,8 @@
           "text": "The Model 3 media player can play music from supported services and connected devices.",
           "source": "https://www.tesla.com/ownersmanual/model3/en_ae/GUID-7A85FB6B-9DF6-4C55-A2F9-793207E48E9D.html"
         }
-      }
+      },
+      "editorialRarity": "rare"
     }
   ]
 }

@@ -508,7 +508,8 @@
           "text": "Water polo is played by swimmers in a pool.",
           "source": "https://www.worldaquatics.com/water-polo"
         }
-      }
+      },
+      "editorialRarity": "rare"
     },
     {
       "id": "general-team-handball",
@@ -597,7 +598,8 @@
           "text": "Players strike a small ball with rackets in squash.",
           "source": "https://www.worldsquash.org/squash/"
         }
-      }
+      },
+      "editorialRarity": "rare"
     },
     {
       "id": "padel",
@@ -627,7 +629,8 @@
           "source": "https://www.padelfip.com/what-is-padel/"
         }
       },
-      "editorialDifficulty": "deep-cut"
+      "editorialDifficulty": "deep-cut",
+      "editorialRarity": "rare"
     },
     {
       "id": "american-football",

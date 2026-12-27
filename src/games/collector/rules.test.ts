@@ -1,7 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { assessAnswers, days, ensureTopicDataLoaded, questionAnswerIndex, resolveAnswer, resolveAnswerInput, scoreCollectorRound, topicById } from './rules';
+import { assessAnswers, collectorEntityTier, days, ensureTopicDataLoaded, questionAnswerIndex, resolveAnswer, resolveAnswerInput, scoreCollectorRound, topicById } from './rules';
 import type { Topic } from '../../types';
-import { rarityForOptionCount } from '../../lib/rarity';
 
 describe('Collector answer lookup and scoring', () => {
   const science = topicById.get('planets')!;
@@ -34,6 +33,12 @@ describe('Collector answer lookup and scoring', () => {
     for (const alias of ['EV', 'battery electric vehicle', 'battery electric car', 'electric automobile']) expect(resolveAnswer(alias, objects)?.id).toBe('electric-car');
     expect(resolveAnswer('Car', objects)?.id).toBe('car');
     expect(resolveAnswer('Car', objects)?.facts.electric).toBeUndefined();
+    const scooter = resolveAnswer('electric scooter', objects)!;
+    for (const alias of ['e scooter', 'e-scooter', 'escooter', 'battery electric scooter']) expect(resolveAnswer(alias, objects)?.id).toBe('electric-scooter');
+    expect(Object.keys(scooter.facts)).toEqual(['electric', 'transport', 'wheels']);
+    const jukebox = resolveAnswer('juke box', objects)!;
+    expect(jukebox.id).toBe('jukebox');
+    expect(Object.keys(jukebox.facts)).toEqual(['music']);
     expect(electric.facts).toMatchObject({ electric: { source: expect.stringMatching(/^https:\/\//) }, transport: { source: expect.stringMatching(/^https:\/\//) }, wheels: { source: expect.stringMatching(/^https:\/\//) } });
 
     const result = assessAnswers(['EV', 'clock', 'guitar'], objects, round);
@@ -42,7 +47,10 @@ describe('Collector answer lookup and scoring', () => {
 
     const exactMatch = assessAnswers(['Tesla Model 3', 'clock', 'violin'], objects, round);
     expect(exactMatch.kind).toBe('result');
-    if (exactMatch.kind === 'result') expect(scoreCollectorRound(exactMatch, objects, round)).toMatchObject({ jackpotAnswerIds: ['tesla-model-3'], jackpotBonus: 20, completionBonus: 5 });
+    if (exactMatch.kind === 'result') expect(scoreCollectorRound(exactMatch, round)).toMatchObject({ jackpotAnswerIds: ['tesla-model-3'], jackpotBonus: 20, completionBonus: 5 });
+
+    const addedEveryday = assessAnswers(['electric scooter', 'clock', 'jukebox'], objects, round);
+    expect(addedEveryday).toMatchObject({ kind: 'result', score: 5, matched: round.requiredTraitIds });
   });
 
   it('audits every scheduled Collector prompt, trait pool and authored alias without accepting unrelated guesses', async () => {
@@ -55,7 +63,7 @@ describe('Collector answer lookup and scoring', () => {
       for (const traitId of round.requiredTraitIds) {
         const pool = topic.answers.filter((answer) => Boolean(answer.facts[traitId]));
         expect(pool.length, `${day.date}/${round.id}/${traitId}: verified pool`).toBeGreaterThan(0);
-        expect(['common', 'uncommon', 'rare', 'deep-cut']).toContain(rarityForOptionCount(pool.length));
+        expect(pool.every((answer) => ['common', 'uncommon', 'rare', 'deep-cut'].includes(collectorEntityTier(answer)))).toBe(true);
         for (const answer of [pool[0], pool.at(-1)!]) {
           expect(resolveAnswerInput(answer.canonical, topic), `${topic.id}/${answer.id} canonical`).toMatchObject({ kind: 'matched', answer });
           const alias = answer.aliases?.[0];
@@ -149,8 +157,8 @@ describe('Collector answer lookup and scoring', () => {
     const topic: Topic = {
       id: 'tier-test', category: 'Test', answerType: 'answer', traits: traits.map((id) => ({ id, label: id })), answers: [
         { id: 'one', canonical: 'One', aliases: ['first'], facts: { a: { text: 'a', source: 'https://example.test/a' }, b: { text: 'b', source: 'https://example.test/b' } } },
-        { id: 'two', canonical: 'Two', aliases: [], facts: { a: { text: 'a', source: 'https://example.test/a' }, c: { text: 'c', source: 'https://example.test/c' } } },
-        { id: 'three', canonical: 'Three', aliases: [], facts: { d: { text: 'd', source: 'https://example.test/d' }, e: { text: 'e', source: 'https://example.test/e' } } },
+        { id: 'two', canonical: 'Two', aliases: [], editorialRarity: 'rare', facts: { a: { text: 'a', source: 'https://example.test/a' }, c: { text: 'c', source: 'https://example.test/c' } } },
+        { id: 'three', canonical: 'Three', aliases: [], editorialRarity: 'deep-cut', facts: { d: { text: 'd', source: 'https://example.test/d' }, e: { text: 'e', source: 'https://example.test/e' } } },
         { id: 'four', canonical: 'Four', aliases: [], facts: { e: { text: 'e', source: 'https://example.test/e' } } },
         { id: 'five', canonical: 'Five', aliases: [], facts: { a: { text: 'a', source: 'https://example.test/a' } } },
       ],
@@ -159,8 +167,8 @@ describe('Collector answer lookup and scoring', () => {
     const result = assessAnswers(['One', 'Two', 'Three'], topic, round);
     expect(result.kind).toBe('result');
     if (result.kind !== 'result') throw new Error('expected a scored result');
-    const score = scoreCollectorRound(result, topic, round);
-    expect(score).toMatchObject({ hitBase: 6, completionBonus: 5, jackpotAnswerIds: [], jackpotBonus: 0, base: 11, bonus: 6, total: 17 });
+    const score = scoreCollectorRound(result, round);
+    expect(score).toMatchObject({ scoringVersion: 4, hitBase: 6, rarityBonus: 3, completionBonus: 5, jackpotAnswerIds: [], jackpotBonus: 0, base: 11, bonus: 3, total: 14 });
     expect(score.traitScores.find((trait) => trait.traitId === 'a')?.hits).toHaveLength(2);
     expect(score.traitScores.reduce((sum, trait) => sum + trait.total, score.completionBonus + score.jackpotBonus)).toBe(score.total);
     expect(assessAnswers(['One', 'first', 'Three'], topic, round).kind).toBe('duplicate');
@@ -179,12 +187,12 @@ describe('Collector answer lookup and scoring', () => {
     const round = { id: 'jackpot-round', topicId: topic.id, title: 'Test', prompt: 'Test', requiredTraitIds: traits };
     const almost = assessAnswers(['Almost', 'Last', 'Spare'], topic, round);
     expect(almost.kind).toBe('result');
-    if (almost.kind === 'result') expect(scoreCollectorRound(almost, topic, round)).toMatchObject({ completionBonus: 5, jackpotAnswerIds: [], jackpotBonus: 0 });
+    if (almost.kind === 'result') expect(scoreCollectorRound(almost, round)).toMatchObject({ completionBonus: 5, jackpotAnswerIds: [], jackpotBonus: 0 });
 
     const doubleJackpot = assessAnswers(['Full one', 'Full two', 'Spare'], topic, round);
     expect(doubleJackpot.kind).toBe('result');
     if (doubleJackpot.kind === 'result') {
-      const score = scoreCollectorRound(doubleJackpot, topic, round);
+      const score = scoreCollectorRound(doubleJackpot, round);
       expect(score).toMatchObject({ hitBase: 10, completionBonus: 5, jackpotAnswerIds: ['full-one', 'full-two'], jackpotBonus: 40, base: 15, bonus: 60, total: 75, tiers: ['special'] });
     }
   });
@@ -198,6 +206,35 @@ describe('Collector answer lookup and scoring', () => {
     expect(result.score).toBe(4);
     expect(result.matched).toEqual(['north-america', 'asia', 'island-country', 'tropical']);
     expect(result.missing).toEqual(['landlocked']);
+  });
+
+  it('uses editorial entity rarity independently of trait-pool size', () => {
+    const entities = [
+      { id: 'common', canonical: 'Common', aliases: [], facts: { a: { text: 'a', source: 'https://example.test/a' } } },
+      { id: 'rare', canonical: 'Rare', aliases: [], editorialRarity: 'rare' as const, facts: { a: { text: 'a', source: 'https://example.test/a' } } },
+      { id: 'deep', canonical: 'Deep', aliases: [], editorialRarity: 'deep-cut' as const, facts: { a: { text: 'a', source: 'https://example.test/a' } } },
+      ...['b','c','d','e'].map((id) => ({ id, canonical: id.toUpperCase(), aliases: [], facts: { [id]: { text: id, source: `https://example.test/${id}` } } })),
+    ];
+    const topic: Topic = { id: 'entity-rarity-test', category: 'Test', answerType: 'answer', traits: ['a','b','c','d','e'].map((id) => ({ id, label: id })), answers: entities };
+    const round = { id: 'entity-rarity-round', topicId: topic.id, title: 'Test', prompt: 'Test', requiredTraitIds: ['a','b','c','d','e'] };
+    expect(entities.slice(0, 3).map(collectorEntityTier)).toEqual(['common', 'rare', 'deep-cut']);
+    const result = assessAnswers(['Common', 'Rare', 'Deep'], topic, round);
+    expect(result.kind).toBe('result');
+    if (result.kind !== 'result') throw new Error('expected scored result');
+    const score = scoreCollectorRound(result, round);
+    expect(score.traitScores.find((entry) => entry.traitId === 'a')?.hits.map((hit) => hit.tier)).toEqual(['common', 'rare', 'deep-cut']);
+    expect(score.rarityBonus).toBe(1.5);
+    expect(score.total).toBe(score.base + score.bonus);
+  });
+
+  it('keeps at least one Common and one explicit Rare scorer in every scheduled round', async () => {
+    await ensureTopicDataLoaded('foods');
+    for (const day of days) for (const round of day.rounds) {
+      const topic = topicById.get(round.topicId)!;
+      const eligible = topic.answers.filter((answer) => round.requiredTraitIds.some((traitId) => Boolean(answer.facts[traitId])));
+      expect(eligible.some((answer) => collectorEntityTier(answer) === 'common'), `${day.date} ${round.id} has a Common choice`).toBe(true);
+      expect(eligible.some((answer) => answer.editorialRarity === 'rare'), `${day.date} ${round.id} has an explicit Rare choice`).toBe(true);
+    }
   });
 
   it('resolves common additions across the active everyday topic banks', () => {
@@ -238,7 +275,9 @@ describe('Collector answer lookup and scoring', () => {
     expect(resolveAnswer('Mango, dried', foods)?.id).toBe('fdc-2709205');
     expect(resolveAnswer('Rice', foods)?.id).toBe('rice');
     expect(resolveAnswerInput('mangoes', foods).kind).toBe('matched');
-    expect(resolveAnswerInput('berries', foods).kind).toBe('ambiguous');
+    expect(resolveAnswer('berries', foods)?.id).toBe('mixed-berries');
+    expect(resolveAnswer('berry mix', foods)?.id).toBe('mixed-berries');
+    expect(resolveAnswerInput('blue berries', foods)).toMatchObject({ kind: 'matched', answer: { id: 'fdc-2709275' } });
     expect(resolveAnswerInput('Atlantis', foods).kind).toBe('unknown');
     expect(resolveAnswerInput('Barc', { id: 'ambiguous-food-test', category: 'Food', answerType: 'food', traits: [], answers: [
       { id: 'one', canonical: 'Bark', aliases: [], facts: {} }, { id: 'two', canonical: 'Bare', aliases: [], facts: {} },
@@ -266,8 +305,24 @@ describe('Collector answer lookup and scoring', () => {
       const exactMatches = topic.answers.filter((answer) => round.requiredTraitIds.every((trait) => Boolean(answer.facts[trait])));
       expect(exactMatches.length, `${date} ${round.id} exact jackpot`).toBeGreaterThan(0);
       expect(exactMatches.some((answer) => answer.editorialDifficulty === 'deep-cut'), `${date} ${round.id} hidden difficult answer`).toBe(true);
+      const eligible = topic.answers.filter((answer) => round.requiredTraitIds.some((trait) => Boolean(answer.facts[trait])));
+      expect(eligible.some((answer) => collectorEntityTier(answer) === 'common'), `${date} ${round.id} common benchmark`).toBe(true);
+      expect(eligible.some((answer) => answer.editorialRarity === 'rare'), `${date} ${round.id} rare benchmark`).toBe(true);
       for (const trait of round.requiredTraitIds) expect(topic.answers.filter((answer) => Boolean(answer.facts[trait])).length, `${date} ${round.id} ${trait}`).toBeGreaterThanOrEqual(5);
     }
+  });
+
+  it('keeps future animated-film criteria factual and verifies original-song jackpots', () => {
+    const films = topicById.get('animated-films')!;
+    const future = days.filter((day) => day.date >= '2026-12-30').flatMap((day) => day.rounds.filter((round) => round.topicId === films.id));
+    expect(future).toHaveLength(3);
+    for (const round of future) {
+      expect(round.requiredTraitIds).toContain('original-song');
+      expect(films.answers.filter((answer) => Boolean(answer.facts['original-song'])).length).toBeGreaterThanOrEqual(5);
+      expect(films.answers.some((answer) => round.requiredTraitIds.every((trait) => Boolean(answer.facts[trait])) && answer.editorialDifficulty === 'deep-cut')).toBe(true);
+    }
+    expect(films.answers.find((answer) => answer.id === 'princess-and-the-frog')?.facts['academy-award']).toBeUndefined();
+    expect(films.answers.find((answer) => answer.id === 'princess-and-the-frog')?.facts['original-song']?.source).toContain('oscars.org');
   });
 
   it('recognizes additional source-backed familiar wildlife in the broad animal bank', () => {

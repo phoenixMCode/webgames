@@ -11,7 +11,7 @@ import animalsGeneralData from '../../../content/collector/v2/topics/animals-gen
 import everydayObjectsData from '../../../content/collector/v2/topics/everyday-objects.json';
 import sportsGeneralData from '../../../content/collector/v2/topics/sports-general.json';
 import type { Answer, CollectorScoreBreakdown, Day, Round, Topic } from '../../types';
-import { rarityForOptionCount, rarityMultiplier } from '../../lib/rarity';
+import { rarityMultiplier, type RarityTier } from '../../lib/rarity';
 
 export const days = daysData as Day[];
 const manualFoods = foodsData as unknown as Topic;
@@ -26,7 +26,11 @@ export function ensureTopicDataLoaded(topicId: string): Promise<void> {
   if (topicId !== 'foods' || foodBankPromise) return foodBankPromise ?? Promise.resolve();
   foodBankPromise = import('../../../content/collector/v2/foods-fndds-open.json').then((module) => {
     const known = new Set(expandedFoods.answers.map((answer) => answer.id));
-    expandedFoods.answers.push(...(module.default as { answers: Answer[] }).answers.filter((answer) => !known.has(answer.id)));
+    const generated = (module.default as { answers: Answer[] }).answers.filter((answer) => !known.has(answer.id));
+    // `berries` is curated as a distinct, general food answer in the manual
+    // bank. Remove legacy USDA survey aliases that collide across berry types.
+    for (const answer of generated) answer.aliases = answer.aliases.filter((alias) => normalizeAnswer(alias) !== 'berries');
+    expandedFoods.answers.push(...generated);
     foodBankLoaded = true;
     topicIndexCache.delete(expandedFoods);
     for (const key of [...roundIndexCache.keys()]) if (key.startsWith('foods:')) roundIndexCache.delete(key);
@@ -106,6 +110,10 @@ export function resolveAnswer(input: string, topic: Topic): Answer | undefined {
 
 export type AnswerResolution = { kind: 'matched'; answer: Answer } | { kind: 'unknown' } | { kind: 'ambiguous' };
 
+export function collectorEntityTier(answer: Answer): Exclude<RarityTier, 'special'> {
+  return answer.editorialRarity ?? (answer.editorialDifficulty === 'deep-cut' ? 'deep-cut' : 'common');
+}
+
 export function resolveAnswerInput(input: string, topic: Topic): AnswerResolution {
   const normalized = normalizeAnswer(input);
   if (!normalized) return { kind: 'unknown' };
@@ -137,12 +145,11 @@ export function assessAnswers(inputs: string[], topic: Topic, round: Round) {
   return { kind: 'result' as const, answers, matched, missing, score: matched.length };
 }
 
-export function scoreCollectorRound(result: Extract<ReturnType<typeof assessAnswers>, { kind: 'result' }>, topic: Topic, round: Round): CollectorScoreBreakdown {
-  const indexes = questionAnswerIndex(topic, round);
+export function scoreCollectorRound(result: Extract<ReturnType<typeof assessAnswers>, { kind: 'result' }>, round: Round): CollectorScoreBreakdown {
   const jackpots = result.answers.filter((answer) => round.requiredTraitIds.every((traitId) => Boolean(answer.facts[traitId])));
   const traitScores = round.requiredTraitIds.map((traitId) => {
     const hits = result.answers.filter((answer) => Boolean(answer.facts[traitId])).map((answer) => {
-      const tier = jackpots.some((jackpot) => jackpot.id === answer.id) ? 'special' as const : rarityForOptionCount(indexes.get(traitId)?.length ?? 0);
+      const tier: RarityTier = jackpots.some((jackpot) => jackpot.id === answer.id) ? 'special' : collectorEntityTier(answer);
       const bonus = rarityMultiplier[tier] - 1;
       return { answerId: answer.id, traitId, tier, base: 1 as const, bonus, total: 1 + bonus };
     });
@@ -156,7 +163,7 @@ export function scoreCollectorRound(result: Extract<ReturnType<typeof assessAnsw
   const bonus = rarityBonus + jackpotBonus;
   const tiers = traitScores.flatMap((trait) => trait.hits.map((hit) => hit.tier));
   return {
-    scoringVersion: 3,
+    scoringVersion: 4,
     traitScores,
     hitBase,
     rarityBonus,
