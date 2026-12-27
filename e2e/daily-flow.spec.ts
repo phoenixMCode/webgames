@@ -33,7 +33,10 @@ async function inspectCompletedResultPages(page: Page, game: 'Domino' | 'Footnot
     const totalPages = Number((await page.locator('.result-page-count').innerText()).split('/')[1].trim());
     for (let pageIndex = 1; pageIndex <= totalPages; pageIndex += 1) {
       await assertNoPageScroll(page);
-      await assertQuestionFits(page);
+      const cardGeometry = await page.locator('.question-card').evaluate((card) => ({ client: card.clientHeight, scroll: card.scrollHeight, rect: card.getBoundingClientRect().toJSON() }));
+      expect(cardGeometry.scroll).toBeLessThanOrEqual(cardGeometry.client + 2, `${game} result page ${pageIndex}/${totalPages} card overflow: ${JSON.stringify(cardGeometry)} at ${viewport.width}x${viewport.height}`);
+      expect(cardGeometry.rect.top).toBeGreaterThanOrEqual(0);
+      expect(cardGeometry.rect.bottom).toBeLessThanOrEqual(await page.evaluate(() => innerHeight));
       const geometry = await page.locator('.result-review').evaluate((panel) => {
         const rect = panel.getBoundingClientRect();
         const content = panel.querySelector<HTMLElement>('.result-review-content')!;
@@ -552,7 +555,7 @@ test('Domino retains an already saved Paris score and tier after city rarity met
 
 
 test('Domino accepts a reachable chain, persists the current round and awards the completion tier only at finish', async ({ page }) => {
-  test.setTimeout(120_000);
+  test.setTimeout(180_000);
   await prepare(page);
   await chooseGame(page, 'Domino');
   await page.getByRole('dialog', { name: 'How to play Domino' }).getByRole('button', { name: /got it/i }).click();

@@ -125,6 +125,7 @@ body{position:relative}
 .collector-play-shell[data-phase="complete"] .scene-window,.collector-play-shell[data-phase="complete"] .round-progress{display:none!important}
 .main-layout[data-phase="complete"] .question-card{display:flex;flex-direction:column;min-height:0;padding-bottom:10px}
 .main-layout[data-phase="complete"] .question-card>.result-review{flex:1 1 0%;height:0;min-height:0;margin:0}
+.main-layout[data-phase="complete"] .result-review{animation:none!important}
 .main-layout[data-phase="complete"] .scene-window{display:none!important}
 .domino-play-shell[data-phase="complete"] .question-card>.domino-progress,.domino-play-shell[data-phase="complete"] .question-card>.chain-anchor-label,.domino-play-shell[data-phase="complete"] .question-card>.required-letter,.domino-play-shell[data-phase="complete"] .question-card>h2,.domino-play-shell[data-phase="complete"] .question-card>.question-prompt{display:none!important}
 .footnote-play-shell[data-phase="complete"] .question-card>.domino-progress,.footnote-play-shell[data-phase="complete"] .question-card>h2,.footnote-play-shell[data-phase="complete"] .question-card>.question-prompt,.footnote-play-shell[data-phase="complete"] .question-card>.footnote-clues{display:none!important}
@@ -176,6 +177,7 @@ body{position:relative}
   .main-layout[data-phase="complete"]>.game-column{height:100%;min-height:0;gap:3px}
   .main-layout[data-phase="complete"] .game-heading{min-height:25px}
   .main-layout[data-phase="complete"] .question-card{flex:1 1 0%;height:0;min-height:0;padding:6px}
+  .main-layout[data-phase="complete"] .domino-result-review,.main-layout[data-phase="complete"] .footnote-result-review{padding:5px;gap:2px}
 }
 @media(prefers-reduced-motion:reduce){.main-layout .start-challenge-button{transition:none}}
 .app-shell.challenge-active .collector-play-shell .question-card,.app-shell.challenge-active .domino-play-shell .question-card,.app-shell.challenge-active .footnote-play-shell .question-card{padding-bottom:12px!important}
