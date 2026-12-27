@@ -117,10 +117,27 @@ export default function FootnoteGame({ date, onSound }: { date: string; onSound:
   const shareText = `FOOTNOTE · ${date}\n${formatPoints(score)}/9 points\n${run.rounds.map((round, i) => `${i + 1}: ${formatPoints(round.score)} pts${round.tier ? ` (${round.tier})` : ''}`).join('\n')}\n${streak} day streak`;
 
   return <main id="main" className={`main-layout single-game-layout footnote-play-shell ${flow.phase === 'countdown' || flow.phase === 'running' || flow.phase === 'feedback' ? 'active-flow' : ''}`}>
-    <div className="archive-atmosphere" aria-hidden="true"><span className="archive-arch"/><span className="archive-page page-a"/><span className="archive-page page-b"/><span className="archive-dust"/></div>
+    <div className="archive-atmosphere" aria-hidden="true"><span className="archive-arch"/><span className="archive-shelf shelf-left"/><span className="archive-shelf shelf-right"/><span className="archive-dust"/></div>
     <section className="game-column">
       <div className="game-heading"><div><p className="eyebrow">DAILY ARCHIVE QUEST</p><h1>Footnote</h1></div><div className="daily-stats"><b>{formatPoints(displayScore)}</b> / 9 points <span className="stat-dot">·</span><b>{streak}</b> day streak</div></div>
-      <div className="scene-window archive-scene-window" aria-hidden="true" />
+      <div className={`scene-window archive-scene-window archive-phase-${flow.phase} ${flow.phase === 'feedback' && feedback.visible ? accepted ? 'archive-linked' : 'archive-missed' : ''}`} aria-hidden="true">
+        <div className="archive-desk-light" />
+        <div className="archive-folios">
+          {[0, 1, 2].map((page) => <div className={`archive-folio archive-folio-${page + 1}`} key={page}>
+            <span className="archive-folio-tab">FILE 0{page + 1}</span>
+            <i /><i /><i />
+            <b aria-hidden="true">{page === 0 ? '⌑' : page === 1 ? '⌁' : '⌘'}</b>
+          </div>)}
+        </div>
+        <svg className="archive-thread" viewBox="0 0 600 90" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M80 60 C155 12 190 76 260 45 S370 18 420 50 S500 72 535 30" />
+          <circle cx="80" cy="60" r="5"/><circle cx="260" cy="45" r="5"/><circle cx="535" cy="30" r="5"/>
+        </svg>
+        {flow.phase === 'feedback' && feedback.visible && <div className={`archive-stamp ${accepted ? 'earned' : 'missed'}`}>
+          <b>{accepted ? (progress.tier ? tierLabel(progress.tier) : 'Common') : 'KEEP SEARCHING'}</b>
+          {accepted && <span>+{formatPoints(progress.score)} PTS</span>}
+        </div>}
+      </div>
       <section className={`question-card footnote-card ${flow.phase === 'countdown' ? 'countdown-state' : flow.phase === 'feedback' ? 'feedback-state' : ''}`} aria-label={promptRevealed ? `Footnote question ${index + 1}` : 'Footnote daily archive'}>
         <div className="question-topline"><span className="category-label">{promptRevealed ? `QUESTION ${index + 1} / 3 · THREE CLUES` : 'DAILY ARCHIVE'}</span><span className="progress-label">{flow.phase === 'countdown' ? 'GET READY' : flow.phase === 'running' && seconds !== undefined ? <Countdown seconds={seconds} /> : flow.phase === 'ready' ? 'READY' : flow.phase === 'feedback' && !feedback.visible ? 'SCORE LOCKED' : `${formatPoints(score)} PTS`}</span></div>
         {flow.phase === 'countdown' && <StartCountdown seconds={feedback.secondsUntilPrompt} />}
