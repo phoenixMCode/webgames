@@ -720,6 +720,17 @@
           "source": "https://movies.disney.com/encanto"
         }
       }
+    },
+    {
+      "id": "finding-dory",
+      "canonical": "Finding Dory",
+      "aliases": ["Dory movie", "Disney Pixar Finding Dory"],
+      "facts": {
+        "animated": { "text": "Finding Dory is an animated feature film.", "source": "https://thewaltdisneycompany.com/app/uploads/Finding-Dory-Ed-Guide.pdf" },
+        "pixar": { "text": "Finding Dory is a Disney and Pixar film.", "source": "https://thewaltdisneycompany.com/app/uploads/Finding-Dory-Ed-Guide.pdf" },
+        "after-2000": { "text": "Finding Dory was released in 2016.", "source": "https://thewaltdisneycompany.com/app/uploads/Finding-Dory-Ed-Guide.pdf" },
+        "ocean-story": { "text": "The film follows Dory on an adventure across the ocean to find her family.", "source": "https://thewaltdisneycompany.com/app/uploads/Finding-Dory-Ed-Guide.pdf" }
+      }
     }
   ]
 }

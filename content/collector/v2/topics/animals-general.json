@@ -968,6 +968,29 @@
         "lays-eggs": { "text": "Female bullfrogs lay eggs in water.", "source": "https://www.britannica.com/animal/bullfrog" },
         "wild": { "text": "Bullfrogs live in wild freshwater habitats.", "source": "https://www.britannica.com/animal/bullfrog" }
       }
+    },
+    {
+      "id": "dragonfly",
+      "canonical": "Dragonfly",
+      "aliases": ["dragonflies"],
+      "facts": {
+        "insect": { "text": "Dragonflies are insects.", "source": "https://www.nhm.ac.uk/discover/dragonflies-the-ultimate-hunters.html" },
+        "aquatic": { "text": "Dragonfly nymphs live in water before becoming adults.", "source": "https://www.nhm.ac.uk/discover/dragonflies-the-ultimate-hunters.html" },
+        "lays-eggs": { "text": "Dragonflies lay eggs in or near water.", "source": "https://www.nhm.ac.uk/discover/dragonflies-the-ultimate-hunters.html" },
+        "can-fly": { "text": "Adult dragonflies fly using their wings.", "source": "https://www.nhm.ac.uk/discover/dragonflies-the-ultimate-hunters.html" },
+        "wild": { "text": "Dragonflies live in natural habitats near water.", "source": "https://www.nhm.ac.uk/discover/dragonflies-the-ultimate-hunters.html" }
+      }
+    },
+    {
+      "id": "grasshopper",
+      "canonical": "Grasshopper",
+      "aliases": ["grasshoppers"],
+      "facts": {
+        "insect": { "text": "Grasshoppers are insects in the order Orthoptera.", "source": "https://ask.ifas.ufl.edu/publication/in130" },
+        "lays-eggs": { "text": "Female grasshoppers deposit eggs in soil.", "source": "https://ask.ifas.ufl.edu/publication/in130" },
+        "can-fly": { "text": "Adult American grasshoppers have fully developed wings.", "source": "https://ask.ifas.ufl.edu/publication/in130" },
+        "wild": { "text": "American grasshoppers are found in natural habitats across Florida, Mexico, and the Bahamas.", "source": "https://ask.ifas.ufl.edu/publication/in130" }
+      }
     }
   ]
 }

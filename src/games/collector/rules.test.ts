@@ -25,6 +25,55 @@ describe('Collector answer lookup and scoring', () => {
     ] }).kind).toBe('ambiguous');
   });
 
+  it('recognizes battery-electric cars as distinct from generic cars and scores their verified traits', () => {
+    const objects = topicById.get('everyday-objects')!;
+    const round = days.find((day) => day.date === '2026-12-27')!.rounds.find((item) => item.topicId === objects.id)!;
+    const electric = resolveAnswer('electric car', objects)!;
+    expect(electric.id).toBe('electric-car');
+    for (const alias of ['EV', 'battery electric vehicle', 'battery electric car', 'electric automobile']) expect(resolveAnswer(alias, objects)?.id).toBe('electric-car');
+    expect(resolveAnswer('Car', objects)?.id).toBe('car');
+    expect(resolveAnswer('Car', objects)?.facts.electric).toBeUndefined();
+    expect(electric.facts).toMatchObject({ electric: { source: expect.stringMatching(/^https:\/\//) }, transport: { source: expect.stringMatching(/^https:\/\//) }, wheels: { source: expect.stringMatching(/^https:\/\//) } });
+
+    const result = assessAnswers(['EV', 'clock', 'guitar'], objects, round);
+    expect(result).toMatchObject({ kind: 'result', score: 5, matched: ['tell-time', 'transport', 'wheels', 'electric', 'music'] });
+    expect(assessAnswers(['electric car', 'battery electric vehicle', 'clock'], objects, round).kind).toBe('duplicate');
+  });
+
+  it('adds real everyday EV variants and niche animal/heritage choices without counting aliases as coverage', () => {
+    const objects = topicById.get('everyday-objects')!;
+    for (const [name, id] of [
+      ['e-bike', 'electric-bicycle'], ['electric bike', 'electric-bicycle'], ['e-scooter', 'electric-scooter'],
+      ['battery electric school bus', 'electric-school-bus'], ['violoncello', 'cello'], ['sax', 'saxophone'],
+    ]) expect(resolveAnswer(name, objects)?.id, name).toBe(id);
+    expect(resolveAnswer('electric bus', objects)).toBeUndefined();
+
+    const animals = topicById.get('animals-general')!;
+    expect(resolveAnswer('dragonflies', animals)?.id).toBe('dragonfly');
+    expect(resolveAnswer('dragonfly', animals)?.facts).toMatchObject({ insect: expect.anything(), aquatic: expect.anything(), 'can-fly': expect.anything() });
+    expect(resolveAnswer('grasshopper', animals)?.facts['can-fly']).toBeDefined();
+
+    const heritage = topicById.get('heritage')!;
+    expect(resolveAnswer('Lepcis Magna', heritage)?.id).toBe('leptis-magna');
+    expect(resolveAnswer('Tombouctou', heritage)?.id).toBe('timbuktu');
+    expect(resolveAnswer('Kyoto temples', heritage)?.id).toBe('kyoto-historic-monuments');
+    expect(resolveAnswer('Historic Center of Mexico City', heritage)?.id).toBe('historic-mexico-city');
+
+    const films = topicById.get('animated-films')!;
+    expect(resolveAnswer('Dory movie', films)?.id).toBe('finding-dory');
+    expect(resolveAnswer('Finding Dory', films)?.facts['ocean-story']).toBeDefined();
+    const sports = topicById.get('sports-general')!;
+    expect(resolveAnswer('synchronized swimming', sports)?.id).toBe('artistic-swimming');
+    expect(resolveAnswer('springboard diving', sports)?.facts['water-sport']).toBeDefined();
+
+    const round = days.find((day) => day.date === '2026-12-27')!.rounds.find((item) => item.topicId === objects.id)!;
+    const traitCounts = Object.fromEntries(round.requiredTraitIds.map((trait) => [trait, objects.answers.filter((answer) => answer.facts[trait]).length]));
+    expect(traitCounts).toMatchObject({ electric: expect.any(Number), transport: expect.any(Number), wheels: expect.any(Number), music: expect.any(Number), 'tell-time': expect.any(Number) });
+    for (const trait of round.requiredTraitIds) expect(traitCounts[trait], trait).toBeGreaterThanOrEqual(5);
+    expect(new Set(objects.answers.map((answer) => answer.id)).size).toBe(objects.answers.length);
+    expect(resolveAnswer('electric cars', objects)?.id).toBe('electric-car');
+  });
+
   it('does not silently resolve a spelling that could mean two entities', () => {
     const ambiguousTopic = {
       id: 'ambiguous', category: 'Test', answerType: 'name', traits: [],

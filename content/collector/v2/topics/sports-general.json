@@ -717,6 +717,24 @@
           "source": "https://olympics.com/en/sports/archery/"
         }
       }
+    },
+    {
+      "id": "diving",
+      "canonical": "Diving",
+      "aliases": ["competitive diving", "platform diving", "springboard diving"],
+      "facts": {
+        "individual-sport": { "text": "Competitive diving includes individual springboard and platform events.", "source": "https://www.worldaquatics.com/about" },
+        "water-sport": { "text": "Diving is one of the aquatic sports governed by World Aquatics.", "source": "https://www.worldaquatics.com/about" }
+      }
+    },
+    {
+      "id": "artistic-swimming",
+      "canonical": "Artistic swimming",
+      "aliases": ["synchronized swimming", "synchronised swimming", "water ballet"],
+      "facts": {
+        "team-sport": { "text": "Artistic swimming competitions include team routines performed by groups of athletes.", "source": "https://www.worldaquatics.com/news/4301002/the-art-and-precision-of-acrobatics-in-artistic-swimming-creating-spectacular-moves-safely" },
+        "water-sport": { "text": "Artistic swimming routines are performed in water.", "source": "https://www.worldaquatics.com/news/4463411/beyond-the-surface-how-figure-skaters-differ-from-artistic-swimmers" }
+      }
     }
   ]
 }

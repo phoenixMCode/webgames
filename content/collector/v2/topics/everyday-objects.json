@@ -866,6 +866,91 @@
           "source": "https://www.britannica.com/technology/printer-computer"
         }
       }
+    },
+    {
+      "id": "electric-car",
+      "canonical": "Electric car",
+      "aliases": [
+        "electric cars",
+        "EV",
+        "battery electric vehicle",
+        "battery electric car",
+        "electric automobile"
+      ],
+      "facts": {
+        "electric": {
+          "text": "A battery-electric vehicle stores electrical energy in a battery pack to power its motor.",
+          "source": "https://afdc.energy.gov/vehicles/electric-basics-ev"
+        },
+        "transport": {
+          "text": "An electric car is a road vehicle propelled by an electric motor.",
+          "source": "https://afdc.energy.gov/vehicles/electric-basics-ev"
+        },
+        "wheels": {
+          "text": "An electric car is an automobile, a road vehicle that travels on wheels.",
+          "source": "https://www.britannica.com/technology/automotive-industry"
+        }
+      }
+    },
+    {
+      "id": "electric-bicycle",
+      "canonical": "Electric bicycle",
+      "aliases": ["e-bike", "ebike", "electric bike", "electric bicycles"],
+      "facts": {
+        "electric": { "text": "An electric bicycle uses an electric motor to assist propulsion.", "source": "https://www.transportation.gov/rural/electric-vehicles/ev-toolkit/electric-micromobility" },
+        "transport": { "text": "Electric bicycles are used as personal transportation.", "source": "https://www.transportation.gov/rural/electric-vehicles/ev-toolkit/electric-micromobility" },
+        "wheels": { "text": "An electric bicycle is a bicycle with two wheels.", "source": "https://www.britannica.com/technology/bicycle" }
+      }
+    },
+    {
+      "id": "electric-scooter",
+      "canonical": "Electric scooter",
+      "aliases": ["e-scooter", "escooter", "electric kick scooter"],
+      "facts": {
+        "electric": { "text": "An electric scooter is a low-speed electric-powered conveyance.", "source": "https://www.transportation.gov/rural/electric-vehicles/ev-toolkit/electric-micromobility" },
+        "transport": { "text": "Electric scooters are used for personal transportation.", "source": "https://www.transportation.gov/rural/electric-vehicles/ev-toolkit/electric-micromobility" },
+        "wheels": { "text": "An electric scooter is a wheeled conveyance.", "source": "https://www.transportation.gov/rural/electric-vehicles/ev-toolkit/electric-micromobility" }
+      }
+    },
+    {
+      "id": "electric-school-bus",
+      "canonical": "Electric school bus",
+      "aliases": ["battery electric school bus", "electric school buses"],
+      "facts": {
+        "electric": { "text": "Battery-electric school buses use batteries and electric motors instead of diesel engines.", "source": "https://afdc.energy.gov/vehicles/electric-school-buses-p1-m2" },
+        "transport": { "text": "School buses transport students to and from school.", "source": "https://afdc.energy.gov/vehicles/electric-school-buses-p1-m2" },
+        "wheels": { "text": "A school bus is a road vehicle with wheels.", "source": "https://afdc.energy.gov/vehicles/electric-school-buses-p1-m2" }
+      }
+    },
+    {
+      "id": "violin",
+      "canonical": "Violin",
+      "aliases": ["violins", "fiddle"],
+      "facts": { "music": { "text": "The violin is a bowed string instrument used to make music.", "source": "https://www.britannica.com/art/violin" } }
+    },
+    {
+      "id": "cello",
+      "canonical": "Cello",
+      "aliases": ["violoncello", "cellos"],
+      "facts": { "music": { "text": "The cello is a bowed string instrument used to make music.", "source": "https://www.britannica.com/art/cello" } }
+    },
+    {
+      "id": "trumpet",
+      "canonical": "Trumpet",
+      "aliases": ["trumpets"],
+      "facts": { "music": { "text": "The trumpet is a brass wind instrument used in musical ensembles.", "source": "https://www.britannica.com/art/trumpet" } }
+    },
+    {
+      "id": "saxophone",
+      "canonical": "Saxophone",
+      "aliases": ["sax", "saxophones"],
+      "facts": { "music": { "text": "The saxophone is a single-reed wind instrument used in music.", "source": "https://www.britannica.com/art/saxophone" } }
+    },
+    {
+      "id": "clarinet",
+      "canonical": "Clarinet",
+      "aliases": ["clarinets"],
+      "facts": { "music": { "text": "The clarinet is a single-reed woodwind instrument used in music.", "source": "https://www.britannica.com/art/clarinet" } }
     }
   ]
 }

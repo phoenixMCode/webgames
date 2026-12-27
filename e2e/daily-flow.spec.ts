@@ -135,6 +135,27 @@ test('Collector preserves a live deadline and draft across reload and scores the
   expect(stored.days['2026-12-25']['sci-01']?.submitted).not.toBe(true);
 });
 
+test('today’s everyday round accepts electric car aliases without changing text before submit', async ({ page }) => {
+  test.setTimeout(60_000);
+  const date = '2026-12-27';
+  const flowKey = 'daily-puzzle-hub.collector.flow.v1';
+  await prepare(page, `${date}T12:00:00Z`);
+  await startWithCountdown(page, /play the daily skyward sprint/i, flowKey, date);
+  const fields = page.getByRole('textbox');
+  await fields.nth(0).fill('EV');
+  await expect(fields.nth(0)).toHaveValue('EV');
+  await fields.nth(1).fill('clock');
+  await fields.nth(2).fill('guitar');
+  await page.getByRole('button', { name: /submit and score/i }).click();
+  await waitForEarnedReveal(page, flowKey, date, '.compact-result');
+  await expect(page.locator('.compact-result')).toContainText('Electric car');
+  const saved = await page.evaluate(([key, day]) => JSON.parse(localStorage.getItem(key) ?? '{}').days?.[day]?.['gk-02-1'], ['daily-puzzle-hub.collector.v3', date]);
+  expect(saved.baseScore).toBe(5);
+  expect(saved.bonusScore).toBe(1.25);
+  expect(saved.score).toBe(6.25);
+  expect(saved.answerIds).toContain('electric-car');
+});
+
 test('mobile food round accepts common names, keeps unknown text, and rejects alias duplicates before scoring', async ({ page }) => {
   test.setTimeout(60_000);
   const date = '2026-12-26';
