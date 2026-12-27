@@ -5,6 +5,7 @@ import { formatPoints, rarityMultiplier, tierClass, type RarityTier } from '../.
 import { cueTierReveal, StartCountdown, useAnimatedScore, useFeedbackWindow } from '../../lib/daily-feedback';
 import type { UiSound } from '../../lib/ui-sounds';
 import { Countdown, useQuestionClock } from '../../lib/use-question-clock';
+import { useFixedChallengeViewport } from '../../lib/use-fixed-challenge-viewport';
 import { chainAlternativeRoutes, chainAnswers, chainLetter, chainPool, chainPuzzleForDate, chainResolve, chainStarts, type ChainAnswer } from './chain';
 import { dominoNode } from './rules';
 
@@ -30,6 +31,7 @@ export default function DominoGame({ date, onSound }: { date: string; onSound: (
   const savedFlow = flowStore[date];
   const [flow, setFlow] = useState<DailyFlow>(() => savedFlow ?? (submissions.some(Boolean) ? { phase: submissions.every(Boolean) ? 'complete' : 'running', roundIndex: submissions.filter(Boolean).length, deadlineAt: Date.now() + 60_000 } : { phase: 'ready', roundIndex: 0 }));
   const feedback = useFeedbackWindow(flow);
+  useFixedChallengeViewport(flow.phase === 'countdown' || flow.phase === 'running' || flow.phase === 'feedback');
   const index = Math.min(flow.roundIndex, 2);
   const active = progress.rounds[index] ?? emptyRound();
   const score = progress.rounds.reduce((sum, round) => sum + round.score, 0);
@@ -98,7 +100,7 @@ export default function DominoGame({ date, onSound }: { date: string; onSound: (
   const alternatives = done ? chainAlternativeRoutes(puzzle, progress.rounds.flatMap((round) => round.answerId ? [round.answerId] : []), 3) : [];
   const shareText = `DOMINO · ${date}\n${formatPoints(score)}/9 points\n${progress.rounds.map((round, i) => `${i + 1}: ${formatPoints(round.score)} pts${round.tier ? ` (${round.tier})` : ''}`).join('\n')}\n${streak} day streak`;
 
-  return <main id="main" className={`main-layout single-game-layout domino-play-shell ${flow.phase !== 'ready' ? 'active-flow' : ''}`}>
+  return <main id="main" className={`main-layout single-game-layout domino-play-shell ${flow.phase === 'countdown' || flow.phase === 'running' || flow.phase === 'feedback' ? 'active-flow' : ''}`}>
     <div className="domino-landscape" aria-hidden="true"><div className="domino-hills" /></div>
     <section className="game-column">
       <div className="game-heading"><div><p className="eyebrow">DAILY LETTER TRAIL</p><h1>Domino</h1></div><div className="daily-stats"><b>{formatPoints(displayScore)}</b> / 9 points <span className="stat-dot">·</span><b>{streak}</b> day streak</div></div>

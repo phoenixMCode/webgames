@@ -9,6 +9,7 @@ import type { RoundProgress, Topic } from './types';
 import { Countdown, useQuestionClock } from './lib/use-question-clock';
 import { formatPoints, rarityMultiplier, strongestTier, tierClass, tierNames } from './lib/rarity';
 import { useDailyFlow } from './lib/daily-flow';
+import { useFixedChallengeViewport } from './lib/use-fixed-challenge-viewport';
 import { cueTierReveal, StartCountdown, useAnimatedScore, useFeedbackWindow } from './lib/daily-feedback';
 import './hub.css';
 
@@ -56,6 +57,7 @@ function App() {
   const initialDaily = day.rounds.map((round) => getRoundProgress(saved, day.date, round.id));
   const dailyFlow = useDailyFlow('daily-puzzle-hub.collector.flow.v1', day.date, initialDaily.map((item) => item.submitted), initialDaily.map((item) => item.deadlineAt));
   const flow = dailyFlow.flow;
+  useFixedChallengeViewport(activeGame === 'collector' && (flow.phase === 'countdown' || flow.phase === 'running' || flow.phase === 'feedback'));
   const feedback = useFeedbackWindow(flow);
   const activeIndex = Math.min(flow.roundIndex, 2);
   const activeRound = day.rounds[activeIndex];
@@ -260,7 +262,7 @@ function App() {
     </header>
     {helpOpen && <HowToPlayDialog game={activeGame} onClose={dismissHelp} />}
 
-    {activeGame === 'collector' && <main id="main" className={`main-layout collector-play-shell ${flow.phase !== 'ready' ? 'active-flow' : ''}`}>
+    {activeGame === 'collector' && <main id="main" className={`main-layout collector-play-shell ${flow.phase === 'countdown' || flow.phase === 'running' || flow.phase === 'feedback' ? 'active-flow' : ''}`}>
       <div className="collector-sky" aria-hidden="true" style={{ '--altitude': `${Math.min(82, displayScore * 2)}px` } as React.CSSProperties}><span className="sky-cloud cloud-one"/><span className="sky-cloud cloud-two"/><span className="sky-cloud cloud-three"/><span className="sky-pilot"><img className="pilot-sprite" src="/assets/collector/symbols/person.png" alt=""/><b aria-hidden="true">✦</b></span><span className="sky-altitude">ALT {Math.round(displayScore * 2)} m</span></div>
       <section className="game-column" aria-label="Daily Collector game">
         <div className="game-heading">

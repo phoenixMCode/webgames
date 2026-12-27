@@ -271,3 +271,90 @@
 @keyframes scoreLand{0%{opacity:.35;transform:scale(.8)}75%{opacity:1;transform:scale(1.06)}100%{transform:scale(1)}}
 @keyframes jackpotBurst{0%{opacity:0;transform:scale(.82);box-shadow:0 0 0 transparent}65%{opacity:1;transform:scale(1.035);box-shadow:0 0 25px color-mix(in srgb,var(--theme-accent) 40%,transparent)}100%{transform:scale(1)}}
 @media(max-width:680px){.round-score-breakdown{gap:7px;padding:8px}.trait-hit-badge{max-width:100%;overflow-wrap:anywhere}.round-bonuses p{align-items:flex-start;font-size:10px}}
+
+/* Timed play uses a viewport-bounded canvas. Only the question surface can scroll. */
+.app-shell.challenge-active{
+  position:fixed;z-index:1;inset-inline:0;top:var(--challenge-vv-top,0px);
+  height:var(--challenge-vv-height,100dvh);min-height:0;max-height:none;
+  display:flex;flex-direction:column;overflow:hidden;overscroll-behavior:none;
+}
+.app-shell.challenge-active .topbar{
+  flex:0 0 calc(64px + env(safe-area-inset-top,0px));height:calc(64px + env(safe-area-inset-top,0px));
+  padding-top:env(safe-area-inset-top,0px);min-height:0;
+}
+.app-shell.challenge-active .site-footer{display:none!important}
+.app-shell.challenge-active .cabinet-column{display:none!important}
+.app-shell.challenge-active .collector-play-shell,
+.app-shell.challenge-active .domino-play-shell,
+.app-shell.challenge-active .footnote-play-shell{
+  box-sizing:border-box;flex:1 1 auto;width:min(1180px,100%);min-width:0;min-height:0;height:auto;
+  max-height:none;margin:0 auto;padding:0 16px max(8px,env(safe-area-inset-bottom,0px));
+  display:flex;flex-direction:column;overflow:hidden;overscroll-behavior:contain;
+}
+.app-shell.challenge-active .game-column{box-sizing:border-box;width:100%;height:100%;min-height:0;display:flex;flex-direction:column;gap:0;overflow:hidden}
+.app-shell.challenge-active .game-heading{flex:0 0 auto;margin:2px 0 5px;align-items:center}
+.app-shell.challenge-active .game-heading h1{font-size:clamp(19px,3vw,25px)}
+.app-shell.challenge-active .daily-stats{font-size:10px}
+.app-shell.challenge-active .scene-window{flex:0 0 clamp(40px,9vh,72px);width:100%;height:clamp(40px,9vh,72px);margin:0 0 5px}
+.app-shell.challenge-active .round-nav{display:none!important}
+.app-shell.challenge-active .question-card{
+  box-sizing:border-box;position:relative;display:flex;flex-direction:column;flex:1 1 auto;min-height:0;max-height:none;margin:0;padding:clamp(10px,2vh,18px);
+  overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;scrollbar-gutter:stable;
+  -webkit-overflow-scrolling:touch;scroll-padding-block:12px 112px;
+}
+.app-shell.challenge-active .question-topline{position:sticky;top:0;z-index:12;margin:-2px -2px 0;padding:2px;background:var(--theme-panel);}
+.app-shell.challenge-active .domino-progress{position:sticky;top:20px;z-index:11;width:max-content;margin:6px 0 7px;padding:2px 6px;background:var(--theme-panel);border-radius:20px}
+.app-shell.challenge-active .collector-play-shell .round-progress{position:sticky;top:20px;z-index:11;width:max-content;margin:6px 0;padding:4px 8px;background:var(--theme-panel);border-radius:3px}
+.app-shell.challenge-active .question-card h2{margin-top:8px}
+.app-shell.challenge-active .question-prompt{line-height:1.4}
+.app-shell.challenge-active .guess-form,
+.app-shell.challenge-active .chain-answer-row,
+.app-shell.challenge-active .footnote-form{
+  position:sticky;bottom:calc(-1 * max(10px,env(safe-area-inset-bottom,0px)));z-index:13;
+  margin:10px -2px -2px;padding:9px 2px max(9px,env(safe-area-inset-bottom,0px));
+  background:linear-gradient(180deg,color-mix(in srgb,var(--theme-panel) 94%,transparent),var(--theme-panel) 20%);
+}
+.app-shell.challenge-active .answer-field input,
+.app-shell.challenge-active .chain-answer-row input,
+.app-shell.challenge-active .footnote-form input{font-size:16px;min-height:46px}
+.app-shell.challenge-active .guess-form{padding-top:10px}
+.app-shell.challenge-active .question-card .guess-form,
+.app-shell.challenge-active .question-card .chain-answer-row,
+.app-shell.challenge-active .question-card .footnote-form{margin-top:auto}
+.app-shell.challenge-active .guess-form fieldset{gap:7px}
+.app-shell.challenge-active .submit-button{min-height:46px}
+.app-shell.challenge-active .suggestion-list{max-height:min(190px,28vh);overscroll-behavior:contain}
+.app-shell.challenge-active .domino-landscape,
+.app-shell.challenge-active .collector-sky,
+.app-shell.challenge-active .archive-atmosphere{pointer-events:none}
+@media(max-width:680px){
+  .app-shell.challenge-active .topbar{flex-basis:calc(56px + env(safe-area-inset-top,0px));height:calc(56px + env(safe-area-inset-top,0px));padding-inline:12px}
+  .app-shell.challenge-active .collector-play-shell,.app-shell.challenge-active .domino-play-shell,.app-shell.challenge-active .footnote-play-shell{padding-inline:10px}
+  .app-shell.challenge-active .game-heading{min-height:27px}
+  .app-shell.challenge-active .game-heading h1{font-size:20px}
+  .app-shell.challenge-active .scene-window{flex-basis:clamp(36px,7vh,58px);height:clamp(36px,7vh,58px);margin-bottom:4px}
+  .app-shell.challenge-active .question-card{padding:10px;scroll-padding-block:8px 120px}
+  .app-shell.challenge-active .question-card h2{font-size:clamp(18px,5.8vw,24px);line-height:1.15}
+  .app-shell.challenge-active .footnote-clues{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:7px 0}
+  .app-shell.challenge-active .footnote-clue{min-height:58px;padding:6px}
+  .app-shell.challenge-active .footnote-clue h3{font-size:10px;line-height:1.2}
+  .app-shell.challenge-active .footnote-clue p{font-size:9px;line-height:1.25}
+  .app-shell.challenge-active .footnote-form{grid-template-columns:minmax(0,1fr) auto;gap:6px}
+  .app-shell.challenge-active .footnote-form>label{grid-column:1/-1}
+  .app-shell.challenge-active .footnote-form .submit-button{width:auto;min-width:125px;padding-inline:8px}
+}
+@media(max-height:650px){
+  .app-shell.challenge-active .game-heading{margin-block:0 2px}
+  .app-shell.challenge-active .scene-window{flex-basis:34px;height:34px}
+  .app-shell.challenge-active .question-card{padding-block:7px}
+  .app-shell.challenge-active .trait-box{margin-block:6px;padding:7px}
+  .app-shell.challenge-active .trait-list{padding-top:6px;gap:4px 8px}
+  .app-shell.challenge-active .footnote-clue{min-height:50px}
+  .app-shell.challenge-active .question-card{overflow-y:auto}
+  .app-shell.challenge-active .collector-play-shell .question-card{padding-bottom:242px}
+  .app-shell.challenge-active .domino-play-shell .question-card,.app-shell.challenge-active .footnote-play-shell .question-card{padding-bottom:158px}
+  .app-shell.challenge-active .guess-form,.app-shell.challenge-active .chain-answer-row,.app-shell.challenge-active .footnote-form{
+    position:absolute;left:8px;right:8px;bottom:0;margin:0;padding:8px 2px max(8px,env(safe-area-inset-bottom,0px));
+  }
+}
+@media(prefers-reduced-motion:reduce){.app-shell.challenge-active .question-card *{scroll-behavior:auto!important}}

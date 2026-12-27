@@ -5,6 +5,7 @@ import { formatPoints, rarityMultiplier, tierClass, type RarityTier } from '../.
 import { cueTierReveal, StartCountdown, useAnimatedScore, useFeedbackWindow } from '../../lib/daily-feedback';
 import type { UiSound } from '../../lib/ui-sounds';
 import { Countdown, useQuestionClock } from '../../lib/use-question-clock';
+import { useFixedChallengeViewport } from '../../lib/use-fixed-challenge-viewport';
 import { connectionForGuess, footnotePromptsForDate, footnotePuzzleForDate, type FootnoteConnection, type FootnotePuzzle } from './rules';
 
 type FootnoteRound = { guess: string; attempted: boolean; finished: boolean; hintUsed?: boolean; score: number; base: number; bonus: number; tier?: RarityTier; connectionIndex?: number };
@@ -46,6 +47,7 @@ export default function FootnoteGame({ date, onSound }: { date: string; onSound:
   const savedFlow = flowStore[date];
   const [flow, setFlow] = useState<DailyFlow>(() => savedFlow ?? (run.rounds.some((round) => round.attempted) ? { phase: run.rounds.every((round) => round.finished) ? 'complete' : 'running', roundIndex: run.rounds.filter((round) => round.finished).length, deadlineAt: Date.now() + 60_000 } : { phase: 'ready', roundIndex: 0 }));
   const feedback = useFeedbackWindow(flow);
+  useFixedChallengeViewport(flow.phase === 'countdown' || flow.phase === 'running' || flow.phase === 'feedback');
   const index = Math.min(flow.roundIndex, 2);
   const puzzle = prompts[index];
   const progress = run.rounds[index] ?? emptyRound();
@@ -98,7 +100,7 @@ export default function FootnoteGame({ date, onSound }: { date: string; onSound:
   const alternatives = flow.phase === 'complete' ? prompts.flatMap((prompt, promptIndex) => prompt.connections.filter((_, connectionIndex) => connectionIndex !== run.rounds[promptIndex]?.connectionIndex).slice(0, 1).map((connection) => ({ prompt, connection }))) : [];
   const shareText = `FOOTNOTE · ${date}\n${formatPoints(score)}/9 points\n${run.rounds.map((round, i) => `${i + 1}: ${formatPoints(round.score)} pts${round.tier ? ` (${round.tier})` : ''}`).join('\n')}\n${streak} day streak`;
 
-  return <main id="main" className={`main-layout single-game-layout footnote-play-shell ${flow.phase !== 'ready' ? 'active-flow' : ''}`}>
+  return <main id="main" className={`main-layout single-game-layout footnote-play-shell ${flow.phase === 'countdown' || flow.phase === 'running' || flow.phase === 'feedback' ? 'active-flow' : ''}`}>
     <div className="archive-atmosphere" aria-hidden="true"><span className="archive-arch"/><span className="archive-page page-a"/><span className="archive-page page-b"/><span className="archive-dust"/></div>
     <section className="game-column">
       <div className="game-heading"><div><p className="eyebrow">DAILY ARCHIVE QUEST</p><h1>Footnote</h1></div><div className="daily-stats"><b>{formatPoints(displayScore)}</b> / 9 points <span className="stat-dot">·</span><b>{streak}</b> day streak</div></div>
