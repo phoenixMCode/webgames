@@ -215,6 +215,8 @@
 .app-shell[data-theme="domino"] .domino-landscape{background:repeating-linear-gradient(4deg,#653f25 0 2px,#54331f 3px 7px,#613b23 8px 10px);box-shadow:inset 0 22px 55px #1a0d0a, inset 0 -30px 80px #170e0a}
 .app-shell[data-theme="domino"] .domino-hills{inset:57% -12% -5%;clip-path:polygon(0 20%,100% 0,100% 100%,0 100%);border-top:4px solid #d8a667;background:linear-gradient(180deg,#b17a43,#7b482b 45%,#482d20)}
 .app-shell[data-theme="domino"] .domino-landscape::before{content:"";position:absolute;inset:12% 8% 15%;border:2px solid #f5c77a26;border-radius:48%;transform:rotate(-7deg);box-shadow:0 0 0 15px #f5c77a0b,0 0 0 31px #f5c77a08}
+.app-shell[data-theme="domino"] .domino-landscape::before{animation:table-glow 11s ease-in-out infinite alternate}
+@keyframes table-glow{from{opacity:.55;filter:brightness(.9)}to{opacity:1;filter:brightness(1.15)}}
 .app-shell[data-theme="domino"] .domino-landscape::after{content:"";position:absolute;left:10%;right:8%;bottom:23%;height:2px;background:linear-gradient(90deg,transparent,#eec27e80 10%,#eec27e80 90%,transparent);transform:rotate(-5deg);box-shadow:0 7px #24140b70,0 -7px #f7dcaa16}
 .app-shell[data-theme="domino"] .domino-scene-window{border-color:#f0bd6970;background:linear-gradient(180deg,#9a623a,#57351f 72%,#382317);box-shadow:inset 0 -8px #28180f,0 3px #20130d}
 .app-shell[data-theme="domino"] .domino-scene-window i{border-color:#ffe3ad;background:linear-gradient(90deg,#f7e6c4,#d7bb8d);box-shadow:4px 4px #29180f}.app-shell[data-theme="domino"] .domino-scene-window i::before{background:radial-gradient(circle,#5c3440 2px,transparent 3px) 0 0/12px 14px}
@@ -234,7 +236,7 @@
 .app-shell[data-theme="footnote"] .archive-shelf.shelf-right{right:2%;transform:perspective(260px) rotateY(-12deg)}
 .app-shell[data-theme="footnote"] .footnote-clues{position:relative;isolation:isolate}.app-shell[data-theme="footnote"] .footnote-clues::before{content:"";position:absolute;z-index:-1;left:8%;right:8%;top:50%;border-top:2px dashed #59649a88}.app-shell[data-theme="footnote"] .footnote-clue{z-index:0}
 @keyframes ink-bloom{to{transform:scale(2.3);opacity:.35}}
-.app-shell[data-theme="footnote"] .submit-button:not(:disabled),.app-shell[data-theme="footnote"] .start-challenge-button{color:#f8f4e4}.app-shell[data-theme="footnote"] .share-button{color:#313e78}.app-shell[data-theme="footnote"] .site-footer{color:#c7c4d4}
+.app-shell[data-theme="footnote"] .submit-button:not(:disabled){color:#f8f4e4}.app-shell[data-theme="footnote"] .start-challenge-button{color:#202b54}.app-shell[data-theme="footnote"] .share-button{color:#313e78}.app-shell[data-theme="footnote"] .site-footer{color:#c7c4d4}
 .app-shell[data-theme="footnote"] .game-heading h1,.app-shell[data-theme="footnote"] .brand-game-name{color:#c0c9ff}.app-shell[data-theme="footnote"] .header-date,.app-shell[data-theme="footnote"] .daily-stats{color:#d5d4e6}.app-shell[data-theme="footnote"] .daily-stats b{color:#fff}.app-shell[data-theme="footnote"] .sound-toggle{color:#c0c9ff;background:#252640;border-color:#77799e}
 .app-shell[data-theme="footnote"] .footnote-form label{color:#3f4f91}.app-shell[data-theme="footnote"] .footnote-form .submit-button:disabled{background:#c6c2b2;color:#363b61;border-color:#8b8ca4}
 
@@ -302,6 +304,14 @@
 .legacy-score-note{padding:10px 12px;border:1px dashed var(--theme-border);border-radius:7px;color:var(--muted)}
 .legacy-score-note strong{color:var(--cream)}
 .legacy-score-note p{margin:3px 0 0;font-size:10px}
+
+/* Final order after legacy challenge rules: the fixed canvas has no hidden reserve scroll area. */
+.app-shell.challenge-active .collector-play-shell .question-card,.app-shell.challenge-active .domino-play-shell .question-card,.app-shell.challenge-active .footnote-play-shell .question-card{padding-bottom:clamp(7px,1.4vh,12px)}
+.main-layout[data-phase="complete"] .question-card .reveal-panel{padding:8px}
+.main-layout[data-phase="complete"] .question-card .reveal-panel>h3{font-size:17px}
+.main-layout[data-phase="complete"] .question-card .postgame-discoveries{margin-top:3px;padding-top:3px}
+.main-layout[data-phase="complete"] .question-card .postgame-discoveries p{margin:1px 0;font-size:9px;line-height:1.15}
+.main-layout[data-phase="complete"] .question-card .share-button{min-height:38px;margin-top:3px}
 @keyframes traitCollect{0%{opacity:0;transform:translateY(8px) scale(.95)}72%{opacity:1;transform:translateY(-1px) scale(1.015)}100%{opacity:1;transform:none}}
 @keyframes scoreLand{0%{opacity:.35;transform:scale(.8)}75%{opacity:1;transform:scale(1.06)}100%{transform:scale(1)}}
 @keyframes jackpotBurst{0%{opacity:0;transform:scale(.82);box-shadow:0 0 0 transparent}65%{opacity:1;transform:scale(1.035);box-shadow:0 0 25px color-mix(in srgb,var(--theme-accent) 40%,transparent)}100%{transform:scale(1)}}

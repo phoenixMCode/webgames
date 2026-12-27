@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import EntityCombobox from './games/collector/EntityCombobox';
 import DominoGame from './games/domino/DominoGame';
 import FootnoteGame from './games/footnote/FootnoteGame';
@@ -24,22 +24,23 @@ function hasSeenHelp(game: GameId) {
 const helpContent: Record<GameId, { title: string; steps: string[]; example: string }> = {
   collector: {
     title: 'How to play Collector',
-    steps: ['Press Play once to start all three timed rounds.', 'Enter three different answers and cover as many traits as possible.', 'Each distinct answer-trait hit scores; extra answers covering a trait add more hits.'],
+    steps: ['Start once to open all three timed rounds.', 'Enter three different answers and cover as many traits as possible.', 'Each distinct answer-trait hit scores; extra answers covering a trait add more hits.'],
     example: 'Rarity is estimated from distinct verified options: Common x1, Uncommon x1.25, Rare x1.5, Deep Cut x2. A full-match answer earns Special x3 on its hits plus a +20 jackpot. Completing all five traits adds +5. Scores have no fixed maximum.',
   },
   domino: {
     title: 'How to play Domino',
-    steps: ['Press Play once to start all three timed chain rounds.', 'Enter a unique answer in the shown category that starts with the required letter.', 'Its last letter sets the next prompt. Rejected entries can be corrected before time runs out; only a timeout scores zero and uses the saved fallback anchor.'],
+    steps: ['Start once to open all three timed chain rounds.', 'Enter a unique answer in the shown category that starts with the required letter.', 'Its last letter sets the next prompt. Rejected entries can be corrected before time runs out; only a timeout scores zero and uses the saved fallback anchor.'],
     example: 'A correct answer’s final letter sets the next round’s required starting letter.',
   },
   footnote: {
     title: 'How to play Footnote',
-    steps: ['Press Play once to start all three timed questions.', 'For each set of clues, enter one verified fact connecting them.', 'If it is not accepted, revise it before the same countdown ends. A valid connection or timeout advances automatically.'],
+    steps: ['Start once to open all three timed questions.', 'For each set of clues, enter one verified fact connecting them.', 'If it is not accepted, revise it before the same countdown ends. A valid connection or timeout advances automatically.'],
     example: 'Your connection must be true for every clue. Common ×1 through Deep Cut ×2 reflect distinct verified facts; an editorially marked surprising alternate may earn Special ×3. Aliases never count as extra facts.',
   },
 };
 
 function App() {
+  useViewportCanvas();
   const [activeGame, setActiveGame] = useState<GameId>('collector');
   const scoredRoundRef = useRef('');
   const [today, setToday] = useState(utcDateToday);
@@ -54,6 +55,8 @@ function App() {
   const [helpOpen, setHelpOpen] = useState(() => !hasSeenHelp('collector'));
   const helpButtonRef = useRef<HTMLButtonElement>(null);
   const [gameMenuOpen, setGameMenuOpen] = useState(false);
+  const [settingsOpen, setSettingsOpen] = useState(false);
+  const settingsButtonRef = useRef<HTMLButtonElement>(null);
   const gameMenuRef = useRef<HTMLDivElement>(null);
   const gameMenuButtonRef = useRef<HTMLButtonElement>(null);
   const { enabled: soundEnabled, toggle: toggleSound, play } = useUiSounds();
@@ -271,12 +274,14 @@ function App() {
           </div>}
         </div>
         <button className="sound-toggle" onClick={toggleSound} aria-label={soundEnabled ? 'Turn sound off' : 'Turn sound on'} aria-pressed={soundEnabled}>{soundEnabled ? 'SFX ON' : 'SFX OFF'}</button>
+        <button ref={settingsButtonRef} className="icon-button settings-button" onClick={() => setSettingsOpen(true)} aria-label="Settings" aria-haspopup="dialog">⚙</button>
         <button ref={helpButtonRef} className="icon-button help-button" onClick={() => setHelpOpen(true)} aria-expanded={helpOpen} aria-controls="help-dialog" aria-label="How to play">?</button>
       </div>
     </header>
     {helpOpen && <HowToPlayDialog game={activeGame} onClose={dismissHelp} />}
+    {settingsOpen && <SettingsDialog soundEnabled={soundEnabled} onToggleSound={toggleSound} onClose={() => { setSettingsOpen(false); settingsButtonRef.current?.focus(); }} />}
 
-    {activeGame === 'collector' && <main id="main" className={`main-layout collector-play-shell ${flow.phase === 'countdown' || flow.phase === 'running' || flow.phase === 'feedback' ? 'active-flow' : ''}`}>
+    {activeGame === 'collector' && <main id="main" data-phase={flow.phase} className={`main-layout collector-play-shell ${flow.phase === 'countdown' || flow.phase === 'running' || flow.phase === 'feedback' ? 'active-flow' : ''}`}>
       <div className="collector-sky" aria-hidden="true" style={{ '--altitude': `${Math.min(82, displayScore * 2)}px` } as React.CSSProperties}><span className="sky-cloud cloud-one"/><span className="sky-cloud cloud-two"/><span className="sky-cloud cloud-three"/><span className="sky-pilot"><img className="pilot-sprite" src="/assets/collector/symbols/person.png" alt=""/><b aria-hidden="true">✦</b></span><span className="sky-altitude">ALT {Math.round(displayScore * 2)} m</span></div>
       <section className="game-column" aria-label="Daily Collector game">
         <div className="game-heading">
@@ -288,7 +293,7 @@ function App() {
         {promptRevealed && <div className="round-progress" aria-label={`Round ${activeIndex + 1} of 3`}>ROUND {activeIndex + 1} / 3</div>}
 
         <section className={`question-card ${flow.phase === 'countdown' ? 'countdown-state' : flow.phase === 'feedback' ? 'feedback-state' : ''}`} aria-label={promptRevealed ? `Collector round ${activeIndex + 1}` : 'Collector daily challenge'}>
-          <div className="question-topline"><span className="category-label">{promptRevealed ? `${topic.category} · ${pluralAnswerType(topic.answerType)}` : 'DAILY CHALLENGE'}</span><span className="progress-label">{flow.phase === 'ready' ? 'READY' : flow.phase === 'countdown' ? 'GET READY' : flow.phase === 'complete' ? 'DAILY COMPLETE' : flow.phase === 'feedback' ? feedback.visible ? `ROUND ${activeIndex + 1} / 3 · ${formatPoints(progress.score)} POINTS` : `ROUND ${activeIndex + 1} / 3 · SCORE LOCKED` : <>ROUND {activeIndex + 1} / 3 · <Countdown seconds={secondsLeft ?? 60} /></>}</span></div>
+        <div className="question-topline"><span className="category-label">{promptRevealed ? `${topic.category} · ${pluralAnswerType(topic.answerType)}` : 'DAILY CHALLENGE'}</span><span className="progress-label">{flow.phase === 'ready' ? 'READY' : flow.phase === 'countdown' ? 'GET READY' : flow.phase === 'complete' ? 'DAILY COMPLETE' : flow.phase === 'feedback' ? feedback.visible ? `ROUND ${activeIndex + 1} / 3 · ${formatPoints(progress.score)} POINTS` : `ROUND ${activeIndex + 1} / 3 · SCORE LOCKED` : <>ROUND {activeIndex + 1} / 3 · <Countdown seconds={secondsLeft ?? 60} /></>}</span></div>
           {flow.phase === 'countdown' && <StartCountdown seconds={feedback.secondsUntilPrompt} />}
           {flow.phase === 'feedback' && !feedback.visible && <div className="scoring-anticipation" role="status">Round locked · reveal in a moment</div>}
           {flow.phase === 'feedback' && feedback.visible && <section className={`compact-result ${tierClass(progress.earnedTiers)}`} aria-label={`Round ${activeIndex + 1} score result`}>
@@ -308,7 +313,7 @@ function App() {
             })}</ul>
           </div></>}
 
-          {flow.phase === 'ready' && <button className="start-challenge-button" onClick={startQuestion}>PLAY THE DAILY SKYWARD SPRINT <span aria-hidden="true">→</span></button>}
+          {flow.phase === 'ready' && <button className="start-challenge-button" onClick={startQuestion}>START COLLECTING <span aria-hidden="true">→</span></button>}
           {flow.phase === 'running' && <form className="guess-form" onSubmit={(event) => { event.preventDefault(); submitGuess(); }}>
             <fieldset disabled={flow.phase !== 'running' || !topicReady}>
               <legend>YOUR THREE ANSWERS</legend>
@@ -389,9 +394,33 @@ function pluralAnswerType(value: string): string {
   return `${value}s`;
 }
 
+function useViewportCanvas() {
+  useLayoutEffect(() => {
+    const root = document.documentElement;
+    const viewport = window.visualViewport;
+    const sync = () => {
+      root.style.setProperty('--app-vv-height', `${viewport?.height ?? window.innerHeight}px`);
+      root.style.setProperty('--app-vv-top', `${viewport?.offsetTop ?? 0}px`);
+    };
+    sync();
+    viewport?.addEventListener('resize', sync);
+    viewport?.addEventListener('scroll', sync);
+    window.addEventListener('resize', sync);
+    return () => {
+      viewport?.removeEventListener('resize', sync);
+      viewport?.removeEventListener('scroll', sync);
+      window.removeEventListener('resize', sync);
+      root.style.removeProperty('--app-vv-height');
+      root.style.removeProperty('--app-vv-top');
+    };
+  }, []);
+}
+
 function HowToPlayDialog({ game, onClose }: { game: GameId; onClose: () => void }) {
   const dialogRef = useRef<HTMLDivElement>(null);
   const firstButtonRef = useRef<HTMLButtonElement>(null);
+  const backButtonRef = useRef<HTMLButtonElement>(null);
+  const [page, setPage] = useState(0);
   const content = helpContent[game];
 
   useEffect(() => {
@@ -409,15 +438,45 @@ function HowToPlayDialog({ game, onClose }: { game: GameId; onClose: () => void 
     document.addEventListener('keydown', onKeyDown);
     return () => document.removeEventListener('keydown', onKeyDown);
   }, [onClose]);
+  useEffect(() => { if (page === 1) backButtonRef.current?.focus({ preventScroll: true }); }, [page]);
 
   return <div className="help-overlay" onClick={(event) => { if (event.target === event.currentTarget) onClose(); }}>
     <div className="help-dialog" id="help-dialog" ref={dialogRef} role="dialog" aria-modal="true" aria-labelledby="help-title" aria-describedby="help-example">
       <div className="help-dialog-heading"><div><p className="eyebrow">QUICK START</p><h2 id="help-title">{content.title}</h2></div>
         <button ref={firstButtonRef} className="help-dialog-close" onClick={onClose} aria-label="Close how to play">×</button>
       </div>
-      <ol>{content.steps.map((step) => <li key={step}>{step}</li>)}</ol>
-      <p className="help-example" id="help-example"><strong>Example:</strong> {content.example}</p>
-      <button className="submit-button help-dialog-done" onClick={onClose}>GOT IT · LET’S PLAY</button>
+      <p className="help-page-count">PAGE {page + 1} / 2</p>
+      {page === 0 ? <ol>{content.steps.slice(0, 2).map((step) => <li key={step}>{step}</li>)}</ol> : <><ol start={3}><li>{content.steps[2]}</li></ol><p className="help-example" id="help-example"><strong>Scoring:</strong> {content.example}</p></>}
+      <div className="help-dialog-actions">
+        {page === 1 && <button ref={backButtonRef} className="help-back" onClick={() => setPage(0)}>BACK</button>}
+        {page === 0 ? <><button className="help-back help-skip" onClick={onClose}>GOT IT</button><button className="submit-button help-dialog-done" onClick={() => setPage(1)}>NEXT <span aria-hidden="true">→</span></button></> : <button className="submit-button help-dialog-done" onClick={onClose}>GOT IT · LET’S PLAY</button>}
+      </div>
     </div>
+  </div>;
+}
+
+function SettingsDialog({ soundEnabled, onToggleSound, onClose }: { soundEnabled: boolean; onToggleSound: () => void; onClose: () => void }) {
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const closeRef = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    closeRef.current?.focus();
+    function onKeyDown(event: KeyboardEvent) {
+      if (event.key === 'Escape') { event.preventDefault(); onClose(); return; }
+      if (event.key !== 'Tab') return;
+      const buttons = dialogRef.current?.querySelectorAll<HTMLElement>('button:not([disabled])');
+      if (!buttons?.length) return;
+      const first = buttons[0]; const last = buttons[buttons.length - 1];
+      if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+      else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+    }
+    document.addEventListener('keydown', onKeyDown);
+    return () => document.removeEventListener('keydown', onKeyDown);
+  }, [onClose]);
+  return <div className="settings-overlay" onClick={(event) => { if (event.target === event.currentTarget) onClose(); }}>
+    <section className="settings-dialog" ref={dialogRef} role="dialog" aria-modal="true" aria-labelledby="settings-title">
+      <div className="settings-heading"><div><p className="eyebrow">PREFERENCES</p><h2 id="settings-title">Settings</h2></div><button ref={closeRef} className="help-dialog-close" onClick={onClose} aria-label="Close settings">×</button></div>
+      <button className="settings-sound" onClick={onToggleSound} aria-pressed={soundEnabled}><span>Sound effects</span><b>{soundEnabled ? 'ON' : 'OFF'}</b></button>
+      <p>Motion follows your device accessibility setting.</p>
+    </section>
   </div>;
 }

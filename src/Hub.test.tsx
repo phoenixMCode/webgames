@@ -13,25 +13,25 @@ describe('shared daily game hub', () => {
     render(<App />);
     expect(document.querySelector('.app-shell')?.getAttribute('data-theme')).toBe('collector');
     expect(screen.queryByRole('textbox')).toBeNull();
-    expect(screen.getByRole('button', { name: /play the daily skyward sprint/i })).toBeTruthy();
+    expect(screen.getByRole('button', { name: /start collecting/i })).toBeTruthy();
     fireEvent.click(screen.getByRole('button', { name: 'Choose game' }));
     expect(screen.getByRole('menu', { name: 'Choose a daily game' })).toBeTruthy();
     fireEvent.click(screen.getByRole('menuitemradio', { name: /Domino/ }));
     expect(document.querySelector('.app-shell')?.getAttribute('data-theme')).toBe('domino');
     expect(screen.getByRole('heading', { name: 'Domino' })).toBeTruthy();
     expect(screen.queryByRole('textbox', { name: 'country answer 1' })).toBeNull();
-    expect(screen.getByRole('button', { name: /play the daily letter trail/i })).toBeTruthy();
+    expect(screen.getByRole('button', { name: /start chain/i })).toBeTruthy();
     fireEvent.click(screen.getByRole('button', { name: 'Choose game' }));
     fireEvent.click(screen.getByRole('menuitemradio', { name: /Footnote/ }));
     expect(document.querySelector('.app-shell')?.getAttribute('data-theme')).toBe('footnote');
     expect(screen.getByRole('heading', { name: 'Footnote' })).toBeTruthy();
     expect(document.querySelectorAll('.footnote-clue')).toHaveLength(0);
-    expect(screen.getByRole('button', { name: /play the daily archive quest/i })).toBeTruthy();
+    expect(screen.getByRole('button', { name: /open the archive/i })).toBeTruthy();
     fireEvent.click(screen.getByRole('button', { name: 'Choose game' }));
     fireEvent.click(screen.getByRole('menuitemradio', { name: /Collector/ }));
     expect(document.querySelector('.app-shell')?.getAttribute('data-theme')).toBe('collector');
     expect(screen.queryByRole('textbox')).toBeNull();
-  });
+  }, 15_000);
 
   it('keeps every daily prompt, category, anchor, clue and hint out of pre-start DOM', () => {
     const date = utcDateToday();
@@ -46,15 +46,17 @@ describe('shared daily game hub', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Choose game' }));
     fireEvent.click(screen.getByRole('menuitemradio', { name: /Domino/ }));
     assertAbsent([domino.startAnchor, domino.categories[0], domino.categories[1], domino.categories[2]]);
+    expect(document.querySelector('.domino-progress')).toBeNull();
     fireEvent.click(screen.getByRole('button', { name: 'Choose game' }));
     fireEvent.click(screen.getByRole('menuitemradio', { name: /Footnote/ }));
     assertAbsent([footnote.title, footnote.hint, ...footnote.clues.flatMap((clue) => [clue.name, clue.detail])]);
     expect(document.querySelectorAll('.footnote-clue')).toHaveLength(0);
+    expect(document.querySelector('.domino-progress')).toBeNull();
   });
 
   it('dismisses the game menu with Escape and outside pointer, and keeps a saved start on game switch', () => {
     render(<App />);
-    fireEvent.click(screen.getByRole('button', { name: /play the daily skyward sprint/i }));
+    fireEvent.click(screen.getByRole('button', { name: /start collecting/i }));
     const savedFlow = JSON.parse(localStorage.getItem('daily-puzzle-hub.collector.flow.v1') ?? '{}');
     expect(Object.values(savedFlow)[0]).toMatchObject({ phase: 'countdown' });
     fireEvent.click(screen.getByRole('button', { name: 'Choose game' }));

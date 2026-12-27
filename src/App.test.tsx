@@ -14,7 +14,7 @@ function enterAnswers(type: string, answers: string[]) {
   answers.forEach((answer, index) => fireEvent.change(screen.getByRole('textbox', { name: `${type} answer ${index + 1}` }), { target: { value: answer } }));
 }
 function submit() { fireEvent.click(screen.getByRole('button', { name: /submit and score/i })); }
-function start() { fireEvent.click(screen.getByRole('button', { name: /play the daily skyward sprint/i })); act(() => { vi.advanceTimersByTime(3000); }); }
+function start() { fireEvent.click(screen.getByRole('button', { name: /start collecting/i })); act(() => { vi.advanceTimersByTime(3000); }); }
 function reveal() { act(() => { vi.advanceTimersByTime(350); }); }
 function transition() {
   const stored = JSON.parse(localStorage.getItem('daily-puzzle-hub.collector.flow.v1') ?? '{}')['2026-12-25'];
@@ -48,7 +48,7 @@ describe('Collector three-question daily flow', () => {
     reveal();
     expect(document.querySelector('.compact-result')?.textContent).toContain('ROUND 1 RESULT');
     expect(document.querySelector('.round-score-breakdown')?.textContent).toContain('ROUND TOTAL');
-    expect(screen.queryByRole('button', { name: /play the daily skyward sprint/i })).toBeNull();
+    expect(screen.queryByRole('button', { name: /start collecting/i })).toBeNull();
     expect(screen.queryByRole('button', { name: /next question/i })).toBeNull();
     transition();
     expect(document.querySelector('.category-label')?.textContent).toContain('Science');

@@ -24,7 +24,7 @@ async function startWithCountdown(page: import('@playwright/test').Page, name: R
 test('first-visit instructions are separate per game, dismissible, and reopen from help', async ({ page }, testInfo) => {
   const collectorHelp = page.getByRole('dialog', { name: 'How to play Collector' });
   await expect(collectorHelp).toBeVisible();
-  await expect(collectorHelp).toContainText('Press Play once');
+  await expect(collectorHelp).toContainText('Start once');
   expect(await collectorHelp.locator('button[aria-label="Close how to play"]').evaluate((element) => element === document.activeElement)).toBe(true);
   await page.keyboard.press('Escape');
   await expect(collectorHelp).toHaveCount(0);
@@ -32,6 +32,7 @@ test('first-visit instructions are separate per game, dismissible, and reopen fr
   await chooseGame(page, 'Domino');
   const dominoHelp = page.getByRole('dialog', { name: 'How to play Domino' });
   await expect(dominoHelp).toBeVisible();
+  await dominoHelp.getByRole('button', { name: /next/i }).click();
   await expect(dominoHelp).toContainText('last letter');
   await dominoHelp.getByRole('button', { name: /got it/i }).click();
   await chooseGame(page, 'Footnote');
@@ -53,7 +54,7 @@ test('game color systems switch, sound stays muted across reload, and the scene 
     const scene = document.querySelector(sceneSelector);
     const card = document.querySelector('.question-card');
     if (!scene || !card) return false;
-    return getComputedStyle(scene).zIndex === '-1' && getComputedStyle(scene).pointerEvents === 'none' && getComputedStyle(card).backdropFilter.includes('blur');
+    return Number(getComputedStyle(scene).zIndex) >= 0 && getComputedStyle(scene).pointerEvents === 'none' && getComputedStyle(card).backgroundColor === 'rgba(0, 0, 0, 0)';
   }, selector);
   const accents = [await accent()];
   expect(await sceneBehindPrompt('.collector-sky')).toBe(true);
@@ -99,7 +100,8 @@ test('fresh screens disclose no daily prompt until Start; switcher stays generic
   await chooseGame(page, 'Domino');
   const dominoHelp = page.getByRole('dialog', { name: 'How to play Domino' });
   if (await dominoHelp.count()) await dominoHelp.getByRole('button', { name: /got it/i }).click();
-  await expect(page.getByRole('button', { name: /play the daily letter trail/i })).toBeVisible();
+  await expect(page.getByRole('button', { name: /start chain/i })).toBeVisible();
+  await expect(page.locator('.domino-progress')).toHaveCount(0);
   await expect(page.locator('.required-letter')).toHaveCount(0);
   await expect(page.getByText('Name a city beginning with R')).toHaveCount(0);
   expect(await bodyText()).not.toContain('Eiffel Tower');
@@ -111,7 +113,8 @@ test('fresh screens disclose no daily prompt until Start; switcher stays generic
   await chooseGame(page, 'Footnote');
   const footnoteHelp = page.getByRole('dialog', { name: 'How to play Footnote' });
   if (await footnoteHelp.count()) await footnoteHelp.getByRole('button', { name: /got it/i }).click();
-  await expect(page.getByRole('button', { name: /play the daily archive quest/i })).toBeVisible();
+  await expect(page.getByRole('button', { name: /open the archive/i })).toBeVisible();
+  await expect(page.locator('.domino-progress')).toHaveCount(0);
   await expect(page.locator('.footnote-clue')).toHaveCount(0);
   await expect(page.locator('.hint-card, .hint-action')).toHaveCount(0);
   await expect(page.getByRole('heading', { name: 'A direction in common' })).toHaveCount(0);
@@ -125,7 +128,7 @@ test('fresh screens disclose no daily prompt until Start; switcher stays generic
 
 test('starting reveals only the current prompt and switching away preserves the running round', async ({ page }) => {
   await page.getByRole('dialog', { name: 'How to play Collector' }).getByRole('button', { name: /got it/i }).click();
-  await startWithCountdown(page, /play the daily skyward sprint/i, 'daily-puzzle-hub.collector.flow.v1', '2026-12-25');
+  await startWithCountdown(page, /start collecting/i, 'daily-puzzle-hub.collector.flow.v1', '2026-12-25');
   await expect(page.getByRole('heading', { name: 'A European route' })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Worlds in one system' })).toHaveCount(0);
   const deadline = await page.evaluate(() => JSON.parse(localStorage.getItem('daily-puzzle-hub.collector.flow.v1') ?? '{}')['2026-12-25'].deadlineAt);
@@ -142,7 +145,7 @@ test('starting reveals only the current prompt and switching away preserves the 
 test('reduced-motion users still receive the earned score without decorative result motion', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.getByRole('dialog', { name: 'How to play Collector' }).getByRole('button', { name: /got it/i }).click();
-  await page.getByRole('button', { name: /play the daily skyward sprint/i }).click();
+  await page.getByRole('button', { name: /start collecting/i }).click();
   for (const [index, answer] of ['France','Germany','Austria'].entries()) await page.getByRole('textbox').nth(index).fill(answer);
   await page.getByRole('button', { name: /submit and score/i }).click();
   await page.clock.runFor(400);
