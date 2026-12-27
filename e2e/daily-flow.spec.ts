@@ -846,3 +846,50 @@ test('pixel scenes visibly move behind readable prompts and Domino tiles topple 
   await expect(page.locator('.launch-countdown')).toBeVisible();
   await expect(page.locator('.archive-folio-1')).toHaveCSS('animation-name', 'archive-page-turn');
 });
+
+for (const game of [
+  { name: 'Collector', start: /start collecting/i, key: 'daily-puzzle-hub.collector.flow.v1' },
+  { name: 'Domino', start: /start chain/i, key: 'daily-puzzle-hub.domino.flow.v2' },
+  { name: 'Footnote', start: /open the archive/i, key: 'daily-puzzle-hub.footnote.flow.v2' },
+] as const) {
+  test(`${game.name} keeps answer controls above a simulated native keyboard`, async ({ page }, testInfo) => {
+    test.skip(testInfo.project.name !== 'iphone-14-webkit', 'Native visual viewport regression uses mobile WebKit.');
+    await prepare(page);
+    if (game.name !== 'Collector') {
+      await chooseGame(page, game.name);
+      await page.getByRole('dialog', { name: `How to play ${game.name}` }).getByRole('button', { name: /got it/i }).click();
+    }
+    await startWithCountdown(page, game.start, game.key);
+    await page.locator('.question-card input').first().focus();
+    const changeVisualViewport = async (height: number, offsetTop: number) => page.evaluate(({ height, offsetTop }) => {
+      const vv = window.visualViewport!;
+      Object.defineProperty(vv, 'height', { configurable: true, value: height });
+      Object.defineProperty(vv, 'offsetTop', { configurable: true, value: offsetTop });
+      vv.dispatchEvent(new Event('resize'));
+      vv.dispatchEvent(new Event('scroll'));
+    }, { height, offsetTop });
+    for (const offset of [0, 45]) {
+      await changeVisualViewport(350, offset);
+      await expect(page.locator('.app-shell')).toHaveClass(/keyboard-compact/);
+      const geometry = await page.locator('.question-card').evaluate(card => {
+        const r = card.getBoundingClientRect();
+        return { rect: r.toJSON(), controls: [...card.querySelectorAll('input, .submit-button, [role=timer]')].map(el => el.getBoundingClientRect().toJSON()) };
+      });
+      expect(geometry.controls.length).toBeGreaterThanOrEqual(3);
+      for (const control of geometry.controls) {
+        expect(control.top).toBeGreaterThanOrEqual(offset);
+        expect(control.bottom).toBeLessThanOrEqual(Math.min(geometry.rect.bottom, offset + 350));
+      }
+      await assertNoPageScroll(page);
+    }
+    await page.locator('.question-card input').first().fill('not-a-real-answer-xyz');
+    await page.locator('.question-card .submit-button').click();
+    await expect(page.locator('.question-card input').first()).toBeVisible();
+    await expect(page.getByRole('timer')).toBeVisible();
+    await expect(page.locator('.app-shell')).toHaveClass(/keyboard-compact/);
+    await changeVisualViewport(844, 0);
+    await expect(page.locator('.app-shell')).not.toHaveClass(/keyboard-compact/);
+    await expect(page.locator('.topbar')).toBeVisible();
+    await expect(page.locator('.scene-window')).toBeVisible();
+  });
+}

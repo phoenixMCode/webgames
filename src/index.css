@@ -258,3 +258,48 @@ body{position:relative}
 .app-shell[data-theme="domino"]{--bg:#21150f;--panel:#39251b;--panel2:#523422;--line:#8f5f38;--cream:#fff0d4;--muted:#d0b18a;--theme-accent:#f0bd69;--gold:#ffd78c;--emerald:#94613b;--theme-glow:#714326;--theme-panel:#432c20;--theme-panel-deep:#2a1b15;--theme-border:#a26d3e}
 .app-shell[data-theme="footnote"]{--bg:#16162a;--panel:#eeead9;--panel2:#dcd8c8;--line:#85829a;--cream:#24243b;--muted:#5d5b70;--theme-accent:#3f4f91;--gold:#58659c;--emerald:#4d5e98;--theme-glow:#555b86;--theme-panel:#eeeadd;--theme-panel-deep:#dfdccd;--theme-border:#8b8ca4}
 @media(max-width:680px){.topbar{padding-inline:12px}.brand-lockup{gap:7px}.brand-mark{width:28px;height:28px}.brand-divider,.header-date{display:none}.brand-game-name{font-size:9px}.header-right{gap:6px}.sound-toggle{min-width:48px}.icon-button{flex:none}}
+
+/* A native iOS keyboard shrinks VisualViewport, not the CSS layout viewport. */
+.app-shell.challenge-active.keyboard-compact .topbar,
+.app-shell.challenge-active.keyboard-compact .main-layout .game-heading,
+.app-shell.challenge-active.keyboard-compact .main-layout .scene-window,
+.app-shell.challenge-active.keyboard-compact .main-layout .round-progress,
+.app-shell.challenge-active.keyboard-compact .main-layout .domino-progress{display:none!important}
+.app-shell.challenge-active.keyboard-compact .main-layout{padding:4px 6px;min-height:0}
+.app-shell.challenge-active.keyboard-compact .main-layout>.game-column{gap:0}
+.app-shell.challenge-active.keyboard-compact .main-layout .question-card{padding:7px!important;justify-content:flex-start;gap:3px;overflow:hidden}
+.app-shell.challenge-active.keyboard-compact .question-topline{flex:none;min-height:24px;font-size:10px}
+.app-shell.challenge-active.keyboard-compact .question-card h2{font-size:17px;line-height:1.15;margin:2px 0}
+.app-shell.challenge-active.keyboard-compact .question-prompt{font-size:11px;line-height:1.2;margin:2px 0}
+.app-shell.challenge-active.keyboard-compact .trait-box{margin:2px 0;padding:4px}
+.app-shell.challenge-active.keyboard-compact .trait-heading{padding-bottom:3px;font-size:9px}
+.app-shell.challenge-active.keyboard-compact .trait-list{padding:3px 0 0;gap:2px 5px}
+.app-shell.challenge-active.keyboard-compact .trait-list li{font-size:10px;line-height:1.15;min-height:0}
+.app-shell.challenge-active.keyboard-compact .trait-list li>span{min-width:18px;min-height:18px;padding:1px}
+.app-shell.challenge-active.keyboard-compact .guess-form,
+.app-shell.challenge-active.keyboard-compact .chain-answer-row,
+.app-shell.challenge-active.keyboard-compact .footnote-form{position:relative;inset:auto;flex:none;margin:auto 0 0;padding:2px 0;gap:3px}
+.app-shell.challenge-active.keyboard-compact .guess-form fieldset{grid-template-columns:1fr;gap:3px}
+.app-shell.challenge-active.keyboard-compact .guess-form legend{font-size:9px;margin:0}
+.app-shell.challenge-active.keyboard-compact .answer-field input,
+.app-shell.challenge-active.keyboard-compact .chain-answer-row input,
+.app-shell.challenge-active.keyboard-compact .footnote-form input{height:36px;min-height:36px;font-size:16px;line-height:1.15}
+.app-shell.challenge-active.keyboard-compact .submit-button{min-height:36px;height:36px;margin:3px 0 0;padding-block:2px;font-size:10px}
+.app-shell.challenge-active.keyboard-compact .chain-answer-row,
+.app-shell.challenge-active.keyboard-compact .footnote-form{grid-template-columns:minmax(0,1fr) auto;align-items:end}
+.app-shell.challenge-active.keyboard-compact .chain-answer-row label,
+.app-shell.challenge-active.keyboard-compact .footnote-form label{grid-column:1/-1;font-size:10px}
+.app-shell.challenge-active.keyboard-compact .footnote-clues{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin:2px 0}
+.app-shell.challenge-active.keyboard-compact .footnote-clue{min-height:38px;padding:4px}
+.app-shell.challenge-active.keyboard-compact .footnote-clue h3{font-size:10px;line-height:1.2}
+.app-shell.challenge-active.keyboard-compact .footnote-clue p{font-size:9px;line-height:1.15}
+.app-shell.challenge-active.keyboard-compact .hint-action{min-height:28px;margin:0;font-size:9px}
+.app-shell.challenge-active.keyboard-compact .feedback-banner,
+.app-shell.challenge-active.keyboard-compact .domino-attempt-notice,
+.app-shell.challenge-active.keyboard-compact .answer-explanation{font-size:10px;line-height:1.15;margin:1px 0;padding:0}
+.app-shell.challenge-active.keyboard-compact .trait-list{grid-template-columns:repeat(3,minmax(0,1fr))}
+.app-shell.challenge-active.keyboard-compact .trait-list li:last-child:nth-child(odd){grid-column:auto}
+.app-shell.challenge-active.keyboard-compact .trait-list li>span{width:16px;height:16px;min-width:16px;min-height:16px}
+.app-shell.challenge-active.keyboard-compact .guess-form fieldset{grid-template-columns:repeat(2,minmax(0,1fr))}
+.app-shell.challenge-active.keyboard-compact .guess-form .answer-combobox:last-child{grid-column:1/-1}
+.app-shell.challenge-active.keyboard-compact .answer-field input{padding-left:24px}

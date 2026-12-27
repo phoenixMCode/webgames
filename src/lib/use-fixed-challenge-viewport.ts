@@ -36,6 +36,10 @@ export function useFixedChallengeViewport(active: boolean) {
 
     const viewport = window.visualViewport;
     const syncViewport = () => {
+      const visibleHeight = viewport?.height ?? window.innerHeight;
+      const focused = document.activeElement;
+      const editing = focused instanceof HTMLElement && shell.contains(focused) && focused.matches('input, textarea, [contenteditable=true]');
+      shell.classList.toggle('keyboard-compact', visibleHeight < 650 && (window.innerHeight - visibleHeight > 100 || (editing && visibleHeight < 500)));
       shell.style.setProperty('--challenge-vv-height', `${viewport?.height ?? window.innerHeight}px`);
       shell.style.setProperty('--challenge-vv-top', `${viewport?.offsetTop ?? 0}px`);
     };
@@ -43,11 +47,16 @@ export function useFixedChallengeViewport(active: boolean) {
     viewport?.addEventListener('resize', syncViewport);
     viewport?.addEventListener('scroll', syncViewport);
     window.addEventListener('resize', syncViewport);
+    document.addEventListener('focusin', syncViewport);
+    document.addEventListener('focusout', syncViewport);
 
     return () => {
       viewport?.removeEventListener('resize', syncViewport);
       viewport?.removeEventListener('scroll', syncViewport);
       window.removeEventListener('resize', syncViewport);
+      document.removeEventListener('focusin', syncViewport);
+      document.removeEventListener('focusout', syncViewport);
+      shell.classList.remove('keyboard-compact');
       root.style.overflow = previousRoot.overflow;
       root.style.overscrollBehavior = previousRoot.overscroll;
       Object.assign(body.style, previousBody);
